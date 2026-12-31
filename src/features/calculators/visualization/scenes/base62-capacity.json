@@ -1,0 +1,8 @@
+[
+  "Fixed-length identifiers have finite space",
+  "Raise the alphabet size to the code length.",
+  "Compare the available code space with the daily allocation rate.",
+  "Unique allocation is assumed; random allocation has collision risk before exhaustion.",
+  "Alphabet|Code generator|Namespace",
+  "Identifier allocation"
+]

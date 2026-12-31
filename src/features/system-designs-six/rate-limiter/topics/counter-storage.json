@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-rate-limiter-9",
+  "title": "Counter storage",
+  "group": "Rate Limiter System Design",
+  "subtitle": "Protect shared services with bounded request rates.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Counter storage",
+      "explanation": "Shared counters require atomic updates and expiration. Local counters can be approximate across instances.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Shared counters require atomic updates and expiration. Local counters can be approximate across instances.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Gateway A + Gateway B > Atomic counter store > Decision"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Counter storage",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Gateway A + Gateway B > Atomic counter store > Decision"
+    }
+  ]
+}

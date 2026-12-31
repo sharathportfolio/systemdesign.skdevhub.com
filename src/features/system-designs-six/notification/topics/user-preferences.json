@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-14",
+  "title": "User preferences",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "User preferences",
+      "explanation": "Check consent per channel and category. Treat mandatory transactional messages according to policy.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Check consent per channel and category. Treat mandatory transactional messages according to policy.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Notification > Preference service > Eligible + Suppressed"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate User preferences",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Notification > Preference service > Eligible + Suppressed"
+    }
+  ]
+}

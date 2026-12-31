@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-14",
+  "title": "Data modeling",
+  "group": "Deep Dive",
+  "subtitle": "Search Systems Design · Deep Dive",
+  "scenes": [
+    {
+      "step": "Posts",
+      "phase": "Deep Dive",
+      "title": "Posts",
+      "explanation": "Use IDs, visibility metadata and creation time to fetch and filter documents.",
+      "keyIdea": "Avoid one indefinitely growing key for common terms.",
+      "takeaways": [
+        "Use IDs, visibility metadata and creation time to fetch and filter documents.",
+        "Avoid one indefinitely growing key for common terms."
+      ],
+      "flow": "Post ID > Document > Author + Text + Created at",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Shard the index, store positions if phrase matching is needed; apply versions and tombstones."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 21–22."
+        }
+      ]
+    },
+    {
+      "step": "Index",
+      "phase": "Deep Dive",
+      "title": "Index",
+      "explanation": "Shard the index, store positions if phrase matching is needed; apply versions and tombstones.",
+      "keyIdea": "Avoid one indefinitely growing key for common terms.",
+      "takeaways": [
+        "Shard the index, store positions if phrase matching is needed; apply versions and tombstones.",
+        "Avoid one indefinitely growing key for common terms."
+      ],
+      "flow": "Normalized term > Posting lists > Document IDs + Positions",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use IDs, visibility metadata and creation time to fetch and filter documents."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 21–22."
+        }
+      ]
+    }
+  ]
+}

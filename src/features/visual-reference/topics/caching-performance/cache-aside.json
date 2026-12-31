@@ -1,0 +1,93 @@
+{
+  "id": "cache",
+  "group": "Caching & Performance",
+  "num": "02",
+  "title": "Cache-aside",
+  "subtitle": "Follow a read through the cache and database.",
+  "scenes": [
+    [
+      "No cache",
+      "Problem",
+      "Every read reaches the database",
+      "Without a cache, the database must process every read in this simplified model. Repeated reads of the same data can waste capacity.",
+      "Caching is valuable when data is read repeatedly and can tolerate the selected freshness policy.",
+      [
+        "Database reads equal incoming reads."
+      ],
+      "none"
+    ],
+    [
+      "Cache hit",
+      "Concept",
+      "Return the cached value",
+      "The application looks up a key in the cache. On a hit, it returns the value without reading the primary database.",
+      "A high hit ratio reduces database demand but does not guarantee a particular latency.",
+      [
+        "Lookup cache first.",
+        "Return on hit."
+      ],
+      "hit"
+    ],
+    [
+      "Cache miss",
+      "Flow",
+      "Fetch and populate",
+      "On a miss the application reads the database, stores the value with a suitable TTL, and returns it to the client.",
+      "Concurrent misses may cause a stampede; request coalescing can help.",
+      [
+        "Read authoritative data.",
+        "Populate cache with expiry."
+      ],
+      "miss"
+    ],
+    [
+      "Invalidation",
+      "Consistency",
+      "Keep cached values fresh",
+      "On a successful write, invalidate or update the related cached key according to the chosen consistency strategy.",
+      "TTL alone permits stale reads until expiration. Invalidation is not automatically atomic with database writes.",
+      [
+        "Commit the database write.",
+        "Invalidate relevant keys."
+      ],
+      "invalidate"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Prevent a cache stampede",
+      "When a popular key expires, many simultaneous misses can trigger duplicate database reads. Coalesce requests for the same key so one caller reloads it while others wait or use safe stale data.",
+      "Use bounded waiting, TTL jitter and a fallback policy. A lock alone does not guarantee fresh data.",
+      [
+        "Measure database reads on misses.",
+        "Bound coalescing wait time and cache memory."
+      ],
+      "miss"
+    ],
+    [
+      "Failure",
+      "Resilience",
+      "When the cache is unavailable",
+      "If the cache fails, application requests may fall back to the database if capacity allows. Otherwise use backpressure or controlled degradation.",
+      "Avoid turning a cache outage into a database outage.",
+      [
+        "Bound fallback concurrency.",
+        "Monitor cache errors and database load."
+      ],
+      "down"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Read through the application, cache selectively",
+      "Cache-aside keeps the database authoritative. The application checks the cache, loads missing values, and invalidates or refreshes cached values after writes.",
+      "Use caching for repeated reads when the freshness and failure policy is acceptable.",
+      [
+        "Track hit ratio, eviction and stale reads.",
+        "Protect the database during cache outages."
+      ],
+      "invalidate"
+    ]
+  ],
+  "routeId": "concept-43"
+}

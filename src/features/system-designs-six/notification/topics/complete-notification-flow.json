@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-20",
+  "title": "Complete notification flow",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Complete notification flow",
+      "explanation": "Seven sample requests can be filtered by quota, invalid destination or preference. Provider acceptance and actual delivery are distinct.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Seven sample requests can be filtered by quota, invalid destination or preference. Provider acceptance and actual delivery are distinct.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Client > Rate limiter > Validation > Preferences > Priority router > Channel queue > Worker > Provider"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Complete notification flow",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Client > Rate limiter > Validation > Preferences > Priority router > Channel queue > Worker > Provider"
+    }
+  ]
+}

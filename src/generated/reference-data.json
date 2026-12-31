@@ -1,0 +1,672 @@
+{
+  "extraCases": [
+    [
+      "Rate Limiter",
+      "Enforce per-client request quotas with bounded bursts.",
+      "POST /check {key,cost}",
+      "Client|Gateway|Rate limiter|Redis",
+      "Token bucket state: key, tokens, last_refill; atomically refill and consume.",
+      "Hot tenants, clock drift, multi-region quota drift; choose fail-open or fail-closed by endpoint risk.",
+      "Beginner"
+    ],
+    [
+      "Notification System",
+      "Deliver email, push and in-app messages with preferences and retries.",
+      "POST /notifications; GET /notifications",
+      "API|Outbox|Queue|Delivery workers|Providers",
+      "Notification ID, recipient, channel, status, dedupe key; store preferences and attempt history.",
+      "Provider outages, duplicate sends, rate limits; retry with jitter and dead-letter queues.",
+      "Beginner"
+    ],
+    [
+      "Pastebin",
+      "Create and retrieve text snippets with expiry and visibility controls.",
+      "POST /pastes; GET /pastes/{id}",
+      "Client|API|Cache|Metadata DB|Object storage",
+      "Paste ID, owner, object key, expiry, visibility. Store large payloads separately.",
+      "Abuse, hot links, expiration races; enforce authorization before serving private snippets.",
+      "Beginner"
+    ],
+    [
+      "Key-Value Store",
+      "Provide get, put and delete across a partitioned replicated cluster.",
+      "GET /kv/{key}; PUT /kv/{key}",
+      "Client|Coordinator|Partition router|Replicas",
+      "Key, value, version, tombstone; hash partition; choose quorum semantics explicitly.",
+      "Hot keys, split brain, repair, tombstone cleanup; consistency versus availability during partitions.",
+      "Beginner"
+    ],
+    [
+      "WhatsApp",
+      "Deliver one-to-one and group messages with offline delivery and acknowledgements.",
+      "POST /messages; GET /sync?cursor=…",
+      "Client|Connection gateway|Message service|Queue|Recipient",
+      "Conversation ID, message ID, sender, sequence, ciphertext, delivery state.",
+      "Reconnect storms, duplicate delivery, group fan-out; protect metadata and use end-to-end encryption.",
+      "Intermediate"
+    ],
+    [
+      "Twitter / X Feed",
+      "Serve chronological or ranked timelines at scale.",
+      "POST /posts; GET /timeline?cursor=…",
+      "Client|Post service|Event stream|Fan-out workers|Timeline store",
+      "Post ID, author, timestamp; timeline entries keyed by user and cursor.",
+      "Celebrity fan-out, deletion propagation, hot partitions; hybrid fan-out and bounded timelines.",
+      "Intermediate"
+    ],
+    [
+      "Google Drive",
+      "Upload, synchronize, share and version files.",
+      "POST /uploads; GET /files/{id}; PATCH /files/{id}",
+      "Client|Metadata API|Object storage|Change log|Sync workers",
+      "File ID, owner, ACL, version, content hash, chunk references; optimistic version checks.",
+      "Concurrent edits, interrupted uploads, permission changes; resumable uploads and conflict resolution.",
+      "Intermediate"
+    ],
+    [
+      "E-commerce System",
+      "Browse catalog, reserve inventory and place orders.",
+      "GET /products; POST /orders",
+      "Client|Gateway|Order service|Inventory service|Payment adapter",
+      "SKU stock, reservation expiry, order state, idempotency key; use a saga for cross-service transitions.",
+      "Overselling, duplicate payments, stale catalog; reserve atomically and reconcile external outcomes.",
+      "Intermediate"
+    ],
+    [
+      "Distributed Cache",
+      "Serve hot keys quickly across a cluster with eviction and failover.",
+      "GET /cache/{key}; PUT /cache/{key}",
+      "Client|Hash ring|Cache shards|Replicas",
+      "Key, value, TTL, version; consistent hashing and bounded memory.",
+      "Stampedes, hot keys, node churn; coalesce requests, jitter TTL and protect origin.",
+      "Intermediate"
+    ],
+    [
+      "Web Crawler",
+      "Discover, fetch and index permitted web pages at controlled rates.",
+      "POST /crawl-jobs; GET /jobs/{id}",
+      "Seed URLs|Frontier|Fetcher|Parser|Index",
+      "Canonical URL, host, crawl time, content hash, robots policy; dedupe URLs.",
+      "Infinite URL spaces, slow hosts, duplicate content; per-host politeness and bounded queues.",
+      "Intermediate"
+    ],
+    [
+      "YouTube",
+      "Upload, transcode and stream videos with metadata and search.",
+      "POST /uploads; GET /videos/{id}",
+      "Uploader|Object storage|Transcode queue|Workers|CDN",
+      "Video ID, owner, rendition manifests, processing state, visibility.",
+      "Transcode backlog, viral traffic, moderation; adaptive bitrate and CDN origin protection.",
+      "Advanced"
+    ],
+    [
+      "Netflix",
+      "Serve licensed video playback with adaptive streaming and resilient catalog.",
+      "GET /catalog; POST /playback-sessions",
+      "Client|Playback API|Manifest service|CDN|Origin",
+      "Title, entitlement, device, rendition manifest, playback session.",
+      "Regional outages, bandwidth shifts, content rights; edge caching, entitlement checks, bitrate adaptation.",
+      "Advanced"
+    ],
+    [
+      "Uber",
+      "Match riders and nearby drivers and maintain trip state.",
+      "POST /rides; PATCH /drivers/location",
+      "Client|Location ingest|Geo index|Matching service|Trip store",
+      "Driver location, timestamp, availability, ride ID, state, version.",
+      "Location staleness, double assignment, hotspots; atomic reservation and geographic partitioning.",
+      "Advanced"
+    ],
+    [
+      "Google Maps",
+      "Find places and calculate routes over a road graph.",
+      "GET /places?q=…; GET /routes?from=…&to=…",
+      "Client|Map API|Routing engine|Road graph|Traffic stream",
+      "Road vertices and edges, travel weights, restrictions, tiles and traffic versions.",
+      "Stale traffic, route computation cost, tile bursts; precompute indexes and cache appropriate results.",
+      "Advanced"
+    ],
+    [
+      "Payment System",
+      "Track payment intents, settlement and refunds with auditability.",
+      "POST /payment-intents; POST /refunds",
+      "Client|Payment API|Ledger|Provider|Reconciliation",
+      "Payment ID, idempotency key, currency, amount in minor units, immutable ledger entries.",
+      "Uncertain provider results, duplicate callbacks, reconciliation gaps; verify signatures and reconcile.",
+      "Advanced"
+    ],
+    [
+      "Distributed Message Queue",
+      "Persist messages and support consumers, acknowledgements and replay.",
+      "POST /topics/{id}/messages; GET /topics/{id}/messages",
+      "Producer|Partition leader|Replicated log|Consumer group",
+      "Topic, partition, offset, payload, consumer checkpoint; ordering per partition.",
+      "Leader failures, poison messages, slow consumers; replication, backpressure and bounded retention.",
+      "Advanced"
+    ]
+  ],
+  "patterns": [
+    [
+      "Cache-aside",
+      "Read cache, query source on miss, populate cache.",
+      "Hot read workloads",
+      "Stale entries and stampedes; invalidate changes and coalesce misses."
+    ],
+    [
+      "Transactional outbox",
+      "Write business data and event record in one transaction; relay events asynchronously.",
+      "Reliable event publication",
+      "Duplicate relay delivery requires idempotent consumers."
+    ],
+    [
+      "Saga",
+      "Coordinate local transactions with compensating actions.",
+      "Multi-service orders",
+      "Compensation is not rollback; model irreversible outcomes."
+    ],
+    [
+      "CQRS",
+      "Separate read and write models when their access patterns differ.",
+      "Feed read projections",
+      "Projection lag and complexity."
+    ],
+    [
+      "Circuit breaker",
+      "Stop repeated calls to unhealthy dependencies; probe recovery.",
+      "Remote service calls",
+      "Tune thresholds and fallback behavior."
+    ],
+    [
+      "Bulkhead",
+      "Isolate pools and resources to limit failure blast radius.",
+      "Mixed-priority workloads",
+      "Capacity fragmentation."
+    ],
+    [
+      "Strangler fig",
+      "Incrementally route functionality from old system to replacement.",
+      "Monolith migration",
+      "Temporary coexistence and data synchronization."
+    ],
+    [
+      "Idempotent consumer",
+      "Deduplicate effects by stable event identity.",
+      "At-least-once queues",
+      "Dedup state retention and atomic updates."
+    ],
+    [
+      "Backpressure",
+      "Bound producer or consumer work to downstream capacity.",
+      "Streaming and queues",
+      "May increase latency or reject traffic."
+    ],
+    [
+      "Retry with jitter",
+      "Retry transient failures with bounded exponential backoff and randomization.",
+      "Remote operations",
+      "Retry only safe/idempotent operations."
+    ]
+  ],
+  "anti": [
+    [
+      "Distributed monolith",
+      "Services must deploy together and share hidden dependencies.",
+      "Use explicit contracts and independent ownership."
+    ],
+    [
+      "Unbounded retries",
+      "Failure triggers retry amplification.",
+      "Use timeouts, budgets, jitter and circuit breakers."
+    ],
+    [
+      "Hot partition",
+      "One partition receives disproportionate load.",
+      "Choose balanced keys, isolate hot tenants or use salting where valid."
+    ],
+    [
+      "Cache as source of truth",
+      "Volatile data is treated as durable state.",
+      "Persist authoritative data and define cache invalidation."
+    ],
+    [
+      "Unbounded fan-out",
+      "Every post creates arbitrary numbers of feed writes.",
+      "Use hybrid fan-out and bounded batches."
+    ],
+    [
+      "Dual-write gap",
+      "Database write succeeds but event publication fails.",
+      "Use transactional outbox or another reliable publication protocol."
+    ],
+    [
+      "Unbounded queues",
+      "Backlogs grow without limits or alerting.",
+      "Bound queues and define overload behavior."
+    ],
+    [
+      "Premature microservices",
+      "A small product inherits unnecessary distributed complexity.",
+      "Start modular; split for clear scaling or ownership reasons."
+    ],
+    [
+      "Unbounded database arrays",
+      "One record grows indefinitely.",
+      "Store paginated child records with suitable keys."
+    ]
+  ],
+  "conceptDetails": [
+    "Measure client-visible time from request start to usable response; budget network, queue and processing time independently. A 200 ms mean can conceal a 2 s p99. Reduce the slowest dependency before adding servers.",
+    "Count successful completions as well as offered load. At 50M operations/day the mean is 579/s; burst load needs separate measurement. Throughput stops rising once a bottleneck saturates.",
+    "Test traffic at 1×, 2× and 4×, observing p99 and saturation. Stateless application workers can scale horizontally; shared database locks may still bottleneck.",
+    "Increase CPU, memory or disk throughput on one machine. Useful for a small relational database; capacity ceiling and restart risk limit the approach.",
+    "Add instances and distribute requests or data. Keep application session state outside individual workers; test capacity loss when one node fails.",
+    "Choose time-based or request-based availability explicitly. 99.999% corresponds to roughly 315 seconds/year of time-based downtime. Multi-zone replication is not sufficient without tested failover.",
+    "Measure correct outcomes and failure frequency; a reachable service returning corrupt results is not reliable. Use checksums, durable writes and recovery drills.",
+    "Under a network partition, choose whether each operation may return stale data or must refuse requests to preserve linearizability. CAP is not a generic instruction to choose any two features at all times.",
+    "Use stronger guarantees for unique URL allocation or inventory reservation and bounded-staleness or eventual consistency for feed projections. Define read-your-writes separately.",
+    "SLI: successful eligible requests divided by eligible requests. SLO: 99.9% over 30 days. SLA: contract with explicit obligations; don't equate all three.",
+    "Separate user activity, API calls and internal work. Multiply DAU by actions per user, divide by 86,400, then calculate record sizes and retention. Link to the planner for assumptions.",
+    "Resolvers cache records until TTL; low TTL helps planned changes but increases lookup traffic. Verify authoritative records and resolver results independently.",
+    "HTTP methods and status codes describe requests; TLS authenticates endpoints and protects transit. Use 302 for mutable short links, avoid unintended permanent caching.",
+    "TCP is an ordered reliable byte stream; UDP offers datagrams without built-in delivery guarantees. QUIC builds reliable streams over UDP. Pick according to transport requirements.",
+    "Layer 4 balances connections; Layer 7 can route by HTTP path. Health checks and connection draining protect rolling deployments; sticky sessions can skew load.",
+    "A forward proxy acts on behalf of clients, e.g. outbound policy or controlled internet access. It differs from reverse proxies that represent servers.",
+    "Place reverse proxies before application instances to terminate TLS, route requests and enforce timeouts. Trust forwarded headers only from configured proxies.",
+    "Centralize authentication and request policy at the gateway, but enforce resource authorization in services. Avoid putting every business operation in the gateway.",
+    "Model resources and HTTP semantics. Return 201 on creation, 404 for absent resources, 409 for conflicts; use cursor pagination for mutable feeds.",
+    "Define a typed schema, limit query depth and cost, and batch resolver reads to prevent N+1 queries. GraphQL does not automatically make backend work cheap.",
+    "Use protobuf contracts and deadlines for internal calls; preserve field numbers during schema evolution. Browser clients may require a compatible gateway.",
+    "Maintain long-lived bidirectional connections for messaging; handle heartbeats, reconnection and backpressure. Scale connection gateways independently of message storage.",
+    "SSE sends server-to-client events over HTTP. Include event IDs for resumption; use a different request for client-to-server writes.",
+    "Organize application modules with clear boundaries and one deployment. Local calls and shared transactions simplify early development; profile before splitting services.",
+    "Separate ownership and deployability around business capabilities. Use versioned contracts, timeout budgets and idempotent event handlers rather than a shared mutable schema.",
+    "Managed functions respond to requests or events; validate concurrency quotas, cold starts and execution duration. Durable state belongs in external services.",
+    "Ingress is uploaded traffic; egress is returned traffic. Size API metadata and media delivery separately; bytes/s multiplied by eight yields bits/s.",
+    "Relational constraints and joins suit structured transactional workflows; NoSQL access patterns may favor partitioned key or document reads. Neither category alone determines performance.",
+    "ACID describes transaction guarantees; BASE emphasizes availability and eventual convergence. The actual database and isolation level determine which anomalies are allowed.",
+    "Indexes accelerate selective lookups while consuming memory, storage and write I/O. Use query plans to confirm the index is actually selected.",
+    "A composite index on (post_id, timestamp) can support per-post comments in timestamp order; include a stable tie-breaker for cursor paging.",
+    "Synchronous replication may increase write latency; asynchronous replication can lose acknowledged writes on failover. Define quorum, RPO and read consistency.",
+    "Choose a partition key matching read/write access patterns; hashing balances many independent keys, range partitions support ordered scans. Rebalancing adds network and storage work.",
+    "Place nodes and keys on a ring and move only affected ranges as membership changes. Virtual nodes can improve balance, but hot individual keys remain hot.",
+    "Normalize shared entities to reduce conflicting copies. Denormalize a feed projection deliberately for read speed and define how edits/deletions propagate.",
+    "Store users as vertices and follows as edges; adjacency queries can also be implemented with indexed edge tables. Select graph storage only when traversal patterns justify it.",
+    "Direct lookup by key supports URL mappings or session state; range queries and transactions vary by engine. Use a unique code and explicit expiry semantics.",
+    "Start from queries and constraints, then choose keys and entity boundaries. Avoid an unlimited array of followers or feed entries in a single record.",
+    "Objects are retrieved by key; use metadata databases for searchable attributes. Store media separately, use lifecycle rules and restrict private objects.",
+    "Authenticate before issuing a short-lived signed upload URL; bind it to a key and validate uploaded content before publication. Treat the URL as a temporary credential.",
+    "Detect skew from per-partition latency and throughput. Salt hot keys only if the query model supports merging shards; otherwise isolate hot workloads.",
+    "Cache frequently accessed URL mappings or feed IDs in Redis. Keep the database authoritative and size memory from hot entries plus allocator/replica overhead.",
+    "On a miss, load the authoritative value and populate the cache. Monitor hit ratio and miss latency separately; a high hit ratio can conceal slow origin requests.",
+    "Read cache first, then database, then set a bounded TTL. On updates invalidate after committing data; mitigate races with versioned values or expiration.",
+    "Read-through loads on misses within the cache abstraction; write-through coordinates cache and persistence at write time. Define failure behavior explicitly.",
+    "Write-back acknowledges cached changes before persistence; use a durable log or accept a defined loss window. Avoid volatile write-back for authoritative payment records.",
+    "Invalidate cached URL mappings when destinations are changed. Bound stale data with TTL and version checks; handle concurrent miss fills after invalidation.",
+    "TTL bounds time to expiration, eviction reacts to memory pressure. Set realistic TTLs and monitor evictions; expiry is not a durable deletion guarantee.",
+    "LRU evicts less recently used data; LFU favors frequently accessed entries. Compare actual hit ratios against workload patterns rather than assuming one policy is optimal.",
+    "When a popular key expires, coalesce identical misses and add TTL jitter. Cap fallback concurrency so cache failures do not overload the database.",
+    "Redis Cluster distributes keys by hash slot; multi-key operations may require co-location. Plan failover, memory headroom and hot-key mitigation.",
+    "CDNs cache eligible responses near clients. Use byte hit ratio to estimate origin traffic, and signed access where private media requires protection.",
+    "Cursor pagination uses the last stable sort key plus a tie-breaker. Offset pagination may skip or repeat entries when rows change; cap page size.",
+    "Pool database connections with bounded queues and timeouts. Little's Law estimates active connections from query rate and average hold time; respect database limits.",
+    "Queue jobs after durable acceptance, acknowledge only after successful processing and retry eligible errors. Monitor oldest message age and backlog.",
+    "Producers publish messages; consumers process and acknowledge them; workers can scale with queue lag. Partition ordering and idempotency affect parallelism.",
+    "Kafka stores ordered records within partitions; consumer groups divide partitions and checkpoint offsets. Choose keys to balance order and load; monitor lag and retention.",
+    "Publish events to independent subscribers, each responsible for its own delivery state. Avoid assuming every pub/sub system offers durable replay.",
+    "Publish domain events after durable changes and consume asynchronously. Use schemas and dedupe keys; distinguish an event from a command expecting an action.",
+    "Write an event record and business data in the same transaction, then relay asynchronously. Relays may publish more than once; consumers must deduplicate.",
+    "Move messages that exhaust retry policy to a dead-letter queue with diagnostics. Repair the cause before replaying; avoid replay loops.",
+    "Precompute follower feed references on publication to reduce read work. Estimate writes as post count × eligible followers; limit the retained feed length.",
+    "Query recent posts at read time and merge chronologically. Avoid expensive full follower scans using indexed author timelines and bounded candidates.",
+    "Push ordinary posts and pull celebrity posts when reading. Merge with a stable cursor and enforce current visibility; choose thresholds from measured cost.",
+    "A post with 100M followers can trigger 100M feed writes. Use hybrid fan-out, batch work and monitor freshness rather than synchronously updating everyone.",
+    "Sort by timestamp plus unique post ID for ties. Choose a stable ordering key and preserve it in cursors; this is separate from recommendation ranking.",
+    "Use a stable operation ID or unique (user, post) constraint to avoid duplicate effects. Record processing state atomically with the effect where possible.",
+    "A lease may expire while its holder is still active. Use fencing tokens or a transactional compare-and-set for correctness; do not rely on lock timeouts alone.",
+    "Use a centralized sequence, allocated ID ranges or time/node-based identifiers. Define clock rollback and worker ID collision handling.",
+    "Base62 maps integers to a 62-symbol alphabet; 7 fixed characters yield 62^7 possibilities. Random codes need collision detection or retry, even before exhaustion.",
+    "Upload originals, validate content, enqueue transformation, write renditions and publish metadata. Keep job IDs idempotent and serve only ready media.",
+    "Generate a manifest and multiple bitrates; the player selects segments based on buffer and network conditions. Model delivered bytes, not just source size.",
+    "Set a policy per tenant or identity and endpoint. Return 429 and suitable retry information; distributed counters trade exactness for availability.",
+    "Token buckets allow bounded bursts plus sustained refill; a leaky-bucket scheduler smooths output. Update distributed bucket state atomically.",
+    "Budget timeouts end-to-end; retry only eligible transient errors with jitter and bounded attempts. Retrying non-idempotent operations may duplicate effects.",
+    "Open a circuit after excessive failures, reject or fall back during the cool-down, then probe recovery. Measure per dependency rather than globally.",
+    "Replicate critical state and route around failures. Test actual failover and recovery; redundancy that shares one failure domain is insufficient.",
+    "Place replicas across availability zones and reserve enough capacity to survive a zone loss. Multi-zone is not multi-region disaster recovery.",
+    "Authenticate identity; authorize access to each resource. Never trust a client-supplied user ID as authorization; enforce ownership on every sensitive action.",
+    "JWT is a token format; OAuth 2.0 is an authorization framework. Validate token issuer, audience, expiration and signature; use OIDC for identity where appropriate.",
+    "Use structured logs, latency/error/saturation metrics and correlated traces. Avoid storing secrets or sensitive payloads; sample traces to control overhead.",
+    "Readiness indicates whether to receive traffic; liveness indicates whether a process should be restarted. Avoid restarts triggered by transient downstream outages.",
+    "Bound queues and concurrency, signal overload upstream, and shed low-priority work to protect critical paths. Never allow an unbounded backlog to exhaust memory.",
+    "Serve a simpler cached feed or defer analytics during dependency failure, but never bypass authorization. Communicate degraded behavior and monitor recovery.",
+    "Define recovery time and recovery point objectives; verify backups by restoring them in drills. Replication is not protection against every deletion or corruption.",
+    "Use realistic request mixes, data distribution, ramp-up and failure injection. Measure latency percentiles, throughput, resource saturation and error rates together."
+  ],
+  "caseDetails7": [
+    [
+      "Quota state",
+      "(tenant_id, endpoint) → tokens, last_refill",
+      "Atomic refill/consume; expiry after inactivity.",
+      "Bucket operations should be constant time; budget Redis round trips and cross-region coordination."
+    ],
+    [
+      "Delivery state",
+      "notification_id → recipient, channel, attempt, state",
+      "Persist before enqueue; use idempotent provider requests where supported.",
+      "Model provider quotas separately from API throughput; track oldest queued job."
+    ],
+    [
+      "Snippet lookup",
+      "paste_id → object_key, expires_at, visibility",
+      "Enforce visibility on every read; TTL cache must not outlive access policy.",
+      "Estimate payload storage from new pastes × average bytes × retention."
+    ],
+    [
+      "Partition routing",
+      "key → value, version, tombstone",
+      "Use conditional writes and replicas according to consistency requirements.",
+      "Measure per-shard read/write load and repair bandwidth."
+    ],
+    [
+      "Conversation delivery",
+      "(conversation_id, sequence) → ciphertext, sender",
+      "Persist before acknowledgement; resume from last acknowledged cursor.",
+      "Size persistent connections and offline message retention separately."
+    ],
+    [
+      "Timeline projection",
+      "(user_id, timestamp, post_id) → post reference",
+      "Hybrid fan-out and stable cursors; remove deleted and private posts.",
+      "Count post views separately from API requests and fan-out writes."
+    ],
+    [
+      "File versioning",
+      "(file_id, version) → object references, ACL",
+      "Resumable upload; conditional metadata update; reconcile interrupted uploads.",
+      "Separate metadata operations from file bytes and version retention."
+    ],
+    [
+      "Inventory reservation",
+      "(sku, warehouse) → stock, reservation_id",
+      "Reserve atomically; payment and release use explicit order states.",
+      "Peak checkout writes may be far lower than catalog reads; size separately."
+    ],
+    [
+      "Cache routing",
+      "hash(key) → shard, value, expiry",
+      "Use bounded TTL and coalesced origin misses; shard membership changes move keys.",
+      "Measure hit ratio, working-set bytes and memory overhead."
+    ],
+    [
+      "Crawl frontier",
+      "canonical_url → last_fetch, next_fetch, status",
+      "Deduplicate before enqueue; obey host limits and robots rules.",
+      "Estimate fetched bytes, host concurrency and queue backlog."
+    ],
+    [
+      "Video renditions",
+      "video_id → original, rendition manifest, visibility",
+      "Upload directly; queue transcoding; publish only ready renditions.",
+      "Model original and derived media separately; egress depends on watch duration."
+    ],
+    [
+      "Playback entitlement",
+      "session_id → title, region, rights, expiry",
+      "Check entitlement before issuing media access; adapt bitrate by player.",
+      "Estimate concurrent viewers × average delivered bitrate."
+    ],
+    [
+      "Ride state",
+      "ride_id → rider, driver, state, version",
+      "Atomically reserve driver and reject stale location updates.",
+      "Separate high-frequency location writes from occasional trip creation."
+    ],
+    [
+      "Routing graph",
+      "edge_id → endpoints, distance, travel-time version",
+      "Use cached road graph snapshots and bounded traffic updates.",
+      "Model tile egress, routing CPU and traffic ingest independently."
+    ],
+    [
+      "Ledger",
+      "entry_id → account, amount_minor, currency, payment_id",
+      "Append balanced entries and reconcile uncertain provider outcomes.",
+      "Prefer consistency and auditability over accepting ambiguous duplicate payments."
+    ],
+    [
+      "Log partition",
+      "(topic, partition, offset) → payload",
+      "Replicate acknowledged messages; track consumer checkpoints.",
+      "Estimate bytes/sec × retention × copies, plus catch-up throughput."
+    ]
+  ],
+  "caseSizing": [
+    [1000000, 100, "quota checks", "key cardinality and burst size"],
+    [
+      1000000,
+      5,
+      "notification intents",
+      "channel fan-out and provider rate limits"
+    ],
+    [1000000, 3, "paste reads", "new pastes and text bytes"],
+    [1000000, 100, "key operations", "value size and replica traffic"],
+    [10000000, 50, "message sends", "group size and retention"],
+    [
+      10000000,
+      100,
+      "timeline impressions",
+      "page size and follower distribution"
+    ],
+    [1000000, 20, "file operations", "changed bytes and sync frequency"],
+    [
+      1000000,
+      30,
+      "catalog or order operations",
+      "checkout fraction and stock contention"
+    ],
+    [1000000, 100, "cache reads", "working set and hit ratio"],
+    [100000, 100, "fetch tasks", "host concurrency and response bytes"],
+    [10000000, 20, "video starts", "minutes viewed, bitrate and upload volume"],
+    [10000000, 3, "playback sessions", "concurrent streams and bitrate"],
+    [
+      1000000,
+      50,
+      "location or ride operations",
+      "active drivers and location update frequency"
+    ],
+    [1000000, 20, "map or route calls", "tile payloads and route complexity"],
+    [1000000, 2, "payment intents", "provider callbacks and ledger entries"],
+    [1000000, 100, "messages", "message bytes, retention and replicas"]
+  ],
+  "docs7": {
+    "PostgreSQL": "https://www.postgresql.org/docs/",
+    "MySQL": "https://dev.mysql.com/doc/",
+    "MongoDB": "https://www.mongodb.com/docs/",
+    "Cassandra": "https://cassandra.apache.org/doc/latest/",
+    "DynamoDB": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+    "Redis": "https://redis.io/docs/latest/",
+    "Memcached": "https://docs.memcached.org/",
+    "Neo4j": "https://neo4j.com/docs/",
+    "Kafka": "https://kafka.apache.org/documentation/",
+    "Apache Kafka": "https://kafka.apache.org/documentation/",
+    "RabbitMQ": "https://www.rabbitmq.com/docs",
+    "Amazon SQS": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+    "NGINX": "https://nginx.org/en/docs/",
+    "HAProxy": "https://docs.haproxy.org/",
+    "CloudFront": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "Amazon S3": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+    "Google Cloud Storage": "https://cloud.google.com/storage/docs",
+    "Docker": "https://docs.docker.com/",
+    "Kubernetes": "https://kubernetes.io/docs/",
+    "Terraform": "https://developer.hashicorp.com/terraform/docs",
+    "Prometheus": "https://prometheus.io/docs/",
+    "Grafana": "https://grafana.com/docs/",
+    "OpenTelemetry": "https://opentelemetry.io/docs/",
+    "Elasticsearch": "https://www.elastic.co/docs",
+    "OpenSearch": "https://docs.opensearch.org/"
+  },
+  "snippets7": {
+    "PostgreSQL": "CREATE INDEX posts_author_time ON posts(author_id, created_at DESC);\nEXPLAIN ANALYZE SELECT * FROM posts WHERE author_id = 42 ORDER BY created_at DESC LIMIT 20;",
+    "MySQL": "CREATE INDEX idx_orders_customer ON orders(customer_id, created_at);\nEXPLAIN SELECT * FROM orders WHERE customer_id = 42;",
+    "Redis": "SET url:abc https://example.com EX 300\nGET url:abc\nDEL url:abc",
+    "MongoDB": "db.posts.createIndex({authorId: 1, createdAt: -1})",
+    "Docker": "docker build -t app:local .\ndocker run --rm -p 8080:8080 app:local",
+    "Kubernetes": "kubectl get deployments,pods,services\nkubectl rollout status deployment/app",
+    "Kafka": "# inspect consumer group lag\nkafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group feed-workers",
+    "NGINX": "location /api/ {\n  proxy_pass http://backend;\n  proxy_read_timeout 5s;\n}",
+    "Terraform": "terraform fmt -check\nterraform validate\nterraform plan",
+    "Prometheus": "histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))",
+    "Amazon S3": "# Inspect configuration (requires AWS credentials)\naws s3api get-bucket-versioning --bucket YOUR_BUCKET"
+  },
+  "patternMore": [
+    [
+      "Modular monolith",
+      "Separate business modules in one deployable application.",
+      "Early product with clear domain boundaries",
+      "Avoid accidental shared state between modules."
+    ],
+    [
+      "Three-tier architecture",
+      "Separate presentation, application and persistence layers.",
+      "Conventional web applications",
+      "Layers can be logically distinct without separate servers."
+    ],
+    [
+      "Hexagonal architecture",
+      "Business logic depends on ports; adapters implement infrastructure.",
+      "Testable domains",
+      "Too much abstraction for simple CRUD."
+    ],
+    [
+      "Event sourcing",
+      "Persist facts as immutable events; rebuild projections.",
+      "Auditable state transitions",
+      "Schema evolution and replay are operational work."
+    ],
+    [
+      "Change data capture",
+      "Stream committed database changes to consumers.",
+      "Replicate or index changes",
+      "Ordering and schema changes require explicit handling."
+    ],
+    [
+      "Strangler Fig",
+      "Route selected traffic to replacement components gradually.",
+      "Legacy modernization",
+      "Temporary dual systems require reconciliation."
+    ],
+    [
+      "Bulkhead",
+      "Isolate resource pools per dependency or tenant.",
+      "Limit blast radius",
+      "Unused capacity in one pool cannot always be borrowed."
+    ],
+    [
+      "Materialized view",
+      "Maintain a precomputed query result.",
+      "Read-heavy aggregations",
+      "Refresh lag and additional writes."
+    ],
+    [
+      "Database per service",
+      "Each service owns its persistence contract.",
+      "Independent business capabilities",
+      "Cross-service joins and transactions become explicit workflows."
+    ],
+    [
+      "Backend for frontend",
+      "Provide client-specific API aggregation.",
+      "Different web and mobile requirements",
+      "Avoid duplicating business rules."
+    ],
+    [
+      "Service discovery",
+      "Resolve healthy instances dynamically.",
+      "Elastic service clusters",
+      "DNS or registry caches can be stale."
+    ],
+    [
+      "Competing consumers",
+      "Scale workers consuming a shared queue.",
+      "Parallel independent tasks",
+      "Ordering may require partition keys."
+    ],
+    [
+      "Request coalescing",
+      "Combine concurrent identical work into one operation.",
+      "Hot cache misses",
+      "Bound waits and propagate failures."
+    ],
+    [
+      "Batch processing",
+      "Combine bounded groups of operations.",
+      "Analytics and bulk writes",
+      "Adds waiting time and partial-failure complexity."
+    ],
+    [
+      "Read replicas",
+      "Serve eligible reads from copied database state.",
+      "Read scaling",
+      "Replication lag and failover semantics."
+    ],
+    [
+      "Graceful degradation",
+      "Disable optional work during overload.",
+      "Feed or analytics outage",
+      "Preserve correctness and security of critical operations."
+    ]
+  ],
+  "aws7": [
+    [
+      "Compute",
+      "EC2, ECS, EKS, Fargate, Lambda",
+      "Choose control of hosts versus managed tasks/functions. Test cold starts, CPU limits and availability zones.",
+      "https://docs.aws.amazon.com/ec2/"
+    ],
+    [
+      "Database",
+      "RDS, Aurora, DynamoDB, ElastiCache",
+      "Use access patterns, recovery objectives and tested throughput. Keep database endpoints private.",
+      "https://docs.aws.amazon.com/rds/"
+    ],
+    [
+      "Storage",
+      "S3, EBS, EFS",
+      "Object, block and shared file storage serve different workloads; use lifecycle and encryption.",
+      "https://docs.aws.amazon.com/s3/"
+    ],
+    [
+      "Networking",
+      "VPC, Route 53, CloudFront, ELB, API Gateway",
+      "Separate public ingress and private workloads; measure cross-zone transfer and edge caching.",
+      "https://docs.aws.amazon.com/vpc/"
+    ],
+    [
+      "Messaging",
+      "SQS, SNS, EventBridge, MSK",
+      "Choose queue versus fan-out versus replayable log; define retry and deduplication.",
+      "https://docs.aws.amazon.com/sqs/"
+    ],
+    [
+      "Security",
+      "IAM, ACM, WAF, KMS, Secrets Manager",
+      "Apply least privilege, TLS and rotation; do not embed credentials.",
+      "https://docs.aws.amazon.com/iam/"
+    ],
+    [
+      "Operations",
+      "CloudWatch, X-Ray, CloudTrail",
+      "Separate application telemetry from API audit records; define retention.",
+      "https://docs.aws.amazon.com/cloudwatch/"
+    ],
+    [
+      "Deployment",
+      "Amplify, CodeBuild, CodePipeline, CloudFormation",
+      "Build immutable artifacts, test changes and keep rollback paths.",
+      "https://docs.aws.amazon.com/amplify/"
+    ]
+  ]
+}
+
+
+

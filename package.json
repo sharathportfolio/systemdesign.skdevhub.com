@@ -1,0 +1,55 @@
+{
+  "name": "systemcraft-v7-modular",
+  "version": "7.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "predev": "node scripts/generate-content-index.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/generate-content-index.mjs",
+    "build": "next build && node scripts/offline.mjs",
+    "start": "node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:core": "node --experimental-strip-types --test tests/*.node.mjs",
+    "test:e2e": "playwright test",
+    "verify": "npm run typecheck && npm test && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-tooltip": "^1.2.8",
+    "@radix-ui/react-collapsible": "^1.1.12",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.6.0",
+    "lucide-react": "^0.468.0",
+    "framer-motion": "^12.0.0",
+    "@xyflow/react": "^12.8.0",
+    "mermaid": "^11.10.0",
+    "recharts": "^2.15.4",
+    "fuse.js": "^7.1.0",
+    "shiki": "^3.12.0",
+    "katex": "^0.16.22",
+    "@mdx-js/mdx": "^3.1.1",
+    "markdown-it": "^14.1.0",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^3.4.17",
+    "postcss": "^8.5.6",
+    "autoprefixer": "^10.4.21",
+    "vitest": "^3.2.4",
+    "@playwright/test": "^1.55.0"
+  }
+}

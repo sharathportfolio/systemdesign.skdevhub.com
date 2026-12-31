@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "Server-sent events",
+  "subtitle": "One-way server-to-client events streamed over HTTP.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Server-sent events matters",
+      "Polling for one-way updates creates many empty responses.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "One-way server-to-client events streamed over HTTP.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Repeated polling"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Server-sent events works",
+      "Server-sent events stream server-to-client updates over HTTP.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Event source > HTTP stream > Client"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Server-sent events",
+      "The server streams events over HTTP; the browser can reconnect and send Last-Event-ID when supported.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The server streams events over HTTP; the browser can reconnect and send Last-Event-ID when supported.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Browser > EventSource connection > Event stream"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use heartbeat comments, disable inappropriate proxy buffering and bound per-client resources.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use heartbeat comments, disable inappropriate proxy buffering and bound per-client resources.",
+        "Measure the effect with a representative workload."
+      ],
+      "Connection loss > Replay from ID > Live stream"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use event IDs when replay is supported; the client sends commands separately.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use event IDs when replay is supported; the client sends commands separately.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Interrupted stream > Reconnect > Event source"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Server-sent events — technical summary",
+      "Server-sent events stream server-to-client updates over HTTP. Use heartbeat comments, disable inappropriate proxy buffering and bound per-client resources.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Polling for one-way updates creates many empty responses.",
+        "Server-sent events stream server-to-client updates over HTTP.",
+        "Use event IDs when replay is supported; the client sends commands separately."
+      ],
+      "Event source > HTTP stream > Client"
+    ]
+  ],
+  "routeId": "concept-22"
+}

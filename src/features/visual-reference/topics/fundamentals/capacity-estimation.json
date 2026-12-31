@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Fundamentals",
+  "title": "Capacity estimation",
+  "subtitle": "Use workload assumptions and measured capacity to size infrastructure.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Capacity estimation matters",
+      "Choosing hardware before estimating the workload risks overspending or overload.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Use workload assumptions and measured capacity to size infrastructure.",
+        "Compare the starting state with the next scene."
+      ],
+      "Users > Unknown workload"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Capacity estimation works",
+      "Estimate traffic, data and resource usage from explicit assumptions.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Users > Requests / sec > Resource estimates"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Capacity estimation",
+      "Two million daily requests average about 23.15 RPS. Peak demand and write/read mix need separate assumptions.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Two million daily requests average about 23.15 RPS. Peak demand and write/read mix need separate assumptions.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "100000 clients > 20 requests each > 2M requests/day"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use the universal calculators, add headroom and test assumptions against realistic traffic.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use the universal calculators, add headroom and test assumptions against realistic traffic.",
+        "Measure the effect with a representative workload."
+      ],
+      "Peak RPS > Measured server capacity > Rounded server count"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use measured sustainable capacity and headroom; verify estimates with load testing.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use measured sustainable capacity and headroom; verify estimates with load testing.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Peak demand > Benchmark > Capacity plan"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Capacity estimation — technical summary",
+      "Estimate traffic, data and resource usage from explicit assumptions. Use the universal calculators, add headroom and test assumptions against realistic traffic.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Choosing hardware before estimating the workload risks overspending or overload.",
+        "Estimate traffic, data and resource usage from explicit assumptions.",
+        "Use measured sustainable capacity and headroom; verify estimates with load testing."
+      ],
+      "Users > Requests / sec > Resource estimates"
+    ]
+  ],
+  "routeId": "concept-10"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-rate-limiter-17",
+  "title": "Validation and trade-offs",
+  "group": "Rate Limiter System Design",
+  "subtitle": "Protect shared services with bounded request rates.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Validation and trade-offs",
+      "explanation": "Test boundary bursts, clock skew, failover, hot keys and policy changes.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Test boundary bursts, clock skew, failover, hot keys and policy changes.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Load generator > Distributed limiters > Decision metrics"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Validation and trade-offs",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Load generator > Distributed limiters > Decision metrics"
+    }
+  ]
+}

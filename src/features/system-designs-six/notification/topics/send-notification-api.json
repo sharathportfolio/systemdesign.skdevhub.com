@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-9",
+  "title": "Send notification API",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Send notification API",
+      "explanation": "Authenticate the client, validate content and use an idempotency key. Return a notification ID with 202.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Authenticate the client, validate content and use an idempotency key. Return a notification ID with 202.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Client > POST /v1/notifications > Durable acceptance"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Send notification API",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Client > POST /v1/notifications > Durable acceptance"
+    }
+  ]
+}

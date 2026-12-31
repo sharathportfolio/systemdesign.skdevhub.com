@@ -1,0 +1,30 @@
+import {bytes as B,dur,toBytes} from '../shared/formula-utils.ts';
+export type ChartModel={unit:string;entries:[string,number][];format:(n:number)=>string;type:'bar'|'split'|'line'};
+const N=Number,F=(x:number)=>x.toLocaleString('en-US',{maximumFractionDigits:3});
+export function visualModel(i:number,input:Record<string,string|number>): ChartModel {const v=Object.fromEntries(Object.entries(input).map(([k,x])=>[k,Number(x)])) as Record<string,number>;let a:number,b:number,c:number,d:number;const series=(unit:string,entries:[string,number][],format:(n:number)=>string=F,type:ChartModel['type']='bar'):ChartModel=>({unit,entries,format,type});
+ switch(i){
+ case 0:a=input.mode==='Daily operations'?N(v.readDaily):v.activeClients*v.readsPerClient;b=input.mode==='Daily operations'?N(v.writeDaily):v.activeClients*v.writesPerClient;c=a/v.readBatch/86400;d=b/v.writeBatch/86400;return series('requests/s',[['Read average',c],['Write average',d],['Total average',c+d],['Total peak',(c+d)*v.peak]]);
+ case 1:a=v.records*toBytes(v.recordSize,String(input.recordUnit));b=a*v.retentionDays;return series('bytes',[['Retained logical',b],['All copies',b*v.copies],['With overhead',b*v.copies*(1+v.over/100)]],B);
+ case 2:a=v.groups*v.entries*v.size;b=a*(1+v.over/100);return series('bytes',[['Rough % estimate',v.tb*1e12*v.pct/100],['Raw working set',a],['Per copy',b],['All copies',b*v.copies]],B);
+ case 3:a=v.incoming*toBytes(v.incomingSize,String(input.incomingUnit))*8/86400/1e6;b=v.outgoing*toBytes(v.outgoingSize,String(input.outgoingUnit))*8/86400/1e6;return series('Mbps',[['Ingress avg',a],['Egress avg',b],['Ingress peak',a*v.peak],['Egress peak',b*v.peak]]);
+ case 4:a=86400*(1-v.slo/100);return series('seconds',[['Day',a],['30 days',a*30],['365 days',a*365]],dur);
+ case 5:a=v.per*v.util/100;b=Math.ceil(v.rps*v.peak/a);return series('instances',[['Average',Math.ceil(v.rps/a)],['Peak',b],['Peak + spares',b+N(v.spare)]]);
+ case 6:a=Math.ceil(v.writes*v.kb*1e3*(1+v.over/100)*v.days/(v.gb*1e9));b=Math.ceil(v.peak/v.per);return series('primary partitions',[['Storage bound',a],['Write bound',b],['Minimum',Math.max(a,b)]]);
+ case 7:a=v.events*v.pushPct/100*v.eagerRecipients;b=a+v.events*(1-v.pushPct/100)*v.deferredRecipients;return series('deliveries/day',[['Eager',a],['All eager',b],['Deferred',b-a]]);
+ case 8:a=v.req*v.mb*1e6;b=a*v.hit/100;return series('bytes/day',[['Cache delivery',b],['Origin delivery',a-b]],B,'split');
+ case 9:return series('INR/month',[['Compute',v.n*v.p],['Storage',v.gb*v.sp],['Egress',v.eg*v.ep],['Other',N(v.other)]],x=>'₹'+F(x));
+ case 10:return series('IDs allocated',[['Day',N(v.daily)],['Month',v.daily*30],['Year',v.daily*365]]);
+ case 11:a=v.value*({B:1,KB:1e3,MB:1e6,GB:1e9,TB:1e12,PB:1e15,KiB:1024,MiB:1024**2,GiB:1024**3,TiB:1024**4,PiB:1024**5}[String(input.unit) as 'B'|'KB'|'MB'|'GB'|'TB'|'PB'|'KiB'|'MiB'|'GiB'|'TiB'|'PiB']);return series('equivalent size',[['Decimal GB',a/1e9],['Binary GiB',a/1024**3]]);
+ case 12:return series('requests/day',Array.from({length:N(v.years)+1},(_,i)=>['Y'+i,v.daily*(1+v.growth/100)**i]),F,'line');
+ case 13:a=v.rps*v.hit/100;return series('reads/s',[['Hits',a],['Misses',v.rps-a]],F,'split');
+ case 14:return series('operations/day',[['Reads',N(v.r)],['Writes',N(v.w)]],F,'split');
+ case 15:a=v.rps*v.ms/1000;return series('connections',[['Average busy',a],['Pool target',Math.ceil(a/(v.util/100))]]);
+ case 16:a=v.workers*v.rate;return series('events/s',[['Arrival rate',N(v.in)],['Worker capacity',a],['Excess arrival',Math.max(0,v.in-a)]]);
+ case 17:return series('tokens',[['Initially available',N(v.burst)],['Refilled in window',v.rate*v.seconds]],F,'split');
+ case 18:return series('milliseconds',[['Network',v.rtt*v.rounds],['Service',N(v.service)],['Database',N(v.db)]],F,'split');
+ case 19:a=v.rps*v.ms/1000;return series('in-flight requests',[['Half latency',a/2],['Current latency',a],['Double latency',a*2]]);
+ case 20:a=v.gb*1e9;return series('bytes',[['Logical',a],['All copies',a*v.copies],['With overhead',a*v.copies*(1+v.over/100)]],B);
+ case 21:return series('INR/month',[['Ingress',v.in*v.ip],['Egress',v.out*v.op]],x=>'₹'+F(x));
+ case 22:a=v.alpha**v.len;return series('probability %',([['Half count',v.n/2],['Current count',N(v.n)],['Double count',v.n*2]] as [string,number][]).map(([k,n])=>[k,100*Math.max(0,-Math.expm1(-n*(n-1)/(2*a)))]),x=>x>0&&x<.001?x.toExponential(2)+'%':F(x)+'%');
+ case 23:a=v.daily/86400;return series('instances',[['Average',Math.ceil(a/v.safe)],['Peak',Math.ceil(a*v.peak/v.safe)]]);
+ }throw Error("Unknown calculator");}

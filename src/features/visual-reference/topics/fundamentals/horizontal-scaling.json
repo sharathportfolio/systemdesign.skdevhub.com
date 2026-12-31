@@ -1,0 +1,715 @@
+
+{
+  "id": "generic",
+  "group": "Fundamentals",
+  "title": "Horizontal scaling",
+  "subtitle": "Scale out and scale in using distributed instances, load balancing, stateless architecture, autoscaling, partitioning and failure-aware capacity management.",
+  "routeId": "concept-4",
+  "scenes": [
+    {
+      "step": "Problem",
+      "phase": "Problem",
+      "title": "Why Horizontal Scaling Matters",
+      "explanation": "A single application instance has limited processing capacity and may represent a single point of failure. Horizontal scaling distributes workload across multiple instances to increase aggregate processing capacity.",
+      "keyIdea": "Distribute workload across multiple resources when a single instance cannot satisfy capacity or redundancy requirements.",
+      "takeaways": [
+        "Understand single-instance capacity limitations",
+        "Understand single points of failure",
+        "Distribute increasing traffic",
+        "Support independently scalable workloads",
+        "Maintain sufficient capacity during failures"
+      ],
+      "flows": [
+        {
+          "title": "Single Server",
+          "flow": "Clients > Single application server > Database"
+        },
+        {
+          "title": "Overloaded Server",
+          "flow": "Growing traffic > Saturated application server > Slow responses"
+        },
+        {
+          "title": "Server Failure",
+          "flow": "Clients > Failed application server > Service unavailable"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Horizontal Scaling?",
+          "content": "Horizontal scaling increases or decreases aggregate system capacity by changing the number of processing instances. Workload is distributed across these instances through load balancing, scheduling, partitioning or other suitable routing mechanisms."
+        },
+        {
+          "type": "list",
+          "title": "Why Horizontal Scaling is Required",
+          "items": [
+            "Support increasing request traffic",
+            "Increase aggregate compute capacity",
+            "Reduce dependence on one application instance",
+            "Support redundant processing capacity",
+            "Distribute independent workloads",
+            "Scale selected services independently",
+            "Support changing demand through autoscaling",
+            "Increase capacity beyond individual machine limits"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Single Server Capacity Problem",
+          "content": "Application server capacity = 1,000 RPS\nIncoming traffic = 5,000 RPS\n\nUnserved demand = 5,000 - 1,000\n                = 4,000 RPS\n\nIf excess requests are queued without limits,\nqueueing delays may grow continuously.\n\nThe application requires optimization, additional resources or controlled rejection of excess requests."
+        },
+        {
+          "type": "table",
+          "title": "Workloads Suitable for Horizontal Scaling",
+          "headers": ["Workload", "Reason"],
+          "rows": [
+            ["REST API", "Independent requests can be distributed"],
+            ["Web application", "Multiple instances can serve client requests"],
+            ["Microservices", "Services can scale according to individual demand"],
+            ["Image processing", "Independent images can be processed concurrently"],
+            ["Background jobs", "Workers can process eligible jobs independently"],
+            ["Event processing", "Consumers can process distributed partitions"],
+            ["Search engine", "Indexes can be partitioned and replicated"],
+            ["Distributed cache", "Keys can be distributed across cache nodes"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Important Consideration",
+          "content": "Horizontal scaling works best when workload can be distributed efficiently. Operations that require centralized state, global ordering or shared locks may need additional coordination or architectural changes."
+        }
+      ]
+    },
+    {
+      "step": "Core idea",
+      "phase": "Concept",
+      "title": "How Horizontal Scaling and Load Distribution Work",
+      "explanation": "Horizontal scaling adds instances and distributes incoming work between them. Stateless application design, suitable load balancing and controlled shared-state access make replicated application instances easier to scale.",
+      "keyIdea": "Increase instance count and distribute workload without depending unnecessarily on one instance.",
+      "takeaways": [
+        "Understand scale out and scale in",
+        "Understand load balancing",
+        "Understand stateless application architecture",
+        "Understand session management",
+        "Understand service discovery",
+        "Understand shared and partitioned state"
+      ],
+      "flows": [
+        {
+          "title": "Before Scaling",
+          "flow": "Clients > Load balancer > Server 1 (2 vCPU / 4 GB RAM)"
+        },
+        {
+          "title": "Scale Out",
+          "flow": "Clients > Load balancer > Server 1 (2 vCPU / 4 GB RAM) + Server 2 (2 vCPU / 4 GB RAM) + Server 3 (2 vCPU / 4 GB RAM)"
+        },
+        {
+          "title": "Scale In",
+          "flow": "Clients > Load balancer > Server 1 + Server 2"
+        },
+        {
+          "title": "Stateless Architecture",
+          "flow": "Clients > Load balancer > Stateless App A + Stateless App B + Stateless App C > External data store"
+        },
+        {
+          "title": "Shared Sessions",
+          "flow": "Clients > Load balancer > App A + App B + App C > Redis session store"
+        }
+      ],
+      "sections": [
+        {
+          "type": "table",
+          "title": "Before and After Horizontal Scaling",
+          "headers": ["Resource", "Before", "After"],
+          "rows": [
+            ["Instance count", "1", "3"],
+            ["CPU per instance", "2 vCPU", "2 vCPU"],
+            ["Memory per instance", "4 GB", "4 GB"],
+            ["Total CPU", "2 vCPU", "6 vCPU"],
+            ["Total memory", "4 GB", "12 GB"],
+            ["Traffic distribution", "One instance", "Multiple instances"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Scale Out",
+          "content": "Scale out increases the number of instances available for processing workload. New instances must initialize successfully and become ready before receiving production traffic."
+        },
+        {
+          "type": "text",
+          "title": "Scale In",
+          "content": "Scale in reduces the number of instances when demand decreases. Existing work should be drained, transferred or safely retried before instances are terminated."
+        },
+        {
+          "type": "text",
+          "title": "Load Balancer",
+          "content": "A load balancer distributes incoming traffic among eligible healthy application instances. It may consider connection counts, instance weights, health status and application-specific routing rules."
+        },
+        {
+          "type": "table",
+          "title": "Load Balancing Algorithms",
+          "headers": ["Algorithm", "Behavior", "Suitable Scenario"],
+          "rows": [
+            ["Round Robin", "Rotate across available instances", "Similar instance capacities and request costs"],
+            ["Weighted Round Robin", "Distribute more traffic to higher-weight instances", "Different instance capacities"],
+            ["Least Connections", "Prefer instances with fewer active connections", "Variable connection duration"],
+            ["Least Response Time", "Prefer instances with suitable observed responsiveness", "Variable processing times"],
+            ["Consistent Hashing", "Route keys with limited remapping during membership changes", "Key-based routing and caching"],
+            ["Random Selection", "Select eligible instances randomly", "Simple distributed request handling"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Stateless Application Architecture",
+          "content": "A stateless application instance does not require persistent instance-local session state to process subsequent requests. Required information can be supplied by the request or retrieved from an appropriate external store."
+        },
+        {
+          "type": "table",
+          "title": "Stateful vs Stateless Applications",
+          "headers": ["Feature", "Stateful", "Stateless"],
+          "rows": [
+            ["Session state", "May depend on locally owned state", "Does not require instance-local session state"],
+            ["Request routing", "May require state-aware routing", "Can often reach any healthy replica"],
+            ["Scaling", "May require state transfer or partitioning", "Usually simpler instance replication"],
+            ["Failure recovery", "State may need to be recovered", "Instance replacement is often simpler"],
+            ["Example", "Stateful stream processor", "REST API using external storage"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Session Management Strategies",
+          "headers": ["Strategy", "Description", "Trade-off"],
+          "rows": [
+            ["Local memory sessions", "Store session state inside each instance", "Sessions may be lost or inaccessible after routing changes"],
+            ["Sticky sessions", "Route a client to the same instance", "Uneven distribution and failure limitations"],
+            ["Shared session store", "Store session state in Redis or another shared system", "Introduces a shared dependency"],
+            ["Self-contained access tokens", "Verify required token claims across instances", "Token expiry, revocation and authorization still require design"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Service Discovery",
+          "content": "Service discovery identifies available application instances and their network addresses. It allows load balancers and service clients to adapt when instances are created, removed or replaced."
+        },
+        {
+          "type": "callout",
+          "title": "Stateless Does Not Mean No State",
+          "content": "Stateless application servers can still read and modify persistent business data. The important distinction is that request processing should not unnecessarily depend on state stored only inside a particular application instance."
+        }
+      ]
+    },
+    {
+      "step": "In action",
+      "phase": "Example",
+      "title": "Horizontal Scaling Capacity and Distributed Workload Calculations",
+      "explanation": "Horizontal scaling increases aggregate capacity by combining the processing capacity of multiple instances. Calculate the required instance count using tested capacity, workload distribution, planning headroom and failure tolerance.",
+      "keyIdea": "Provision enough healthy instances to satisfy peak traffic and required failure scenarios.",
+      "takeaways": [
+        "Calculate aggregate instance capacity",
+        "Calculate required server count",
+        "Calculate N+1 redundancy",
+        "Calculate zone failure capacity",
+        "Understand connection pool amplification",
+        "Understand queue worker capacity"
+      ],
+      "flows": [
+        {
+          "title": "Distributed Requests",
+          "flow": "10,000 RPS > Load balancer > Application pool"
+        },
+        {
+          "title": "Database Connections",
+          "flow": "App A + App B + App C > Database connection pool > Database"
+        },
+        {
+          "title": "Worker Distribution",
+          "flow": "Incoming jobs > Message queue > Worker A + Worker B + Worker C"
+        }
+      ],
+      "sections": [
+        {
+          "type": "code",
+          "title": "Calculate Required Application Instances",
+          "content": "Peak workload = 10,000 RPS\nTested capacity per instance = 1,000 RPS\nPlanning utilization factor = 70%\n\nSafe capacity per instance = 1,000 x 0.70\n                           = 700 RPS\n\nRequired healthy instances = ceil(10,000 / 700)\n                           = 15 instances\n\nAggregate safe capacity = 15 x 700\n                        = 10,500 RPS"
+        },
+        {
+          "type": "code",
+          "title": "N+1 Redundancy",
+          "content": "Required healthy instances = 15\nAdditional failure capacity = 1 instance\n\nProvisioned instances = 16\n\nNormal safe capacity = 16 x 700\n                     = 11,200 RPS\n\nAfter one instance failure:\nRemaining capacity = 15 x 700\n                   = 10,500 RPS\n\nThe remaining instances can theoretically support the 10,000 RPS workload under the stated assumptions."
+        },
+        {
+          "type": "code",
+          "title": "Availability Zone Failure Capacity",
+          "content": "Required healthy instances = 15\nAvailability zones = 3\nRequired tolerance = Failure of one entire zone\n\nInstances per zone = ceil(15 / (3 - 1))\n                   = 8\n\nProvisioned instances = 8 x 3\n                      = 24\n\nAfter losing one zone:\nRemaining instances = 16\nRemaining safe capacity = 16 x 700\n                        = 11,200 RPS\n\nAssumes balanced deployment, effective failover and sufficient dependency capacity."
+        },
+        {
+          "type": "table",
+          "title": "Capacity and Failure Comparison",
+          "headers": ["Strategy", "Provisioned Instances", "Failure Tolerance"],
+          "rows": [
+            ["Basic capacity", "15", "No reserved instance failure headroom"],
+            ["N+1", "16", "One instance failure"],
+            ["N+2", "17", "Two instance failures"],
+            ["Three-zone balanced capacity", "24", "One availability zone failure"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Database Connection Amplification",
+          "content": "Application instances = 20\nMaximum database connections per instance = 50\n\nPotential total connections = 20 x 50\n                            = 1,000\n\nDatabase connection limit = 300\nReserve for administration and other services = 60\n\nApplication connection budget = 300 - 60\n                              = 240\n\nAverage connection budget per instance = floor(240 / 20)\n                                       = 12\n\nAdditional options include a database connection pooler and bounded application concurrency."
+        },
+        {
+          "type": "code",
+          "title": "Worker Capacity Estimation",
+          "content": "Incoming jobs = 5,000 jobs/sec\nTested safe worker capacity = 250 jobs/sec\n\nRequired workers = ceil(5,000 / 250)\n                 = 20\n\nWith 25 workers:\nProcessing capacity = 25 x 250\n                    = 6,250 jobs/sec\n\nSpare processing capacity = 6,250 - 5,000\n                          = 1,250 jobs/sec\n\nExisting queue backlog = 250,000 jobs\n\nEstimated backlog drain time:\n250,000 / 1,250 = 200 seconds\n\nAssumes stable arrival and processing rates."
+        },
+        {
+          "type": "text",
+          "title": "Partitioned Consumer Workloads",
+          "content": "Some message brokers distribute work through partitions. For example, active consumers in a Kafka consumer group may be limited by the number of assigned partitions. Adding consumers beyond available parallel work does not necessarily increase throughput."
+        },
+        {
+          "type": "code",
+          "title": "Kafka Consumer Scaling Example",
+          "content": "Topic partitions = 12\nConsumers in one group = 6\n\nAverage assigned partitions per consumer = 2\n\nIncrease consumers to 12:\nEach consumer can receive one partition.\n\nIncrease consumers to 15:\nAt most 12 consumers can receive partitions.\nAt least 3 consumers have no partition assigned.\n\nActual throughput also depends on partition traffic, processing cost and downstream capacity."
+        },
+        {
+          "type": "callout",
+          "title": "Capacity Planning Consideration",
+          "content": "More application instances can increase connection counts, cache requests and database traffic. Scale the shared dependencies or limit per-instance demand before increasing replica counts."
+        }
+      ]
+    },
+    {
+      "step": "Improve",
+      "phase": "Optimization",
+      "title": "Autoscaling, Elasticity and Distributed Scaling Strategies",
+      "explanation": "Horizontal scaling can be automated using workload metrics and scaling policies. Reliable autoscaling requires sufficient warm capacity, accurate demand signals, healthy new instances and safe removal of existing instances.",
+      "keyIdea": "Adjust capacity according to measured demand while preserving application correctness and dependency limits.",
+      "takeaways": [
+        "Understand reactive and scheduled autoscaling",
+        "Understand target-based scaling",
+        "Understand scale-up and scale-down behavior",
+        "Understand startup and readiness delays",
+        "Understand graceful termination",
+        "Understand container and server autoscaling",
+        "Scale different architecture layers independently"
+      ],
+      "flows": [
+        {
+          "title": "Autoscaling Control Loop",
+          "flow": "Workload metrics > Autoscaler > Adjust replica count > Updated application pool"
+        },
+        {
+          "title": "Scale Out Workflow",
+          "flow": "Demand increases > Scaling decision > Start instances > Readiness checks > Register with load balancer"
+        },
+        {
+          "title": "Scale In Workflow",
+          "flow": "Demand decreases > Select instance > Drain requests > Deregister instance > Terminate instance"
+        },
+        {
+          "title": "Database Read Scaling",
+          "flow": "Read requests > Read router > Read Replica A + Read Replica B + Read Replica C"
+        },
+        {
+          "title": "Database Write Scaling",
+          "flow": "Write requests > Partition router > Shard A + Shard B + Shard C"
+        },
+        {
+          "title": "Cache Partitioning",
+          "flow": "Application > Cache key router > Cache A + Cache B + Cache C"
+        },
+        {
+          "title": "Message Consumers",
+          "flow": "Producer > Message broker > Consumer A + Consumer B + Consumer C"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Autoscaling?",
+          "content": "Autoscaling automatically adjusts provisioned resources according to configured policies, measured workload or expected demand. It helps maintain sufficient capacity while reducing unnecessary resource usage during low-traffic periods."
+        },
+        {
+          "type": "table",
+          "title": "Types of Autoscaling",
+          "headers": ["Type", "Description", "Example"],
+          "rows": [
+            ["Manual scaling", "Engineers explicitly change instance count", "Increase replicas before a release"],
+            ["Reactive scaling", "Respond to measured workload", "Add instances when CPU remains high"],
+            ["Target tracking", "Adjust capacity toward a target metric", "Maintain average CPU near a selected target"],
+            ["Step scaling", "Adjust capacity by different amounts based on threshold severity", "Add one or several instances"],
+            ["Scheduled scaling", "Change capacity at expected times", "Increase capacity before a known ticket sale"],
+            ["Predictive scaling", "Use historical demand patterns to anticipate capacity needs", "Prepare for recurring peak-hour demand"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Autoscaling Metrics",
+          "headers": ["Metric", "Suitable Workload"],
+          "rows": [
+            ["CPU utilization", "CPU-intensive application services"],
+            ["Memory utilization", "Memory-sensitive workloads"],
+            ["Requests per instance", "HTTP APIs and web services"],
+            ["Concurrent connections", "WebSocket and long-lived connection workloads"],
+            ["Queue depth", "Background workers"],
+            ["Oldest message age", "Latency-sensitive asynchronous processing"],
+            ["Custom business metric", "Application-specific workload"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Important Autoscaling Configuration",
+          "headers": ["Configuration", "Purpose"],
+          "rows": [
+            ["Minimum replicas", "Maintain baseline availability and warm capacity"],
+            ["Maximum replicas", "Control resource usage and downstream pressure"],
+            ["Target metric", "Define desired utilization or workload"],
+            ["Evaluation window", "Avoid reacting excessively to short fluctuations"],
+            ["Warmup period", "Account for instance startup and initialization"],
+            ["Stabilization window", "Reduce repeated scaling oscillations"],
+            ["Scaling rate limit", "Bound changes in capacity"],
+            ["Readiness checks", "Prevent premature traffic routing"],
+            ["Connection draining", "Allow ongoing requests to finish before removal"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Illustrative Target-Based Scaling",
+          "content": "Current replicas = 4\nCurrent average CPU utilization = 90%\nTarget utilization = 60%\n\nDesired replicas = ceil(Current replicas x Current utilization / Target utilization)\n\n                 = ceil(4 x 90 / 60)\n                 = 6 replicas\n\nAdditional replicas = 6 - 4\n                    = 2\n\nAssumes comparable replica capacity and proportional workload distribution. Real controllers apply tolerance, stabilization, missing-metric handling and configured limits."
+        },
+        {
+          "type": "code",
+          "title": "Kubernetes Horizontal Pod Autoscaler",
+          "content": "apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: api-hpa\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: api\n  minReplicas: 2\n  maxReplicas: 20\n  metrics:\n    - type: Resource\n      resource:\n        name: cpu\n        target:\n          type: Utilization\n          averageUtilization: 70\n  behavior:\n    scaleDown:\n      stabilizationWindowSeconds: 300\n\nRequires a suitable resource metrics provider and CPU resource requests on the target workload."
+        },
+        {
+          "type": "code",
+          "title": "Kubernetes Manual Horizontal Scaling",
+          "content": "# Increase application replicas\nkubectl scale deployment api --replicas=5\n\n# Inspect application pods\nkubectl get pods\n\n# Inspect configured autoscalers\nkubectl get hpa\n\n# Monitor deployment availability\nkubectl rollout status deployment/api\n\nAn active autoscaler may override manually selected replica counts."
+        },
+        {
+          "type": "table",
+          "title": "Application Scaling Technologies",
+          "headers": ["Technology", "Scaling Mechanism"],
+          "rows": [
+            ["Amazon EC2 Auto Scaling", "Adjust virtual machine instance count"],
+            ["Amazon ECS Service Auto Scaling", "Adjust application task count"],
+            ["Kubernetes HPA", "Adjust workload replicas"],
+            ["Kubernetes node autoscaling", "Adjust cluster compute capacity"],
+            ["AWS Lambda", "Managed concurrent execution scaling within applicable limits"],
+            ["Docker Compose", "Manually run multiple service replicas with suitable routing"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Application Scaling vs Infrastructure Scaling",
+          "content": "Adding application replicas requires sufficient underlying compute resources. In container orchestration, application autoscaling changes replica counts while infrastructure autoscaling can provision additional machines when required."
+        },
+        {
+          "type": "text",
+          "title": "Graceful Shutdown",
+          "content": "Before terminating an instance, stop routing new work to it, allow ongoing requests to finish within a defined deadline and safely release connections or processing ownership."
+        },
+        {
+          "type": "code",
+          "title": "Node.js Graceful Shutdown Example",
+          "content": "const server = app.listen(3000);\n\nlet shuttingDown = false;\n\napp.get('/ready', (req, res) => {\n  res.sendStatus(shuttingDown ? 503 : 200);\n});\n\nfunction shutdown() {\n  if (shuttingDown) return;\n  shuttingDown = true;\n\n  const timeout = setTimeout(() => {\n    process.exit(1);\n  }, 30000);\n\n  server.close(async (error) => {\n    clearTimeout(timeout);\n\n    try {\n      await pool.end();\n      process.exit(error ? 1 : 0);\n    } catch {\n      process.exit(1);\n    }\n  });\n}\n\nprocess.on('SIGTERM', shutdown);\nprocess.on('SIGINT', shutdown);\n\nIllustrative Express server with a database pool. Configure readiness, deregistration timing and infrastructure termination deadlines appropriately. WebSockets and background work need additional draining logic."
+        },
+        {
+          "type": "text",
+          "title": "Horizontal Database Scaling",
+          "content": "Read replicas can distribute eligible read operations. Database sharding distributes different data partitions and their associated workload. Replication and partitioning solve different scaling problems and may be combined."
+        },
+        {
+          "type": "text",
+          "title": "Horizontal Cache Scaling",
+          "content": "Cache partitioning distributes keys across multiple cache nodes, increasing aggregate usable memory and potentially throughput. Replication provides additional copies but does not necessarily increase usable capacity for distinct keys."
+        },
+        {
+          "type": "callout",
+          "title": "Autoscaling Consideration",
+          "content": "Autoscaling is not instantaneous. Sudden demand spikes may arrive before new instances become ready. Use suitable spare capacity, bounded queues, admission control and scheduled scaling for predictable events."
+        }
+      ]
+    },
+    {
+      "step": "Trade-offs",
+      "phase": "Limitations",
+      "title": "Horizontal Scaling Challenges and Distributed System Limitations",
+      "explanation": "Distributing workload across multiple instances introduces shared-state challenges, network communication, uneven routing, synchronization and operational complexity. These factors can limit scaling efficiency.",
+      "keyIdea": "Additional instances increase potential capacity, but distributed coordination and shared dependencies can limit the actual improvement.",
+      "takeaways": [
+        "Understand shared-state challenges",
+        "Prevent race conditions",
+        "Understand duplicate request processing",
+        "Understand uneven load distribution",
+        "Handle instance failures",
+        "Prevent scaling oscillation",
+        "Avoid overwhelming shared dependencies"
+      ],
+      "flows": [
+        {
+          "title": "Local Session Failure",
+          "flow": "Clients > Load balancer > App A with session + App B without session"
+        },
+        {
+          "title": "Shared Session Solution",
+          "flow": "Clients > Load balancer > App A + App B > Shared session store"
+        },
+        {
+          "title": "Race Condition",
+          "flow": "Concurrent requests > App A + App B > Shared database record"
+        },
+        {
+          "title": "Healthy Routing After Failure",
+          "flow": "Clients > Health-aware load balancer > Healthy Server A + Healthy Server C"
+        },
+        {
+          "title": "Database Connection Pressure",
+          "flow": "More application replicas > More database connections > Database saturation"
+        }
+      ],
+      "sections": [
+        {
+          "type": "list",
+          "title": "Advantages of Horizontal Scaling",
+          "items": [
+            "Increase aggregate processing capacity",
+            "Distribute independent workloads",
+            "Support application redundancy",
+            "Scale services independently",
+            "Support dynamic capacity adjustment",
+            "Allow incremental infrastructure growth",
+            "Support deployment strategies using multiple healthy instances"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Disadvantages of Horizontal Scaling",
+          "items": [
+            "Requires workload distribution",
+            "Introduces network communication",
+            "Requires distributed state management",
+            "Can increase database connection usage",
+            "Introduces synchronization and concurrency challenges",
+            "Requires additional observability",
+            "Increases infrastructure and deployment complexity"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "1. Shared Session Problems",
+          "content": "If session information is stored only inside one application instance, a subsequent request routed to another instance may not find that session. Use a suitable shared session strategy or intentionally state-aware routing."
+        },
+        {
+          "type": "text",
+          "title": "2. Race Conditions",
+          "content": "Multiple application instances may execute competing operations against the same business resource. Application-local locks are insufficient when competing operations occur in different processes or machines."
+        },
+        {
+          "type": "code",
+          "title": "Ticket Reservation Race Condition",
+          "content": "User A --> Application Server A\nUser B --> Application Server B\n\nBoth requests attempt to reserve seat 123.\n\nWithout atomic coordination:\nBoth servers may read AVAILABLE before either write completes.\n\nUse database constraints, atomic conditional updates or an appropriate transaction strategy to protect seat ownership."
+        },
+        {
+          "type": "code",
+          "title": "Atomic PostgreSQL Inventory Update",
+          "content": "UPDATE inventory\nSET quantity = quantity - 1\nWHERE product_id = 123\nAND quantity > 0\nRETURNING quantity;\n\nIf a row is returned, inventory was decremented.\nIf no row is returned, the product is unavailable or missing.\n\nRelated order creation must use an appropriate transaction and idempotency strategy."
+        },
+        {
+          "type": "text",
+          "title": "3. Duplicate Processing",
+          "content": "Retries, connection failures and message redelivery can cause an operation to execute more than once. Idempotency keys, unique constraints and reliable state transitions can prevent unintended duplicate business effects."
+        },
+        {
+          "type": "text",
+          "title": "4. Uneven Load Distribution",
+          "content": "Different request costs, long-lived connections, sticky sessions and hot keys may produce uneven workload across instances. A simple request-count balance does not guarantee equal CPU or memory utilization."
+        },
+        {
+          "type": "text",
+          "title": "5. Instance Failure",
+          "content": "Health checks allow routing systems to stop sending new traffic to unhealthy instances. In-flight requests may still fail and require appropriate recovery. Remaining instances must have sufficient capacity."
+        },
+        {
+          "type": "table",
+          "title": "Liveness vs Readiness vs Startup Checks",
+          "headers": ["Check", "Purpose"],
+          "rows": [
+            ["Liveness", "Determine whether the process needs restarting"],
+            ["Readiness", "Determine whether the instance should receive traffic"],
+            ["Startup", "Allow initialization before applying normal health-check behavior"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "6. Scaling Oscillation",
+          "content": "Scaling oscillation occurs when capacity repeatedly increases and decreases because policies react too aggressively to changing metrics. Stabilization windows, appropriate thresholds and controlled scaling rates help reduce oscillation."
+        },
+        {
+          "type": "table",
+          "title": "Common Horizontal Scaling Problems and Solutions",
+          "headers": ["Problem", "Possible Solution"],
+          "rows": [
+            ["Instance-local sessions", "Shared session store or suitable token strategy"],
+            ["Local file storage", "Shared or external persistent storage"],
+            ["Duplicate processing", "Idempotency and unique constraints"],
+            ["Race conditions", "Transactions and atomic operations"],
+            ["Hot partitions", "Improve partition-key distribution"],
+            ["Connection exhaustion", "Bounded connection pools"],
+            ["Instance failures", "Health checks and failure capacity"],
+            ["Cold starts", "Maintain appropriate warm capacity"],
+            ["Scaling oscillation", "Stabilization and controlled scaling policies"],
+            ["Slow dependencies", "Timeouts, circuit breakers and admission control"],
+            ["Cache stampede", "Request coalescing and TTL jitter"],
+            ["Version incompatibility", "Backward-compatible contracts and migrations"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Horizontal Scaling and Deployment Strategies",
+          "headers": ["Strategy", "Purpose"],
+          "rows": [
+            ["Rolling deployment", "Gradually replace instances while maintaining healthy capacity"],
+            ["Blue-green deployment", "Switch traffic between separate environments"],
+            ["Canary deployment", "Route limited traffic to a new application version"],
+            ["Graceful termination", "Drain work before removing an instance"],
+            ["Rollback", "Restore a known suitable application version or configuration"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Distributed Correctness",
+          "content": "Horizontal scaling must not introduce duplicate bookings, inconsistent inventory or unauthorized access. Preserve business invariants across all instances using appropriate shared-state and concurrency guarantees."
+        }
+      ]
+    },
+    {
+      "step": "Summary",
+      "phase": "Reference",
+      "title": "Horizontal Scaling — Complete Technical Reference",
+      "explanation": "Horizontal scaling distributes workload across multiple processing instances. Successful implementation requires load distribution, appropriate state management, reliable autoscaling policies, sufficient dependency capacity and failure-aware operation.",
+      "keyIdea": "Add instances, distribute work, protect shared state and validate the complete system.",
+      "takeaways": [
+        "Scale out to increase instance count",
+        "Scale in to reduce instance count",
+        "Distribute traffic across healthy instances",
+        "Manage shared state safely",
+        "Account for database and network limits",
+        "Configure suitable autoscaling policies",
+        "Plan for instance and zone failures"
+      ],
+      "flows": [
+        {
+          "title": "Application Architecture",
+          "flow": "Clients > Load balancer > Stateless App A + Stateless App B + Stateless App C > Shared data layer"
+        },
+        {
+          "title": "Worker Architecture",
+          "flow": "Producer > Message queue > Worker A + Worker B + Worker C"
+        },
+        {
+          "title": "Scaling Workflow",
+          "flow": "Measure demand > Calculate capacity > Add or remove instances > Validate performance"
+        }
+      ],
+      "sections": [
+        {
+          "type": "table",
+          "title": "Horizontal Scaling Quick Reference",
+          "headers": ["Concept", "Meaning"],
+          "rows": [
+            ["Scale out", "Add processing instances"],
+            ["Scale in", "Remove processing instances"],
+            ["Load balancer", "Distribute incoming traffic"],
+            ["Stateless service", "Avoid required instance-local session state"],
+            ["Service discovery", "Locate eligible available instances"],
+            ["Autoscaler", "Adjust resource count according to configured policies"],
+            ["Readiness check", "Determine whether an instance should receive traffic"],
+            ["Connection draining", "Allow existing work to complete before removal"],
+            ["Partitioning", "Distribute different portions of data or workload"],
+            ["Replication", "Maintain additional copies of data"],
+            ["N+1 capacity", "Maintain capacity for one additional instance failure"],
+            ["Backpressure", "Control upstream workload when downstream processing is constrained"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Horizontal Scaling Formulas",
+          "headers": ["Metric", "Formula"],
+          "rows": [
+            ["Aggregate instance capacity", "Instance count x Safe capacity per instance"],
+            ["Required healthy instances", "ceil(Peak workload / Safe instance capacity)"],
+            ["N+1 capacity", "Required healthy instances + 1"],
+            ["Balanced zone failure capacity", "Zone count x ceil(Required healthy instances / Surviving zone count)"],
+            ["Potential database connections", "Instance count x Connections per instance"],
+            ["Desired replicas", "ceil(Current replicas x Current metric / Target metric)"],
+            ["Worker processing capacity", "Worker count x Safe capacity per worker"],
+            ["Queue growth rate", "Arrival rate - Processing rate"],
+            ["Backlog drain time", "Backlog / (Processing rate - Arrival rate), when processing exceeds arrivals"],
+            ["Scaling efficiency", "Actual speedup / Instance-count multiplier x 100"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Horizontal Scaling by Application Type",
+          "headers": ["Application", "Scaling Strategy"],
+          "rows": [
+            ["REST API", "Stateless replicas behind a load balancer"],
+            ["WebSocket service", "Distribute connections and coordinate shared messaging"],
+            ["Instagram newsfeed", "Scale feed services, cache partitions and background consumers"],
+            ["Ticket booking", "Scale application servers while protecting reservation invariants"],
+            ["URL shortener", "Scale redirect services and partition data when required"],
+            ["Video processing", "Distributed workers consuming processing jobs"],
+            ["E-commerce", "Scale selected services according to browsing and order workloads"],
+            ["Analytics", "Partition workloads across processing workers"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Production Horizontal Scaling Checklist",
+          "items": [
+            "Define current and peak workload",
+            "Benchmark sustainable instance capacity",
+            "Calculate minimum required healthy instances",
+            "Provide appropriate failure headroom",
+            "Avoid unnecessary instance-local session state",
+            "Configure suitable traffic distribution",
+            "Implement readiness and health checks",
+            "Configure service discovery",
+            "Protect shared data with appropriate concurrency controls",
+            "Bound database connection pools",
+            "Configure minimum and maximum replicas",
+            "Account for instance warmup time",
+            "Configure scaling stabilization",
+            "Implement graceful shutdown and draining",
+            "Monitor request latency and error rates",
+            "Monitor shared dependencies",
+            "Test instance and availability-zone failures",
+            "Validate infrastructure cost and scaling efficiency"
+          ]
+        },
+        {
+          "type": "related-concepts",
+          "title": "Related Technical References",
+          "items": [
+            {
+              "routeId": "concept-2",
+              "description": "Understand overall scalability, capacity calculations and component-level scaling."
+            },
+            {
+              "routeId": "concept-3",
+              "description": "Understand vertical scaling and individual instance resource optimization."
+            },
+            {
+              "routeId": "concept-0",
+              "description": "Understand latency measurements and validate performance after scaling."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

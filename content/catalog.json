@@ -1,0 +1,3300 @@
+[
+  {
+    "id": "home",
+    "title": "Overview",
+    "path": "/",
+    "category": "Workspace"
+  },
+  {
+    "id": "framework",
+    "title": "Design framework",
+    "path": "/framework/",
+    "category": "Workspace"
+  },
+  {
+    "id": "concepts",
+    "title": "Common concepts",
+    "path": "/concepts/",
+    "category": "Workspace"
+  },
+  {
+    "id": "feed",
+    "title": "Instagram Newsfeed",
+    "path": "/system-designs/instagram-newsfeed/",
+    "category": "Workspace"
+  },
+  {
+    "id": "url",
+    "title": "URL Shortener",
+    "path": "/system-designs/url-shortener/",
+    "category": "Workspace"
+  },
+  {
+    "id": "calculators",
+    "title": "Calculator lab",
+    "path": "/calculators/",
+    "category": "Workspace"
+  },
+  {
+    "id": "compare",
+    "title": "Comparisons",
+    "path": "/comparisons/",
+    "category": "Workspace"
+  },
+  {
+    "id": "architecture",
+    "title": "Architecture editor",
+    "path": "/architecture/editor/",
+    "category": "Workspace"
+  },
+  {
+    "id": "planner",
+    "title": "Capacity planner",
+    "path": "/capacity-planner/",
+    "category": "Workspace"
+  },
+
+  {
+    "id": "decisions",
+    "title": "When to use what?",
+    "path": "/decision-guide/",
+    "category": "Workspace"
+  },
+  {
+    "id": "case-library",
+    "title": "System designs",
+    "path": "/system-designs/",
+    "category": "Workspace"
+  },
+  {
+    "id": "quality",
+    "title": "Deployment reference",
+    "path": "/deployment/",
+    "category": "Workspace"
+  },
+  {
+    "id": "architecture-reference",
+    "title": "Architecture reference",
+    "path": "/architecture/reference/",
+    "category": "Workspace"
+  },
+  {
+    "id": "group-0",
+    "title": "Fundamentals",
+    "path": "/concepts/fundamentals/",
+    "category": "Concepts"
+  },
+  {
+    "id": "group-1",
+    "title": "Networking & Architecture",
+    "path": "/concepts/networking-architecture/",
+    "category": "Concepts"
+  },
+  {
+    "id": "group-2",
+    "title": "Databases & Storage",
+    "path": "/concepts/databases-storage/",
+    "category": "Concepts"
+  },
+  {
+    "id": "group-3",
+    "title": "Caching & Performance",
+    "path": "/concepts/caching-performance/",
+    "category": "Concepts"
+  },
+  {
+    "id": "group-4",
+    "title": "Distributed Systems",
+    "path": "/concepts/distributed-systems/",
+    "category": "Concepts"
+  },
+  {
+    "id": "group-5",
+    "title": "Reliability & Security",
+    "path": "/concepts/reliability-security/",
+    "category": "Concepts"
+  },
+  {
+    "id": "calc-0",
+    "title": "Throughput",
+    "path": "/calculators/throughput/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-1",
+    "title": "Storage",
+    "path": "/calculators/storage/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-2",
+    "title": "Cache memory",
+    "path": "/calculators/cache-memory/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-3",
+    "title": "Network bandwidth",
+    "path": "/calculators/network-bandwidth/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-4",
+    "title": "Availability",
+    "path": "/calculators/availability/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-5",
+    "title": "Server estimation",
+    "path": "/calculators/server-estimation/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-6",
+    "title": "Database capacity",
+    "path": "/calculators/database-capacity/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-7",
+    "title": "Fan-out",
+    "path": "/calculators/fan-out/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-8",
+    "title": "CDN & origin",
+    "path": "/calculators/cdn-traffic/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-9",
+    "title": "Infrastructure cost",
+    "path": "/calculators/infrastructure-cost/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-10",
+    "title": "Base62 & ID capacity",
+    "path": "/calculators/base62-capacity/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-11",
+    "title": "Data units",
+    "path": "/calculators/unit-conversion/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-12",
+    "title": "Traffic growth",
+    "path": "/calculators/traffic-growth/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-13",
+    "title": "Cache hit ratio",
+    "path": "/calculators/cache-hit-ratio/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-14",
+    "title": "Read/write ratio",
+    "path": "/calculators/read-write-ratio/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-15",
+    "title": "Database connections",
+    "path": "/calculators/database-connections/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-16",
+    "title": "Queue capacity",
+    "path": "/calculators/queue-capacity/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-17",
+    "title": "Rate limiter",
+    "path": "/calculators/rate-limiter/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-18",
+    "title": "Network latency",
+    "path": "/calculators/network-latency/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-19",
+    "title": "Concurrency",
+    "path": "/calculators/concurrency/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-20",
+    "title": "Replication overhead",
+    "path": "/calculators/replication-overhead/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-21",
+    "title": "Data transfer cost",
+    "path": "/calculators/data-transfer-cost/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-22",
+    "title": "Hash collision probability",
+    "path": "/calculators/hash-collision/",
+    "category": "Calculators"
+  },
+  {
+    "id": "calc-23",
+    "title": "Capacity planner quick estimate",
+    "path": "/calculators/connected-capacity/",
+    "category": "Calculators"
+  },
+  {
+    "id": "case-0",
+    "title": "Rate Limiter",
+    "path": "/system-designs/rate-limiter/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/rate-limiter/overview.md"
+  },
+  {
+    "id": "case-1",
+    "title": "Notification System",
+    "path": "/system-designs/notification-system/",
+    "category": "System designs"
+  },
+  {
+    "id": "case-2",
+    "title": "Pastebin",
+    "path": "/system-designs/pastebin/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/pastebin/overview.md"
+  },
+  {
+    "id": "case-3",
+    "title": "Key-Value Store",
+    "path": "/system-designs/key-value-store/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/key-value-store/overview.md"
+  },
+  {
+    "id": "case-4",
+    "title": "WhatsApp",
+    "path": "/system-designs/whatsapp/",
+    "category": "System designs",
+    "parent": "case-library"
+  },
+  {
+    "id": "case-5",
+    "title": "Twitter / X Feed",
+    "path": "/system-designs/twitter-x-feed/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/twitter-x-feed/overview.md"
+  },
+  {
+    "id": "case-6",
+    "title": "Google Drive",
+    "path": "/system-designs/google-drive/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/google-drive/overview.md"
+  },
+  {
+    "id": "case-7",
+    "title": "E-commerce System",
+    "path": "/system-designs/e-commerce-system/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/e-commerce-system/overview.md"
+  },
+  {
+    "id": "case-8",
+    "title": "Distributed Cache",
+    "path": "/system-designs/distributed-cache/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/distributed-cache/overview.md"
+  },
+  {
+    "id": "case-9",
+    "title": "Web Crawler",
+    "path": "/system-designs/web-crawler/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/web-crawler/overview.md"
+  },
+  {
+    "id": "case-10",
+    "title": "YouTube",
+    "path": "/system-designs/youtube/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/youtube/overview.md"
+  },
+  {
+    "id": "case-11",
+    "title": "Netflix",
+    "path": "/system-designs/netflix/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/netflix/overview.md"
+  },
+  {
+    "id": "case-12",
+    "title": "Uber",
+    "path": "/system-designs/uber/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/uber/overview.md"
+  },
+  {
+    "id": "case-13",
+    "title": "Google Maps",
+    "path": "/system-designs/google-maps/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/google-maps/overview.md"
+  },
+  {
+    "id": "case-14",
+    "title": "Payment System",
+    "path": "/system-designs/payment-system/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/payment-system/overview.md"
+  },
+  {
+    "id": "case-15",
+    "title": "Distributed Message Queue",
+    "path": "/system-designs/distributed-message-queue/",
+    "category": "System designs",
+    "parent": "case-library",
+    "file": "system-designs/distributed-message-queue/overview.md"
+  },
+  {
+    "id": "concept-0",
+    "title": "Latency",
+    "path": "/concepts/fundamentals/latency/",
+    "category": "Concepts",
+    "parent": "group-0",
+    "file": "concepts/fundamentals/latency.md"
+  },
+  {
+    "id": "concept-1",
+    "title": "Throughput",
+    "path": "/concepts/fundamentals/throughput/",
+    "category": "Concepts",
+    "parent": "group-0",
+    "file": "concepts/fundamentals/throughput.md"
+  },
+  {
+    "id": "concept-2",
+    "title": "Scalability",
+    "path": "/concepts/fundamentals/scalability/",
+    "category": "Concepts",
+    "parent": "group-0",
+    "file": "concepts/fundamentals/scalability.md"
+  },
+  {
+    "id": "concept-3",
+    "title": "Vertical scaling",
+    "path": "/concepts/fundamentals/vertical-scaling/",
+    "category": "Concepts",
+    "parent": "group-0",
+    "file": "concepts/fundamentals/vertical-scaling.md"
+  },
+  {
+    "id": "concept-4",
+    "title": "Horizontal scaling",
+    "path": "/concepts/fundamentals/horizontal-scaling/",
+    "category": "Concepts",
+    "parent": "group-0",
+    "file": "concepts/fundamentals/horizontal-scaling.md"
+  },
+  {
+    "id": "concept-5",
+    "title": "Availability",
+    "path": "/concepts/fundamentals/availability/",
+    "category": "Concepts",
+    "parent": "group-0",
+    "file": "concepts/fundamentals/availability.md"
+  },
+  {
+    "id": "concept-6",
+    "title": "Reliability",
+    "path": "/concepts/fundamentals/reliability/",
+    "category": "Concepts",
+    "parent": "group-0",
+    "file": "concepts/fundamentals/reliability.md"
+  },
+  {
+    "id": "concept-7",
+    "title": "CAP theorem",
+    "path": "/concepts/fundamentals/cap-theorem/",
+    "category": "Concepts",
+    "parent": "group-0",
+    "file": "concepts/fundamentals/cap-theorem.md"
+  },
+  {
+    "id": "concept-8",
+    "title": "Consistency models",
+    "path": "/concepts/fundamentals/consistency-models/",
+    "category": "Concepts",
+    "parent": "group-0",
+    "file": "concepts/fundamentals/consistency-models.md"
+  },
+  {
+    "id": "concept-9",
+    "title": "SLA, SLO & SLI",
+    "path": "/concepts/fundamentals/sla-slo-sli/",
+    "category": "Concepts",
+    "parent": "group-0",
+    "file": "concepts/fundamentals/sla-slo-sli.md"
+  },
+  {
+    "id": "concept-10",
+    "title": "Capacity estimation",
+    "path": "/concepts/fundamentals/capacity-estimation/",
+    "category": "Concepts",
+    "parent": "group-0",
+    "file": "concepts/fundamentals/capacity-estimation.md"
+  },
+  {
+    "id": "concept-11",
+    "title": "DNS",
+    "path": "/concepts/networking-architecture/dns/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/dns.md"
+  },
+  {
+    "id": "concept-12",
+    "title": "HTTP & HTTPS",
+    "path": "/concepts/networking-architecture/http-https/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/http-https.md"
+  },
+  {
+    "id": "concept-13",
+    "title": "TCP & UDP",
+    "path": "/concepts/networking-architecture/tcp-udp/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/tcp-udp.md"
+  },
+  {
+    "id": "concept-14",
+    "title": "Load balancer",
+    "path": "/concepts/networking-architecture/load-balancer/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/load-balancer.md"
+  },
+  {
+    "id": "concept-15",
+    "title": "Forward proxy",
+    "path": "/concepts/networking-architecture/forward-proxy/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/forward-proxy.md"
+  },
+  {
+    "id": "concept-16",
+    "title": "Reverse proxy",
+    "path": "/concepts/networking-architecture/reverse-proxy/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/reverse-proxy.md"
+  },
+  {
+    "id": "concept-17",
+    "title": "API gateway",
+    "path": "/concepts/networking-architecture/api-gateway/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/api-gateway.md"
+  },
+  {
+    "id": "concept-18",
+    "title": "REST API",
+    "path": "/concepts/networking-architecture/rest-api/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/rest-api.md"
+  },
+  {
+    "id": "concept-19",
+    "title": "GraphQL",
+    "path": "/concepts/networking-architecture/graphql/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/graphql.md"
+  },
+  {
+    "id": "concept-20",
+    "title": "gRPC",
+    "path": "/concepts/networking-architecture/grpc/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/grpc.md"
+  },
+  {
+    "id": "concept-21",
+    "title": "WebSockets",
+    "path": "/concepts/networking-architecture/websockets/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/websockets.md"
+  },
+  {
+    "id": "concept-22",
+    "title": "Server-sent events",
+    "path": "/concepts/networking-architecture/server-sent-events/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/server-sent-events.md"
+  },
+  {
+    "id": "concept-23",
+    "title": "Monolith",
+    "path": "/concepts/networking-architecture/monolith/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/monolith.md"
+  },
+  {
+    "id": "concept-24",
+    "title": "Microservices",
+    "path": "/concepts/networking-architecture/microservices/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/microservices.md"
+  },
+  {
+    "id": "concept-25",
+    "title": "Serverless",
+    "path": "/concepts/networking-architecture/serverless/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/serverless.md"
+  },
+  {
+    "id": "concept-26",
+    "title": "Ingress & egress",
+    "path": "/concepts/networking-architecture/ingress-egress/",
+    "category": "Concepts",
+    "parent": "group-1",
+    "file": "concepts/networking-architecture/ingress-egress.md"
+  },
+  {
+    "id": "concept-27",
+    "title": "SQL vs NoSQL",
+    "path": "/concepts/databases-storage/sql-vs-nosql/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/sql-vs-nosql.md"
+  },
+  {
+    "id": "concept-28",
+    "title": "ACID & BASE",
+    "path": "/concepts/databases-storage/acid-base/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/acid-base.md"
+  },
+  {
+    "id": "concept-29",
+    "title": "Database indexing",
+    "path": "/concepts/databases-storage/database-indexing/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/database-indexing.md"
+  },
+  {
+    "id": "concept-30",
+    "title": "Compound indexes",
+    "path": "/concepts/databases-storage/compound-indexes/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/compound-indexes.md"
+  },
+  {
+    "id": "concept-31",
+    "title": "Replication",
+    "path": "/concepts/databases-storage/replication/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/replication.md"
+  },
+  {
+    "id": "concept-32",
+    "title": "Sharding & partitioning",
+    "path": "/concepts/databases-storage/sharding-partitioning/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/sharding-partitioning.md"
+  },
+  {
+    "id": "concept-33",
+    "title": "Consistent hashing",
+    "path": "/concepts/databases-storage/consistent-hashing/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/consistent-hashing.md"
+  },
+  {
+    "id": "concept-34",
+    "title": "Normalization & denormalization",
+    "path": "/concepts/databases-storage/normalization-denormalization/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/normalization-denormalization.md"
+  },
+  {
+    "id": "concept-35",
+    "title": "Graph database",
+    "path": "/concepts/databases-storage/graph-database/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/graph-database.md"
+  },
+  {
+    "id": "concept-36",
+    "title": "Key-value database",
+    "path": "/concepts/databases-storage/key-value-database/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/key-value-database.md"
+  },
+  {
+    "id": "concept-37",
+    "title": "Data modeling",
+    "path": "/concepts/databases-storage/data-modeling/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/data-modeling.md"
+  },
+  {
+    "id": "concept-38",
+    "title": "Object storage",
+    "path": "/concepts/databases-storage/object-storage/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/object-storage.md"
+  },
+  {
+    "id": "concept-39",
+    "title": "Pre-signed URLs",
+    "path": "/concepts/databases-storage/pre-signed-urls/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/pre-signed-urls.md"
+  },
+  {
+    "id": "concept-40",
+    "title": "Hot partitions",
+    "path": "/concepts/databases-storage/hot-partitions/",
+    "category": "Concepts",
+    "parent": "group-2",
+    "file": "concepts/databases-storage/hot-partitions.md"
+  },
+  {
+    "id": "concept-41",
+    "title": "Caching & Redis",
+    "path": "/concepts/caching-performance/caching-redis/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/caching-redis.md"
+  },
+  {
+    "id": "concept-42",
+    "title": "Cache hit & miss",
+    "path": "/concepts/caching-performance/cache-hit-miss/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/cache-hit-miss.md"
+  },
+  {
+    "id": "concept-43",
+    "title": "Cache-aside",
+    "path": "/concepts/caching-performance/cache-aside/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/cache-aside.md"
+  },
+  {
+    "id": "concept-44",
+    "title": "Read-through & write-through",
+    "path": "/concepts/caching-performance/read-through-write-through/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/read-through-write-through.md"
+  },
+  {
+    "id": "concept-45",
+    "title": "Write-back",
+    "path": "/concepts/caching-performance/write-back/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/write-back.md"
+  },
+  {
+    "id": "concept-46",
+    "title": "Cache invalidation",
+    "path": "/concepts/caching-performance/cache-invalidation/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/cache-invalidation.md"
+  },
+  {
+    "id": "concept-47",
+    "title": "TTL & eviction",
+    "path": "/concepts/caching-performance/ttl-eviction/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/ttl-eviction.md"
+  },
+  {
+    "id": "concept-48",
+    "title": "LRU & LFU",
+    "path": "/concepts/caching-performance/lru-lfu/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/lru-lfu.md"
+  },
+  {
+    "id": "concept-49",
+    "title": "Cache stampede & coalescing",
+    "path": "/concepts/caching-performance/cache-stampede-coalescing/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/cache-stampede-coalescing.md"
+  },
+  {
+    "id": "concept-50",
+    "title": "Redis Cluster",
+    "path": "/concepts/caching-performance/redis-cluster/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/redis-cluster.md"
+  },
+  {
+    "id": "concept-51",
+    "title": "CDN",
+    "path": "/concepts/caching-performance/cdn/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/cdn.md"
+  },
+  {
+    "id": "concept-52",
+    "title": "Pagination",
+    "path": "/concepts/caching-performance/pagination/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/pagination.md"
+  },
+  {
+    "id": "concept-53",
+    "title": "Connection pooling",
+    "path": "/concepts/caching-performance/connection-pooling/",
+    "category": "Concepts",
+    "parent": "group-3",
+    "file": "concepts/caching-performance/connection-pooling.md"
+  },
+  {
+    "id": "concept-54",
+    "title": "Message queues",
+    "path": "/concepts/distributed-systems/message-queues/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/message-queues.md"
+  },
+  {
+    "id": "concept-55",
+    "title": "Producers, consumers & workers",
+    "path": "/concepts/distributed-systems/producers-consumers-workers/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/producers-consumers-workers.md"
+  },
+  {
+    "id": "concept-56",
+    "title": "Kafka",
+    "path": "/concepts/distributed-systems/kafka/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/kafka.md"
+  },
+  {
+    "id": "concept-57",
+    "title": "Pub/sub",
+    "path": "/concepts/distributed-systems/pub-sub/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/pub-sub.md"
+  },
+  {
+    "id": "concept-58",
+    "title": "Event-driven architecture",
+    "path": "/concepts/distributed-systems/event-driven-architecture/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/event-driven-architecture.md"
+  },
+  {
+    "id": "concept-59",
+    "title": "Transactional outbox",
+    "path": "/concepts/distributed-systems/transactional-outbox/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/transactional-outbox.md"
+  },
+  {
+    "id": "concept-60",
+    "title": "Dead-letter queues",
+    "path": "/concepts/distributed-systems/dead-letter-queues/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/dead-letter-queues.md"
+  },
+  {
+    "id": "concept-61",
+    "title": "Fan-out on write",
+    "path": "/concepts/distributed-systems/fan-out-on-write/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/fan-out-on-write.md"
+  },
+  {
+    "id": "concept-62",
+    "title": "Fan-out on read",
+    "path": "/concepts/distributed-systems/fan-out-on-read/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/fan-out-on-read.md"
+  },
+  {
+    "id": "concept-63",
+    "title": "Hybrid fan-out",
+    "path": "/concepts/distributed-systems/hybrid-fan-out/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/hybrid-fan-out.md"
+  },
+  {
+    "id": "concept-64",
+    "title": "Celebrity problem",
+    "path": "/concepts/distributed-systems/celebrity-problem/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/celebrity-problem.md"
+  },
+  {
+    "id": "concept-65",
+    "title": "Chronological ordering",
+    "path": "/concepts/distributed-systems/chronological-ordering/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/chronological-ordering.md"
+  },
+  {
+    "id": "concept-66",
+    "title": "Idempotency & deduplication",
+    "path": "/concepts/distributed-systems/idempotency-deduplication/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/idempotency-deduplication.md"
+  },
+  {
+    "id": "concept-67",
+    "title": "Distributed locks",
+    "path": "/concepts/distributed-systems/distributed-locks/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/distributed-locks.md"
+  },
+  {
+    "id": "concept-68",
+    "title": "Distributed ID generation",
+    "path": "/concepts/distributed-systems/distributed-id-generation/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/distributed-id-generation.md"
+  },
+  {
+    "id": "concept-69",
+    "title": "Base62 & hashing",
+    "path": "/concepts/distributed-systems/base62-hashing/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/base62-hashing.md"
+  },
+  {
+    "id": "concept-70",
+    "title": "Media processing",
+    "path": "/concepts/distributed-systems/media-processing/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/media-processing.md"
+  },
+  {
+    "id": "concept-71",
+    "title": "Adaptive bitrate streaming",
+    "path": "/concepts/distributed-systems/adaptive-bitrate-streaming/",
+    "category": "Concepts",
+    "parent": "group-4",
+    "file": "concepts/distributed-systems/adaptive-bitrate-streaming.md"
+  },
+  {
+    "id": "concept-72",
+    "title": "Rate limiting",
+    "path": "/concepts/reliability-security/rate-limiting/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/rate-limiting.md"
+  },
+  {
+    "id": "concept-73",
+    "title": "Token bucket & leaky bucket",
+    "path": "/concepts/reliability-security/token-bucket-leaky-bucket/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/token-bucket-leaky-bucket.md"
+  },
+  {
+    "id": "concept-74",
+    "title": "Timeouts, retries & backoff",
+    "path": "/concepts/reliability-security/timeouts-retries-backoff/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/timeouts-retries-backoff.md"
+  },
+  {
+    "id": "concept-75",
+    "title": "Circuit breaker",
+    "path": "/concepts/reliability-security/circuit-breaker/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/circuit-breaker.md"
+  },
+  {
+    "id": "concept-76",
+    "title": "Fault tolerance & failover",
+    "path": "/concepts/reliability-security/fault-tolerance-failover/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/fault-tolerance-failover.md"
+  },
+  {
+    "id": "concept-77",
+    "title": "Multi-zone deployment",
+    "path": "/concepts/reliability-security/multi-zone-deployment/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/multi-zone-deployment.md"
+  },
+  {
+    "id": "concept-78",
+    "title": "Authentication & authorization",
+    "path": "/concepts/reliability-security/authentication-authorization/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/authentication-authorization.md"
+  },
+  {
+    "id": "concept-79",
+    "title": "JWT & OAuth 2.0",
+    "path": "/concepts/reliability-security/jwt-oauth-2-0/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/jwt-oauth-2-0.md"
+  },
+  {
+    "id": "concept-80",
+    "title": "Observability",
+    "path": "/concepts/reliability-security/observability/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/observability.md"
+  },
+  {
+    "id": "concept-81",
+    "title": "Health checks",
+    "path": "/concepts/reliability-security/health-checks/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/health-checks.md"
+  },
+  {
+    "id": "concept-82",
+    "title": "Backpressure & load shedding",
+    "path": "/concepts/reliability-security/backpressure-load-shedding/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/backpressure-load-shedding.md"
+  },
+  {
+    "id": "concept-83",
+    "title": "Graceful degradation",
+    "path": "/concepts/reliability-security/graceful-degradation/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/graceful-degradation.md"
+  },
+  {
+    "id": "concept-84",
+    "title": "Disaster recovery",
+    "path": "/concepts/reliability-security/disaster-recovery/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/disaster-recovery.md"
+  },
+  {
+    "id": "concept-85",
+    "title": "Load testing",
+    "path": "/concepts/reliability-security/load-testing/",
+    "category": "Concepts",
+    "parent": "group-5",
+    "file": "concepts/reliability-security/load-testing.md"
+  },
+  {
+    "id": "ig-0",
+    "title": "1. System Overview",
+    "path": "/system-designs/instagram-newsfeed/system-overview/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/01-system-overview.md"
+  },
+  {
+    "id": "ig-1",
+    "title": "2. Step 1 — Requirement Gathering",
+    "path": "/system-designs/instagram-newsfeed/requirement-gathering/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/02-requirement-gathering.md"
+  },
+  {
+    "id": "ig-2",
+    "title": "3. Step 2 — Capacity Estimation",
+    "path": "/system-designs/instagram-newsfeed/capacity-estimation/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/03-capacity-estimation.md"
+  },
+  {
+    "id": "ig-3",
+    "title": "4. Storage Estimation",
+    "path": "/system-designs/instagram-newsfeed/storage-estimation/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/04-storage-estimation.md"
+  },
+  {
+    "id": "ig-4",
+    "title": "5. Cache Memory Estimation",
+    "path": "/system-designs/instagram-newsfeed/cache-memory-estimation/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/05-cache-memory-estimation.md"
+  },
+  {
+    "id": "ig-5",
+    "title": "6. Network and Bandwidth Estimation",
+    "path": "/system-designs/instagram-newsfeed/network-and-bandwidth-estimation/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/06-network-and-bandwidth-estimation.md"
+  },
+  {
+    "id": "ig-6",
+    "title": "7. Step 3 — API Design",
+    "path": "/system-designs/instagram-newsfeed/api-design/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/07-api-design.md"
+  },
+  {
+    "id": "ig-7",
+    "title": "8. Step 4 — High-Level Design",
+    "path": "/system-designs/instagram-newsfeed/high-level-design/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/08-high-level-design.md"
+  },
+  {
+    "id": "ig-8",
+    "title": "9. High-Level Design — Follow User",
+    "path": "/system-designs/instagram-newsfeed/high-level-design-follow-user/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/09-high-level-design-follow-user.md"
+  },
+  {
+    "id": "ig-9",
+    "title": "10. High-Level Design — Create Text Post",
+    "path": "/system-designs/instagram-newsfeed/high-level-design-create-text-post/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/10-high-level-design-create-text-post.md"
+  },
+  {
+    "id": "ig-10",
+    "title": "11. The Newsfeed Generation Problem",
+    "path": "/system-designs/instagram-newsfeed/the-newsfeed-generation-problem/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/11-the-newsfeed-generation-problem.md"
+  },
+  {
+    "id": "ig-11",
+    "title": "12. Optimized Newsfeed — Fan-Out on Write",
+    "path": "/system-designs/instagram-newsfeed/optimized-newsfeed-fan-out-on-write/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/12-optimized-newsfeed-fan-out-on-write.md"
+  },
+  {
+    "id": "ig-12",
+    "title": "13. Fan-Out on Write vs Fan-Out on Read",
+    "path": "/system-designs/instagram-newsfeed/fan-out-on-write-vs-fan-out-on-read/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/13-fan-out-on-write-vs-fan-out-on-read.md"
+  },
+  {
+    "id": "ig-13",
+    "title": "14. High-Level Design — Read Newsfeed",
+    "path": "/system-designs/instagram-newsfeed/high-level-design-read-newsfeed/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/14-high-level-design-read-newsfeed.md"
+  },
+  {
+    "id": "ig-14",
+    "title": "15. CDN — Delivering Images and Videos",
+    "path": "/system-designs/instagram-newsfeed/cdn-delivering-images-and-videos/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/15-cdn-delivering-images-and-videos.md"
+  },
+  {
+    "id": "ig-15",
+    "title": "16. High-Level Design — Create Image or Video Post",
+    "path": "/system-designs/instagram-newsfeed/high-level-design-create-image-or-video-post/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/16-high-level-design-create-image-or-video-post.md"
+  },
+  {
+    "id": "ig-16",
+    "title": "17. High-Level Design — Comment on a Post",
+    "path": "/system-designs/instagram-newsfeed/high-level-design-comment-on-a-post/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/17-high-level-design-comment-on-a-post.md"
+  },
+  {
+    "id": "ig-17",
+    "title": "18. High-Level Design — Like a Post",
+    "path": "/system-designs/instagram-newsfeed/high-level-design-like-a-post/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/18-high-level-design-like-a-post.md"
+  },
+  {
+    "id": "ig-18",
+    "title": "19. Step 5 — Database Selection",
+    "path": "/system-designs/instagram-newsfeed/database-selection/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/19-database-selection.md"
+  },
+  {
+    "id": "ig-19",
+    "title": "20. Data Modeling",
+    "path": "/system-designs/instagram-newsfeed/data-modeling/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/20-data-modeling.md"
+  },
+  {
+    "id": "ig-20",
+    "title": "21. Media Processing",
+    "path": "/system-designs/instagram-newsfeed/media-processing/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/21-media-processing.md"
+  },
+  {
+    "id": "ig-21",
+    "title": "22. Pre-Signed URLs",
+    "path": "/system-designs/instagram-newsfeed/pre-signed-urls/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/22-pre-signed-urls.md"
+  },
+  {
+    "id": "ig-22",
+    "title": "23. Important Bottlenecks",
+    "path": "/system-designs/instagram-newsfeed/important-bottlenecks/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/23-important-bottlenecks.md"
+  },
+  {
+    "id": "ig-23",
+    "title": "24. Complete Instagram Newsfeed Architecture",
+    "path": "/system-designs/instagram-newsfeed/complete-instagram-newsfeed-architecture/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/24-complete-instagram-newsfeed-architecture.md"
+  },
+  {
+    "id": "ig-24",
+    "title": "25. Final System Design Summary",
+    "path": "/system-designs/instagram-newsfeed/final-system-design-summary/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/25-final-system-design-summary.md"
+  },
+  {
+    "id": "ig-25",
+    "title": "Final Takeaway",
+    "path": "/system-designs/instagram-newsfeed/final-takeaway/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram-newsfeed/26-final-takeaway.md"
+  },
+  {
+    "id": "step-0",
+    "title": "Requirement Gathering",
+    "path": "/framework/requirement-gathering/",
+    "category": "Framework",
+    "parent": "framework",
+    "file": "framework/requirement-gathering.md"
+  },
+  {
+    "id": "step-1",
+    "title": "Capacity Estimation",
+    "path": "/framework/capacity-estimation/",
+    "category": "Framework",
+    "parent": "framework",
+    "file": "framework/capacity-estimation.md"
+  },
+  {
+    "id": "step-2",
+    "title": "API Design",
+    "path": "/framework/api-design/",
+    "category": "Framework",
+    "parent": "framework",
+    "file": "framework/api-design.md"
+  },
+  {
+    "id": "step-3",
+    "title": "High-Level Design",
+    "path": "/framework/high-level-design/",
+    "category": "Framework",
+    "parent": "framework",
+    "file": "framework/high-level-design.md"
+  },
+  {
+    "id": "step-4",
+    "title": "Deep Dive & Low-Level Design",
+    "path": "/framework/deep-dive-low-level-design/",
+    "category": "Framework",
+    "parent": "framework",
+    "file": "framework/deep-dive-low-level-design.md"
+  },
+  {
+    "id": "step-5",
+    "title": "Bottlenecks & Trade-offs",
+    "path": "/framework/bottlenecks-trade-offs/",
+    "category": "Framework",
+    "parent": "framework",
+    "file": "framework/bottlenecks-trade-offs.md"
+  },
+  {
+    "id": "tech-0",
+    "title": "PostgreSQL",
+    "path": "/technologies/relational-database/postgresql/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/relational-database/postgresql.md"
+  },
+  {
+    "id": "tech-1",
+    "title": "MySQL",
+    "path": "/technologies/relational-database/mysql/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/relational-database/mysql.md"
+  },
+  {
+    "id": "tech-2",
+    "title": "MongoDB",
+    "path": "/technologies/document-database/mongodb/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/document-database/mongodb.md"
+  },
+  {
+    "id": "tech-4",
+    "title": "DynamoDB",
+    "path": "/technologies/managed-key-value-document-database/dynamodb/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/managed-key-value-document-database/dynamodb.md"
+  },
+  {
+    "id": "tech-5",
+    "title": "Redis",
+    "path": "/technologies/in-memory-data-store/redis/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/in-memory-data-store/redis.md"
+  },
+  {
+    "id": "tech-8",
+    "title": "Apache Kafka",
+    "path": "/technologies/event-streaming/apache-kafka/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/event-streaming/apache-kafka.md"
+  },
+  {
+    "id": "tech-9",
+    "title": "RabbitMQ",
+    "path": "/technologies/message-broker/rabbitmq/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/message-broker/rabbitmq.md"
+  },
+  {
+    "id": "tech-10",
+    "title": "Amazon SQS",
+    "path": "/technologies/managed-queue/amazon-sqs/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/managed-queue/amazon-sqs.md"
+  },
+  {
+    "id": "tech-11",
+    "title": "NGINX",
+    "path": "/technologies/reverse-proxy/nginx/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/reverse-proxy/nginx.md"
+  },
+  {
+    "id": "tech-13",
+    "title": "CloudFront",
+    "path": "/technologies/cdn/cloudfront/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/cdn/cloudfront.md"
+  },
+  {
+    "id": "tech-14",
+    "title": "Amazon S3",
+    "path": "/technologies/object-storage/amazon-s3/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/object-storage/amazon-s3.md"
+  },
+  {
+    "id": "tech-15",
+    "title": "Google Cloud Storage",
+    "path": "/technologies/object-storage/google-cloud-storage/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/object-storage/google-cloud-storage.md"
+  },
+  {
+    "id": "tech-16",
+    "title": "Docker",
+    "path": "/technologies/containers/docker/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/containers/docker.md"
+  },
+  {
+    "id": "tech-17",
+    "title": "Kubernetes",
+    "path": "/technologies/orchestration/kubernetes/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/orchestration/kubernetes.md"
+  },
+  {
+    "id": "tech-18",
+    "title": "Terraform",
+    "path": "/technologies/infrastructure-as-code/terraform/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/infrastructure-as-code/terraform.md"
+  },
+  {
+    "id": "tech-22",
+    "title": "Elasticsearch",
+    "path": "/technologies/search-engine/elasticsearch/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/search-engine/elasticsearch.md"
+  },
+  {
+    "id": "tech-23",
+    "title": "OpenSearch",
+    "path": "/technologies/search-engine/opensearch/",
+    "category": "Technologies",
+    "parent": "technologies",
+    "file": "technologies/search-engine/opensearch.md"
+  },
+  {
+    "id": "url-0",
+    "title": "Overview & Requirements",
+    "path": "/system-designs/url-shortener/overview-requirements/",
+    "category": "URL Shortener",
+    "parent": "url",
+    "file": "system-designs/url-shortener/overview-requirements.md"
+  },
+  {
+    "id": "url-1",
+    "title": "Capacity Estimation",
+    "path": "/system-designs/url-shortener/capacity-estimation/",
+    "category": "URL Shortener",
+    "parent": "url",
+    "file": "system-designs/url-shortener/capacity-estimation.md"
+  },
+  {
+    "id": "url-2",
+    "title": "API Design",
+    "path": "/system-designs/url-shortener/api-design/",
+    "category": "URL Shortener",
+    "parent": "url",
+    "file": "system-designs/url-shortener/api-design.md"
+  },
+  {
+    "id": "url-3",
+    "title": "Three-tier Monolith",
+    "path": "/system-designs/url-shortener/three-tier-monolith/",
+    "category": "URL Shortener",
+    "parent": "url",
+    "file": "system-designs/url-shortener/three-tier-monolith.md"
+  },
+  {
+    "id": "url-4",
+    "title": "Microservices",
+    "path": "/system-designs/url-shortener/microservices/",
+    "category": "URL Shortener",
+    "parent": "url",
+    "file": "system-designs/url-shortener/microservices.md"
+  },
+  {
+    "id": "url-5",
+    "title": "Serverless",
+    "path": "/system-designs/url-shortener/serverless/",
+    "category": "URL Shortener",
+    "parent": "url",
+    "file": "system-designs/url-shortener/serverless.md"
+  },
+  {
+    "id": "url-6",
+    "title": "Deep Dive & Data Model",
+    "path": "/system-designs/url-shortener/deep-dive-data-model/",
+    "category": "URL Shortener",
+    "parent": "url",
+    "file": "system-designs/url-shortener/deep-dive-data-model.md"
+  },
+  {
+    "id": "url-7",
+    "title": "Bottlenecks & Trade-offs",
+    "path": "/system-designs/url-shortener/bottlenecks-trade-offs/",
+    "category": "URL Shortener",
+    "parent": "url",
+    "file": "system-designs/url-shortener/bottlenecks-trade-offs.md"
+  },
+  {
+    "id": "ntf-group-0",
+    "title": "Introduction",
+    "path": "/system-designs/notification-system/introduction/",
+    "category": "Notification System",
+    "parent": "case-1"
+  },
+  {
+    "id": "ntf-group-1",
+    "title": "Requirement Gathering",
+    "path": "/system-designs/notification-system/requirement-gathering/",
+    "category": "Notification System",
+    "parent": "case-1"
+  },
+  {
+    "id": "ntf-group-2",
+    "title": "Capacity Estimation",
+    "path": "/system-designs/notification-system/capacity-estimation/",
+    "category": "Notification System",
+    "parent": "case-1"
+  },
+  {
+    "id": "ntf-group-3",
+    "title": "API Design",
+    "path": "/system-designs/notification-system/api-design/",
+    "category": "Notification System",
+    "parent": "case-1"
+  },
+  {
+    "id": "ntf-group-4",
+    "title": "High-Level Design",
+    "path": "/system-designs/notification-system/high-level-design/",
+    "category": "Notification System",
+    "parent": "case-1"
+  },
+  {
+    "id": "ntf-group-5",
+    "title": "Deep Dive",
+    "path": "/system-designs/notification-system/deep-dive/",
+    "category": "Notification System",
+    "parent": "case-1"
+  },
+  {
+    "id": "ntf-group-6",
+    "title": "Reliability & Optimization",
+    "path": "/system-designs/notification-system/reliability-optimization/",
+    "category": "Notification System",
+    "parent": "case-1"
+  },
+  {
+    "id": "ntf-0",
+    "title": "01. System overview",
+    "path": "/system-designs/notification-system/introduction/system-overview/",
+    "category": "Notification System",
+    "parent": "ntf-group-0",
+    "file": "system-designs/notification-system/system-overview.md"
+  },
+  {
+    "id": "ntf-1",
+    "title": "02. Why notifications are required",
+    "path": "/system-designs/notification-system/introduction/why-notifications-are-required/",
+    "category": "Notification System",
+    "parent": "ntf-group-0",
+    "file": "system-designs/notification-system/why-notifications-are-required.md"
+  },
+  {
+    "id": "ntf-2",
+    "title": "03. Functional requirements",
+    "path": "/system-designs/notification-system/requirement-gathering/functional-requirements/",
+    "category": "Notification System",
+    "parent": "ntf-group-1",
+    "file": "system-designs/notification-system/functional-requirements.md"
+  },
+  {
+    "id": "ntf-3",
+    "title": "04. Non-functional requirements",
+    "path": "/system-designs/notification-system/requirement-gathering/non-functional-requirements/",
+    "category": "Notification System",
+    "parent": "ntf-group-1",
+    "file": "system-designs/notification-system/non-functional-requirements.md"
+  },
+  {
+    "id": "ntf-4",
+    "title": "05. DAU & MAU",
+    "path": "/system-designs/notification-system/capacity-estimation/dau-mau/",
+    "category": "Notification System",
+    "parent": "ntf-group-2",
+    "file": "system-designs/notification-system/dau-mau.md"
+  },
+  {
+    "id": "ntf-5",
+    "title": "06. Throughput",
+    "path": "/system-designs/notification-system/capacity-estimation/throughput/",
+    "category": "Notification System",
+    "parent": "ntf-group-2",
+    "file": "system-designs/notification-system/throughput.md"
+  },
+  {
+    "id": "ntf-6",
+    "title": "07. Storage",
+    "path": "/system-designs/notification-system/capacity-estimation/storage/",
+    "category": "Notification System",
+    "parent": "ntf-group-2",
+    "file": "system-designs/notification-system/storage.md"
+  },
+  {
+    "id": "ntf-7",
+    "title": "08. Cache memory",
+    "path": "/system-designs/notification-system/capacity-estimation/cache-memory/",
+    "category": "Notification System",
+    "parent": "ntf-group-2",
+    "file": "system-designs/notification-system/cache-memory.md"
+  },
+  {
+    "id": "ntf-8",
+    "title": "09. Network & bandwidth",
+    "path": "/system-designs/notification-system/capacity-estimation/network-bandwidth/",
+    "category": "Notification System",
+    "parent": "ntf-group-2",
+    "file": "system-designs/notification-system/network-bandwidth.md"
+  },
+  {
+    "id": "ntf-9",
+    "title": "10. Send Notification API",
+    "path": "/system-designs/notification-system/api-design/send-notification-api/",
+    "category": "Notification System",
+    "parent": "ntf-group-3",
+    "file": "system-designs/notification-system/send-notification-api.md"
+  },
+  {
+    "id": "ntf-10",
+    "title": "11. Basic notification flow",
+    "path": "/system-designs/notification-system/high-level-design/basic-notification-flow/",
+    "category": "Notification System",
+    "parent": "ntf-group-4",
+    "file": "system-designs/notification-system/basic-notification-flow.md"
+  },
+  {
+    "id": "ntf-11",
+    "title": "12. Problems with basic design",
+    "path": "/system-designs/notification-system/high-level-design/problems-with-basic-design/",
+    "category": "Notification System",
+    "parent": "ntf-group-4",
+    "file": "system-designs/notification-system/problems-with-basic-design.md"
+  },
+  {
+    "id": "ntf-12",
+    "title": "13. Validation & prioritization",
+    "path": "/system-designs/notification-system/high-level-design/validation-prioritization/",
+    "category": "Notification System",
+    "parent": "ntf-group-4",
+    "file": "system-designs/notification-system/validation-prioritization.md"
+  },
+  {
+    "id": "ntf-13",
+    "title": "14. Rate limiting",
+    "path": "/system-designs/notification-system/high-level-design/rate-limiting/",
+    "category": "Notification System",
+    "parent": "ntf-group-4",
+    "file": "system-designs/notification-system/rate-limiting.md"
+  },
+  {
+    "id": "ntf-14",
+    "title": "15. User preferences",
+    "path": "/system-designs/notification-system/high-level-design/user-preferences/",
+    "category": "Notification System",
+    "parent": "ntf-group-4",
+    "file": "system-designs/notification-system/user-preferences.md"
+  },
+  {
+    "id": "ntf-15",
+    "title": "16. Channel-specific delivery",
+    "path": "/system-designs/notification-system/high-level-design/channel-specific-delivery/",
+    "category": "Notification System",
+    "parent": "ntf-group-4",
+    "file": "system-designs/notification-system/channel-specific-delivery.md"
+  },
+  {
+    "id": "ntf-16",
+    "title": "17. Reorganizing services",
+    "path": "/system-designs/notification-system/high-level-design/reorganizing-services/",
+    "category": "Notification System",
+    "parent": "ntf-group-4",
+    "file": "system-designs/notification-system/reorganizing-services.md"
+  },
+  {
+    "id": "ntf-17",
+    "title": "18. Message queues & decoupling",
+    "path": "/system-designs/notification-system/high-level-design/message-queues-decoupling/",
+    "category": "Notification System",
+    "parent": "ntf-group-4",
+    "file": "system-designs/notification-system/message-queues-decoupling.md"
+  },
+  {
+    "id": "ntf-18",
+    "title": "19. Database selection",
+    "path": "/system-designs/notification-system/deep-dive/database-selection/",
+    "category": "Notification System",
+    "parent": "ntf-group-5",
+    "file": "system-designs/notification-system/database-selection.md"
+  },
+  {
+    "id": "ntf-19",
+    "title": "20. Data modeling",
+    "path": "/system-designs/notification-system/deep-dive/data-modeling/",
+    "category": "Notification System",
+    "parent": "ntf-group-5",
+    "file": "system-designs/notification-system/data-modeling.md"
+  },
+  {
+    "id": "ntf-20",
+    "title": "21. Complete notification scenario",
+    "path": "/system-designs/notification-system/deep-dive/complete-notification-scenario/",
+    "category": "Notification System",
+    "parent": "ntf-group-5",
+    "file": "system-designs/notification-system/complete-notification-scenario.md"
+  },
+  {
+    "id": "ntf-21",
+    "title": "22. Retries, deduplication & failure recovery",
+    "path": "/system-designs/notification-system/reliability-optimization/retries-deduplication-failure-recovery/",
+    "category": "Notification System",
+    "parent": "ntf-group-6",
+    "file": "system-designs/notification-system/retries-deduplication-failure-recovery.md"
+  },
+  {
+    "id": "sd-airbnb",
+    "title": "Airbnb System Design",
+    "path": "/system-designs/airbnb/",
+    "category": "Workspace"
+  },
+  {
+    "id": "sd-airbnb-group-0",
+    "title": "Requirement Gathering",
+    "path": "/system-designs/airbnb/requirement-gathering/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb"
+  },
+  {
+    "id": "sd-airbnb-0",
+    "title": "Functional requirements",
+    "path": "/system-designs/airbnb/requirement-gathering/functional-requirements/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-0",
+    "file": "system-designs/airbnb/requirement-gathering/functional-requirements.md"
+  },
+  {
+    "id": "sd-airbnb-1",
+    "title": "Non-functional requirements",
+    "path": "/system-designs/airbnb/requirement-gathering/non-functional-requirements/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-0",
+    "file": "system-designs/airbnb/requirement-gathering/non-functional-requirements.md"
+  },
+  {
+    "id": "sd-airbnb-group-1",
+    "title": "Capacity Estimation",
+    "path": "/system-designs/airbnb/capacity-estimation/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb"
+  },
+  {
+    "id": "sd-airbnb-2",
+    "title": "DAU & MAU",
+    "path": "/system-designs/airbnb/capacity-estimation/dau-mau/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-1",
+    "file": "system-designs/airbnb/capacity-estimation/dau-mau.md"
+  },
+  {
+    "id": "sd-airbnb-3",
+    "title": "Throughput",
+    "path": "/system-designs/airbnb/capacity-estimation/throughput/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-1",
+    "file": "system-designs/airbnb/capacity-estimation/throughput.md"
+  },
+  {
+    "id": "sd-airbnb-4",
+    "title": "Storage",
+    "path": "/system-designs/airbnb/capacity-estimation/storage/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-1",
+    "file": "system-designs/airbnb/capacity-estimation/storage.md"
+  },
+  {
+    "id": "sd-airbnb-5",
+    "title": "Cache memory",
+    "path": "/system-designs/airbnb/capacity-estimation/cache-memory/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-1",
+    "file": "system-designs/airbnb/capacity-estimation/cache-memory.md"
+  },
+  {
+    "id": "sd-airbnb-6",
+    "title": "Network & bandwidth",
+    "path": "/system-designs/airbnb/capacity-estimation/network-bandwidth/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-1",
+    "file": "system-designs/airbnb/capacity-estimation/network-bandwidth.md"
+  },
+  {
+    "id": "sd-airbnb-group-2",
+    "title": "API Design",
+    "path": "/system-designs/airbnb/api-design/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb"
+  },
+  {
+    "id": "sd-airbnb-7",
+    "title": "API · Add property",
+    "path": "/system-designs/airbnb/api-design/api-add-property/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-2",
+    "file": "system-designs/airbnb/api-design/api-add-property.md"
+  },
+  {
+    "id": "sd-airbnb-8",
+    "title": "API · View bookings",
+    "path": "/system-designs/airbnb/api-design/api-view-bookings/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-2",
+    "file": "system-designs/airbnb/api-design/api-view-bookings.md"
+  },
+  {
+    "id": "sd-airbnb-9",
+    "title": "API · Search properties",
+    "path": "/system-designs/airbnb/api-design/api-search-properties/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-2",
+    "file": "system-designs/airbnb/api-design/api-search-properties.md"
+  },
+  {
+    "id": "sd-airbnb-10",
+    "title": "API · View property",
+    "path": "/system-designs/airbnb/api-design/api-view-property/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-2",
+    "file": "system-designs/airbnb/api-design/api-view-property.md"
+  },
+  {
+    "id": "sd-airbnb-11",
+    "title": "API · Book property",
+    "path": "/system-designs/airbnb/api-design/api-book-property/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-2",
+    "file": "system-designs/airbnb/api-design/api-book-property.md"
+  },
+  {
+    "id": "sd-airbnb-group-3",
+    "title": "High-Level Design",
+    "path": "/system-designs/airbnb/high-level-design/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb"
+  },
+  {
+    "id": "sd-airbnb-12",
+    "title": "HLD · Add property",
+    "path": "/system-designs/airbnb/high-level-design/hld-add-property/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-3",
+    "file": "system-designs/airbnb/high-level-design/hld-add-property.md"
+  },
+  {
+    "id": "sd-airbnb-13",
+    "title": "HLD · View bookings",
+    "path": "/system-designs/airbnb/high-level-design/hld-view-bookings/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-3",
+    "file": "system-designs/airbnb/high-level-design/hld-view-bookings.md"
+  },
+  {
+    "id": "sd-airbnb-14",
+    "title": "HLD · Search properties",
+    "path": "/system-designs/airbnb/high-level-design/hld-search-properties/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-3",
+    "file": "system-designs/airbnb/high-level-design/hld-search-properties.md"
+  },
+  {
+    "id": "sd-airbnb-15",
+    "title": "HLD · View property",
+    "path": "/system-designs/airbnb/high-level-design/hld-view-property/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-3",
+    "file": "system-designs/airbnb/high-level-design/hld-view-property.md"
+  },
+  {
+    "id": "sd-airbnb-16",
+    "title": "HLD · Book property",
+    "path": "/system-designs/airbnb/high-level-design/hld-book-property/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-3",
+    "file": "system-designs/airbnb/high-level-design/hld-book-property.md"
+  },
+  {
+    "id": "sd-airbnb-group-4",
+    "title": "Deep Dive",
+    "path": "/system-designs/airbnb/deep-dive/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb"
+  },
+  {
+    "id": "sd-airbnb-17",
+    "title": "Database selection",
+    "path": "/system-designs/airbnb/deep-dive/database-selection/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-4",
+    "file": "system-designs/airbnb/deep-dive/database-selection.md"
+  },
+  {
+    "id": "sd-airbnb-18",
+    "title": "Data modeling",
+    "path": "/system-designs/airbnb/deep-dive/data-modeling/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-4",
+    "file": "system-designs/airbnb/deep-dive/data-modeling.md"
+  },
+  {
+    "id": "sd-airbnb-19",
+    "title": "Concurrent booking updates",
+    "path": "/system-designs/airbnb/deep-dive/concurrent-booking-updates/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-4",
+    "file": "system-designs/airbnb/deep-dive/concurrent-booking-updates.md"
+  },
+  {
+    "id": "sd-airbnb-group-5",
+    "title": "Trade-offs & Validation",
+    "path": "/system-designs/airbnb/trade-offs-validation/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb"
+  },
+  {
+    "id": "sd-airbnb-20",
+    "title": "Final architecture & trade-offs",
+    "path": "/system-designs/airbnb/trade-offs-validation/final-architecture-trade-offs/",
+    "category": "Airbnb System Design",
+    "parent": "sd-airbnb-group-5",
+    "file": "system-designs/airbnb/trade-offs-validation/final-architecture-trade-offs.md"
+  },
+  {
+    "id": "sd-search",
+    "title": "Search Systems Design",
+    "path": "/system-designs/search-systems/",
+    "category": "Workspace"
+  },
+  {
+    "id": "sd-search-group-0",
+    "title": "Requirement Gathering",
+    "path": "/system-designs/search-systems/requirement-gathering/",
+    "category": "Search Systems Design",
+    "parent": "sd-search"
+  },
+  {
+    "id": "sd-search-0",
+    "title": "Functional requirements",
+    "path": "/system-designs/search-systems/requirement-gathering/functional-requirements/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-0",
+    "file": "system-designs/search-systems/requirement-gathering/functional-requirements.md"
+  },
+  {
+    "id": "sd-search-1",
+    "title": "Non-functional requirements",
+    "path": "/system-designs/search-systems/requirement-gathering/non-functional-requirements/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-0",
+    "file": "system-designs/search-systems/requirement-gathering/non-functional-requirements.md"
+  },
+  {
+    "id": "sd-search-group-1",
+    "title": "Capacity Estimation",
+    "path": "/system-designs/search-systems/capacity-estimation/",
+    "category": "Search Systems Design",
+    "parent": "sd-search"
+  },
+  {
+    "id": "sd-search-2",
+    "title": "DAU & MAU",
+    "path": "/system-designs/search-systems/capacity-estimation/dau-mau/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-1",
+    "file": "system-designs/search-systems/capacity-estimation/dau-mau.md"
+  },
+  {
+    "id": "sd-search-3",
+    "title": "Throughput",
+    "path": "/system-designs/search-systems/capacity-estimation/throughput/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-1",
+    "file": "system-designs/search-systems/capacity-estimation/throughput.md"
+  },
+  {
+    "id": "sd-search-4",
+    "title": "Storage",
+    "path": "/system-designs/search-systems/capacity-estimation/storage/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-1",
+    "file": "system-designs/search-systems/capacity-estimation/storage.md"
+  },
+  {
+    "id": "sd-search-5",
+    "title": "Cache memory",
+    "path": "/system-designs/search-systems/capacity-estimation/cache-memory/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-1",
+    "file": "system-designs/search-systems/capacity-estimation/cache-memory.md"
+  },
+  {
+    "id": "sd-search-6",
+    "title": "Network & bandwidth",
+    "path": "/system-designs/search-systems/capacity-estimation/network-bandwidth/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-1",
+    "file": "system-designs/search-systems/capacity-estimation/network-bandwidth.md"
+  },
+  {
+    "id": "sd-search-group-2",
+    "title": "API Design",
+    "path": "/system-designs/search-systems/api-design/",
+    "category": "Search Systems Design",
+    "parent": "sd-search"
+  },
+  {
+    "id": "sd-search-7",
+    "title": "API · Search",
+    "path": "/system-designs/search-systems/api-design/api-search/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-2",
+    "file": "system-designs/search-systems/api-design/api-search.md"
+  },
+  {
+    "id": "sd-search-group-3",
+    "title": "High-Level Design",
+    "path": "/system-designs/search-systems/high-level-design/",
+    "category": "Search Systems Design",
+    "parent": "sd-search"
+  },
+  {
+    "id": "sd-search-8",
+    "title": "HLD · Suboptimal search",
+    "path": "/system-designs/search-systems/high-level-design/hld-suboptimal-search/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-3",
+    "file": "system-designs/search-systems/high-level-design/hld-suboptimal-search.md"
+  },
+  {
+    "id": "sd-search-9",
+    "title": "HLD · Search indexing",
+    "path": "/system-designs/search-systems/high-level-design/hld-search-indexing/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-3",
+    "file": "system-designs/search-systems/high-level-design/hld-search-indexing.md"
+  },
+  {
+    "id": "sd-search-10",
+    "title": "HLD · Fuzzy search",
+    "path": "/system-designs/search-systems/high-level-design/hld-fuzzy-search/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-3",
+    "file": "system-designs/search-systems/high-level-design/hld-fuzzy-search.md"
+  },
+  {
+    "id": "sd-search-11",
+    "title": "HLD · Ranking",
+    "path": "/system-designs/search-systems/high-level-design/hld-ranking/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-3",
+    "file": "system-designs/search-systems/high-level-design/hld-ranking.md"
+  },
+  {
+    "id": "sd-search-12",
+    "title": "HLD · Final search design",
+    "path": "/system-designs/search-systems/high-level-design/hld-final-search-design/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-3",
+    "file": "system-designs/search-systems/high-level-design/hld-final-search-design.md"
+  },
+  {
+    "id": "sd-search-group-4",
+    "title": "Deep Dive",
+    "path": "/system-designs/search-systems/deep-dive/",
+    "category": "Search Systems Design",
+    "parent": "sd-search"
+  },
+  {
+    "id": "sd-search-13",
+    "title": "Database selection",
+    "path": "/system-designs/search-systems/deep-dive/database-selection/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-4",
+    "file": "system-designs/search-systems/deep-dive/database-selection.md"
+  },
+  {
+    "id": "sd-search-14",
+    "title": "Data modeling",
+    "path": "/system-designs/search-systems/deep-dive/data-modeling/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-4",
+    "file": "system-designs/search-systems/deep-dive/data-modeling.md"
+  },
+  {
+    "id": "sd-search-15",
+    "title": "Query correction service",
+    "path": "/system-designs/search-systems/deep-dive/query-correction-service/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-4",
+    "file": "system-designs/search-systems/deep-dive/query-correction-service.md"
+  },
+  {
+    "id": "sd-search-16",
+    "title": "Elasticsearch",
+    "path": "/system-designs/search-systems/deep-dive/elasticsearch/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-4",
+    "file": "system-designs/search-systems/deep-dive/elasticsearch.md"
+  },
+  {
+    "id": "sd-search-group-5",
+    "title": "Trade-offs & Validation",
+    "path": "/system-designs/search-systems/trade-offs-validation/",
+    "category": "Search Systems Design",
+    "parent": "sd-search"
+  },
+  {
+    "id": "sd-search-17",
+    "title": "Final architecture & trade-offs",
+    "path": "/system-designs/search-systems/trade-offs-validation/final-architecture-trade-offs/",
+    "category": "Search Systems Design",
+    "parent": "sd-search-group-5",
+    "file": "system-designs/search-systems/trade-offs-validation/final-architecture-trade-offs.md"
+  },
+  {
+    "id": "sd-whatsapp-group-0",
+    "title": "Requirement Gathering",
+    "path": "/system-designs/whatsapp/requirement-gathering/",
+    "category": "WhatsApp System Design",
+    "parent": "case-4"
+  },
+  {
+    "id": "sd-whatsapp-0",
+    "title": "Functional requirements",
+    "path": "/system-designs/whatsapp/requirement-gathering/functional-requirements/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-0",
+    "file": "system-designs/whatsapp/requirement-gathering/functional-requirements.md"
+  },
+  {
+    "id": "sd-whatsapp-1",
+    "title": "Non-functional requirements",
+    "path": "/system-designs/whatsapp/requirement-gathering/non-functional-requirements/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-0",
+    "file": "system-designs/whatsapp/requirement-gathering/non-functional-requirements.md"
+  },
+  {
+    "id": "sd-whatsapp-group-1",
+    "title": "Capacity Estimation",
+    "path": "/system-designs/whatsapp/capacity-estimation/",
+    "category": "WhatsApp System Design",
+    "parent": "case-4"
+  },
+  {
+    "id": "sd-whatsapp-2",
+    "title": "DAU & MAU",
+    "path": "/system-designs/whatsapp/capacity-estimation/dau-mau/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-1",
+    "file": "system-designs/whatsapp/capacity-estimation/dau-mau.md"
+  },
+  {
+    "id": "sd-whatsapp-3",
+    "title": "Throughput",
+    "path": "/system-designs/whatsapp/capacity-estimation/throughput/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-1",
+    "file": "system-designs/whatsapp/capacity-estimation/throughput.md"
+  },
+  {
+    "id": "sd-whatsapp-4",
+    "title": "Storage",
+    "path": "/system-designs/whatsapp/capacity-estimation/storage/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-1",
+    "file": "system-designs/whatsapp/capacity-estimation/storage.md"
+  },
+  {
+    "id": "sd-whatsapp-5",
+    "title": "Cache memory",
+    "path": "/system-designs/whatsapp/capacity-estimation/cache-memory/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-1",
+    "file": "system-designs/whatsapp/capacity-estimation/cache-memory.md"
+  },
+  {
+    "id": "sd-whatsapp-6",
+    "title": "Network & bandwidth",
+    "path": "/system-designs/whatsapp/capacity-estimation/network-bandwidth/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-1",
+    "file": "system-designs/whatsapp/capacity-estimation/network-bandwidth.md"
+  },
+  {
+    "id": "sd-whatsapp-group-2",
+    "title": "API Design",
+    "path": "/system-designs/whatsapp/api-design/",
+    "category": "WhatsApp System Design",
+    "parent": "case-4"
+  },
+  {
+    "id": "sd-whatsapp-7",
+    "title": "API · One-to-one messaging",
+    "path": "/system-designs/whatsapp/api-design/api-one-to-one-messaging/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-2",
+    "file": "system-designs/whatsapp/api-design/api-one-to-one-messaging.md"
+  },
+  {
+    "id": "sd-whatsapp-8",
+    "title": "API · Message status",
+    "path": "/system-designs/whatsapp/api-design/api-message-status/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-2",
+    "file": "system-designs/whatsapp/api-design/api-message-status.md"
+  },
+  {
+    "id": "sd-whatsapp-9",
+    "title": "API · Online status",
+    "path": "/system-designs/whatsapp/api-design/api-online-status/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-2",
+    "file": "system-designs/whatsapp/api-design/api-online-status.md"
+  },
+  {
+    "id": "sd-whatsapp-10",
+    "title": "API · Group messaging",
+    "path": "/system-designs/whatsapp/api-design/api-group-messaging/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-2",
+    "file": "system-designs/whatsapp/api-design/api-group-messaging.md"
+  },
+  {
+    "id": "sd-whatsapp-group-3",
+    "title": "High-Level Design",
+    "path": "/system-designs/whatsapp/high-level-design/",
+    "category": "WhatsApp System Design",
+    "parent": "case-4"
+  },
+  {
+    "id": "sd-whatsapp-11",
+    "title": "HLD · WebSocket connection",
+    "path": "/system-designs/whatsapp/high-level-design/hld-websocket-connection/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-3",
+    "file": "system-designs/whatsapp/high-level-design/hld-websocket-connection.md"
+  },
+  {
+    "id": "sd-whatsapp-12",
+    "title": "HLD · One-to-one messaging",
+    "path": "/system-designs/whatsapp/high-level-design/hld-one-to-one-messaging/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-3",
+    "file": "system-designs/whatsapp/high-level-design/hld-one-to-one-messaging.md"
+  },
+  {
+    "id": "sd-whatsapp-13",
+    "title": "HLD · Offline client",
+    "path": "/system-designs/whatsapp/high-level-design/hld-offline-client/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-3",
+    "file": "system-designs/whatsapp/high-level-design/hld-offline-client.md"
+  },
+  {
+    "id": "sd-whatsapp-14",
+    "title": "HLD · Final one-to-one design",
+    "path": "/system-designs/whatsapp/high-level-design/hld-final-one-to-one-design/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-3",
+    "file": "system-designs/whatsapp/high-level-design/hld-final-one-to-one-design.md"
+  },
+  {
+    "id": "sd-whatsapp-15",
+    "title": "HLD · Images, videos & documents",
+    "path": "/system-designs/whatsapp/high-level-design/hld-images-videos-documents/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-3",
+    "file": "system-designs/whatsapp/high-level-design/hld-images-videos-documents.md"
+  },
+  {
+    "id": "sd-whatsapp-16",
+    "title": "HLD · Message status",
+    "path": "/system-designs/whatsapp/high-level-design/hld-message-status/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-3",
+    "file": "system-designs/whatsapp/high-level-design/hld-message-status.md"
+  },
+  {
+    "id": "sd-whatsapp-17",
+    "title": "HLD · Online status",
+    "path": "/system-designs/whatsapp/high-level-design/hld-online-status/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-3",
+    "file": "system-designs/whatsapp/high-level-design/hld-online-status.md"
+  },
+  {
+    "id": "sd-whatsapp-18",
+    "title": "HLD · Group messages",
+    "path": "/system-designs/whatsapp/high-level-design/hld-group-messages/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-3",
+    "file": "system-designs/whatsapp/high-level-design/hld-group-messages.md"
+  },
+  {
+    "id": "sd-whatsapp-group-4",
+    "title": "Deep Dive",
+    "path": "/system-designs/whatsapp/deep-dive/",
+    "category": "WhatsApp System Design",
+    "parent": "case-4"
+  },
+  {
+    "id": "sd-whatsapp-19",
+    "title": "Database selection",
+    "path": "/system-designs/whatsapp/deep-dive/database-selection/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-4",
+    "file": "system-designs/whatsapp/deep-dive/database-selection.md"
+  },
+  {
+    "id": "sd-whatsapp-20",
+    "title": "Data modeling",
+    "path": "/system-designs/whatsapp/deep-dive/data-modeling/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-4",
+    "file": "system-designs/whatsapp/deep-dive/data-modeling.md"
+  },
+  {
+    "id": "sd-whatsapp-21",
+    "title": "End-to-end encryption",
+    "path": "/system-designs/whatsapp/deep-dive/end-to-end-encryption/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-4",
+    "file": "system-designs/whatsapp/deep-dive/end-to-end-encryption.md"
+  },
+  {
+    "id": "sd-whatsapp-group-5",
+    "title": "Trade-offs & Validation",
+    "path": "/system-designs/whatsapp/trade-offs-validation/",
+    "category": "WhatsApp System Design",
+    "parent": "case-4"
+  },
+  {
+    "id": "sd-whatsapp-22",
+    "title": "Final architecture & trade-offs",
+    "path": "/system-designs/whatsapp/trade-offs-validation/final-architecture-trade-offs/",
+    "category": "WhatsApp System Design",
+    "parent": "sd-whatsapp-group-5",
+    "file": "system-designs/whatsapp/trade-offs-validation/final-architecture-trade-offs.md"
+  },
+  {
+    "id": "sd6-root-distributed-logging",
+    "title": "Distributed Logging System",
+    "path": "/system-designs/distributed-logging/",
+    "category": "System designs",
+    "parent": "case-library"
+  },
+  {
+    "id": "sd6-distributed-logging-0",
+    "title": "Functional requirements",
+    "path": "/system-designs/distributed-logging/guide/functional-requirements/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/functional-requirements.md"
+  },
+  {
+    "id": "sd6-distributed-logging-1",
+    "title": "Non-functional requirements",
+    "path": "/system-designs/distributed-logging/guide/non-functional-requirements/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/non-functional-requirements.md"
+  },
+  {
+    "id": "sd6-distributed-logging-2",
+    "title": "Correlation IDs",
+    "path": "/system-designs/distributed-logging/guide/correlation-ids/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/correlation-ids.md"
+  },
+  {
+    "id": "sd6-distributed-logging-3",
+    "title": "Log collection",
+    "path": "/system-designs/distributed-logging/guide/log-collection/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/log-collection.md"
+  },
+  {
+    "id": "sd6-distributed-logging-4",
+    "title": "Kafka buffering",
+    "path": "/system-designs/distributed-logging/guide/kafka-buffering/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/kafka-buffering.md"
+  },
+  {
+    "id": "sd6-distributed-logging-5",
+    "title": "Stream processing",
+    "path": "/system-designs/distributed-logging/guide/stream-processing/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/stream-processing.md"
+  },
+  {
+    "id": "sd6-distributed-logging-6",
+    "title": "Window aggregation",
+    "path": "/system-designs/distributed-logging/guide/window-aggregation/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/window-aggregation.md"
+  },
+  {
+    "id": "sd6-distributed-logging-7",
+    "title": "Search storage",
+    "path": "/system-designs/distributed-logging/guide/search-storage/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/search-storage.md"
+  },
+  {
+    "id": "sd6-distributed-logging-8",
+    "title": "Dashboards and alerts",
+    "path": "/system-designs/distributed-logging/guide/dashboards-and-alerts/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/dashboards-and-alerts.md"
+  },
+  {
+    "id": "sd6-distributed-logging-9",
+    "title": "Final architecture",
+    "path": "/system-designs/distributed-logging/guide/final-architecture/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/final-architecture.md"
+  },
+  {
+    "id": "sd6-distributed-logging-10",
+    "title": "Serialization",
+    "path": "/system-designs/distributed-logging/guide/serialization/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/serialization.md"
+  },
+  {
+    "id": "sd6-distributed-logging-11",
+    "title": "Flink processing",
+    "path": "/system-designs/distributed-logging/guide/flink-processing/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/flink-processing.md"
+  },
+  {
+    "id": "sd6-distributed-logging-12",
+    "title": "Capacity and recovery",
+    "path": "/system-designs/distributed-logging/guide/capacity-and-recovery/",
+    "category": "Distributed Logging System",
+    "parent": "sd6-root-distributed-logging",
+    "file": "system-designs/distributed-logging/guide/capacity-and-recovery.md"
+  },
+  {
+    "id": "sd6-rate-limiter-0",
+    "title": "Rate limiter introduction",
+    "path": "/system-designs/rate-limiter/guide/rate-limiter-introduction/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/rate-limiter-introduction.md"
+  },
+  {
+    "id": "sd6-rate-limiter-1",
+    "title": "Why rate limiting",
+    "path": "/system-designs/rate-limiter/guide/why-rate-limiting/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/why-rate-limiting.md"
+  },
+  {
+    "id": "sd6-rate-limiter-2",
+    "title": "Functional requirements",
+    "path": "/system-designs/rate-limiter/guide/functional-requirements/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/functional-requirements.md"
+  },
+  {
+    "id": "sd6-rate-limiter-3",
+    "title": "Non-functional requirements",
+    "path": "/system-designs/rate-limiter/guide/non-functional-requirements/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/non-functional-requirements.md"
+  },
+  {
+    "id": "sd6-rate-limiter-4",
+    "title": "DAU and throughput",
+    "path": "/system-designs/rate-limiter/guide/dau-and-throughput/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/dau-and-throughput.md"
+  },
+  {
+    "id": "sd6-rate-limiter-5",
+    "title": "Storage and memory",
+    "path": "/system-designs/rate-limiter/guide/storage-and-memory/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/storage-and-memory.md"
+  },
+  {
+    "id": "sd6-rate-limiter-6",
+    "title": "Network and bandwidth",
+    "path": "/system-designs/rate-limiter/guide/network-and-bandwidth/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/network-and-bandwidth.md"
+  },
+  {
+    "id": "sd6-rate-limiter-7",
+    "title": "Limiter placement",
+    "path": "/system-designs/rate-limiter/guide/limiter-placement/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/limiter-placement.md"
+  },
+  {
+    "id": "sd6-rate-limiter-8",
+    "title": "Basic flow",
+    "path": "/system-designs/rate-limiter/guide/basic-flow/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/basic-flow.md"
+  },
+  {
+    "id": "sd6-rate-limiter-9",
+    "title": "Counter storage",
+    "path": "/system-designs/rate-limiter/guide/counter-storage/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/counter-storage.md"
+  },
+  {
+    "id": "sd6-rate-limiter-10",
+    "title": "Policy storage",
+    "path": "/system-designs/rate-limiter/guide/policy-storage/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/policy-storage.md"
+  },
+  {
+    "id": "sd6-rate-limiter-11",
+    "title": "Token bucket",
+    "path": "/system-designs/rate-limiter/guide/token-bucket/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/token-bucket.md"
+  },
+  {
+    "id": "sd6-rate-limiter-12",
+    "title": "Leaky bucket",
+    "path": "/system-designs/rate-limiter/guide/leaky-bucket/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/leaky-bucket.md"
+  },
+  {
+    "id": "sd6-rate-limiter-13",
+    "title": "Fixed window counter",
+    "path": "/system-designs/rate-limiter/guide/fixed-window-counter/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/fixed-window-counter.md"
+  },
+  {
+    "id": "sd6-rate-limiter-14",
+    "title": "Sliding window log",
+    "path": "/system-designs/rate-limiter/guide/sliding-window-log/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/sliding-window-log.md"
+  },
+  {
+    "id": "sd6-rate-limiter-15",
+    "title": "Sliding window counter",
+    "path": "/system-designs/rate-limiter/guide/sliding-window-counter/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/sliding-window-counter.md"
+  },
+  {
+    "id": "sd6-rate-limiter-16",
+    "title": "Race conditions",
+    "path": "/system-designs/rate-limiter/guide/race-conditions/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/race-conditions.md"
+  },
+  {
+    "id": "sd6-rate-limiter-17",
+    "title": "Validation and trade-offs",
+    "path": "/system-designs/rate-limiter/guide/validation-and-trade-offs/",
+    "category": "Rate Limiter System Design",
+    "parent": "case-0",
+    "file": "system-designs/rate-limiter/guide/validation-and-trade-offs.md"
+  },
+  {
+    "id": "sd6-url-shortener-0",
+    "title": "What is a URL shortener",
+    "path": "/system-designs/url-shortener/guide/what-is-a-url-shortener/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/what-is-a-url-shortener.md"
+  },
+  {
+    "id": "sd6-url-shortener-1",
+    "title": "Why shorten URLs",
+    "path": "/system-designs/url-shortener/guide/why-shorten-urls/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/why-shorten-urls.md"
+  },
+  {
+    "id": "sd6-url-shortener-2",
+    "title": "Functional requirements",
+    "path": "/system-designs/url-shortener/guide/functional-requirements/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/functional-requirements.md"
+  },
+  {
+    "id": "sd6-url-shortener-3",
+    "title": "Non-functional requirements",
+    "path": "/system-designs/url-shortener/guide/non-functional-requirements/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/non-functional-requirements.md"
+  },
+  {
+    "id": "sd6-url-shortener-4",
+    "title": "DAU and throughput",
+    "path": "/system-designs/url-shortener/guide/dau-and-throughput/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/dau-and-throughput.md"
+  },
+  {
+    "id": "sd6-url-shortener-5",
+    "title": "Storage",
+    "path": "/system-designs/url-shortener/guide/storage/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/storage.md"
+  },
+  {
+    "id": "sd6-url-shortener-6",
+    "title": "Memory and bandwidth",
+    "path": "/system-designs/url-shortener/guide/memory-and-bandwidth/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/memory-and-bandwidth.md"
+  },
+  {
+    "id": "sd6-url-shortener-7",
+    "title": "API create URL",
+    "path": "/system-designs/url-shortener/guide/api-create-url/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/api-create-url.md"
+  },
+  {
+    "id": "sd6-url-shortener-8",
+    "title": "API resolve URL",
+    "path": "/system-designs/url-shortener/guide/api-resolve-url/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/api-resolve-url.md"
+  },
+  {
+    "id": "sd6-url-shortener-9",
+    "title": "Generate short URL",
+    "path": "/system-designs/url-shortener/guide/generate-short-url/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/generate-short-url.md"
+  },
+  {
+    "id": "sd6-url-shortener-10",
+    "title": "Collision problem",
+    "path": "/system-designs/url-shortener/guide/collision-problem/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/collision-problem.md"
+  },
+  {
+    "id": "sd6-url-shortener-11",
+    "title": "Random generation",
+    "path": "/system-designs/url-shortener/guide/random-generation/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/random-generation.md"
+  },
+  {
+    "id": "sd6-url-shortener-12",
+    "title": "Check and retry",
+    "path": "/system-designs/url-shortener/guide/check-and-retry/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/check-and-retry.md"
+  },
+  {
+    "id": "sd6-url-shortener-13",
+    "title": "Counter allocation",
+    "path": "/system-designs/url-shortener/guide/counter-allocation/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/counter-allocation.md"
+  },
+  {
+    "id": "sd6-url-shortener-14",
+    "title": "Base62 encoding",
+    "path": "/system-designs/url-shortener/guide/base62-encoding/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/base62-encoding.md"
+  },
+  {
+    "id": "sd6-url-shortener-15",
+    "title": "Final create design",
+    "path": "/system-designs/url-shortener/guide/final-create-design/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/final-create-design.md"
+  },
+  {
+    "id": "sd6-url-shortener-16",
+    "title": "Redirect path",
+    "path": "/system-designs/url-shortener/guide/redirect-path/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/redirect-path.md"
+  },
+  {
+    "id": "sd6-url-shortener-17",
+    "title": "Database selection",
+    "path": "/system-designs/url-shortener/guide/database-selection/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/database-selection.md"
+  },
+  {
+    "id": "sd6-url-shortener-18",
+    "title": "Data modeling",
+    "path": "/system-designs/url-shortener/guide/data-modeling/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/data-modeling.md"
+  },
+  {
+    "id": "sd6-url-shortener-19",
+    "title": "Validation and trade-offs",
+    "path": "/system-designs/url-shortener/guide/validation-and-trade-offs/",
+    "category": "URL Shortener System Design",
+    "parent": "url",
+    "file": "system-designs/url-shortener/guide/validation-and-trade-offs.md"
+  },
+  {
+    "id": "sd6-instagram-0",
+    "title": "Functional requirements",
+    "path": "/system-designs/instagram-newsfeed/guide/functional-requirements/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/functional-requirements.md"
+  },
+  {
+    "id": "sd6-instagram-1",
+    "title": "Non-functional requirements",
+    "path": "/system-designs/instagram-newsfeed/guide/non-functional-requirements/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/non-functional-requirements.md"
+  },
+  {
+    "id": "sd6-instagram-2",
+    "title": "DAU and throughput",
+    "path": "/system-designs/instagram-newsfeed/guide/dau-and-throughput/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/dau-and-throughput.md"
+  },
+  {
+    "id": "sd6-instagram-3",
+    "title": "Storage",
+    "path": "/system-designs/instagram-newsfeed/guide/storage/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/storage.md"
+  },
+  {
+    "id": "sd6-instagram-4",
+    "title": "Cache memory",
+    "path": "/system-designs/instagram-newsfeed/guide/cache-memory/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/cache-memory.md"
+  },
+  {
+    "id": "sd6-instagram-5",
+    "title": "Network bandwidth",
+    "path": "/system-designs/instagram-newsfeed/guide/network-bandwidth/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/network-bandwidth.md"
+  },
+  {
+    "id": "sd6-instagram-6",
+    "title": "API create text post",
+    "path": "/system-designs/instagram-newsfeed/guide/api-create-text-post/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/api-create-text-post.md"
+  },
+  {
+    "id": "sd6-instagram-7",
+    "title": "API create media post",
+    "path": "/system-designs/instagram-newsfeed/guide/api-create-media-post/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/api-create-media-post.md"
+  },
+  {
+    "id": "sd6-instagram-8",
+    "title": "API like and comment",
+    "path": "/system-designs/instagram-newsfeed/guide/api-like-and-comment/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/api-like-and-comment.md"
+  },
+  {
+    "id": "sd6-instagram-9",
+    "title": "API follow and unfollow",
+    "path": "/system-designs/instagram-newsfeed/guide/api-follow-and-unfollow/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/api-follow-and-unfollow.md"
+  },
+  {
+    "id": "sd6-instagram-10",
+    "title": "API read feed",
+    "path": "/system-designs/instagram-newsfeed/guide/api-read-feed/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/api-read-feed.md"
+  },
+  {
+    "id": "sd6-instagram-11",
+    "title": "HLD follow relationships",
+    "path": "/system-designs/instagram-newsfeed/guide/hld-follow-relationships/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/hld-follow-relationships.md"
+  },
+  {
+    "id": "sd6-instagram-12",
+    "title": "HLD create text post",
+    "path": "/system-designs/instagram-newsfeed/guide/hld-create-text-post/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/hld-create-text-post.md"
+  },
+  {
+    "id": "sd6-instagram-13",
+    "title": "HLD fan-out on write",
+    "path": "/system-designs/instagram-newsfeed/guide/hld-fan-out-on-write/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/hld-fan-out-on-write.md"
+  },
+  {
+    "id": "sd6-instagram-14",
+    "title": "HLD media upload",
+    "path": "/system-designs/instagram-newsfeed/guide/hld-media-upload/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/hld-media-upload.md"
+  },
+  {
+    "id": "sd6-instagram-15",
+    "title": "HLD read newsfeed",
+    "path": "/system-designs/instagram-newsfeed/guide/hld-read-newsfeed/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/hld-read-newsfeed.md"
+  },
+  {
+    "id": "sd6-instagram-16",
+    "title": "HLD comments",
+    "path": "/system-designs/instagram-newsfeed/guide/hld-comments/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/hld-comments.md"
+  },
+  {
+    "id": "sd6-instagram-17",
+    "title": "HLD likes",
+    "path": "/system-designs/instagram-newsfeed/guide/hld-likes/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/hld-likes.md"
+  },
+  {
+    "id": "sd6-instagram-18",
+    "title": "Database selection",
+    "path": "/system-designs/instagram-newsfeed/guide/database-selection/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/database-selection.md"
+  },
+  {
+    "id": "sd6-instagram-19",
+    "title": "Data modeling",
+    "path": "/system-designs/instagram-newsfeed/guide/data-modeling/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/data-modeling.md"
+  },
+  {
+    "id": "sd6-instagram-20",
+    "title": "Media processing",
+    "path": "/system-designs/instagram-newsfeed/guide/media-processing/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/media-processing.md"
+  },
+  {
+    "id": "sd6-instagram-21",
+    "title": "Pre-signed URLs",
+    "path": "/system-designs/instagram-newsfeed/guide/pre-signed-urls/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/pre-signed-urls.md"
+  },
+  {
+    "id": "sd6-instagram-22",
+    "title": "Validation and trade-offs",
+    "path": "/system-designs/instagram-newsfeed/guide/validation-and-trade-offs/",
+    "category": "Instagram Newsfeed",
+    "parent": "feed",
+    "file": "system-designs/instagram/guide/validation-and-trade-offs.md"
+  },
+  {
+    "id": "sd6-notification-0",
+    "title": "What is a notification system",
+    "path": "/system-designs/notification-system/guide/what-is-a-notification-system/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/what-is-a-notification-system.md"
+  },
+  {
+    "id": "sd6-notification-1",
+    "title": "Why notifications",
+    "path": "/system-designs/notification-system/guide/why-notifications/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/why-notifications.md"
+  },
+  {
+    "id": "sd6-notification-2",
+    "title": "Functional requirements",
+    "path": "/system-designs/notification-system/guide/functional-requirements/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/functional-requirements.md"
+  },
+  {
+    "id": "sd6-notification-3",
+    "title": "Non-functional requirements",
+    "path": "/system-designs/notification-system/guide/non-functional-requirements/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/non-functional-requirements.md"
+  },
+  {
+    "id": "sd6-notification-4",
+    "title": "DAU and MAU",
+    "path": "/system-designs/notification-system/guide/dau-and-mau/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/dau-and-mau.md"
+  },
+  {
+    "id": "sd6-notification-5",
+    "title": "Throughput",
+    "path": "/system-designs/notification-system/guide/throughput/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/throughput.md"
+  },
+  {
+    "id": "sd6-notification-6",
+    "title": "Storage",
+    "path": "/system-designs/notification-system/guide/storage/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/storage.md"
+  },
+  {
+    "id": "sd6-notification-7",
+    "title": "Memory",
+    "path": "/system-designs/notification-system/guide/memory/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/memory.md"
+  },
+  {
+    "id": "sd6-notification-8",
+    "title": "Network bandwidth",
+    "path": "/system-designs/notification-system/guide/network-bandwidth/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/network-bandwidth.md"
+  },
+  {
+    "id": "sd6-notification-9",
+    "title": "Send notification API",
+    "path": "/system-designs/notification-system/guide/send-notification-api/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/send-notification-api.md"
+  },
+  {
+    "id": "sd6-notification-10",
+    "title": "Basic flow",
+    "path": "/system-designs/notification-system/guide/basic-flow/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/basic-flow.md"
+  },
+  {
+    "id": "sd6-notification-11",
+    "title": "Basic design problems",
+    "path": "/system-designs/notification-system/guide/basic-design-problems/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/basic-design-problems.md"
+  },
+  {
+    "id": "sd6-notification-12",
+    "title": "Validation and priority",
+    "path": "/system-designs/notification-system/guide/validation-and-priority/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/validation-and-priority.md"
+  },
+  {
+    "id": "sd6-notification-13",
+    "title": "Rate limiting",
+    "path": "/system-designs/notification-system/guide/rate-limiting/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/rate-limiting.md"
+  },
+  {
+    "id": "sd6-notification-14",
+    "title": "User preferences",
+    "path": "/system-designs/notification-system/guide/user-preferences/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/user-preferences.md"
+  },
+  {
+    "id": "sd6-notification-15",
+    "title": "Channel delivery",
+    "path": "/system-designs/notification-system/guide/channel-delivery/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/channel-delivery.md"
+  },
+  {
+    "id": "sd6-notification-16",
+    "title": "Reorganizing services",
+    "path": "/system-designs/notification-system/guide/reorganizing-services/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/reorganizing-services.md"
+  },
+  {
+    "id": "sd6-notification-17",
+    "title": "Decoupling and optimization",
+    "path": "/system-designs/notification-system/guide/decoupling-and-optimization/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/decoupling-and-optimization.md"
+  },
+  {
+    "id": "sd6-notification-18",
+    "title": "Database selection",
+    "path": "/system-designs/notification-system/guide/database-selection/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/database-selection.md"
+  },
+  {
+    "id": "sd6-notification-19",
+    "title": "Data modeling",
+    "path": "/system-designs/notification-system/guide/data-modeling/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/data-modeling.md"
+  },
+  {
+    "id": "sd6-notification-20",
+    "title": "Complete notification flow",
+    "path": "/system-designs/notification-system/guide/complete-notification-flow/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/complete-notification-flow.md"
+  },
+  {
+    "id": "sd6-notification-21",
+    "title": "Validation and trade-offs",
+    "path": "/system-designs/notification-system/guide/validation-and-trade-offs/",
+    "category": "Notification System",
+    "parent": "case-1",
+    "file": "system-designs/notification/guide/validation-and-trade-offs.md"
+  },
+  {
+    "id": "sd6-youtube-0",
+    "title": "Functional requirements",
+    "path": "/system-designs/youtube/guide/functional-requirements/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/functional-requirements.md"
+  },
+  {
+    "id": "sd6-youtube-1",
+    "title": "Non-functional requirements",
+    "path": "/system-designs/youtube/guide/non-functional-requirements/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/non-functional-requirements.md"
+  },
+  {
+    "id": "sd6-youtube-2",
+    "title": "DAU and MAU",
+    "path": "/system-designs/youtube/guide/dau-and-mau/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/dau-and-mau.md"
+  },
+  {
+    "id": "sd6-youtube-3",
+    "title": "Throughput",
+    "path": "/system-designs/youtube/guide/throughput/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/throughput.md"
+  },
+  {
+    "id": "sd6-youtube-4",
+    "title": "Storage",
+    "path": "/system-designs/youtube/guide/storage/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/storage.md"
+  },
+  {
+    "id": "sd6-youtube-5",
+    "title": "Memory",
+    "path": "/system-designs/youtube/guide/memory/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/memory.md"
+  },
+  {
+    "id": "sd6-youtube-6",
+    "title": "Network bandwidth",
+    "path": "/system-designs/youtube/guide/network-bandwidth/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/network-bandwidth.md"
+  },
+  {
+    "id": "sd6-youtube-7",
+    "title": "API upload",
+    "path": "/system-designs/youtube/guide/api-upload/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/api-upload.md"
+  },
+  {
+    "id": "sd6-youtube-8",
+    "title": "API stream",
+    "path": "/system-designs/youtube/guide/api-stream/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/api-stream.md"
+  },
+  {
+    "id": "sd6-youtube-9",
+    "title": "HLD upload",
+    "path": "/system-designs/youtube/guide/hld-upload/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/hld-upload.md"
+  },
+  {
+    "id": "sd6-youtube-10",
+    "title": "HLD upload processing",
+    "path": "/system-designs/youtube/guide/hld-upload-processing/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/hld-upload-processing.md"
+  },
+  {
+    "id": "sd6-youtube-11",
+    "title": "HLD streaming",
+    "path": "/system-designs/youtube/guide/hld-streaming/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/hld-streaming.md"
+  },
+  {
+    "id": "sd6-youtube-12",
+    "title": "Processor workflow",
+    "path": "/system-designs/youtube/guide/processor-workflow/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/processor-workflow.md"
+  },
+  {
+    "id": "sd6-youtube-13",
+    "title": "Database selection",
+    "path": "/system-designs/youtube/guide/database-selection/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/database-selection.md"
+  },
+  {
+    "id": "sd6-youtube-14",
+    "title": "Data modeling",
+    "path": "/system-designs/youtube/guide/data-modeling/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/data-modeling.md"
+  },
+  {
+    "id": "sd6-youtube-15",
+    "title": "HLS encoding",
+    "path": "/system-designs/youtube/guide/hls-encoding/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/hls-encoding.md"
+  },
+  {
+    "id": "sd6-youtube-16",
+    "title": "Validation and trade-offs",
+    "path": "/system-designs/youtube/guide/validation-and-trade-offs/",
+    "category": "YouTube System Design",
+    "parent": "case-10",
+    "file": "system-designs/youtube/guide/validation-and-trade-offs.md"
+  }
+]

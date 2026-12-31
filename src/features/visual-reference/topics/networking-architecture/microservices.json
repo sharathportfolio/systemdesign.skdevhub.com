@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "Microservices",
+  "subtitle": "Independently deployable services with explicit boundaries and distributed-system trade-offs.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Microservices matters",
+      "Independent teams need to release and scale capabilities without redeploying everything.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Independently deployable services with explicit boundaries and distributed-system trade-offs.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Coupled application"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Microservices works",
+      "Services own capabilities and can deploy independently.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Gateway > Service A + Service B"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Microservices",
+      "Services expose explicit contracts and own their data; cross-service communication is a network operation.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Services expose explicit contracts and own their data; cross-service communication is a network operation.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Gateway > Catalog service + Order service"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use durable events where asynchronous coordination is appropriate, and manage failure and consistency explicitly.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use durable events where asynchronous coordination is appropriate, and manage failure and consistency explicitly.",
+        "Measure the effect with a representative workload."
+      ],
+      "Order service > Event broker > Fulfillment service"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Network failures, data ownership and observability add complexity.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Network failures, data ownership and observability add complexity.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Service A > Network failure > Service B"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Microservices — technical summary",
+      "Services own capabilities and can deploy independently. Use durable events where asynchronous coordination is appropriate, and manage failure and consistency explicitly.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Independent teams need to release and scale capabilities without redeploying everything.",
+        "Services own capabilities and can deploy independently.",
+        "Network failures, data ownership and observability add complexity."
+      ],
+      "Client > Gateway > Service A + Service B"
+    ]
+  ],
+  "routeId": "concept-24"
+}

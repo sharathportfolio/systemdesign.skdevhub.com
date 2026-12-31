@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-19",
+  "title": "Database selection",
+  "group": "Deep Dive",
+  "subtitle": "WhatsApp System Design · Deep Dive",
+  "scenes": [
+    {
+      "step": "Message access",
+      "phase": "Deep Dive",
+      "title": "Message access",
+      "explanation": "Choose a store supporting ordered conversation reads and durable write throughput.",
+      "keyIdea": "NoSQL is not universally faster; enforce consistency for authorization and deduplication.",
+      "takeaways": [
+        "Choose a store supporting ordered conversation reads and durable write throughput.",
+        "NoSQL is not universally faster; enforce consistency for authorization and deduplication."
+      ],
+      "flow": "Conversation ID > Partitioned message DB",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Membership lookup and user presence have different access patterns."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 35–36."
+        }
+      ]
+    },
+    {
+      "step": "Other state",
+      "phase": "Deep Dive",
+      "title": "Other state",
+      "explanation": "Membership lookup and user presence have different access patterns.",
+      "keyIdea": "NoSQL is not universally faster; enforce consistency for authorization and deduplication.",
+      "takeaways": [
+        "Membership lookup and user presence have different access patterns.",
+        "NoSQL is not universally faster; enforce consistency for authorization and deduplication."
+      ],
+      "flow": "Group service > Group DB; Presence service > Last seen DB + Lease cache",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Choose a store supporting ordered conversation reads and durable write throughput."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 35–36."
+        }
+      ]
+    }
+  ]
+}

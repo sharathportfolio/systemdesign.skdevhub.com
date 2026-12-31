@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-youtube-8",
+  "title": "API stream",
+  "group": "YouTube System Design",
+  "subtitle": "Upload, process and stream video through a distributed delivery system.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "API stream",
+      "explanation": "Authorize access and return a manifest URL with available quality variants.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Authorize access and return a manifest URL with available quality variants.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Viewer > GET /v1/videos/{id} > Playback manifest > CDN"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate API stream",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Viewer > GET /v1/videos/{id} > Playback manifest > CDN"
+    }
+  ]
+}

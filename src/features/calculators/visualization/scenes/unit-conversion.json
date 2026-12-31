@@ -1,0 +1,8 @@
+[
+  "Mixed units cause sizing errors",
+  "Convert the input to bytes using the selected unit multiplier.",
+  "Compare decimal and binary units of the same magnitude.",
+  "Use bytes for storage and bits per second for network capacity; label units explicitly.",
+  "Input unit|Bytes|Output units",
+  "Equivalent decimal / binary values"
+]

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-17",
+  "title": "Database selection",
+  "group": "Deep Dive",
+  "subtitle": "Airbnb System Design · Deep Dive",
+  "scenes": [
+    {
+      "step": "Authoritative data",
+      "phase": "Deep Dive",
+      "title": "Authoritative data",
+      "explanation": "Structured listings and reservations benefit from constraints and transactions.",
+      "keyIdea": "SQL vs NoSQL is a workload decision, not a universal performance ranking.",
+      "takeaways": [
+        "Structured listings and reservations benefit from constraints and transactions.",
+        "SQL vs NoSQL is a workload decision, not a universal performance ranking."
+      ],
+      "flow": "Property service > SQL property DB; Booking service > SQL booking DB",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Separate access patterns when justified by scale."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 30–31."
+        }
+      ]
+    },
+    {
+      "step": "Specialized stores",
+      "phase": "Deep Dive",
+      "title": "Specialized stores",
+      "explanation": "Separate access patterns when justified by scale.",
+      "keyIdea": "SQL vs NoSQL is a workload decision, not a universal performance ranking.",
+      "takeaways": [
+        "Separate access patterns when justified by scale.",
+        "SQL vs NoSQL is a workload decision, not a universal performance ranking."
+      ],
+      "flow": "Search service > Search index; Media service > Object storage; Property service > Cache",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Structured listings and reservations benefit from constraints and transactions."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 30–31."
+        }
+      ]
+    }
+  ]
+}

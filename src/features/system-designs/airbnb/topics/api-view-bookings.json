@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-8",
+  "title": "API · View bookings",
+  "group": "API Design",
+  "subtitle": "Airbnb System Design · API Design",
+  "scenes": [
+    {
+      "step": "Owner history",
+      "phase": "API Design",
+      "title": "Owner history",
+      "explanation": "Return only bookings for properties owned by the authorized owner.",
+      "keyIdea": "Avoid returning unnecessary guest personal data; stable pagination matters.",
+      "takeaways": [
+        "Return only bookings for properties owned by the authorized owner.",
+        "Avoid returning unnecessary guest personal data; stable pagination matters."
+      ],
+      "flow": "Owner > GET /v1/owners/{id}/bookings > Booking service",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Return paginated booking IDs, dates, totals and status for the authorized guest."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 10–11."
+        }
+      ]
+    },
+    {
+      "step": "Guest history",
+      "phase": "API Design",
+      "title": "Guest history",
+      "explanation": "Return paginated booking IDs, dates, totals and status for the authorized guest.",
+      "keyIdea": "Avoid returning unnecessary guest personal data; stable pagination matters.",
+      "takeaways": [
+        "Return paginated booking IDs, dates, totals and status for the authorized guest.",
+        "Avoid returning unnecessary guest personal data; stable pagination matters."
+      ],
+      "flow": "Guest > GET /v1/me/bookings > Booking service",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Return only bookings for properties owned by the authorized owner."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 10–11."
+        }
+      ]
+    }
+  ]
+}

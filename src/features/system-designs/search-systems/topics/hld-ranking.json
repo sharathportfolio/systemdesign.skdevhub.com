@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-11",
+  "title": "HLD · Ranking",
+  "group": "High-Level Design",
+  "subtitle": "Search Systems Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Candidate fetch",
+      "phase": "High-Level Design",
+      "title": "Candidate fetch",
+      "explanation": "Retrieve matching documents before ranking.",
+      "keyIdea": "Use a stable tie-breaker and avoid sorting the entire corpus.",
+      "takeaways": [
+        "Retrieve matching documents before ranking.",
+        "Use a stable tie-breaker and avoid sorting the entire corpus."
+      ],
+      "flow": "Query > Inverted index > Candidate documents",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Source requirement is newest-first. A relevance mode may use textual score (e.g. BM25) plus recency."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 15–17."
+        }
+      ]
+    },
+    {
+      "step": "Order results",
+      "phase": "High-Level Design",
+      "title": "Order results",
+      "explanation": "Source requirement is newest-first. A relevance mode may use textual score (e.g. BM25) plus recency.",
+      "keyIdea": "Use a stable tie-breaker and avoid sorting the entire corpus.",
+      "takeaways": [
+        "Source requirement is newest-first. A relevance mode may use textual score (e.g. BM25) plus recency.",
+        "Use a stable tie-breaker and avoid sorting the entire corpus."
+      ],
+      "flow": "Candidate documents > Ranking service > Top K > User",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Retrieve matching documents before ranking."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 15–17."
+        }
+      ]
+    }
+  ]
+}

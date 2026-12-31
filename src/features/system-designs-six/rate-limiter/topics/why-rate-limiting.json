@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-rate-limiter-1",
+  "title": "Why rate limiting",
+  "group": "Rate Limiter System Design",
+  "subtitle": "Protect shared services with bounded request rates.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Why rate limiting",
+      "explanation": "Bound abuse and accidental overload while preserving capacity for legitimate users.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Bound abuse and accidental overload while preserving capacity for legitimate users.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Burst traffic > Admission control > Healthy service"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Why rate limiting",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Burst traffic > Admission control > Healthy service"
+    }
+  ]
+}

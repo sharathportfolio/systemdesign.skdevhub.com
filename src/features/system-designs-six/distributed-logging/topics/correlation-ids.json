@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-distributed-logging-2",
+  "title": "Correlation IDs",
+  "group": "Distributed Logging System",
+  "subtitle": "Collect, process, search and retain logs across services.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Correlation IDs",
+      "explanation": "Propagate a trace or correlation ID through requests and include it in each log record.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Propagate a trace or correlation ID through requests and include it in each log record.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Client > Gateway > Service A > Service B"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Correlation IDs",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Client > Gateway > Service A > Service B"
+    }
+  ]
+}

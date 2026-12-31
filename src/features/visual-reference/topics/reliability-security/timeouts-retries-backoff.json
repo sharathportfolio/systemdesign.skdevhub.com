@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Timeouts, retries & backoff",
+  "subtitle": "Bound wait time and retry transient failures with jitter and retry budgets.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Timeouts, retries & backoff matters",
+      "Waiting indefinitely and retrying immediately can amplify dependency failure.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Bound wait time and retry transient failures with jitter and retry budgets.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Hanging dependency"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Timeouts, retries & backoff works",
+      "Deadlines and bounded retries limit waiting and retry load.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Timeout > Bounded retry"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Timeouts, retries & backoff",
+      "A timeout bounds an attempt; retry only eligible transient errors within the overall deadline.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A timeout bounds an attempt; retry only eligible transient errors within the overall deadline.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Timeout > Retry with backoff"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Cap attempts and add randomness to avoid synchronized retries; protect non-idempotent operations.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Cap attempts and add randomness to avoid synchronized retries; protect non-idempotent operations.",
+        "Measure the effect with a representative workload."
+      ],
+      "Retry budget > Exponential backoff + jitter > Controlled traffic"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Retry only safe transient failures and respect the end-to-end deadline.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Retry only safe transient failures and respect the end-to-end deadline.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Retry > Jittered backoff > Dependency"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Timeouts, retries & backoff — technical summary",
+      "Deadlines and bounded retries limit waiting and retry load. Cap attempts and add randomness to avoid synchronized retries; protect non-idempotent operations.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Waiting indefinitely and retrying immediately can amplify dependency failure.",
+        "Deadlines and bounded retries limit waiting and retry load.",
+        "Retry only safe transient failures and respect the end-to-end deadline."
+      ],
+      "Client > Timeout > Bounded retry"
+    ]
+  ],
+  "routeId": "concept-74"
+}

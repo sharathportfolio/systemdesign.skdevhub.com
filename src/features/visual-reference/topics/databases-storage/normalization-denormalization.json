@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "Normalization & denormalization",
+  "subtitle": "Reduce duplication or intentionally duplicate data for efficient reads.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Normalization & denormalization matters",
+      "Repeated customer data can diverge when updates touch only some rows.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Reduce duplication or intentionally duplicate data for efficient reads.",
+        "Compare the starting state with the next scene."
+      ],
+      "Order row > Repeated customer data"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Normalization & denormalization works",
+      "Normalization reduces redundant facts; denormalized projections can avoid joins.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Orders > Customer reference > Customers"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Normalization & denormalization",
+      "Normalization stores the customer fact once and uses references for related rows.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Normalization stores the customer fact once and uses references for related rows.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Order > Customer ID > Customer table"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Denormalize a measured read path only with explicit propagation and freshness rules.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Denormalize a measured read path only with explicit propagation and freshness rules.",
+        "Measure the effect with a representative workload."
+      ],
+      "Order event > Read projection > Fast order view"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Duplicated data needs an explicit update and consistency policy.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Duplicated data needs an explicit update and consistency policy.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Read model > Duplicated fields"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Normalization & denormalization — technical summary",
+      "Normalization reduces redundant facts; denormalized projections can avoid joins. Denormalize a measured read path only with explicit propagation and freshness rules.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Repeated customer data can diverge when updates touch only some rows.",
+        "Normalization reduces redundant facts; denormalized projections can avoid joins.",
+        "Duplicated data needs an explicit update and consistency policy."
+      ],
+      "Orders > Customer reference > Customers"
+    ]
+  ],
+  "routeId": "concept-34"
+}

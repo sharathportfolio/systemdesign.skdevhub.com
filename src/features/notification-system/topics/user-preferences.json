@@ -1,0 +1,66 @@
+{
+  "id": "generic",
+  "routeId": "ntf-14",
+  "group": "High-Level Design",
+  "title": "15. User preferences",
+  "subtitle": "Respect channel choices and notification categories.",
+  "scenes": [
+    {
+      "step": "Allowed",
+      "phase": "Concept",
+      "title": "Allowed",
+      "explanation": "Check opted-in channel and category.",
+      "keyIdea": "Respect channel choices and notification categories.",
+      "takeaways": [
+        "A user allows only three promotional notifications per month.",
+        "Recheck consent for delayed sends; use explicit quiet hours, category settings and channel fallback policy. Do not silently reroute without permission."
+      ],
+      "flow": "Notification > Preferences service > Eligible delivery",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 22–24"
+        }
+      ]
+    },
+    {
+      "step": "Filtered",
+      "phase": "Concept",
+      "title": "Filtered",
+      "explanation": "Record suppression without sending.",
+      "keyIdea": "Respect channel choices and notification categories.",
+      "takeaways": [
+        "A user allows only three promotional notifications per month.",
+        "Recheck consent for delayed sends; use explicit quiet hours, category settings and channel fallback policy. Do not silently reroute without permission."
+      ],
+      "flow": "Notification > Preferences service > Suppressed",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 22–24"
+        }
+      ]
+    },
+    {
+      "step": "Lookup",
+      "phase": "Concept",
+      "title": "Lookup",
+      "explanation": "Use authoritative preference data and safe freshness rules.",
+      "keyIdea": "Respect channel choices and notification categories.",
+      "takeaways": [
+        "A user allows only three promotional notifications per month.",
+        "Recheck consent for delayed sends; use explicit quiet hours, category settings and channel fallback policy. Do not silently reroute without permission."
+      ],
+      "flow": "Preferences service > Cache > Preferences DB",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 22–24"
+        }
+      ]
+    }
+  ]
+}

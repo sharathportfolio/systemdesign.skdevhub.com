@@ -1,0 +1,66 @@
+{
+  "id": "generic",
+  "routeId": "ntf-1",
+  "group": "Introduction",
+  "title": "02. Why notifications are required",
+  "subtitle": "Timely alerts, engagement and user experience.",
+  "scenes": [
+    {
+      "step": "Timely alerts",
+      "phase": "Concept",
+      "title": "Timely alerts",
+      "explanation": "Deliver important updates promptly.",
+      "keyIdea": "Timely alerts, engagement and user experience.",
+      "takeaways": [
+        "OTP, password reset, security alert, shipping update and marketing promotion.",
+        "Deliver relevant information without overwhelming recipients."
+      ],
+      "flow": "Security event > Notification service > User alert",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 2–3"
+        }
+      ]
+    },
+    {
+      "step": "Engagement",
+      "phase": "Concept",
+      "title": "Engagement",
+      "explanation": "Respect relevance and frequency limits.",
+      "keyIdea": "Timely alerts, engagement and user experience.",
+      "takeaways": [
+        "OTP, password reset, security alert, shipping update and marketing promotion.",
+        "Deliver relevant information without overwhelming recipients."
+      ],
+      "flow": "Like or comment > Notification service > App push",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 2–3"
+        }
+      ]
+    },
+    {
+      "step": "Transactional",
+      "phase": "Concept",
+      "title": "Transactional",
+      "explanation": "Communicate meaningful business updates.",
+      "keyIdea": "Timely alerts, engagement and user experience.",
+      "takeaways": [
+        "OTP, password reset, security alert, shipping update and marketing promotion.",
+        "Deliver relevant information without overwhelming recipients."
+      ],
+      "flow": "Order event > Notification service > Email",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 2–3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-16",
+  "title": "Elasticsearch",
+  "group": "Deep Dive",
+  "subtitle": "Search Systems Design · Deep Dive",
+  "scenes": [
+    {
+      "step": "Index documents",
+      "phase": "Deep Dive",
+      "title": "Index documents",
+      "explanation": "Use an engine with analyzers, inverted indexes, shards and replicas to combine discovery and ranking.",
+      "keyIdea": "Near-real-time refresh is not immediate consistency; benchmark mappings, shards and refresh configuration.",
+      "takeaways": [
+        "Use an engine with analyzers, inverted indexes, shards and replicas to combine discovery and ranking.",
+        "Near-real-time refresh is not immediate consistency; benchmark mappings, shards and refresh configuration."
+      ],
+      "flow": "Post events > Ingestion worker > Search cluster",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Each shard returns candidates; coordinating node merges responses."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 25–26."
+        }
+      ]
+    },
+    {
+      "step": "Distributed search",
+      "phase": "Deep Dive",
+      "title": "Distributed search",
+      "explanation": "Each shard returns candidates; coordinating node merges responses.",
+      "keyIdea": "Near-real-time refresh is not immediate consistency; benchmark mappings, shards and refresh configuration.",
+      "takeaways": [
+        "Each shard returns candidates; coordinating node merges responses.",
+        "Near-real-time refresh is not immediate consistency; benchmark mappings, shards and refresh configuration."
+      ],
+      "flow": "Query > Coordinating node > Shard A + Shard B + Shard C > Merge top K",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use an engine with analyzers, inverted indexes, shards and replicas to combine discovery and ranking."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 25–26."
+        }
+      ]
+    }
+  ]
+}

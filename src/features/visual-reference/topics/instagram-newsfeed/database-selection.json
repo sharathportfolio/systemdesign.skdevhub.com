@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "19. Step 5 — Database Selection",
+  "subtitle": "Instagram Newsfeed · Chapter 19 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Posts",
+      "Concept",
+      "Posts and feeds use NoSQL in this design",
+      "Flexible metadata, simple post-ID lookups, high volume and horizontal scaling motivate Posts DB. Feeds DB is accessed by user ID and can partition by user.",
+      "Choose storage according to query patterns rather than brand alone.",
+      [
+        "Choose storage according to query patterns rather than brand alone."
+      ],
+      "Post writer + Feed reader > Posts DB + Feeds DB",
+      null,
+      null
+    ],
+    [
+      "Engagement",
+      "Concept",
+      "Comments and likes use NoSQL",
+      "Comments are queried primarily by post ID; likes require high-volume writes, post-level lookup and user-like relationships.",
+      "Index the actual access patterns.",
+      [
+        "Index the actual access patterns."
+      ],
+      "Comment service + Like service > Comments DB + Likes DB",
+      null,
+      null
+    ],
+    [
+      "Relationships",
+      "Concept",
+      "Follow DB uses a graph model",
+      "Users are nodes and directed follow edges represent relationships. Traversal can find followers or followees.",
+      "Graph DB is a possible choice, not a requirement.",
+      [
+        "Graph DB is a possible choice, not a requirement."
+      ],
+      "User A + User D > User B",
+      null,
+      null
+    ],
+    [
+      "Alternatives",
+      "Limitations",
+      "Database selection is a trade-off",
+      "Relational or distributed key-value databases with suitable indexes can support follower queries too. Select based on scale, query patterns and operations.",
+      "NoSQL and graph storage are design choices, not universal requirements.",
+      [
+        "NoSQL and graph storage are design choices, not universal requirements."
+      ],
+      "Query patterns > Graph DB + Relational DB + Key-value DB",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-18"
+}

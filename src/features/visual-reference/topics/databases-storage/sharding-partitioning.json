@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "Sharding & partitioning",
+  "subtitle": "Divide a data set across partitions to distribute storage and workload.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Sharding & partitioning matters",
+      "A single database node may exhaust storage or write capacity.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Divide a data set across partitions to distribute storage and workload.",
+        "Compare the starting state with the next scene."
+      ],
+      "Requests > One database"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Sharding & partitioning works",
+      "Partitioning divides rows or keys; sharding distributes them across nodes.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Shard router > Partition A + Partition B + Partition C"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Sharding & partitioning",
+      "A routing rule maps a key to its shard; each shard handles its own subset.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A routing rule maps a key to its shard; each shard handles its own subset.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Tenant key > Shard router > Shard A + Shard B + Shard C"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Pick a key with balanced traffic and plan migrations, cross-shard operations and routing metadata.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Pick a key with balanced traffic and plan migrations, cross-shard operations and routing metadata.",
+        "Measure the effect with a representative workload."
+      ],
+      "Hot shard > Split or rebalance > New shard"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Choose partition keys carefully; cross-shard queries and migrations cost resources.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Choose partition keys carefully; cross-shard queries and migrations cost resources.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Hot key > Partition A"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Sharding & partitioning — technical summary",
+      "Partitioning divides rows or keys; sharding distributes them across nodes. Pick a key with balanced traffic and plan migrations, cross-shard operations and routing metadata.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A single database node may exhaust storage or write capacity.",
+        "Partitioning divides rows or keys; sharding distributes them across nodes.",
+        "Choose partition keys carefully; cross-shard queries and migrations cost resources."
+      ],
+      "Shard router > Partition A + Partition B + Partition C"
+    ]
+  ],
+  "routeId": "concept-32"
+}

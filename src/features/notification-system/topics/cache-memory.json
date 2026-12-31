@@ -1,0 +1,47 @@
+{
+  "id": "generic",
+  "routeId": "ntf-7",
+  "group": "Capacity Estimation",
+  "title": "08. Cache memory",
+  "subtitle": "Estimate hot user and preference data.",
+  "scenes": [
+    {
+      "step": "Cache hit",
+      "phase": "Example",
+      "title": "Cache hit",
+      "explanation": "Reuse eligible cached information.",
+      "keyIdea": "Estimate hot user and preference data.",
+      "takeaways": [
+        "1% of 122.5 GB/day = 1.225 GB.",
+        "Cache is resident memory, not GB/day. Use distinct hot keys, object sizes, overhead and TTL; validate hit rate and freshness."
+      ],
+      "flow": "Validation > Redis cache > User details",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF p. 9"
+        }
+      ]
+    },
+    {
+      "step": "Cache miss",
+      "phase": "Example",
+      "title": "Cache miss",
+      "explanation": "Fetch and populate eligible cache entries.",
+      "keyIdea": "Estimate hot user and preference data.",
+      "takeaways": [
+        "1% of 122.5 GB/day = 1.225 GB.",
+        "Cache is resident memory, not GB/day. Use distinct hot keys, object sizes, overhead and TTL; validate hit rate and freshness."
+      ],
+      "flow": "Validation > Cache miss > User database",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF p. 9"
+        }
+      ]
+    }
+  ]
+}

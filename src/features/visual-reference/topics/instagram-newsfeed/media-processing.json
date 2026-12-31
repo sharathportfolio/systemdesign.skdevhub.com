@@ -1,0 +1,48 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "21. Media Processing",
+  "subtitle": "Instagram Newsfeed · Chapter 21 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "One resolution does not suit every connection",
+      "A high-resolution video may be slow on a weak connection.",
+      "Different devices and network conditions need different renditions.",
+      [
+        "Different devices and network conditions need different renditions."
+      ],
+      "High resolution media > Slow client",
+      null,
+      null
+    ],
+    [
+      "Process",
+      "Concept",
+      "Generate several renditions",
+      "Store original media, process it into low, medium and high resolution versions, then store the outputs.",
+      "Media processing is separate from post metadata.",
+      [
+        "Media processing is separate from post metadata."
+      ],
+      "Original storage > Media processor > 480p + 720p + 1080p",
+      null,
+      null
+    ],
+    [
+      "Deliver",
+      "Optimization",
+      "Choose an appropriate quality",
+      "CDN serves the processed version. The source illustrates 480p for slow, 720p for medium and 1080p for fast networks; adaptive bitrate can switch during playback.",
+      "Multiple renditions improve playback flexibility but add processing and storage overhead.",
+      [
+        "Multiple renditions improve playback flexibility but add processing and storage overhead."
+      ],
+      "Renditions > CDN > Client player",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-20"
+}

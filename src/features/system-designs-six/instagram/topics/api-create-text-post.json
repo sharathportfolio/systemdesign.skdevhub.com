@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-6",
+  "title": "API create text post",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "API create text post",
+      "explanation": "Validate text and authenticated author. Return a post ID after durable acceptance.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Validate text and authenticated author. Return a post ID after durable acceptance.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Client > POST /v1/posts > Post service"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate API create text post",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Client > POST /v1/posts > Post service"
+    }
+  ]
+}

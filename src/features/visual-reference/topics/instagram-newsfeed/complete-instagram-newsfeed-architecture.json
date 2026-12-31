@@ -1,0 +1,74 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "24. Complete Instagram Newsfeed Architecture",
+  "subtitle": "Instagram Newsfeed · Chapter 24 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Overview",
+      "Concept",
+      "Complete service topology",
+      "Client requests enter API Gateway and Load Balancer, then route to Post Service, Follow Service or Feed Reader.",
+      "Each path has a distinct storage and processing responsibility.",
+      [
+        "Each path has a distinct storage and processing responsibility."
+      ],
+      "Client > API gateway > Load balancer > Post + Follow + Feed reader",
+      null,
+      null
+    ],
+    [
+      "Write",
+      "Example",
+      "Post and asynchronous feed distribution",
+      "Post Service saves to Posts DB, publishes to the queue, and Feed Generator queries Follow DB and Posts DB before updating Feeds DB and Feed Cache.",
+      "The full diagram in the source includes the generator's reads of Follow DB and Posts DB.",
+      [
+        "The full diagram in the source includes the generator's reads of Follow DB and Posts DB."
+      ],
+      "Post service > Posts DB > Queue > Feed generator > Feeds DB",
+      null,
+      null
+    ],
+    [
+      "Read",
+      "Example",
+      "Follow and feed retrieval",
+      "Follow Service writes relationships; Feed Reader looks up prepared feed metadata in Feed Cache or Feeds DB.",
+      "The database path is used on cache misses.",
+      [
+        "The database path is used on cache misses."
+      ],
+      "Client > API gateway > Feed reader > Feed cache > Feeds DB",
+      null,
+      null
+    ],
+    [
+      "Media",
+      "Example",
+      "Media upload and delivery",
+      "The client requests a pre-signed URL and uploads to Object Storage. Media Processing produces renditions, and CDN serves them to clients.",
+      "The application supplies signed permission, not the media proxy.",
+      [
+        "The application supplies signed permission, not the media proxy."
+      ],
+      "Client upload > Object storage > Media processing > Rendition storage > CDN",
+      null,
+      null
+    ],
+    [
+      "Engagement",
+      "Example",
+      "Like and comment notifications",
+      "Like/Comment Service persists the action, updates like counts where needed, publishes to Message Queue and Notification Service informs the owner.",
+      "The like count cache is separate from the durable database.",
+      [
+        "The like count cache is separate from the durable database."
+      ],
+      "Like / comment > Database > Message queue > Notification service > Owner",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-23"
+}

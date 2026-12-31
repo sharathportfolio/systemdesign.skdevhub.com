@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Observability",
+  "subtitle": "Use metrics, logs and traces to diagnose service behavior.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Observability matters",
+      "A slow or failing request is hard to debug without correlated signals.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Use metrics, logs and traces to diagnose service behavior.",
+        "Compare the starting state with the next scene."
+      ],
+      "Service > Unknown failure"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Observability works",
+      "Observability combines signals to understand system behavior.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Service > Metrics + Logs + Traces"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Observability",
+      "Metrics show trends, logs record events and traces connect work across service boundaries.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Metrics show trends, logs record events and traces connect work across service boundaries.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Request > Trace spans > Logs + Metrics"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Instrument critical paths, use appropriate sampling and protect sensitive information in telemetry.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Instrument critical paths, use appropriate sampling and protect sensitive information in telemetry.",
+        "Measure the effect with a representative workload."
+      ],
+      "Alert > Trace ID > Bottleneck span"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use correlation IDs, appropriate sampling and avoid logging secrets.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use correlation IDs, appropriate sampling and avoid logging secrets.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Alert > Trace > Slow dependency"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Observability — technical summary",
+      "Observability combines signals to understand system behavior. Instrument critical paths, use appropriate sampling and protect sensitive information in telemetry.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A slow or failing request is hard to debug without correlated signals.",
+        "Observability combines signals to understand system behavior.",
+        "Use correlation IDs, appropriate sampling and avoid logging secrets."
+      ],
+      "Service > Metrics + Logs + Traces"
+    ]
+  ],
+  "routeId": "concept-80"
+}

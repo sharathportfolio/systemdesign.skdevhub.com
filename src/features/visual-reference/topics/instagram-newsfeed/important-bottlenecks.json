@@ -1,0 +1,74 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "23. Important Bottlenecks",
+  "subtitle": "Instagram Newsfeed · Chapter 23 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Celebrity",
+      "Problem",
+      "Extreme follower write amplification",
+      "One celebrity post with 100M followers could trigger 100M updates. Use hybrid fan-out instead of precomputing every celebrity post.",
+      "Merge celebrity posts at read time.",
+      [
+        "Merge celebrity posts at read time."
+      ],
+      "Celebrity post > 100M feed writes",
+      null,
+      "celebrity"
+    ],
+    [
+      "Cache",
+      "Problem",
+      "Redis failure shifts traffic to Feeds DB",
+      "Cache outage can send requests to the database. Mitigate with replication, clustering, fallback, rate limiting, graceful degradation and request coalescing.",
+      "Bound fallback load so the database does not collapse.",
+      [
+        "Bound fallback load so the database does not collapse."
+      ],
+      "Client > Feed reader > Redis unavailable > Feeds DB",
+      null,
+      null
+    ],
+    [
+      "Queue",
+      "Problem",
+      "Feed generation workers stop",
+      "New posts may not appear promptly in followers' feeds. Durable queues, retries, dead-letter queues, monitoring and idempotency protect recovery.",
+      "Monitor backlog age and retry safely.",
+      [
+        "Monitor backlog age and retry safely."
+      ],
+      "Posts DB > Durable queue > Worker unavailable",
+      null,
+      null
+    ],
+    [
+      "Database",
+      "Optimization",
+      "Handle simultaneous feed reads",
+      "Cache hot feeds, partition data, use read replicas where appropriate, optimize queries and size capacity using load tests.",
+      "Measure saturation rather than guessing capacity.",
+      [
+        "Measure saturation rather than guessing capacity."
+      ],
+      "Feed readers > Cache + Read replicas > Partitions",
+      null,
+      null
+    ],
+    [
+      "Duplicates",
+      "Optimization",
+      "Make feed insertion idempotent",
+      "The same event can arrive more than once. Use (userId, postId) as the feed entry identity and ensure the entry does not already exist.",
+      "Retries must not insert duplicate posts.",
+      [
+        "Retries must not insert duplicate posts."
+      ],
+      "Repeated event > Idempotency check > One feed entry",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-22"
+}

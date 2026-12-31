@@ -1,0 +1,142 @@
+{
+  "id": "generic",
+  "routeId": "ntf-20",
+  "group": "Deep Dive",
+  "title": "21. Complete notification scenario",
+  "subtitle": "Follow seven notifications through the source example.",
+  "scenes": [
+    {
+      "step": "Incoming",
+      "phase": "Example",
+      "title": "Incoming",
+      "explanation": "All seven requests arrive.",
+      "keyIdea": "Follow seven notifications through the source example.",
+      "takeaways": [
+        "Seven requests → six after rate limit → five after validation → three after preference filtering → dispatch.",
+        "This simulated success is illustrative, not a real provider delivery guarantee."
+      ],
+      "flow": "Client > API gateway > 7 notifications",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 35–40"
+        }
+      ]
+    },
+    {
+      "step": "Rate limiter",
+      "phase": "Example",
+      "title": "Rate limiter",
+      "explanation": "One promotional Android push exceeds its quota.",
+      "keyIdea": "Follow seven notifications through the source example.",
+      "takeaways": [
+        "Seven requests → six after rate limit → five after validation → three after preference filtering → dispatch.",
+        "This simulated success is illustrative, not a real provider delivery guarantee."
+      ],
+      "flow": "API gateway > Rate limiter > 6 remaining",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 35–40"
+        }
+      ]
+    },
+    {
+      "step": "Validation",
+      "phase": "Example",
+      "title": "Validation",
+      "explanation": "The shipping SMS has invalid destination information.",
+      "keyIdea": "Follow seven notifications through the source example.",
+      "takeaways": [
+        "Seven requests → six after rate limit → five after validation → three after preference filtering → dispatch.",
+        "This simulated success is illustrative, not a real provider delivery guarantee."
+      ],
+      "flow": "Rate limiter > Validation > 5 remaining",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 35–40"
+        }
+      ]
+    },
+    {
+      "step": "Preferences",
+      "phase": "Example",
+      "title": "Preferences",
+      "explanation": "Launch email and order confirmation email are suppressed.",
+      "keyIdea": "Follow seven notifications through the source example.",
+      "takeaways": [
+        "Seven requests → six after rate limit → five after validation → three after preference filtering → dispatch.",
+        "This simulated success is illustrative, not a real provider delivery guarantee."
+      ],
+      "flow": "Validation > Preferences > 3 remaining",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 35–40"
+        }
+      ]
+    },
+    {
+      "step": "Priority & queues",
+      "phase": "Example",
+      "title": "Priority & queues",
+      "explanation": "Security alert and OTP high; password reset medium in the source example.",
+      "keyIdea": "Follow seven notifications through the source example.",
+      "takeaways": [
+        "Seven requests → six after rate limit → five after validation → three after preference filtering → dispatch.",
+        "This simulated success is illustrative, not a real provider delivery guarantee."
+      ],
+      "flow": "Prioritization > SMS queue + Email queue + iOS queue",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 35–40"
+        }
+      ]
+    },
+    {
+      "step": "Provider dispatch",
+      "phase": "Example",
+      "title": "Provider dispatch",
+      "explanation": "Route each remaining request to its matching provider.",
+      "keyIdea": "Follow seven notifications through the source example.",
+      "takeaways": [
+        "Seven requests → six after rate limit → five after validation → three after preference filtering → dispatch.",
+        "This simulated success is illustrative, not a real provider delivery guarantee."
+      ],
+      "flow": "Priority router > SMS queue + Email queue + iOS queue > Channel workers > Providers > Recipients",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 35–40"
+        }
+      ]
+    },
+    {
+      "step": "Delivery outcome",
+      "phase": "Example",
+      "title": "Delivery outcome",
+      "explanation": "Three successful deliveries are assumed by the source example.",
+      "keyIdea": "Follow seven notifications through the source example.",
+      "takeaways": [
+        "Seven requests → six after rate limit → five after validation → three after preference filtering → dispatch.",
+        "This simulated success is illustrative, not a real provider delivery guarantee."
+      ],
+      "flow": "Provider > Recipient > Delivery status",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 35–40"
+        }
+      ]
+    }
+  ]
+}

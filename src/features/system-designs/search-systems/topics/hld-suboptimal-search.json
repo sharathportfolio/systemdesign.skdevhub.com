@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-8",
+  "title": "HLD · Suboptimal search",
+  "group": "High-Level Design",
+  "subtitle": "Search Systems Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Full scan",
+      "phase": "High-Level Design",
+      "title": "Full scan",
+      "explanation": "Scanning each post for text is expensive as corpus grows.",
+      "keyIdea": "An index trades additional write/storage work for efficient retrieval.",
+      "takeaways": [
+        "Scanning each post for text is expensive as corpus grows.",
+        "An index trades additional write/storage work for efficient retrieval."
+      ],
+      "flow": "Query > Search service > Full document scan",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Compare query execution under increasing corpus size before replacing the baseline."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 10–11."
+        }
+      ]
+    },
+    {
+      "step": "Measure cost",
+      "phase": "High-Level Design",
+      "title": "Measure cost",
+      "explanation": "Compare query execution under increasing corpus size before replacing the baseline.",
+      "keyIdea": "An index trades additional write/storage work for efficient retrieval.",
+      "takeaways": [
+        "Compare query execution under increasing corpus size before replacing the baseline.",
+        "An index trades additional write/storage work for efficient retrieval."
+      ],
+      "flow": "More posts > Scan work > Higher latency",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Scanning each post for text is expensive as corpus grows."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 10–11."
+        }
+      ]
+    }
+  ]
+}

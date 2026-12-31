@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "Monolith",
+  "subtitle": "Single deployable application, potentially organized into separate modules.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Monolith matters",
+      "Tightly tangled modules become difficult to change even in one deployment.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Single deployable application, potentially organized into separate modules.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > App"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Monolith works",
+      "A monolith is one deployable unit; modules may still have clear boundaries.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Monolith > Shared database"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Monolith",
+      "Keep catalog, order and payment logic behind module boundaries within one process.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Keep catalog, order and payment logic behind module boundaries within one process.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Modular application > Shared DB"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "A modular monolith simplifies deployment and local transactions; split only where independent scaling or ownership justifies it.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "A modular monolith simplifies deployment and local transactions; split only where independent scaling or ownership justifies it.",
+        "Measure the effect with a representative workload."
+      ],
+      "Feature module > Explicit interface > Local transaction"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Whole-app scaling and deployment can be limiting, but simpler operations are a benefit.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Whole-app scaling and deployment can be limiting, but simpler operations are a benefit.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Deployment > Entire application"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Monolith — technical summary",
+      "A monolith is one deployable unit; modules may still have clear boundaries. A modular monolith simplifies deployment and local transactions; split only where independent scaling or ownership justifies it.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Tightly tangled modules become difficult to change even in one deployment.",
+        "A monolith is one deployable unit; modules may still have clear boundaries.",
+        "Whole-app scaling and deployment can be limiting, but simpler operations are a benefit."
+      ],
+      "Client > Monolith > Shared database"
+    ]
+  ],
+  "routeId": "concept-23"
+}

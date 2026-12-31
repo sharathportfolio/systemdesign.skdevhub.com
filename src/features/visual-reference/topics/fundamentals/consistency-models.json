@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Fundamentals",
+  "title": "Consistency models",
+  "subtitle": "Define which values readers may observe; eventual consistency permits convergence after updates stop.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Consistency models matters",
+      "A read immediately after a write can observe an older replica value.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Define which values readers may observe; eventual consistency permits convergence after updates stop.",
+        "Compare the starting state with the next scene."
+      ],
+      "Writer > Replica A"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Consistency models works",
+      "Strong and eventual consistency define what values reads may observe.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Writer > Leader > Replica A + Replica B"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Consistency models",
+      "An asynchronous replica may still return v1 after the leader accepted v2.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "An asynchronous replica may still return v1 after the leader accepted v2.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Write v2 > Leader > Replica v1"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use leader reads, session tokens or suitable quorum protocols for stronger read guarantees where needed.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use leader reads, session tokens or suitable quorum protocols for stronger read guarantees where needed.",
+        "Measure the effect with a representative workload."
+      ],
+      "Session write > Leader read > Version v2"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use explicit read guarantees and understand replication lag or session requirements.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use explicit read guarantees and understand replication lag or session requirements.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Reader > Lagging replica"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Consistency models — technical summary",
+      "Strong and eventual consistency define what values reads may observe. Use leader reads, session tokens or suitable quorum protocols for stronger read guarantees where needed.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A read immediately after a write can observe an older replica value.",
+        "Strong and eventual consistency define what values reads may observe.",
+        "Use explicit read guarantees and understand replication lag or session requirements."
+      ],
+      "Writer > Leader > Replica A + Replica B"
+    ]
+  ],
+  "routeId": "concept-8"
+}

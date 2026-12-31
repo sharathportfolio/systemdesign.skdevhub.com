@@ -1,0 +1,1669 @@
+{
+  "id": "generic",
+  "routeId": "step-1",
+  "title": "Capacity Estimation",
+  "group": "Design Framework",
+  "subtitle": "Estimate user activity, request throughput, peak traffic, read/write workloads, storage, cache memory, network bandwidth, server capacity and infrastructure costs.",
+  "scenes": [
+    {
+      "step": "Why estimate?",
+      "phase": "Concept",
+      "title": "Understanding Capacity Estimation",
+      "explanation": "Capacity estimation is the process of estimating the computing resources, storage, network bandwidth and infrastructure required to support a system's expected workload. It helps engineers understand the scale of a problem before making architectural decisions.",
+      "keyIdea": "Understand how much traffic, data and processing the system must handle before selecting databases, servers and infrastructure.",
+      "flow": "Assumptions > Capacity estimates > Hardware + Cost",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Capacity Estimation?",
+          "content": "Capacity estimation converts business requirements and expected user behavior into measurable infrastructure requirements. It provides an approximate understanding of how large the system needs to be and which components may require independent scaling."
+        },
+        {
+          "type": "list",
+          "title": "Why Capacity Estimation?",
+          "items": [
+            "Determine the number of application servers required",
+            "Estimate database capacity",
+            "Determine storage requirements and expected data growth",
+            "Estimate network bandwidth",
+            "Estimate incoming and outgoing bandwidth",
+            "Choose appropriate hardware specifications",
+            "Understand whether the workload is read-heavy or write-heavy",
+            "Estimate infrastructure and operational costs",
+            "Prepare for traffic spikes",
+            "Identify potential resource bottlenecks",
+            "Identify potential scalability bottlenecks",
+            "Avoid unnecessary infrastructure complexity",
+            "Understand the expected number of users",
+            "Estimate daily and peak traffic",
+            "Calculate cache memory requirements"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Without Capacity Estimation",
+          "items": [
+            "May select an unsuitable database",
+            "May underestimate traffic",
+            "May underestimate storage growth",
+            "May provision insufficient server capacity",
+            "May experience failures during peak traffic",
+            "May spend unnecessarily on oversized infrastructure",
+            "May introduce complex architecture before it is required"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Important Capacity Estimation Metrics",
+          "headers": ["Metric", "Purpose", "Unit"],
+          "rows": [
+            ["DAU", "Daily active user population", "Users/day"],
+            ["MAU", "Monthly active user population", "Users/month"],
+            ["RPS", "Incoming request throughput", "Requests/sec"],
+            ["QPS", "Query processing throughput", "Queries/sec"],
+            ["TPS", "Transaction throughput", "Transactions/sec"],
+            ["Concurrency", "Simultaneously active operations", "Count"],
+            ["Storage", "Persistent data capacity", "GB, TB, PB"],
+            ["Cache", "Active cached working set", "MB, GB"],
+            ["Bandwidth", "Network transfer rate", "Mbps, Gbps"],
+            ["Compute", "Application processing capacity", "CPU, RAM"],
+            ["IOPS", "Storage operations per second", "Operations/sec"],
+            ["Latency", "Time required to complete an operation", "ms, seconds"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Over-Provisioning vs Under-Provisioning",
+          "headers": ["Feature", "Over-Provisioning", "Under-Provisioning"],
+          "rows": [
+            ["Infrastructure", "More than required", "Less than required"],
+            ["Cost", "Potentially unnecessarily high", "Initially lower"],
+            ["Resource utilization", "Often low", "Often excessively high"],
+            ["Peak traffic", "More available headroom", "Risk of overload"],
+            [
+              "Performance",
+              "May have unused capacity",
+              "May suffer increased latency"
+            ],
+            ["Risk", "Wasted resources", "Service degradation or failure"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Time Conversion Reference",
+          "headers": ["Duration", "Seconds"],
+          "rows": [
+            ["1 minute", "60"],
+            ["1 hour", "3,600"],
+            ["1 day", "86,400"],
+            ["1 week", "604,800"],
+            ["30 days", "2,592,000"],
+            ["365 days", "31,536,000"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Decimal Storage Units",
+          "headers": ["Unit", "Equivalent"],
+          "rows": [
+            ["1 KB", "1,000 bytes"],
+            ["1 MB", "1,000 KB"],
+            ["1 GB", "1,000 MB"],
+            ["1 TB", "1,000 GB"],
+            ["1 PB", "1,000 TB"],
+            ["1 byte", "8 bits"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Decimal vs Binary Units",
+          "headers": ["Decimal", "Binary"],
+          "rows": [
+            ["1 KB = 1,000 bytes", "1 KiB = 1,024 bytes"],
+            ["1 MB = 1,000,000 bytes", "1 MiB = 1,048,576 bytes"],
+            ["1 GB = 1,000,000,000 bytes", "1 GiB = 1,073,741,824 bytes"],
+            [
+              "1 TB = 1,000,000,000,000 bytes",
+              "1 TiB = 1,099,511,627,776 bytes"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Capacity Estimation Workflow",
+          "content": "Business Requirements\n        |\n        v\nEstimate Active Users\n        |\n        v\nEstimate User Activity\n        |\n        v\nCalculate Daily Requests\n        |\n        v\nCalculate Average and Peak RPS\n        |\n        v\nCalculate Read / Write Workload\n        |\n        v\nEstimate Storage and Cache Memory\n        |\n        v\nEstimate Network Bandwidth\n        |\n        v\nEstimate Application and Database Capacity\n        |\n        v\nEstimate Infrastructure Cost\n        |\n        v\nValidate with Load Testing"
+        }
+      ]
+    },
+    {
+      "step": "DAU & MAU",
+      "phase": "Concept",
+      "title": "Daily Active Users, Monthly Active Users and Concurrency",
+      "explanation": "Daily Active Users and Monthly Active Users measure the number of unique users who interact with a system during specific periods. These metrics help estimate application adoption, request volume, storage growth and expected infrastructure demand.",
+      "keyIdea": "Estimate active users rather than relying only on registered user counts. Define what qualifies as an active user.",
+      "takeaways": [
+        "DAU represents unique active users in a day",
+        "MAU represents unique active users in a month or defined monthly window",
+        "Registered users and active users are different",
+        "The same user may appear in multiple daily counts",
+        "Concurrent users are different from DAU",
+        "User activity determines actual request volume",
+        "User growth affects future capacity requirements"
+      ],
+      "flow": "Users > Daily unique count + Monthly unique count > Workload assumptions",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Registered Users",
+          "content": "Registered users represent accounts created within the application. Not every registered user continues to use the application regularly. Registered user counts alone do not establish request throughput."
+        },
+        {
+          "type": "text",
+          "title": "Daily Active Users (DAU)",
+          "content": "DAU measures the number of unique users who perform a qualifying activity during a day. Multiple sessions or requests from the same user on that day count as one active user."
+        },
+        {
+          "type": "code",
+          "title": "DAU Example",
+          "content": "User A opens the application 5 times.\nUser B opens the application 3 times.\nUser C opens the application 2 times.\n\nTotal sessions = 5 + 3 + 2\n               = 10 sessions\n\nDaily Active Users = 3 unique users"
+        },
+        {
+          "type": "text",
+          "title": "Monthly Active Users (MAU)",
+          "content": "MAU measures the number of unique users who perform a qualifying activity during a defined monthly period. MAU is not calculated by simply adding the DAU values of all days."
+        },
+        {
+          "type": "code",
+          "title": "Unique User Counting Example",
+          "content": "Day 1: A, B, C\nDay 2: A, B, D\nDay 3: A, E, F\n\nDAU on each day = 3\nSum of daily active user counts = 9\n\nUnique users across the three days:\nA, B, C, D, E, F\n\nTotal unique active users = 6, not 9."
+        },
+        {
+          "type": "table",
+          "title": "User Metrics Comparison",
+          "headers": ["Metric", "Meaning", "Illustrative Value"],
+          "rows": [
+            ["Registered users", "Total registered accounts", "50 million"],
+            ["MAU", "Unique monthly active users", "10 million"],
+            ["DAU", "Unique daily active users", "1 million"],
+            ["Sessions", "User interaction periods", "3 million/day"],
+            ["Concurrent users", "Users active simultaneously", "100,000"],
+            [
+              "Concurrent requests",
+              "Requests being processed or waiting simultaneously",
+              "5,000"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "DAU / MAU Ratio",
+          "content": "The DAU-to-MAU ratio is commonly used as an engagement or stickiness indicator. For a representative monthly metric, use average DAU over the corresponding period divided by unique MAU."
+        },
+        {
+          "type": "code",
+          "title": "DAU / MAU Calculation",
+          "content": "Average DAU = 1,000,000\nMAU = 10,000,000\n\nDAU / MAU Ratio = (DAU / MAU) x 100\n\n                = (1,000,000 / 10,000,000) x 100\n\n                = 10%"
+        },
+        {
+          "type": "text",
+          "title": "User Sessions",
+          "content": "A session represents a period during which a user interacts with an application. Session counts and session duration help estimate activity and concurrency. The definition of a session depends on the application."
+        },
+        {
+          "type": "code",
+          "title": "Estimate Daily Sessions",
+          "content": "DAU = 1,000,000 users\nAverage sessions per user per day = 3\n\nDaily sessions = DAU x Sessions per user\n\n               = 1,000,000 x 3\n\n               = 3,000,000 sessions/day"
+        },
+        {
+          "type": "code",
+          "title": "Estimate Average Concurrent Sessions",
+          "content": "Daily sessions = 3,000,000\nAverage session duration = 10 minutes\n                         = 600 seconds\n\nTotal session time = 3,000,000 x 600\n                   = 1,800,000,000 session-seconds\n\nAverage concurrent sessions = Total session time / 86,400\n\n                            = 1,800,000,000 / 86,400\n\n                            = approximately 20,833 sessions\n\nAssumes a representative stable daily workload.\nConcurrent sessions do not necessarily equal unique concurrent users."
+        },
+        {
+          "type": "code",
+          "title": "Estimate Peak Concurrent Sessions",
+          "content": "Average concurrent sessions = 20,833.33\nAssumed peak concurrency multiplier = 5\n\nEstimated peak concurrency = 20,833.33 x 5\n\n                           = approximately 104,167 sessions\n\nValidate the multiplier using actual hourly activity."
+        },
+        {
+          "type": "code",
+          "title": "Estimate User Growth",
+          "content": "Current DAU = 1,000,000\nAssumed monthly growth = 5%\nForecast period = 12 months\n\nFuture DAU = Current DAU x (1 + Growth rate)^Months\n\n           = 1,000,000 x (1.05)^12\n\n           = approximately 1,795,856 users\n\nEstimated growth over one year = 79.59%\n\nAssumes a constant compounded growth rate."
+        },
+        {
+          "type": "table",
+          "title": "User Activity Assumptions by Application",
+          "headers": ["Application", "Activity to Estimate"],
+          "rows": [
+            ["Instagram", "Posts created, feed pages, likes and comments"],
+            ["YouTube", "Videos watched, video duration and uploads"],
+            ["Messaging application", "Messages sent and active connections"],
+            ["E-commerce", "Product views, searches and orders"],
+            ["URL Shortener", "Short URLs created and redirects"],
+            ["Ticket Booking", "Event searches, reservations and payments"],
+            ["Banking", "Balance checks, transfers and transactions"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "User Count Consideration",
+          "content": "One million daily active users does not mean one million simultaneous users or requests. Estimate user sessions, activity frequency, request patterns and session duration separately."
+        }
+      ]
+    },
+    {
+      "step": "Throughput",
+      "phase": "Example",
+      "title": "Throughput, Average RPS and Peak RPS",
+      "explanation": "Throughput measures how many operations a system processes within a defined period. Request throughput is commonly expressed as Requests Per Second (RPS). Average RPS represents traffic across a measurement period, while peak RPS estimates demand during busy periods.",
+      "keyIdea": "Use daily activity to estimate average throughput, then model peak-hour traffic to determine the required processing capacity.",
+      "takeaways": [
+        "Calculate daily requests from active users and request frequency",
+        "Convert daily request volume into average RPS",
+        "Estimate peak traffic separately",
+        "Distinguish RPS, QPS and TPS",
+        "Estimate internal service-call amplification",
+        "Calculate simultaneous in-flight requests",
+        "Validate peak assumptions using actual traffic patterns"
+      ],
+      "flow": "DAU + Requests per user > Daily requests > Average RPS > Peak RPS",
+      "simulation": "throughput",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Throughput?",
+          "content": "Throughput is the rate at which operations arrive or complete. Distinguish incoming offered traffic from successfully processed throughput when evaluating overload and failures."
+        },
+        {
+          "type": "table",
+          "title": "RPS vs QPS vs TPS",
+          "headers": ["Metric", "Full Form", "Meaning"],
+          "rows": [
+            ["RPS", "Requests Per Second", "Application request rate"],
+            ["QPS", "Queries Per Second", "Database or search query rate"],
+            [
+              "TPS",
+              "Transactions Per Second",
+              "Completed or attempted transaction rate"
+            ],
+            [
+              "EPS",
+              "Events Per Second",
+              "Event publication or processing rate"
+            ],
+            [
+              "IOPS",
+              "Input/Output Operations Per Second",
+              "Storage operation rate"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Step 1: Calculate Daily Requests",
+          "content": "Daily Active Users = 1,000,000\nAverage requests per user per day = 100\n\nDaily requests = DAU x Requests per user\n\n               = 1,000,000 x 100\n\n               = 100,000,000 requests/day\n\n               = 100 million requests/day"
+        },
+        {
+          "type": "code",
+          "title": "Step 2: Calculate Average RPS",
+          "content": "Daily requests = 100,000,000\nSeconds per day = 86,400\n\nAverage RPS = Daily requests / Seconds per day\n\n            = 100,000,000 / 86,400\n\n            = 1,157.407407 RPS\n\n            = approximately 1,157.41 RPS"
+        },
+        {
+          "type": "code",
+          "title": "Step 3: Calculate Peak RPS",
+          "content": "Average RPS = 1,157.407407\nAssumed peak multiplier = 5\n\nPeak RPS = Average RPS x Peak multiplier\n\n         = 1,157.407407 x 5\n\n         = 5,787.037037 RPS\n\n         = approximately 5,787.04 RPS\n\nRound up for integer request-capacity estimates:\nRequired peak request capacity = 5,788 RPS\n\nUse full precision until the final calculation."
+        },
+        {
+          "type": "table",
+          "title": "Peak Traffic Scenario Comparison",
+          "headers": ["Peak Multiplier", "Estimated Peak RPS"],
+          "rows": [
+            ["1x", "1,157.41"],
+            ["2x", "2,314.81"],
+            ["3x", "3,472.22"],
+            ["5x", "5,787.04"],
+            ["10x", "11,574.07"],
+            ["20x", "23,148.15"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Why Peak RPS is Important",
+          "content": "Traffic is rarely distributed uniformly throughout the day. Users may access a system during working hours, evenings, promotional events or product launches. Infrastructure sized only for average demand may become overloaded during busy periods."
+        },
+        {
+          "type": "code",
+          "title": "Peak-Hour Traffic Estimation",
+          "content": "Daily requests = 100,000,000\nAssume 20% occur during the busiest hour.\n\nPeak-hour requests = 100,000,000 x 0.20\n                   = 20,000,000 requests\n\nSeconds per hour = 3,600\n\nPeak-hour average RPS = 20,000,000 / 3,600\n                      = 5,555.56 RPS\n\nShorter spikes within that hour may be higher."
+        },
+        {
+          "type": "table",
+          "title": "Traffic Examples",
+          "headers": [
+            "DAU",
+            "Requests/User/Day",
+            "Daily Requests",
+            "Average RPS"
+          ],
+          "rows": [
+            ["1,000", "100", "100,000", "1.16"],
+            ["10,000", "100", "1 million", "11.57"],
+            ["100,000", "100", "10 million", "115.74"],
+            ["1 million", "100", "100 million", "1,157.41"],
+            ["10 million", "100", "1 billion", "11,574.07"],
+            ["100 million", "100", "10 billion", "115,740.74"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Request Amplification",
+          "content": "One client request may trigger multiple internal operations, including database queries, cache lookups, service-to-service calls and event publications. External RPS alone does not describe the load on every component."
+        },
+        {
+          "type": "code",
+          "title": "Internal Request Amplification Example",
+          "content": "Incoming application traffic = 5,000 RPS\nAverage database queries per request = 3\nAverage internal service calls per request = 2\n\nDatabase query rate = 5,000 x 3\n                    = 15,000 QPS\n\nInternal service call rate = 5,000 x 2\n                           = 10,000 calls/sec\n\nAssumes all incoming requests follow this workload pattern."
+        },
+        {
+          "type": "text",
+          "title": "Little's Law and Concurrent Requests",
+          "content": "Little's Law relates the average number of operations within a stable system to throughput and average time spent within that system."
+        },
+        {
+          "type": "code",
+          "title": "Calculate In-Flight Requests",
+          "content": "L = Lambda x W\n\nL = Average number of operations in the system\nLambda = Average throughput per second\nW = Average time in the system in seconds\n\nExample:\nThroughput = 5,000 RPS\nAverage response time = 200 ms\n                      = 0.2 seconds\n\nAverage in-flight requests = 5,000 x 0.2\n                           = 1,000 requests\n\nIf average response time increases to 1 second:\nAverage in-flight requests = 5,000 x 1\n                           = 5,000 requests\n\nAssumes stable operation over a consistent measurement boundary."
+        },
+        {
+          "type": "table",
+          "title": "Average vs Peak Throughput",
+          "headers": ["Feature", "Average RPS", "Peak RPS"],
+          "rows": [
+            [
+              "Purpose",
+              "Estimate normal workload",
+              "Estimate busy-period workload"
+            ],
+            [
+              "Calculation",
+              "Requests divided by measurement duration",
+              "Observed peak or estimated peak factor"
+            ],
+            [
+              "Usage",
+              "Baseline resource and cost estimation",
+              "Capacity and overload planning"
+            ],
+            [
+              "Limitation",
+              "Hides traffic spikes",
+              "Depends on the selected peak interval and assumptions"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Throughput Estimation Consideration",
+          "content": "A peak multiplier of five is an illustrative assumption, not a universal standard. Model hourly traffic, short-duration bursts, geographic usage patterns, retries and internal request amplification before finalizing capacity."
+        }
+      ]
+    },
+    {
+      "step": "Read / write",
+      "phase": "Example",
+      "title": "Read-Heavy and Write-Heavy Workload Estimation",
+      "explanation": "Applications perform different types of operations. Read operations retrieve existing information, while write operations create, modify or delete data. Estimating these workloads separately helps engineers identify database, caching, indexing and scaling requirements.",
+      "keyIdea": "Determine read and write traffic independently because they may require different performance, consistency and scaling strategies.",
+      "takeaways": [
+        "Calculate the percentage of read requests",
+        "Calculate the percentage of write requests",
+        "Determine the read-to-write ratio",
+        "Estimate average read and write RPS",
+        "Estimate peak read and write RPS",
+        "Account for database query amplification",
+        "Evaluate caching and replication",
+        "Choose databases using access patterns and correctness requirements"
+      ],
+      "flow": "Daily requests > Read requests + Write requests > Read RPS + Write RPS",
+      "simulation": "ratio",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Read Operations",
+          "content": "Read operations retrieve existing information without intentionally modifying the underlying business resource. Examples include viewing a profile, reading a feed, searching products and retrieving order history."
+        },
+        {
+          "type": "text",
+          "title": "Write Operations",
+          "content": "Write operations create, update or delete persistent information. Examples include creating posts, registering users, placing orders, updating inventory and sending messages."
+        },
+        {
+          "type": "code",
+          "title": "Step 1: Calculate Daily Read Requests",
+          "content": "Total daily requests = 100,000,000\nRead percentage = 80%\n\nDaily reads = Total requests x Read fraction\n\n            = 100,000,000 x 0.80\n\n            = 80,000,000 reads/day\n\n            = 80 million reads/day"
+        },
+        {
+          "type": "code",
+          "title": "Step 2: Calculate Daily Write Requests",
+          "content": "Total daily requests = 100,000,000\nWrite percentage = 20%\n\nDaily writes = Total requests x Write fraction\n\n             = 100,000,000 x 0.20\n\n             = 20,000,000 writes/day\n\n             = 20 million writes/day"
+        },
+        {
+          "type": "code",
+          "title": "Step 3: Calculate Read-to-Write Ratio",
+          "content": "Read requests = 80,000,000\nWrite requests = 20,000,000\n\nRead-to-write ratio = Reads / Writes\n\n                    = 80,000,000 / 20,000,000\n\n                    = 4\n\nRead : Write = 4 : 1\n\nThe system receives four read requests for every write request on average."
+        },
+        {
+          "type": "code",
+          "title": "Step 4: Calculate Average Read and Write RPS",
+          "content": "Average read RPS = 80,000,000 / 86,400\n                 = 925.925926 RPS\n\nAverage write RPS = 20,000,000 / 86,400\n                  = 231.481481 RPS\n\nTotal average RPS = 1,157.407407 RPS"
+        },
+        {
+          "type": "code",
+          "title": "Step 5: Calculate Peak Read and Write RPS",
+          "content": "Assumed peak multiplier = 5\n\nPeak read RPS = 925.925926 x 5\n              = 4,629.63 RPS\n\nPeak write RPS = 231.481481 x 5\n               = 1,157.41 RPS\n\nTotal estimated peak RPS = 5,787.04 RPS\n\nAssumes the same read/write distribution during peak traffic."
+        },
+        {
+          "type": "table",
+          "title": "Complete Read / Write Estimation",
+          "headers": ["Metric", "Reads", "Writes"],
+          "rows": [
+            ["Percentage", "80%", "20%"],
+            ["Daily requests", "80 million", "20 million"],
+            ["Average RPS", "925.93", "231.48"],
+            ["Peak RPS (5x)", "4,629.63", "1,157.41"],
+            ["Read-to-write ratio", "4", "1"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Workload Ratio Examples",
+          "headers": ["Reads", "Writes", "Read : Write", "Workload"],
+          "rows": [
+            ["99%", "1%", "99:1", "Strongly read-heavy"],
+            ["95%", "5%", "19:1", "Read-heavy"],
+            ["90%", "10%", "9:1", "Read-heavy"],
+            ["80%", "20%", "4:1", "Read-heavy"],
+            ["50%", "50%", "1:1", "Balanced"],
+            ["20%", "80%", "1:4", "Write-heavy"],
+            ["10%", "90%", "1:9", "Write-heavy"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Read-Heavy vs Write-Heavy Systems",
+          "headers": ["Feature", "Read-Heavy", "Write-Heavy"],
+          "rows": [
+            [
+              "Primary workload",
+              "Retrieve information",
+              "Persist or modify information"
+            ],
+            [
+              "Possible bottleneck",
+              "Repeated queries and read latency",
+              "Write throughput and contention"
+            ],
+            ["Caching", "Often beneficial", "Depends on access patterns"],
+            [
+              "Indexing",
+              "Can improve selected reads",
+              "Excessive indexes can increase write cost"
+            ],
+            [
+              "Replication",
+              "Can distribute eligible reads",
+              "May improve durability and availability"
+            ],
+            [
+              "Batching",
+              "Can reduce repeated query overhead",
+              "Can improve suitable write throughput"
+            ],
+            [
+              "Partitioning",
+              "Can improve query locality",
+              "Can distribute independent writes"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Typical Workload Examples",
+          "headers": ["System", "Possible Workload Characteristic"],
+          "rows": [
+            [
+              "URL Shortener",
+              "Redirects may significantly exceed URL creation"
+            ],
+            ["News Website", "Content reads may exceed publishing operations"],
+            ["Social Media Feed", "Feed reads may exceed post creation"],
+            [
+              "Logging Platform",
+              "Continuous event ingestion can be write-heavy"
+            ],
+            ["IoT Platform", "Frequent sensor data ingestion"],
+            [
+              "Analytics Platform",
+              "High-volume ingestion and expensive analytical reads"
+            ],
+            [
+              "Payment System",
+              "Correct transactional writes are especially important"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Estimate Database Load With Caching",
+          "content": "Peak read traffic = 4,629.629630 RPS\nPeak write traffic = 1,157.407407 RPS\nCache hit ratio = 90%\n\nDatabase read QPS = Peak read RPS x Cache miss fraction\n\n                  = 4,629.629630 x 0.10\n\n                  = 462.96 QPS\n\nDatabase write QPS = 1,157.41 QPS\n\nEstimated total database operations/sec:\n462.962963 + 1,157.407407\n= 1,620.37 operations/sec\n\nAssumes one database operation per read miss or write request."
+        },
+        {
+          "type": "list",
+          "title": "Read Workload Optimization",
+          "items": [
+            "Optimize frequently executed queries",
+            "Create appropriate indexes",
+            "Cache reusable information",
+            "Use read replicas for eligible queries",
+            "Use pagination",
+            "Precompute expensive results where justified",
+            "Use CDN caching for eligible content"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Write Workload Optimization",
+          "items": [
+            "Optimize transaction duration",
+            "Avoid unnecessary indexes",
+            "Batch compatible writes",
+            "Use atomic conditional updates",
+            "Partition data when appropriate",
+            "Reduce hot partition contention",
+            "Move suitable downstream tasks to asynchronous processing"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Database Selection Consideration",
+          "content": "Read-heavy does not automatically mean SQL, and write-heavy does not automatically mean NoSQL. Database selection must also consider relationships, transaction guarantees, query patterns, consistency, durability and operational requirements."
+        }
+      ]
+    },
+    {
+      "step": "Storage",
+      "phase": "Example",
+      "title": "Storage Capacity, Replication and Data Growth",
+      "explanation": "Storage estimation calculates how much persistent data a system generates and retains over time. It considers record sizes, creation rates, retention policies, replication, indexes, logs, backups and expected growth.",
+      "keyIdea": "Distinguish logical application data from the total physical storage required to operate the system.",
+      "takeaways": [
+        "Estimate new records created per day",
+        "Estimate average record size",
+        "Calculate daily storage growth",
+        "Calculate monthly and yearly storage",
+        "Include retention policies",
+        "Include replication requirements",
+        "Estimate index and metadata overhead",
+        "Reserve storage headroom",
+        "Estimate backup and log storage separately"
+      ],
+      "flow": "New records + Record size > Daily storage > Retention > Physical copies",
+      "simulation": "storage",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What Should Be Included in Storage Estimation?",
+          "content": "A system stores more than its primary business records. Storage estimation should account for user data, application records, indexes, media, database logs, application logs, replicated copies and backups."
+        },
+        {
+          "type": "table",
+          "title": "Common Storage Categories",
+          "headers": ["Category", "Examples"],
+          "rows": [
+            ["Structured data", "Users, orders and payments"],
+            ["Document data", "Posts, profiles and settings"],
+            ["Media data", "Images, audio and videos"],
+            ["Indexes", "Database and search indexes"],
+            ["Operational logs", "Application and access logs"],
+            ["Database logs", "Transaction logs and recovery logs"],
+            ["Event storage", "Retained broker messages"],
+            ["Backups", "Database backups and snapshots"],
+            ["Replicas", "Additional copies of authoritative data"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Step 1: Estimate Record Size",
+          "content": "Illustrative user record:\n\nUser ID          = 16 bytes\nName             = 100 bytes\nEmail            = 100 bytes\nProfile metadata = 1,000 bytes\nOther attributes = 784 bytes\n\nEstimated logical record size = 2,000 bytes\n                              = 2 KB\n\nActual database row size depends on encoding, schema and storage overhead."
+        },
+        {
+          "type": "code",
+          "title": "Step 2: Calculate Daily Storage",
+          "content": "New records per day = 1,000,000\nAverage logical record size = 2 KB\n\nDaily storage = New records x Record size\n\n              = 1,000,000 x 2 KB\n\n              = 2,000,000 KB\n\n              = 2,000 MB\n\n              = 2 GB/day\n\nDecimal units assumed."
+        },
+        {
+          "type": "code",
+          "title": "Step 3: Calculate Monthly Storage",
+          "content": "Daily storage growth = 2 GB\nDays per month = 30\n\nMonthly storage = 2 x 30\n\n                = 60 GB"
+        },
+        {
+          "type": "code",
+          "title": "Step 4: Calculate Yearly Storage",
+          "content": "Daily storage growth = 2 GB\nDays per year = 365\n\nYearly storage = 2 x 365\n\n               = 730 GB\n\n               = 0.73 TB"
+        },
+        {
+          "type": "table",
+          "title": "Storage Growth Over Time",
+          "headers": ["Retention Period", "Logical Storage"],
+          "rows": [
+            ["1 day", "2 GB"],
+            ["7 days", "14 GB"],
+            ["30 days", "60 GB"],
+            ["90 days", "180 GB"],
+            ["180 days", "360 GB"],
+            ["365 days", "730 GB"],
+            ["3 years", "2.19 TB"],
+            ["5 years", "3.65 TB"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Replication Factor",
+          "content": "Replication factor represents the total number of maintained copies of a dataset. A replication factor of three means three total copies, including the primary where applicable, rather than three additional replicas."
+        },
+        {
+          "type": "code",
+          "title": "Step 5: Calculate Replicated Storage",
+          "content": "Yearly logical storage = 730 GB\nReplication factor = 3\n\nReplicated storage = Logical storage x Replication factor\n\n                   = 730 x 3\n\n                   = 2,190 GB\n\n                   = 2.19 TB\n\nExcludes indexes, logs, backups and free-space requirements."
+        },
+        {
+          "type": "code",
+          "title": "Step 6: Include Storage Overhead",
+          "content": "Logical yearly data = 730 GB\nAssumed index and metadata overhead = 30%\n\nUsed storage per copy = 730 x 1.30\n                      = 949 GB\n\nReplication factor = 3\n\nTotal estimated used storage = 949 x 3\n                             = 2,847 GB\n                             = 2.847 TB"
+        },
+        {
+          "type": "code",
+          "title": "Step 7: Include Free-Space Headroom",
+          "content": "Total estimated used storage = 2.847 TB\nTarget maximum storage utilization = 75%\n\nProvisioned storage = Used storage / Target utilization\n\n                    = 2.847 / 0.75\n\n                    = 3.796 TB\n\nEstimated total provisioned storage = approximately 3.8 TB\n\nThis excludes independent backup and log storage."
+        },
+        {
+          "type": "table",
+          "title": "Complete Storage Capacity Report",
+          "headers": ["Metric", "Estimated Capacity"],
+          "rows": [
+            ["Daily logical data", "2 GB"],
+            ["Monthly logical data", "60 GB"],
+            ["Yearly logical data", "730 GB"],
+            ["Three logical copies", "2.19 TB"],
+            ["With 30% index and metadata overhead", "2.847 TB"],
+            ["Provisioned at 75% utilization", "3.796 TB"],
+            ["Independent backups", "Estimate separately"],
+            ["Transaction logs", "Estimate separately"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Retention Policies",
+          "content": "A retention policy defines how long information remains stored before deletion, expiration or archival. Different categories of data may require different retention periods depending on business, recovery and compliance requirements."
+        },
+        {
+          "type": "table",
+          "title": "Illustrative Data Retention Policies",
+          "headers": ["Data Type", "Example Retention"],
+          "rows": [
+            ["Temporary sessions", "Hours or days"],
+            ["Application debug logs", "7 days"],
+            ["Application access logs", "30 days"],
+            ["Operational events", "7 to 30 days"],
+            ["Database backups", "30 days"],
+            ["User-generated content", "Business-defined retention"],
+            ["Financial records", "Applicable business and legal requirements"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Log Storage Example",
+          "content": "Average log ingestion = 10,000 events/sec\nAverage log event size = 500 bytes\n\nLog throughput = 10,000 x 500\n               = 5,000,000 bytes/sec\n               = 5 MB/sec\n\nDaily logs = 5 MB x 86,400\n           = 432,000 MB\n           = 432 GB/day\n\n30-day retained logs = 432 x 30\n                     = 12,960 GB\n                     = 12.96 TB\n\nExcludes compression, indexes and replication."
+        },
+        {
+          "type": "code",
+          "title": "Media Storage Example",
+          "content": "Images uploaded per day = 1,000,000\nAverage image size = 5 MB\n\nDaily image storage = 1,000,000 x 5 MB\n                    = 5 TB/day\n\nMonthly image storage = 5 x 30\n                      = 150 TB\n\nYearly image storage = 5 x 365\n                     = 1,825 TB\n                     = 1.825 PB\n\nExcludes thumbnails, transformed images, object versions and redundancy."
+        },
+        {
+          "type": "table",
+          "title": "Database Storage vs Object Storage",
+          "headers": ["Feature", "Database", "Object Storage"],
+          "rows": [
+            ["Primary purpose", "Queryable application data", "Binary objects"],
+            ["Example", "User profiles and order records", "Images and videos"],
+            [
+              "Access pattern",
+              "Queries, indexes and transactions",
+              "Object keys and HTTP operations"
+            ],
+            [
+              "Scaling",
+              "Database-specific mechanisms",
+              "Storage service capacity"
+            ],
+            ["Technology", "PostgreSQL, MongoDB", "Amazon S3"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Additional Storage Considerations",
+          "items": [
+            "Data growth over time",
+            "Database indexes",
+            "Row and document metadata",
+            "Compression behavior",
+            "Database transaction logs",
+            "Replication factor",
+            "Backup retention",
+            "Object versioning",
+            "Temporary compaction or maintenance space",
+            "Storage utilization limits",
+            "Historical data archival"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Storage Estimation Consideration",
+          "content": "Not every write request creates a new record. Updates and deletions have different storage effects. The 30% overhead and 75% utilization values are illustrative assumptions. Managed storage services may already include infrastructure redundancy, so avoid multiplying storage charges without understanding their billing model."
+        }
+      ]
+    },
+    {
+      "step": "Cache memory",
+      "phase": "Example",
+      "title": "Cache Memory and Working-Set Estimation",
+      "explanation": "Cache memory estimation determines how much frequently accessed data should be stored in a fast-access layer such as Redis. The required capacity depends on the number of distinct cached objects, their sizes, expiration policies, access distribution and memory overhead.",
+      "keyIdea": "Estimate the actual hot working set. A cache hit ratio or percentage of requests does not directly determine the amount of memory required.",
+      "takeaways": [
+        "Identify frequently accessed information",
+        "Estimate the distinct hot working set",
+        "Measure average cached object size",
+        "Estimate cache key and metadata overhead",
+        "Include memory fragmentation",
+        "Reserve memory headroom",
+        "Evaluate TTL and eviction policies",
+        "Include replicas where required",
+        "Measure cache effectiveness"
+      ],
+      "flow": "Distinct hot objects > Hot dataset > Memory overhead > Cache capacity",
+      "simulation": "cache",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Why Cache Memory?",
+          "content": "Repeated database access can involve network communication, query execution, disk or memory access and serialization. Caching stores reusable data in a faster access layer to reduce repeated database work and improve response latency."
+        },
+        {
+          "type": "text",
+          "title": "What is a Hot Working Set?",
+          "content": "The hot working set is the collection of distinct objects that are frequently accessed within a relevant period. Its size depends on actual access patterns, cached object sizes, cache expiration and the required hit ratio."
+        },
+        {
+          "type": "text",
+          "title": "The 80/20 Rule",
+          "content": "The Pareto principle is sometimes used as an initial assumption that a relatively small portion of data receives a large portion of requests. Actual workloads may follow very different distributions, so the hot dataset should be estimated or measured directly."
+        },
+        {
+          "type": "table",
+          "title": "Hot, Warm and Cold Data",
+          "headers": ["Category", "Access Frequency", "Possible Storage"],
+          "rows": [
+            ["Hot data", "Frequently accessed", "Memory cache"],
+            [
+              "Warm data",
+              "Occasionally accessed",
+              "Database or standard storage"
+            ],
+            ["Cold data", "Rarely accessed", "Lower-cost or archival storage"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Step 1: Estimate Logical Cache Payload",
+          "content": "Distinct frequently accessed objects = 2,000,000\nAverage cached object size = 5 KB\n\nLogical cache payload = Objects x Average object size\n\n                      = 2,000,000 x 5 KB\n\n                      = 10,000,000 KB\n\n                      = 10 GB"
+        },
+        {
+          "type": "code",
+          "title": "Step 2: Include Cache Memory Overhead",
+          "content": "Logical cache payload = 10 GB\nAssumed overhead = 20%\n\nEstimated used memory = 10 x 1.20\n\n                      = 12 GB\n\nOverhead may include:\n- Cache keys\n- Object metadata\n- Internal data structures\n- Memory allocation overhead"
+        },
+        {
+          "type": "code",
+          "title": "Step 3: Include Memory Headroom",
+          "content": "Estimated used cache memory = 12 GB\nTarget memory utilization = 75%\n\nProvisioned memory = Used memory / Target utilization\n\n                   = 12 / 0.75\n\n                   = 16 GB\n\nEstimated primary cache memory = 16 GB"
+        },
+        {
+          "type": "code",
+          "title": "Step 4: Include Cache Replication",
+          "content": "Provisioned primary memory = 16 GB\nAdditional replicas = 1\nTotal copies = 2\n\nTotal provisioned cache memory = 16 x 2\n\n                               = 32 GB\n\nThis is an illustrative aggregate memory estimate."
+        },
+        {
+          "type": "table",
+          "title": "Complete Cache Memory Report",
+          "headers": ["Metric", "Estimated Value"],
+          "rows": [
+            ["Hot objects", "2 million"],
+            ["Average object size", "5 KB"],
+            ["Logical payload", "10 GB"],
+            ["Memory overhead", "20%"],
+            ["Estimated used memory", "12 GB"],
+            ["Target utilization", "75%"],
+            ["Provisioned primary memory", "16 GB"],
+            ["Primary plus one replica", "32 GB"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Cache Hit Ratio",
+          "content": "Cache hit ratio measures the proportion of cache lookups successfully served from cache. A higher hit ratio can reduce database traffic, but it does not directly indicate the required cache memory."
+        },
+        {
+          "type": "code",
+          "title": "Cache Hit Ratio Example",
+          "content": "Total cache lookups = 50,000/sec\nCache hit ratio = 90%\n\nCache hits = 50,000 x 0.90\n           = 45,000/sec\n\nCache misses = 50,000 x 0.10\n             = 5,000/sec\n\nEstimated database reads = 5,000/sec\n\nAssumes one database read per cache miss."
+        },
+        {
+          "type": "table",
+          "title": "Cache Hit Ratio and Database Load",
+          "headers": ["Hit Ratio", "Cache Hits/sec", "Database Reads/sec"],
+          "rows": [
+            ["0%", "0", "50,000"],
+            ["50%", "25,000", "25,000"],
+            ["70%", "35,000", "15,000"],
+            ["80%", "40,000", "10,000"],
+            ["90%", "45,000", "5,000"],
+            ["95%", "47,500", "2,500"],
+            ["99%", "49,500", "500"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "TTL-Based Cache Estimation",
+          "content": "When cache entries are created at a measurable rate and expire after a fixed duration, approximate live-entry count can be estimated from insertion rate and entry lifetime. Duplicate keys, refreshes and eviction can change the actual result."
+        },
+        {
+          "type": "code",
+          "title": "TTL-Based Memory Example",
+          "content": "New distinct cache entries = 1,000/sec\nAverage entry lifetime = 300 seconds\nAverage entry size = 2 KB\n\nEstimated live entries = 1,000 x 300\n                       = 300,000 entries\n\nLogical cache payload = 300,000 x 2 KB\n                      = 600 MB\n\nAssumes a stable insertion rate, no early eviction and no key reuse."
+        },
+        {
+          "type": "table",
+          "title": "TTL Trade-offs",
+          "headers": ["Policy", "Benefit", "Trade-off"],
+          "rows": [
+            [
+              "Short TTL",
+              "Limits cache entry lifetime",
+              "More frequent cache misses"
+            ],
+            [
+              "Long TTL",
+              "Greater opportunity for cache reuse",
+              "Potentially stale information"
+            ],
+            [
+              "TTL with jitter",
+              "Reduces synchronized expirations",
+              "Variable expiration times"
+            ],
+            [
+              "No expiration",
+              "Retains entries until removal or eviction",
+              "Requires careful memory and freshness management"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Redis Memory Measurement Commands",
+          "content": "# Inspect memory usage\nINFO memory\n\n# Inspect cache hit and miss counters\nINFO stats\n\n# Estimate memory used by a specific key\nMEMORY USAGE user:123\n\n# Inspect configured memory limit\nCONFIG GET maxmemory\n\n# Inspect configured eviction policy\nCONFIG GET maxmemory-policy"
+        },
+        {
+          "type": "list",
+          "title": "Cache Capacity Considerations",
+          "items": [
+            "Average and maximum object size",
+            "Distinct key count",
+            "Cache access distribution",
+            "Expiration and refresh behavior",
+            "Cache key and metadata overhead",
+            "Memory allocator fragmentation",
+            "Replication and client buffers",
+            "Persistence and copy-on-write overhead",
+            "Memory eviction policy",
+            "Fallback behavior during cache failure"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Cache Sizing Consideration",
+          "content": "The 20% memory overhead and 75% target utilization are assumptions for this example. Production Redis sizing must use measured memory consumption and include process, replication, persistence and operating-system requirements."
+        }
+      ]
+    },
+    {
+      "step": "Bandwidth",
+      "phase": "Example",
+      "title": "Network Bandwidth, Ingress and Egress Estimation",
+      "explanation": "Network bandwidth estimation determines how much data must be transferred between clients, application services, databases, caches, storage systems and other infrastructure components. Incoming and outgoing traffic should be estimated independently.",
+      "keyIdea": "Calculate both the transfer rate needed to handle peak demand and the total data transferred during a billing or measurement period.",
+      "takeaways": [
+        "Distinguish network ingress and egress",
+        "Calculate request and response payload rates",
+        "Convert bytes into bits correctly",
+        "Estimate average and peak bandwidth",
+        "Estimate daily and monthly data transfer",
+        "Include internal service communication",
+        "Consider CDN caching",
+        "Estimate protocol and network overhead"
+      ],
+      "flow": "Transfers per second + Payload size > Bytes per second > Bits per second",
+      "simulation": "bandwidth",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Network Bandwidth?",
+          "content": "Network bandwidth describes the amount of data that can be transmitted over a network within a defined period. Required bandwidth depends on transfer frequency, payload size and protocol overhead."
+        },
+        {
+          "type": "table",
+          "title": "Network Metrics",
+          "headers": ["Metric", "Meaning"],
+          "rows": [
+            ["Bandwidth", "Available or required transfer capacity per second"],
+            ["Throughput", "Actual achieved data transfer rate"],
+            ["Latency", "Time required for network communication"],
+            ["Data transfer", "Total data transmitted during a period"],
+            ["Packet loss", "Percentage of packets that fail to arrive"],
+            ["Jitter", "Variation in communication delay"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Ingress vs Egress",
+          "headers": ["Feature", "Ingress", "Egress"],
+          "rows": [
+            ["Direction", "Incoming data", "Outgoing data"],
+            [
+              "Examples",
+              "API requests and file uploads",
+              "API responses and downloads"
+            ],
+            [
+              "Calculation",
+              "Incoming transfers x Average size",
+              "Outgoing transfers x Average size"
+            ],
+            [
+              "Usage",
+              "Inbound network capacity",
+              "Outbound network capacity and data transfer estimates"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Network Unit Conversion",
+          "headers": ["Unit", "Equivalent"],
+          "rows": [
+            ["1 byte", "8 bits"],
+            ["1 KB/s", "8 Kbps"],
+            ["1 MB/s", "8 Mbps"],
+            ["1 GB/s", "8 Gbps"],
+            ["1 Mbps", "125 KB/s"],
+            ["1 Gbps", "125 MB/s"],
+            ["10 Gbps", "1.25 GB/s"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Step 1: Calculate Outbound Payload Bandwidth",
+          "content": "Responses per second = 5,000\nAverage response size = 100 KB\n\nEgress bandwidth = Responses/sec x Response size\n\n                 = 5,000 x 100 KB\n\n                 = 500,000 KB/sec\n\n                 = 500 MB/sec"
+        },
+        {
+          "type": "code",
+          "title": "Step 2: Convert Bytes/sec into Bits/sec",
+          "content": "Outbound payload throughput = 500 MB/sec\n\nBandwidth in Mbps = 500 x 8\n                  = 4,000 Mbps\n\nBandwidth in Gbps = 4,000 / 1,000\n                  = 4 Gbps\n\nRequired outbound payload bandwidth = 4 Gbps"
+        },
+        {
+          "type": "code",
+          "title": "Step 3: Calculate Incoming Request Bandwidth",
+          "content": "Incoming requests per second = 5,000\nAverage request payload = 2 KB\n\nIngress bandwidth = 5,000 x 2 KB\n\n                  = 10,000 KB/sec\n\n                  = 10 MB/sec\n\n                  = 80 Mbps\n\nThis excludes HTTP headers and other protocol overhead."
+        },
+        {
+          "type": "table",
+          "title": "Complete Ingress / Egress Report",
+          "headers": ["Metric", "Ingress", "Egress"],
+          "rows": [
+            ["Transfers/sec", "5,000", "5,000"],
+            ["Average payload", "2 KB", "100 KB"],
+            ["Payload throughput", "10 MB/s", "500 MB/s"],
+            ["Network rate", "80 Mbps", "4,000 Mbps"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Include Network Overhead and Headroom",
+          "content": "Estimated outbound payload bandwidth = 4 Gbps\nAssumed protocol and additional traffic overhead = 15%\n\nEstimated required network throughput = 4 x 1.15\n                                      = 4.6 Gbps\n\nTarget network utilization = 70%\n\nProvisioned network capacity = 4.6 / 0.70\n                             = 6.57 Gbps\n\nActual overhead and utilization targets must be measured."
+        },
+        {
+          "type": "code",
+          "title": "Calculate Daily Data Transfer from Daily Requests",
+          "content": "Daily responses = 100,000,000\nAverage response payload = 100 KB\n\nDaily outbound payload = 100,000,000 x 100 KB\n\n                       = 10 TB/day\n\nMonthly outbound payload = 10 x 30\n\n                         = 300 TB/month\n\nUses total daily responses, not peak RPS multiplied by the entire day."
+        },
+        {
+          "type": "code",
+          "title": "File Upload Bandwidth Example",
+          "content": "Images uploaded per second = 200\nAverage image size = 5 MB\n\nIngress payload throughput = 200 x 5 MB\n                           = 1,000 MB/sec\n                           = 1 GB/sec\n\nIngress bandwidth = 1 GB/sec x 8\n                  = 8 Gbps"
+        },
+        {
+          "type": "code",
+          "title": "Video Streaming Bandwidth Example",
+          "content": "Concurrent video streams = 100,000\nAverage streaming bitrate = 5 Mbps\n\nTotal delivery bandwidth = 100,000 x 5 Mbps\n\n                         = 500,000 Mbps\n\n                         = 500 Gbps\n\n                         = 0.5 Tbps\n\nAssumes a constant average bitrate across active streams."
+        },
+        {
+          "type": "text",
+          "title": "CDN Bandwidth Optimization",
+          "content": "A CDN can reduce repeated transfers from the origin by serving eligible cached content from distributed edge locations. CDN request hit ratio and byte hit ratio may differ when response sizes vary."
+        },
+        {
+          "type": "code",
+          "title": "CDN Origin Bandwidth Example",
+          "content": "Daily user-facing payload transfer = 10 TB\nAssumed CDN byte hit ratio = 90%\n\nOrigin payload transfer = 10 x (1 - 0.90)\n\n                        = 1 TB/day\n\nMonthly origin payload transfer = 1 x 30\n\n                                = 30 TB/month\n\nThe CDN still delivers approximately 300 TB/month to users.\nCDN delivery may have its own data transfer charges."
+        },
+        {
+          "type": "table",
+          "title": "Bandwidth Requirements by Application",
+          "headers": ["Application", "Major Bandwidth Consumer"],
+          "rows": [
+            ["URL Shortener", "Redirect responses"],
+            ["E-commerce", "Product images and API responses"],
+            ["Social Media", "Images, videos and feed responses"],
+            ["Messaging", "Messages, attachments and persistent connections"],
+            ["Video Streaming", "Continuous video delivery"],
+            ["File Storage", "Large uploads and downloads"],
+            ["Analytics", "Data ingestion and query results"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Bandwidth Optimization Techniques",
+          "items": [
+            "Compress eligible response payloads",
+            "Use efficient image and video formats",
+            "Use pagination",
+            "Avoid unnecessary response fields",
+            "Use CDN caching",
+            "Use direct uploads to object storage",
+            "Use appropriate client caching",
+            "Batch compatible requests",
+            "Avoid unnecessary cross-region communication",
+            "Measure actual network traffic"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Bandwidth Consideration",
+          "content": "Bandwidth is a transfer rate, while monthly data transfer is a total volume. Do not assume peak RPS continues for 24 hours unless that is an explicit workload assumption. Include protocol overhead, retries, retransmissions and internal traffic where relevant."
+        }
+      ]
+    },
+    {
+      "step": "Servers",
+      "phase": "Example",
+      "title": "Application Server, Compute and Failure Capacity Estimation",
+      "explanation": "Server capacity estimation determines how many application instances are required to process expected and peak traffic within latency and reliability targets. It considers tested throughput, CPU, memory, connection limits, utilization, autoscaling and failure-domain redundancy.",
+      "keyIdea": "Use measured per-instance capacity at the required performance target, reserve utilization headroom and account for expected failures.",
+      "takeaways": [
+        "Determine expected peak request throughput",
+        "Benchmark individual application instances",
+        "Define target utilization",
+        "Calculate safe per-instance throughput",
+        "Round up the required instance count",
+        "Include failure headroom",
+        "Estimate CPU and memory requirements",
+        "Validate database and dependency capacity",
+        "Configure autoscaling where appropriate"
+      ],
+      "flow": "Peak RPS + Tested capacity > Safe capacity > Server count",
+      "simulation": "servers",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Why Server Capacity Estimation?",
+          "content": "Application servers consume CPU, memory, network bandwidth and dependency connections while processing requests. Estimating server capacity helps determine the number and specifications of instances required to handle the workload."
+        },
+        {
+          "type": "table",
+          "title": "Important Server Resources",
+          "headers": ["Resource", "Purpose", "Possible Limitation"],
+          "rows": [
+            ["CPU", "Execute application logic", "Processing saturation"],
+            ["RAM", "Hold active application data", "Memory exhaustion"],
+            [
+              "Network",
+              "Transfer requests and responses",
+              "Bandwidth saturation"
+            ],
+            ["Disk", "Store local data and logs", "I/O bottleneck"],
+            [
+              "Connections",
+              "Communicate with clients and dependencies",
+              "Connection exhaustion"
+            ],
+            [
+              "Workers",
+              "Process parallel or background tasks",
+              "Worker saturation"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Step 1: Determine Peak Traffic",
+          "content": "Estimated peak workload = 6,000 RPS\n\nThis is a rounded illustrative planning assumption.\nIt is separate from the exact 5,787.04 RPS calculation in the throughput scene."
+        },
+        {
+          "type": "code",
+          "title": "Step 2: Determine Tested Server Capacity",
+          "content": "Example application instance:\n\nCPU = 4 vCPU\nMemory = 8 GB\nTested throughput = 500 RPS\n\nBenchmark conditions:\n- Representative request payloads\n- Representative read/write ratio\n- Required response latency\n- Acceptable error rate\n- Realistic database and cache interactions\n\n500 RPS is an assumed benchmark, not a universal capacity for this hardware."
+        },
+        {
+          "type": "code",
+          "title": "Step 3: Calculate Safe Server Capacity",
+          "content": "Tested server capacity = 500 RPS\nTarget utilization = 70%\n\nSafe server capacity = Tested capacity x Target utilization\n\n                     = 500 x 0.70\n\n                     = 350 RPS/server"
+        },
+        {
+          "type": "code",
+          "title": "Step 4: Calculate Required Servers",
+          "content": "Peak traffic = 6,000 RPS\nSafe server capacity = 350 RPS\n\nRequired servers = ceil(Peak RPS / Safe capacity)\n\n                 = ceil(6,000 / 350)\n\n                 = ceil(17.142857)\n\n                 = 18 servers\n\nAggregate safe capacity = 18 x 350\n                        = 6,300 RPS"
+        },
+        {
+          "type": "table",
+          "title": "Server Count Based on Target Utilization",
+          "headers": [
+            "Target Utilization",
+            "Safe Capacity/Server",
+            "Required Servers"
+          ],
+          "rows": [
+            ["50%", "250 RPS", "24"],
+            ["60%", "300 RPS", "20"],
+            ["70%", "350 RPS", "18"],
+            ["80%", "400 RPS", "15"],
+            ["90%", "450 RPS", "14"],
+            ["100%", "500 RPS", "12"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Why Not Run Servers at Maximum Capacity?",
+          "content": "Operating continuously near maximum capacity leaves little room for unexpected traffic, slower dependencies, garbage collection, deployment activity and instance failures. Appropriate headroom helps preserve response latency and service stability."
+        },
+        {
+          "type": "code",
+          "title": "Step 5: Include Single-Instance Failure Capacity",
+          "content": "Required healthy servers = 18\nRedundant servers = 1\n\nProvisioned servers = 18 + 1\n                    = 19 servers\n\nAfter one instance fails:\nHealthy servers = 18\nRemaining safe capacity = 18 x 350\n                        = 6,300 RPS\n\nThis is an N+1 capacity example."
+        },
+        {
+          "type": "code",
+          "title": "Step 6: Estimate Availability-Zone Failure Capacity",
+          "content": "Required healthy servers = 18\nAvailability zones = 3\nRequirement: tolerate the loss of one zone\n\nRemaining zones after failure = 2\n\nRequired servers per zone = ceil(18 / 2)\n                          = 9 servers\n\nTotal provisioned servers = 9 x 3\n                          = 27 servers\n\nNormal safe capacity = 27 x 350\n                     = 9,450 RPS\n\nAfter one zone fails:\nRemaining safe capacity = 18 x 350\n                        = 6,300 RPS"
+        },
+        {
+          "type": "table",
+          "title": "Server Redundancy Comparison",
+          "headers": [
+            "Configuration",
+            "Total Servers",
+            "Safe Capacity After Specified Failure"
+          ],
+          "rows": [
+            ["Baseline", "18", "5,950 RPS after one server failure"],
+            ["N+1", "19", "6,300 RPS after one server failure"],
+            ["N+2", "20", "6,300 RPS after two server failures"],
+            [
+              "Three zones, tolerate one zone failure",
+              "27",
+              "6,300 RPS after one zone failure"
+            ],
+            [
+              "Two independent full-capacity sets",
+              "36",
+              "6,300 RPS after loss of one set"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Step 7: Calculate Total CPU and RAM",
+          "content": "Baseline application servers = 18\nCPU per server = 4 vCPU\nMemory per server = 8 GB\n\nTotal vCPU = 18 x 4\n           = 72 vCPU\n\nTotal memory = 18 x 8\n             = 144 GB\n\nWith N+1 redundancy:\n19 x 4 = 76 vCPU\n19 x 8 = 152 GB\n\nWith three-zone failure capacity:\n27 x 4 = 108 vCPU\n27 x 8 = 216 GB"
+        },
+        {
+          "type": "text",
+          "title": "CPU-Based Capacity Estimation",
+          "content": "If the average CPU processing time per request is known, approximate aggregate CPU demand can be calculated. This estimate does not include dependency waiting time, memory constraints or other infrastructure limits."
+        },
+        {
+          "type": "code",
+          "title": "CPU Demand Example",
+          "content": "Peak workload = 6,000 RPS\nAverage CPU time per request = 5 ms\n                             = 0.005 CPU-seconds\n\nCPU demand = 6,000 x 0.005\n           = 30 CPU-seconds per second\n\nTarget CPU utilization = 70%\n\nEstimated required CPU capacity = 30 / 0.70\n                                = 42.86 vCPU equivalents\n\nFor 4-vCPU instances:\nEstimated instances = ceil(42.86 / 4)\n                    = 11 instances\n\nThis is a CPU-only estimate.\nThe end-to-end throughput benchmark may require more instances."
+        },
+        {
+          "type": "code",
+          "title": "Memory-Based Capacity Estimation",
+          "content": "Base application memory = 512 MB\nAverage memory per active request = 100 KB\nConcurrent requests per instance = 1,000\n\nRequest-related memory = 1,000 x 100 KB\n                       = 100 MB\n\nEstimated used application memory = 512 + 100\n                                  = 612 MB\n\nTarget memory utilization = 70%\n\nEstimated required memory = 612 / 0.70\n                          = 874.29 MB\n\nAdditional runtime, buffers, workers and operating-system memory must be considered."
+        },
+        {
+          "type": "code",
+          "title": "Database Connection Pool Estimation",
+          "content": "Database query rate = 2,000 QPS\nAverage connection hold time = 20 ms\n                             = 0.02 seconds\n\nAverage occupied connections = 2,000 x 0.02\n                             = 40 connections\n\nTarget pool utilization = 70%\n\nEstimated aggregate pool capacity = ceil(40 / 0.70)\n                                  = 58 connections\n\nDistribute pool capacity across application instances.\nValidate total connections against database limits."
+        },
+        {
+          "type": "table",
+          "title": "Vertical vs Horizontal Scaling",
+          "headers": ["Feature", "Vertical Scaling", "Horizontal Scaling"],
+          "rows": [
+            [
+              "Approach",
+              "Increase instance resources",
+              "Increase instance count"
+            ],
+            [
+              "CPU and RAM",
+              "Larger individual server",
+              "Distributed across servers"
+            ],
+            ["Complexity", "Often simpler", "Requires traffic distribution"],
+            [
+              "Availability",
+              "Not automatically improved",
+              "Can improve with redundancy"
+            ],
+            [
+              "Scaling limit",
+              "Maximum instance capacity",
+              "Architecture and dependency constraints"
+            ],
+            [
+              "Examples",
+              "Increase VM size",
+              "Add application containers or VMs"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Autoscaling",
+          "content": "Autoscaling adjusts instance count according to configured metrics and workload demand. Minimum capacity, maximum capacity, startup time and downstream dependency limits must be considered."
+        },
+        {
+          "type": "table",
+          "title": "Possible Autoscaling Metrics",
+          "headers": ["Metric", "Suitable Workload"],
+          "rows": [
+            ["CPU utilization", "CPU-bound services"],
+            ["Memory utilization", "Selected memory-sensitive services"],
+            ["Requests per instance", "HTTP APIs"],
+            [
+              "Concurrent connections",
+              "WebSocket and connection-oriented services"
+            ],
+            ["Queue depth", "Background workers"],
+            ["Oldest message age", "Latency-sensitive asynchronous processing"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Background Worker Capacity Example",
+          "content": "Incoming events = 10,000/sec\nTested processing rate per worker = 500 events/sec\nTarget worker utilization = 80%\n\nSafe worker throughput = 500 x 0.80\n                       = 400 events/sec\n\nRequired workers = ceil(10,000 / 400)\n                 = 25 workers\n\nInclude additional workers for failures and backlog recovery."
+        },
+        {
+          "type": "code",
+          "title": "Illustrative Compute Cost Estimation",
+          "content": "Application servers = 19\nAssumed hourly cost per server = $0.10\nMonthly operating hours = 730\n\nMonthly compute cost = 19 x 0.10 x 730\n\n                     = $1,387/month\n\nThis is a hypothetical pricing example, not a current AWS quotation.\nExcludes databases, storage, load balancers, bandwidth and other services."
+        },
+        {
+          "type": "list",
+          "title": "Server Benchmarking Considerations",
+          "items": [
+            "Representative read/write workload",
+            "Average and peak request sizes",
+            "Database query latency",
+            "Cache hit ratio",
+            "CPU utilization",
+            "Memory consumption",
+            "Node.js event-loop lag",
+            "Connection pool limits",
+            "p95 and p99 response latency",
+            "Error rate",
+            "Sustained workload behavior",
+            "Performance during instance failures"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Server Capacity Consideration",
+          "content": "There is no fixed RPS capacity for a particular CPU and RAM configuration. Throughput depends on application logic, request complexity, runtime behavior and dependency performance. Use measured end-to-end benchmarks and validate the selected utilization target under expected traffic."
+        }
+      ]
+    },
+    {
+      "step": "Summary",
+      "phase": "Reference",
+      "title": "Complete Capacity Estimation Report",
+      "explanation": "A complete capacity estimation report combines user assumptions, traffic throughput, read/write distribution, storage growth, cache memory, network bandwidth, server capacity, redundancy and infrastructure costs. These estimates guide architecture decisions and should be revised as real workload data becomes available.",
+      "keyIdea": "Keep assumptions, formulas, measurement units, infrastructure estimates and limitations together in a documented capacity planning report.",
+      "takeaways": [
+        "Document active user assumptions",
+        "Estimate average and peak throughput",
+        "Calculate read and write workloads",
+        "Estimate logical and physical storage",
+        "Estimate cache working-set memory",
+        "Calculate ingress and egress bandwidth",
+        "Estimate application and worker capacity",
+        "Include redundancy requirements",
+        "Estimate infrastructure costs",
+        "Validate assumptions using benchmarks"
+      ],
+      "flow": "Traffic > Storage + Cache + Bandwidth > Compute > Cost",
+      "sections": [
+        {
+          "type": "table",
+          "title": "Example Workload Assumptions",
+          "headers": ["Metric", "Assumption"],
+          "rows": [
+            ["Monthly active users", "10 million"],
+            ["Daily active users", "1 million"],
+            ["Requests per user per day", "100"],
+            ["Peak traffic multiplier", "5x"],
+            ["Read percentage", "80%"],
+            ["Write percentage", "20%"],
+            ["New records per day", "1 million"],
+            ["Average record size", "2 KB"],
+            ["Data retention", "365 days"],
+            ["Database replication factor", "3 total copies"],
+            ["Logical hot cache dataset", "10 GB"],
+            ["Cache memory overhead", "20%"],
+            ["Cache target utilization", "75%"],
+            ["Average request payload", "2 KB"],
+            ["Average response payload", "100 KB"],
+            ["Tested server capacity", "500 RPS"],
+            ["Server target utilization", "70%"],
+            ["Rounded peak planning traffic", "6,000 RPS"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Final Traffic Estimation",
+          "headers": ["Metric", "Calculated Value"],
+          "rows": [
+            ["Total daily requests", "100 million"],
+            ["Average RPS", "1,157.41"],
+            ["Estimated peak RPS", "5,787.04"],
+            ["Daily reads", "80 million"],
+            ["Daily writes", "20 million"],
+            ["Read-to-write ratio", "4:1"],
+            ["Average read RPS", "925.93"],
+            ["Average write RPS", "231.48"],
+            ["Peak read RPS", "4,629.63"],
+            ["Peak write RPS", "1,157.41"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Final Storage Estimation",
+          "headers": ["Metric", "Calculated Value"],
+          "rows": [
+            ["Daily logical storage", "2 GB"],
+            ["Monthly logical storage", "60 GB"],
+            ["Yearly logical storage", "730 GB"],
+            ["Replicated yearly data", "2.19 TB"],
+            ["With 30% storage overhead", "2.847 TB"],
+            ["Provisioned at 75% utilization", "3.796 TB"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Final Cache Estimation",
+          "headers": ["Metric", "Calculated Value"],
+          "rows": [
+            ["Logical hot dataset", "10 GB"],
+            ["Estimated used memory", "12 GB"],
+            ["Provisioned primary cache memory", "16 GB"],
+            ["Primary plus one replica", "32 GB"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Final Network Estimation at 6,000 RPS",
+          "headers": ["Metric", "Calculated Value"],
+          "rows": [
+            ["Average request payload", "2 KB"],
+            ["Average response payload", "100 KB"],
+            ["Peak ingress payload throughput", "12 MB/s"],
+            ["Peak ingress bandwidth", "96 Mbps"],
+            ["Peak egress payload throughput", "600 MB/s"],
+            ["Peak egress bandwidth", "4.8 Gbps"],
+            ["Daily outbound payload transfer", "10 TB"],
+            ["Monthly outbound payload transfer", "300 TB"],
+            ["Monthly inbound payload transfer", "6 TB"],
+            ["Origin transfer with 90% CDN byte hit ratio", "30 TB/month"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Final Application Server Estimation",
+          "headers": ["Metric", "Calculated Value"],
+          "rows": [
+            ["Rounded peak planning traffic", "6,000 RPS"],
+            ["Tested capacity per server", "500 RPS"],
+            ["Target utilization", "70%"],
+            ["Safe capacity per server", "350 RPS"],
+            ["Required healthy servers", "18"],
+            ["Servers with N+1 redundancy", "19"],
+            [
+              "Servers across three zones with one-zone failure tolerance",
+              "27"
+            ],
+            ["Baseline total CPU", "72 vCPU"],
+            ["Baseline total RAM", "144 GB"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Complete Capacity Estimation Formulas",
+          "headers": ["Metric", "Formula"],
+          "rows": [
+            ["DAU / MAU ratio", "(Average DAU / MAU) x 100"],
+            ["Daily sessions", "DAU x Sessions per user per day"],
+            ["Daily requests", "DAU x Requests per user per day"],
+            ["Average RPS", "Daily requests / 86,400"],
+            ["Peak RPS", "Average RPS x Peak multiplier"],
+            ["Peak-hour RPS", "Requests during busiest hour / 3,600"],
+            ["Daily reads", "Daily requests x Read fraction"],
+            ["Daily writes", "Daily requests x Write fraction"],
+            ["Read-to-write ratio", "Read requests / Write requests"],
+            ["Average read RPS", "Daily reads / 86,400"],
+            ["Average write RPS", "Daily writes / 86,400"],
+            ["Average concurrency", "Throughput x Average duration in seconds"],
+            [
+              "Daily logical storage",
+              "New records per day x Average record size"
+            ],
+            ["Retained storage", "Daily logical storage x Retention days"],
+            ["Replicated storage", "Logical storage x Replication factor"],
+            [
+              "Storage with overhead",
+              "Logical storage x (1 + Overhead fraction)"
+            ],
+            ["Provisioned storage", "Used storage / Target utilization"],
+            [
+              "Logical cache size",
+              "Distinct hot objects x Average object size"
+            ],
+            [
+              "Used cache memory",
+              "Logical cache size x (1 + Overhead fraction)"
+            ],
+            ["Provisioned cache memory", "Used memory / Target utilization"],
+            ["Cache hit ratio", "Hits / (Hits + Misses)"],
+            [
+              "Database reads",
+              "Cache lookups x Miss fraction x Queries per miss"
+            ],
+            [
+              "Ingress throughput",
+              "Incoming transfers/sec x Average request bytes"
+            ],
+            [
+              "Egress throughput",
+              "Outgoing transfers/sec x Average response bytes"
+            ],
+            ["Bandwidth in bits/sec", "Throughput in bytes/sec x 8"],
+            ["Monthly data transfer", "Daily data transfer x Days per month"],
+            [
+              "Safe server capacity",
+              "Tested server capacity x Target utilization"
+            ],
+            ["Required servers", "ceil(Peak RPS / Safe server capacity)"],
+            ["N+1 servers", "Required healthy servers + 1"],
+            [
+              "Average occupied DB connections",
+              "Database operation rate x Average connection hold time"
+            ],
+            [
+              "Queue backlog growth",
+              "Producer rate - Consumer rate when positive"
+            ],
+            ["Queue drain time", "Backlog / Positive net drain rate"],
+            ["Future workload", "Current workload x (1 + Growth rate)^Periods"],
+            [
+              "Monthly compute cost",
+              "Instance count x Hourly price x Operating hours"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Capacity Estimation Across Growth Scenarios",
+          "content": "Current DAU = 1 million\nRequests per user per day = 100\nPeak multiplier = 5\nSafe server capacity = 350 RPS\n\nScenario 1: Current workload\nDaily requests = 100 million\nPeak RPS = 5,787.04\nServers = ceil(5,787.04 / 350)\n        = 17\n\nScenario 2: Double the users\nDAU = 2 million\nDaily requests = 200 million\nPeak RPS = 11,574.07\nServers = ceil(11,574.07 / 350)\n        = 34\n\nScenario 3: Five times the users\nDAU = 5 million\nDaily requests = 500 million\nPeak RPS = 28,935.19\nServers = ceil(28,935.19 / 350)\n        = 83\n\nThese scenarios use exact calculated peak RPS.\nThe separate 6,000 RPS rounded planning example requires 18 servers.\nAll counts exclude additional failure redundancy."
+        },
+        {
+          "type": "table",
+          "title": "Capacity Planning by Growth Scenario",
+          "headers": [
+            "DAU",
+            "Daily Requests",
+            "Peak RPS (5x)",
+            "Healthy Servers"
+          ],
+          "rows": [
+            ["100,000", "10 million", "578.70", "2"],
+            ["500,000", "50 million", "2,893.52", "9"],
+            ["1 million", "100 million", "5,787.04", "17"],
+            ["2 million", "200 million", "11,574.07", "34"],
+            ["5 million", "500 million", "28,935.19", "83"],
+            ["10 million", "1 billion", "57,870.37", "166"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Infrastructure Cost Categories",
+          "headers": ["Component", "Cost Estimation Basis"],
+          "rows": [
+            ["Application servers", "Instance count and operating hours"],
+            ["Database", "Compute, provisioned storage and operations"],
+            ["Read replicas", "Replica count and resource requirements"],
+            ["Redis", "Provisioned memory and instance count"],
+            [
+              "Message broker",
+              "Broker resources, storage and message operations"
+            ],
+            ["Background workers", "Worker count and runtime"],
+            ["Object storage", "Stored bytes and storage operations"],
+            ["CDN", "Data delivery and request volume"],
+            ["Load balancer", "Operating hours and processed traffic"],
+            ["Network", "Billable data transfer and network resources"],
+            ["Backups", "Retained backup data"],
+            ["Observability", "Log ingestion, metrics, traces and retention"],
+            ["DNS", "Hosted zones and billable queries"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Illustrative Monthly Cost Report",
+          "content": "Hypothetical monthly infrastructure costs:\n\nApplication compute  = $1,387\nDatabase             = $800\nRedis cache          = $300\nMessage broker       = $200\nBackground workers   = $200\nObject storage       = $150\nLoad balancing       = $100\nNetwork and CDN      = $1,000\nObservability        = $150\nBackups              = $100\n\nTotal monthly cost = $4,387\n\nCost per monthly active user:\n$4,387 / 10,000,000\n= approximately $0.000439 per MAU\n\nThese are fictional cost inputs used to demonstrate the calculation.\nUse provider-specific pricing and actual billable usage for real estimates."
+        },
+        {
+          "type": "table",
+          "title": "Capacity Estimation to Architecture Decisions",
+          "headers": ["Observation", "Possible Architecture Decision"],
+          "rows": [
+            [
+              "Increasing application RPS",
+              "Horizontal scaling and load balancing"
+            ],
+            ["Repeated database reads", "Introduce caching"],
+            [
+              "High database read throughput",
+              "Optimize queries and consider read replicas"
+            ],
+            [
+              "High database write contention",
+              "Optimize transactions and partitioning"
+            ],
+            ["Large persistent dataset", "Partition or shard when justified"],
+            ["Large media storage", "Use object storage"],
+            ["High global content traffic", "Use CDN caching"],
+            [
+              "Growing asynchronous workload",
+              "Scale workers and introduce backpressure"
+            ],
+            [
+              "Strict recovery requirements",
+              "Replication, backups and tested failover"
+            ],
+            ["Traffic spikes", "Capacity headroom and autoscaling"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Capacity Estimation Checklist",
+          "items": [
+            "Define registered users, DAU and MAU",
+            "Estimate user activity and daily sessions",
+            "Estimate daily request volume",
+            "Calculate average RPS",
+            "Estimate peak-hour and short-duration traffic",
+            "Calculate read and write traffic separately",
+            "Account for internal request amplification",
+            "Estimate database query throughput",
+            "Estimate daily and retained storage",
+            "Include replication and storage overhead",
+            "Estimate the cache working set",
+            "Include cache memory overhead and redundancy",
+            "Calculate ingress and egress bandwidth",
+            "Calculate monthly data transfer",
+            "Benchmark application servers",
+            "Estimate application and worker counts",
+            "Include expected failure-domain headroom",
+            "Estimate infrastructure costs",
+            "Document assumptions and measurement units",
+            "Validate the complete model with representative load tests"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Final Capacity Estimation Outcome",
+          "content": "Capacity estimation helps engineers understand the size of the problem before choosing infrastructure. It should produce documented and testable estimates rather than false precision. Revisit these calculations whenever user activity, request complexity, data growth or performance measurements change."
+        }
+      ]
+    }
+  ]
+}

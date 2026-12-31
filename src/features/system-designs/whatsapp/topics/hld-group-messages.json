@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-18",
+  "title": "HLD · Group messages",
+  "group": "High-Level Design",
+  "subtitle": "WhatsApp System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Group send",
+      "phase": "High-Level Design",
+      "title": "Group send",
+      "explanation": "Persist group message once before fan-out.",
+      "keyIdea": "Large groups need batching, membership versions and recipient-level status.",
+      "takeaways": [
+        "Persist group message once before fan-out.",
+        "Large groups need batching, membership versions and recipient-level status."
+      ],
+      "flow": "Sender > Gateway > Message service > Message DB > Outbox",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Resolve eligible recipients, deliver online and retain pending references for offline devices."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 33–34."
+        }
+      ]
+    },
+    {
+      "step": "Fan-out",
+      "phase": "High-Level Design",
+      "title": "Fan-out",
+      "explanation": "Resolve eligible recipients, deliver online and retain pending references for offline devices.",
+      "keyIdea": "Large groups need batching, membership versions and recipient-level status.",
+      "takeaways": [
+        "Resolve eligible recipients, deliver online and retain pending references for offline devices.",
+        "Large groups need batching, membership versions and recipient-level status."
+      ],
+      "flow": "Outbox > Group worker > Membership DB; Group worker > Handler A + Handler B + Offline inbox",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Persist group message once before fan-out."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 33–34."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "Final Takeaway",
+  "subtitle": "Instagram Newsfeed · Chapter 26 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Takeaway",
+      "Reference",
+      "Precompute feeds asynchronously",
+      "Save the post, publish to Message Queue, let Newsfeed Generator update followers' feeds, then read via Feeds DB and Cache.",
+      "Fast reads are enabled by asynchronous preparation.",
+      [
+        "Fast reads are enabled by asynchronous preparation."
+      ],
+      "Save post > Queue > Feed generator > Feeds DB > Cache",
+      null,
+      null
+    ],
+    [
+      "Scale",
+      "Optimization",
+      "Keep the design reliable at scale",
+      "Use hybrid fan-out, partitioned storage, reliable event processing and appropriate caching to control the cost of maintaining feeds.",
+      "The complete design trades background work and consistency lag for simpler feed reads.",
+      [
+        "The complete design trades background work and consistency lag for simpler feed reads."
+      ],
+      "Hybrid fan-out > Partitioned feeds > Cache > Client",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-25"
+}

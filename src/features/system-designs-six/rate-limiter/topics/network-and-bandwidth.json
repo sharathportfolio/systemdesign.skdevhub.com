@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-rate-limiter-6",
+  "title": "Network and bandwidth",
+  "group": "Rate Limiter System Design",
+  "subtitle": "Protect shared services with bounded request rates.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Network and bandwidth",
+      "explanation": "Estimate request and response bytes for remote state calls. Include replication and peak traffic.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Estimate request and response bytes for remote state calls. Include replication and peak traffic.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Requests > Limiter lookup > Decision"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Network and bandwidth",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Requests > Limiter lookup > Decision"
+    }
+  ]
+}

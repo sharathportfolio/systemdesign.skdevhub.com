@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "REST API",
+  "subtitle": "Resource-oriented interface commonly using HTTP methods and status codes.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why REST API matters",
+      "An inconsistent endpoint contract makes retries and integrations difficult.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Resource-oriented interface commonly using HTTP methods and status codes.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Unstructured endpoint"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How REST API works",
+      "Resource-oriented APIs use methods and status codes to express operations.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > GET /items > Resource service"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of REST API",
+      "A GET reads a resource; POST may create a new resource and return 201 with its location.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A GET reads a resource; POST may create a new resource and return 201 with its location.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "GET /items/42 > Resource handler > 200 or 404"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Define status codes, validation errors, pagination and idempotency for retryable writes.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Define status codes, validation errors, pagination and idempotency for retryable writes.",
+        "Measure the effect with a representative workload."
+      ],
+      "POST /orders > Validate > Idempotent creation"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Define idempotency, validation, pagination and error contracts.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Define idempotency, validation, pagination and error contracts.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Client > POST /items > Validation"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "REST API — technical summary",
+      "Resource-oriented APIs use methods and status codes to express operations. Define status codes, validation errors, pagination and idempotency for retryable writes.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "An inconsistent endpoint contract makes retries and integrations difficult.",
+        "Resource-oriented APIs use methods and status codes to express operations.",
+        "Define idempotency, validation, pagination and error contracts."
+      ],
+      "Client > GET /items > Resource service"
+    ]
+  ],
+  "routeId": "concept-18"
+}

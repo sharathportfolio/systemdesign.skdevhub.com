@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-17",
+  "title": "Decoupling and optimization",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Decoupling and optimization",
+      "explanation": "Use bounded retries, provider throttling and idempotent callbacks.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Use bounded retries, provider throttling and idempotent callbacks.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Channel queues > Delivery workers > Provider; Failed delivery > Retry queue > Dead letter"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Decoupling and optimization",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Channel queues > Delivery workers > Provider; Failed delivery > Retry queue > Dead letter"
+    }
+  ]
+}

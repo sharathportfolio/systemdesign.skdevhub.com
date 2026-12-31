@@ -1,0 +1,588 @@
+
+{
+  "id": "generic",
+  "group": "Fundamentals",
+  "title": "Scalability",
+  "subtitle": "Understand workload growth, scaling strategies, capacity planning, elasticity, bottlenecks and distributed system limitations.",
+  "routeId": "concept-2",
+  "scenes": [
+    {
+      "step": "Problem",
+      "phase": "Problem",
+      "title": "Why Scalability Matters",
+      "explanation": "Scalability is the ability of a system to handle increasing workload by adding resources or improving efficiency while maintaining acceptable performance, correctness and reliability.",
+      "keyIdea": "A system must support workload growth without unacceptable performance degradation.",
+      "takeaways": [
+        "Identify the expected workload growth",
+        "Understand resource saturation",
+        "Identify the constrained component",
+        "Measure latency, throughput and error rate",
+        "Understand the consequences of insufficient capacity"
+      ],
+      "flow": "Growing demand > Fixed server",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Scalability?",
+          "content": "Scalability describes how effectively a system can increase its capacity as users, requests, stored data or processing requirements grow. A scalable architecture can accommodate this growth without requiring a complete redesign."
+        },
+        {
+          "type": "list",
+          "title": "Why Scalability is Required",
+          "items": [
+            "Support increasing active users",
+            "Handle peak traffic and seasonal demand",
+            "Support growing data volumes",
+            "Maintain acceptable response times",
+            "Prevent resource saturation",
+            "Support business growth",
+            "Control infrastructure costs",
+            "Provide sufficient capacity during failures"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Different Dimensions of Scalability",
+          "headers": ["Dimension", "Example"],
+          "rows": [
+            ["User scalability", "Grow from 100,000 to 1 million active users"],
+            ["Request scalability", "Increase from 1,000 to 10,000 RPS"],
+            ["Data scalability", "Store 10 TB instead of 1 TB"],
+            ["Compute scalability", "Process more videos or background jobs"],
+            ["Connection scalability", "Support more concurrent WebSocket clients"],
+            ["Geographic scalability", "Serve users across multiple regions"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Example: Increasing Traffic on a Fixed Server",
+          "headers": ["Incoming Traffic", "Example p95 Latency", "System Behavior"],
+          "rows": [
+            ["200 RPS", "50 ms", "Healthy"],
+            ["500 RPS", "80 ms", "Healthy"],
+            ["800 RPS", "150 ms", "Increasing utilization"],
+            ["1,000 RPS", "500 ms", "Near saturation"],
+            ["1,500 RPS", "2 seconds", "Overloaded; requests may fail"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "What Happens During Resource Saturation?",
+          "content": "When incoming work exceeds sustainable processing capacity, requests accumulate in queues or are rejected. Latency, timeout rates and resource contention can increase significantly."
+        },
+        {
+          "type": "table",
+          "title": "Common Scalability Bottlenecks",
+          "headers": ["Resource", "Symptoms"],
+          "rows": [
+            ["CPU", "High utilization and slow computation"],
+            ["Memory", "Garbage collection pressure, swapping or out-of-memory failures"],
+            ["Database", "Slow queries, lock contention and connection waiting"],
+            ["Disk", "High I/O latency and insufficient IOPS"],
+            ["Network", "Bandwidth saturation and packet loss"],
+            ["Cache", "Evictions and increasing cache misses"],
+            ["Queue", "Growing backlog and message age"],
+            ["External API", "Quota exhaustion and dependency timeouts"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Important Consideration",
+          "content": "Scalability does not mean unlimited capacity. Every system has constraints. The goal is to understand these constraints and increase capacity predictably while satisfying service requirements."
+        }
+      ]
+    },
+    {
+      "step": "Core idea",
+      "phase": "Concept",
+      "title": "Scaling Strategies and Core Principles",
+      "explanation": "A system can increase capacity by scaling existing resources vertically, distributing work horizontally or reducing the amount of work required for each operation. The correct strategy depends on the actual bottleneck.",
+      "keyIdea": "Scale the constrained resource instead of scaling every component blindly.",
+      "takeaways": [
+        "Understand vertical scaling",
+        "Understand horizontal scaling",
+        "Understand hybrid scaling",
+        "Understand scalability and elasticity",
+        "Understand scaling efficiency",
+        "Choose strategies according to workload characteristics"
+      ],
+      "flows": [
+        {
+          "title": "Vertical Scaling",
+          "flow": "Server 1 (2 vCPU / 4 GB RAM) > Scale Up > Server 1 (8 vCPU / 16 GB RAM)"
+        },
+        {
+          "title": "Horizontal Scaling",
+          "flow": "Clients > Load balancer > Server A + Server B + Server C"
+        },
+        {
+          "title": "Hybrid Scaling",
+          "flow": "Clients > Load balancer > Server A (8 vCPU) + Server B (8 vCPU) + Server C (8 vCPU)"
+        }
+      ],
+      "sections": [
+        {
+          "type": "table",
+          "title": "Main Scaling Strategies",
+          "headers": ["Strategy", "Description", "Example"],
+          "rows": [
+            ["Vertical scaling", "Increase resources per instance", "Increase CPU and RAM"],
+            ["Horizontal scaling", "Increase the number of instances", "Add application servers"],
+            ["Hybrid scaling", "Combine vertical and horizontal scaling", "Add more powerful application servers"],
+            ["Efficiency optimization", "Reduce resources required per operation", "Optimize queries and algorithms"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Vertical vs Horizontal Scaling",
+          "headers": ["Feature", "Vertical Scaling", "Horizontal Scaling"],
+          "rows": [
+            ["Approach", "Scale up or down", "Scale out or in"],
+            ["Instance count", "Remains unchanged", "Increases or decreases"],
+            ["Resource capacity", "Changes per instance", "Changes aggregate capacity"],
+            ["Complexity", "Often simpler initially", "Requires distributed workload management"],
+            ["Hardware limit", "Maximum supported machine size", "Shared dependencies and distributed constraints"],
+            ["Availability", "Not automatically improved", "Can improve with redundancy"],
+            ["State management", "Often centralized", "Shared or partitioned state"],
+            ["Example", "Upgrade a database server", "Add stateless API instances"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Scalability vs Elasticity vs Performance",
+          "headers": ["Concept", "Meaning", "Example"],
+          "rows": [
+            ["Scalability", "Ability to support growing workload", "Increase capacity from 1,000 to 10,000 RPS"],
+            ["Elasticity", "Adjust resources according to changing demand", "Add instances during peak and remove them afterward"],
+            ["Performance", "Efficiency and responsiveness under a workload", "API p95 of 150 ms"],
+            ["Availability", "Ability to provide acceptable service", "Continue serving traffic after instance failure"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Scale Up, Down, Out and In",
+          "headers": ["Operation", "Meaning"],
+          "rows": [
+            ["Scale up", "Increase resources of existing instances"],
+            ["Scale down", "Decrease resources of existing instances"],
+            ["Scale out", "Add instances"],
+            ["Scale in", "Remove instances"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Scaling Efficiency",
+          "content": "Scaling efficiency measures how much additional throughput is obtained from additional resources. Perfect linear scaling is uncommon because shared dependencies, synchronization and communication introduce overhead."
+        },
+        {
+          "type": "related-concepts",
+          "title": "Explore Scaling Mechanisms",
+          "items": [
+            {
+              "routeId": "concept-3",
+              "description": "Detailed vertical scaling, instance resizing, CPU, memory and hardware limitations."
+            },
+            {
+              "routeId": "concept-4",
+              "description": "Detailed horizontal scaling, load balancing, distributed state and autoscaling."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "In action",
+      "phase": "Example",
+      "title": "Capacity Estimation and Scaling Calculations",
+      "explanation": "Capacity estimation combines expected traffic, measured component capacity, resource headroom and failure tolerance to determine how much infrastructure is required.",
+      "keyIdea": "Use tested sustainable capacity rather than theoretical maximum capacity.",
+      "takeaways": [
+        "Calculate average and peak request rates",
+        "Determine safe instance capacity",
+        "Calculate required server count",
+        "Account for failure capacity",
+        "Measure scaling efficiency",
+        "Understand concurrency and latency"
+      ],
+      "flow": "Demand doubles > CPU saturation > Slow responses",
+      "sections": [
+        {
+          "type": "code",
+          "title": "Example Workload Estimation",
+          "content": "Daily active users = 1,000,000\nRequests per user/day = 100\n\nDaily requests = 1,000,000 x 100\n               = 100,000,000\n\nAverage RPS = 100,000,000 / 86,400\n            = 1,157.41 RPS\n\nAssumed peak multiplier = 5\n\nPeak RPS = 1,157.41 x 5\n         = approximately 5,787 RPS\n\nRound up to 6,000 RPS for capacity planning."
+        },
+        {
+          "type": "code",
+          "title": "Calculate Required Application Servers",
+          "content": "Peak workload = 6,000 RPS\nTested capacity per server = 500 RPS\nPlanning headroom factor = 70%\n\nSafe server capacity = 500 x 0.70\n                     = 350 RPS\n\nRequired healthy servers = ceil(6,000 / 350)\n                         = 18 servers\n\nThe tested capacity must satisfy the required latency and error-rate targets."
+        },
+        {
+          "type": "code",
+          "title": "Failure Capacity Estimation",
+          "content": "Required healthy servers = 18\n\nSingle server failure tolerance:\n18 + 1 = 19 servers\n\nThree availability zones with equal distribution:\nRequired servers per zone = ceil(18 / 2)\n                          = 9\n\nTotal servers = 9 x 3\n              = 27 servers\n\nAfter losing one availability zone:\nRemaining servers = 18\n\nAssumes traffic can be redistributed and all dependencies remain available."
+        },
+        {
+          "type": "table",
+          "title": "Capacity Planning Comparison",
+          "headers": ["Peak Traffic", "Safe Capacity per Server", "Required Healthy Servers"],
+          "rows": [
+            ["1,000 RPS", "350 RPS", "3"],
+            ["5,000 RPS", "350 RPS", "15"],
+            ["6,000 RPS", "350 RPS", "18"],
+            ["10,000 RPS", "350 RPS", "29"],
+            ["25,000 RPS", "350 RPS", "72"],
+            ["50,000 RPS", "350 RPS", "143"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Scalability Efficiency Calculation",
+          "content": "One server throughput = 1,000 RPS\nFour server throughput = 3,200 RPS\n\nIdeal throughput = 4 x 1,000\n                 = 4,000 RPS\n\nActual speedup = 3,200 / 1,000\n               = 3.2x\n\nScaling efficiency = 3.2 / 4 x 100\n                   = 80%\n\nThe remaining difference may result from shared resources, coordination or routing overhead."
+        },
+        {
+          "type": "table",
+          "title": "Linear vs Sublinear Scaling",
+          "headers": ["Instances", "Ideal Throughput", "Illustrative Actual Throughput"],
+          "rows": [
+            ["1", "1,000 RPS", "1,000 RPS"],
+            ["2", "2,000 RPS", "1,900 RPS"],
+            ["4", "4,000 RPS", "3,200 RPS"],
+            ["8", "8,000 RPS", "5,500 RPS"],
+            ["16", "16,000 RPS", "7,000 RPS"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Amdahl's Law",
+          "content": "Amdahl's Law describes the maximum speedup achievable by parallelizing part of a fixed workload. The portion that cannot be parallelized limits the overall improvement."
+        },
+        {
+          "type": "code",
+          "title": "Amdahl's Law Example",
+          "content": "Parallelizable fraction P = 90% = 0.9\nSerial fraction = 10% = 0.1\nParallel workers N = 4\n\nSpeedup = 1 / ((1 - P) + P / N)\n        = 1 / (0.1 + 0.9 / 4)\n        = approximately 3.08x\n\nEven with unlimited workers:\nMaximum theoretical speedup = 1 / 0.1\n                            = 10x\n\nThis simplified model assumes a fixed workload and ideal parallel execution."
+        },
+        {
+          "type": "code",
+          "title": "Concurrency and Scalability",
+          "content": "Little's Law:\nAverage in-flight requests = Throughput x Average latency\n\nThroughput = 6,000 RPS\nAverage latency = 200 ms = 0.2 seconds\n\nAverage in-flight requests = 6,000 x 0.2\n                           = 1,200\n\nIf average latency increases to 500 ms:\nAverage in-flight requests = 3,000\n\nHigher latency can increase resource usage at the same throughput.\n\nAssumes stable operation and a consistent measurement boundary."
+        },
+        {
+          "type": "callout",
+          "title": "Capacity Estimation Consideration",
+          "content": "A server count is only an estimate until validated under representative traffic. Application CPU, memory, connection pools, databases, caches and network limits must all be considered."
+        }
+      ]
+    },
+    {
+      "step": "Improve",
+      "phase": "Optimization",
+      "title": "Scale Individual Architecture Components",
+      "explanation": "A scalable system allows application servers, databases, caches, queues, workers and network infrastructure to increase capacity according to their individual workload characteristics.",
+      "keyIdea": "Different components require different scaling mechanisms.",
+      "takeaways": [
+        "Scale application instances independently",
+        "Scale database reads and writes appropriately",
+        "Distribute cache capacity",
+        "Increase background worker capacity",
+        "Reduce origin traffic using CDN and caching",
+        "Monitor shared dependencies"
+      ],
+      "flows": [
+        {
+          "title": "Application Scaling",
+          "flow": "Clients > Load balancer > Stateless Server A + Stateless Server B + Stateless Server C > Database pool"
+        },
+        {
+          "title": "Database Read Scaling",
+          "flow": "Application read requests > Read router > Read Replica 1 + Read Replica 2 + Read Replica 3"
+        },
+        {
+          "title": "Database Write Scaling",
+          "flow": "Application > Shard router > Database Shard 1 + Database Shard 2 + Database Shard 3"
+        },
+        {
+          "title": "Cache Scaling",
+          "flow": "Application > Cache router > Cache Node 1 + Cache Node 2 + Cache Node 3"
+        },
+        {
+          "title": "Worker Scaling",
+          "flow": "Producer > Message queue > Worker A + Worker B + Worker C"
+        },
+        {
+          "title": "CDN Scaling",
+          "flow": "Global clients > CDN Edge A + CDN Edge B + CDN Edge C > Origin on cache miss"
+        },
+        {
+          "title": "Autoscaling",
+          "flow": "Demand metrics > Autoscaler > Scale out or Scale in > Application pool"
+        }
+      ],
+      "sections": [
+        {
+          "type": "table",
+          "title": "Scaling Strategies by Component",
+          "headers": ["Component", "Scaling Mechanism"],
+          "rows": [
+            ["Application server", "Vertical scaling or stateless replicas"],
+            ["Database reads", "Indexes, caching and read replicas"],
+            ["Database writes", "Query optimization, batching and sharding"],
+            ["Redis", "Memory scaling and cache clustering"],
+            ["Message broker", "Additional brokers and partitions"],
+            ["Background workers", "Increase worker count or concurrency"],
+            ["Object storage", "Use scalable storage and suitable request distribution"],
+            ["CDN", "Serve eligible cached content at distributed edges"],
+            ["Search engine", "Index partitioning and replicas"],
+            ["Network", "Increase bandwidth and distribute traffic"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Application Scaling",
+          "content": "Stateless application instances can often be replicated behind a load balancer. Requests should not depend unnecessarily on session data stored inside a particular instance."
+        },
+        {
+          "type": "text",
+          "title": "Database Read Scaling",
+          "content": "Read replicas can distribute eligible read queries. Writes usually remain directed to the primary in a single-primary architecture. Applications must account for replication lag and consistency requirements."
+        },
+        {
+          "type": "text",
+          "title": "Database Write Scaling",
+          "content": "Sharding distributes different data partitions across database nodes. It can increase aggregate write capacity when the partition key distributes workload effectively. Cross-shard transactions and queries introduce additional complexity."
+        },
+        {
+          "type": "text",
+          "title": "Cache Scaling",
+          "content": "Increase available cache memory or distribute keys across multiple cache nodes. Replication may improve resilience, while partitioning distributes memory capacity and eligible workload."
+        },
+        {
+          "type": "text",
+          "title": "Asynchronous Worker Scaling",
+          "content": "Message queues separate request submission from background processing. Additional workers can increase processing capacity when jobs can execute independently and downstream services have sufficient capacity."
+        },
+        {
+          "type": "code",
+          "title": "Worker Scaling Example",
+          "content": "Incoming jobs = 10,000 jobs/sec\nSafe capacity per worker = 400 jobs/sec\n\nRequired workers = ceil(10,000 / 400)\n                 = 25 workers\n\nTo tolerate one worker failure:\nProvision 26 workers\n\nActual concurrency may be limited by broker partitions, ordering requirements or downstream services."
+        },
+        {
+          "type": "text",
+          "title": "Autoscaling and Elasticity",
+          "content": "Autoscaling adjusts provisioned resources based on configured demand signals. The control policy must consider startup time, spare capacity, stabilization and minimum and maximum resource limits."
+        },
+        {
+          "type": "related-concepts",
+          "title": "Detailed Scaling Implementations",
+          "items": [
+            {
+              "routeId": "concept-3",
+              "description": "Learn how to choose and upgrade individual resource configurations."
+            },
+            {
+              "routeId": "concept-4",
+              "description": "Learn instance distribution, autoscaling policies and distributed workload management."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Trade-offs",
+      "phase": "Limitations",
+      "title": "Scalability Bottlenecks, Limitations and Trade-offs",
+      "explanation": "Increasing capacity in one component may shift the bottleneck to another. Shared resources, distributed coordination, state management and infrastructure limits prevent unlimited or perfectly linear scaling.",
+      "keyIdea": "Scaling one component does not automatically scale the complete system.",
+      "takeaways": [
+        "Identify bottleneck migration",
+        "Understand shared resource limitations",
+        "Understand scaling cost",
+        "Avoid uneven workload distribution",
+        "Account for distributed coordination",
+        "Protect overloaded dependencies"
+      ],
+      "flows": [
+        {
+          "title": "Shared Database Bottleneck",
+          "flow": "Clients > Load balancer > Server A + Server B + Server C > Saturated database"
+        },
+        {
+          "title": "Queue Backlog",
+          "flow": "High job arrival rate > Growing queue > Limited workers"
+        },
+        {
+          "title": "Hot Partition",
+          "flow": "Uneven demand > Shard router > Hot shard + Cold shard"
+        },
+        {
+          "title": "Overload Protection",
+          "flow": "Incoming traffic > Admission control > Accepted requests + Rejected excess requests"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "Bottleneck Migration",
+          "content": "Bottleneck migration occurs when improving one resource exposes a limitation in another. Increasing application server capacity can increase database queries until the database becomes saturated."
+        },
+        {
+          "type": "code",
+          "title": "Shared Database Capacity Example",
+          "content": "Application server capacity = 1,000 RPS each\nDatabase capacity = 5,000 QPS\nEach request requires 2 database queries\n\nMaximum database-supported request rate:\n5,000 / 2 = 2,500 RPS\n\nWith 10 application servers:\nApplication capacity = 10,000 RPS\n\nSimplified effective system capacity:\nmin(10,000, 2,500) = 2,500 RPS\n\nAdding more application servers cannot solve this database limitation."
+        },
+        {
+          "type": "table",
+          "title": "Common Scalability Problems",
+          "headers": ["Problem", "Impact", "Possible Solution"],
+          "rows": [
+            ["Shared database saturation", "Slow queries and connection waiting", "Optimize queries and scale the database"],
+            ["Hot partitions", "Uneven resource utilization", "Improve partition-key distribution"],
+            ["Shared locks", "Serialized processing", "Reduce lock scope and contention"],
+            ["Cache stampede", "Sudden backend traffic spike", "Request coalescing and TTL jitter"],
+            ["Queue backlog", "Delayed job completion", "Increase safe consumer capacity"],
+            ["Network overhead", "Higher distributed latency", "Reduce unnecessary remote calls"],
+            ["Retry storms", "Amplified backend workload", "Bounded retries and backoff"],
+            ["Cold starts", "Delayed availability of new capacity", "Maintain appropriate warm capacity"],
+            ["External API quotas", "Blocked downstream requests", "Caching, throttling and quota management"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Scaling Trade-offs",
+          "headers": ["Decision", "Benefit", "Cost or Limitation"],
+          "rows": [
+            ["Increase instance size", "More local resources", "Machine limits and resizing interruptions"],
+            ["Add application replicas", "More aggregate compute capacity", "Coordination and operational complexity"],
+            ["Add database replicas", "More eligible read capacity", "Replication lag"],
+            ["Shard database", "Distribute data and write workload", "Cross-shard operations"],
+            ["Introduce caching", "Reduce repeated backend work", "Memory cost and stale data"],
+            ["Add more workers", "Increase background throughput", "Downstream saturation"],
+            ["Multi-region deployment", "Geographic capacity and resilience", "Cost and consistency complexity"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Backpressure and Admission Control",
+          "content": "Backpressure signals upstream producers to reduce their workload when downstream components cannot keep up. Admission control, bounded queues and request limits can prevent uncontrolled resource exhaustion."
+        },
+        {
+          "type": "list",
+          "title": "Common Scaling Mistakes",
+          "items": [
+            "Adding servers without measuring the actual bottleneck",
+            "Assuming capacity grows linearly",
+            "Ignoring database connection limits",
+            "Ignoring peak workload distribution",
+            "Using unlimited queues",
+            "Ignoring instance startup time",
+            "Ignoring external service quotas",
+            "Ignoring network and storage capacity",
+            "Scaling without considering cost",
+            "Testing only normal operation and not failures"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "System-Wide Scaling Consideration",
+          "content": "A scalable architecture requires sufficient capacity in every critical dependency. Validate the complete request path under normal traffic, peak traffic and representative failure conditions."
+        }
+      ]
+    },
+    {
+      "step": "Summary",
+      "phase": "Reference",
+      "title": "Scalability — Complete Technical Reference",
+      "explanation": "Scalability combines efficient resource usage, suitable scaling mechanisms, workload estimation, performance measurement and bottleneck management to support increasing system demand.",
+      "keyIdea": "Measure capacity, identify constraints, scale selectively and validate the complete system.",
+      "takeaways": [
+        "Define current and future workloads",
+        "Measure sustainable component capacity",
+        "Choose vertical or horizontal scaling appropriately",
+        "Account for failure capacity",
+        "Monitor scaling efficiency and cost",
+        "Validate using representative load tests"
+      ],
+      "flow": "Measure workload > Identify bottleneck > Scale resource > Validate performance",
+      "sections": [
+        {
+          "type": "table",
+          "title": "When to Use Which Scaling Strategy",
+          "headers": ["Scenario", "Possible Strategy"],
+          "rows": [
+            ["Single server has insufficient CPU", "Vertical scaling or optimize processing"],
+            ["Stateless API has increasing traffic", "Horizontal scaling"],
+            ["Traffic fluctuates throughout the day", "Autoscaling"],
+            ["Database has high read traffic", "Read replicas and caching"],
+            ["Database has growing write workload", "Optimize writes or shard data"],
+            ["Cache memory is exhausted", "Increase memory or distribute keys"],
+            ["Queue backlog is increasing", "Scale consumers within downstream limits"],
+            ["Global users retrieve static content", "CDN and regional delivery"],
+            ["Shared dependency is saturated", "Scale or optimize that dependency"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Important Scalability Formulas",
+          "headers": ["Metric", "Formula"],
+          "rows": [
+            ["Average RPS", "Daily requests / 86,400"],
+            ["Peak RPS", "Average RPS x Peak multiplier"],
+            ["Safe instance capacity", "Tested capacity x Planning headroom factor"],
+            ["Healthy instance count", "ceil(Peak RPS / Safe instance capacity)"],
+            ["N+1 instance count", "Required healthy instances + 1"],
+            ["Scaling speedup", "New throughput / Baseline throughput"],
+            ["Scaling efficiency", "Speedup / Resource-count multiplier x 100"],
+            ["Average concurrency", "Throughput x Average latency in seconds"],
+            ["Simplified serial system capacity", "Minimum effective capacity across required stages"],
+            ["Queue growth per second", "Arrival rate - Processing rate"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Scalability Monitoring Metrics",
+          "headers": ["Metric", "Purpose"],
+          "rows": [
+            ["RPS / QPS", "Measure request and query workload"],
+            ["p95 and p99 latency", "Identify slow request behavior"],
+            ["CPU utilization", "Identify compute saturation"],
+            ["Memory utilization", "Identify memory pressure"],
+            ["Disk IOPS", "Identify storage limitations"],
+            ["Network throughput", "Identify bandwidth constraints"],
+            ["Database connections", "Identify connection exhaustion"],
+            ["Cache hit ratio", "Measure cache effectiveness"],
+            ["Queue depth and age", "Identify insufficient processing capacity"],
+            ["Error and timeout rate", "Identify overload and reliability issues"],
+            ["Cost per request", "Evaluate resource efficiency"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Scalability Engineering Workflow",
+          "content": "Define current and future workload\n          |\n          v\nBenchmark the existing system\n          |\n          v\nIdentify the first constrained resource\n          |\n          v\nOptimize inefficient operations\n          |\n          v\nChoose an appropriate scaling strategy\n          |\n          v\nProvision capacity and failure headroom\n          |\n          v\nRepeat load and failure tests\n          |\n          v\nCompare performance, reliability and cost"
+        },
+        {
+          "type": "code",
+          "title": "Example Scalability Requirement",
+          "content": "Initial workload:\n- 1 million DAU\n- 5,000 peak RPS\n\nGrowth target:\n- 5 million DAU\n- 25,000 peak RPS under unchanged activity assumptions\n\nPerformance target:\n- API p95 < 200 ms\n- Eligible request error rate < 0.1%\n\nValidation:\n- Test increasing workloads\n- Verify database and cache capacity\n- Test instance and zone failure behavior\n- Compare infrastructure cost"
+        },
+        {
+          "type": "related-concepts",
+          "title": "Continue with Detailed References",
+          "items": [
+            {
+              "routeId": "concept-3",
+              "description": "Vertical scaling architecture, resource profiling and instance resizing."
+            },
+            {
+              "routeId": "concept-4",
+              "description": "Horizontal scaling architecture, distributed workloads and autoscaling."
+            },
+            {
+              "routeId": "concept-0",
+              "description": "Measure latency and validate performance while scaling."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

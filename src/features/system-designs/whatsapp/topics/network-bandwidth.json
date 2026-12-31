@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-6",
+  "title": "Network & bandwidth",
+  "group": "Capacity Estimation",
+  "subtitle": "WhatsApp System Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Ingress payload",
+      "phase": "Capacity Estimation",
+      "title": "Ingress payload",
+      "explanation": "Corrected logical payload model gives ~300.81 MB/s average ingress for source assumptions.",
+      "keyIdea": "Calculate media traffic and WebSocket control frames separately.",
+      "takeaways": [
+        "Corrected logical payload model gives ~300.81 MB/s average ingress for source assumptions.",
+        "Calculate media traffic and WebSocket control frames separately."
+      ],
+      "flow": "Sender > Encrypted message + Media > Backend",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Egress depends on delivery fan-out, downloads, retries and media caching; equal read/write counts do not establish equal bytes."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 6–7."
+        }
+      ]
+    },
+    {
+      "step": "Egress fanout",
+      "phase": "Capacity Estimation",
+      "title": "Egress fanout",
+      "explanation": "Egress depends on delivery fan-out, downloads, retries and media caching; equal read/write counts do not establish equal bytes.",
+      "keyIdea": "Calculate media traffic and WebSocket control frames separately.",
+      "takeaways": [
+        "Egress depends on delivery fan-out, downloads, retries and media caching; equal read/write counts do not establish equal bytes.",
+        "Calculate media traffic and WebSocket control frames separately."
+      ],
+      "flow": "Message + Media > Recipient devices > Egress",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Corrected logical payload model gives ~300.81 MB/s average ingress for source assumptions."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 6–7."
+        }
+      ]
+    }
+  ]
+}

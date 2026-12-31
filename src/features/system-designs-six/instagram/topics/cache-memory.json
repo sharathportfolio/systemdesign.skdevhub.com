@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-4",
+  "title": "Cache memory",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Cache memory",
+      "explanation": "Estimate distinct hot entries and bytes. A fraction of daily storage is a rough heuristic, not measured memory.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Estimate distinct hot entries and bytes. A fraction of daily storage is a rough heuristic, not measured memory.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Hot post IDs > Feed cache > Metadata cache"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Cache memory",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Hot post IDs > Feed cache > Metadata cache"
+    }
+  ]
+}

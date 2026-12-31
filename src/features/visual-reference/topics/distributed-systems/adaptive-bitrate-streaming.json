@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Adaptive bitrate streaming",
+  "subtitle": "Select or switch video renditions according to playback conditions.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Adaptive bitrate streaming matters",
+      "A fixed high bitrate causes stalls on slow networks.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Select or switch video renditions according to playback conditions.",
+        "Compare the starting state with the next scene."
+      ],
+      "Video > Fixed bitrate"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Adaptive bitrate streaming works",
+      "Adaptive streaming chooses renditions based on network and buffer conditions.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Player > Manifest > Low + Medium + High rendition"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Adaptive bitrate streaming",
+      "The manifest advertises renditions; the player chooses segments based on network and buffer conditions.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The manifest advertises renditions; the player chooses segments based on network and buffer conditions.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Player > Manifest > Low + Medium + High bitrate"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Tune encoding ladders, segment length and switching logic; measure startup delay, stalls and quality.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Tune encoding ladders, segment length and switching logic; measure startup delay, stalls and quality.",
+        "Measure the effect with a representative workload."
+      ],
+      "Bandwidth drops > Lower rendition > Continued playback"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Encoding ladders, segment size and player logic affect quality and stalls.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Encoding ladders, segment size and player logic affect quality and stalls.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Low bandwidth > Player > Lower rendition"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Adaptive bitrate streaming — technical summary",
+      "Adaptive streaming chooses renditions based on network and buffer conditions. Tune encoding ladders, segment length and switching logic; measure startup delay, stalls and quality.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A fixed high bitrate causes stalls on slow networks.",
+        "Adaptive streaming chooses renditions based on network and buffer conditions.",
+        "Encoding ladders, segment size and player logic affect quality and stalls."
+      ],
+      "Player > Manifest > Low + Medium + High rendition"
+    ]
+  ],
+  "routeId": "concept-71"
+}

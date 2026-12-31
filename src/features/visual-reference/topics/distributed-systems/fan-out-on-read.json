@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Fan-out on read",
+  "subtitle": "Fetch and merge posts at read time; less precomputation, more read work.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Fan-out on read matters",
+      "Precomputing views for inactive recipients wastes write work and storage.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Fetch and merge posts at read time; less precomputation, more read work.",
+        "Compare the starting state with the next scene."
+      ],
+      "Reader > Empty projection"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Fan-out on read works",
+      "Fan-out on read fetches and merges source data at read time.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Reader > Merge service > Source A + Source B"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Fan-out on read",
+      "Fetch relevant source items and merge them at read time using a stable ordering rule.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Fetch relevant source items and merge them at read time using a stable ordering rule.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Reader > Merge service > Source A + Source B"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Index and cache source queries; limit the number of sources and results examined per request.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Index and cache source queries; limit the number of sources and results examined per request.",
+        "Measure the effect with a representative workload."
+      ],
+      "Reader > Cached source results > Bounded merge"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Avoid excessive queries and bound merge work using indexes and caching.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Avoid excessive queries and bound merge work using indexes and caching.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Busy reader > Many source queries"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Fan-out on read — technical summary",
+      "Fan-out on read fetches and merges source data at read time. Index and cache source queries; limit the number of sources and results examined per request.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Precomputing views for inactive recipients wastes write work and storage.",
+        "Fan-out on read fetches and merges source data at read time.",
+        "Avoid excessive queries and bound merge work using indexes and caching."
+      ],
+      "Reader > Merge service > Source A + Source B"
+    ]
+  ],
+  "routeId": "concept-62"
+}

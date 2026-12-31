@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Distributed ID generation",
+  "subtitle": "Generate IDs across nodes with a uniqueness guarantee or collision checks.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Distributed ID generation matters",
+      "Independent nodes can generate duplicate IDs if they use the same local counter.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Generate IDs across nodes with a uniqueness guarantee or collision checks.",
+        "Compare the starting state with the next scene."
+      ],
+      "Node A + Node B > Duplicate counter"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Distributed ID generation works",
+      "Distributed IDs can use node allocation, randomness or coordination.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Node A + Node B > Unique ID scheme"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Distributed ID generation",
+      "A coordinated node allocation, random identifier or centralized sequence can provide different uniqueness and ordering properties.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A coordinated node allocation, random identifier or centralized sequence can provide different uniqueness and ordering properties.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Node A + Node B > Unique ID scheme > Distinct IDs"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Check clock assumptions and collisions; don't confuse uniqueness with globally ordered creation time.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Check clock assumptions and collisions; don't confuse uniqueness with globally ordered creation time.",
+        "Measure the effect with a representative workload."
+      ],
+      "Clock rollback > Generator guard > Safe next ID"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Check collision guarantees, clock assumptions and ordering needs.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Check collision guarantees, clock assumptions and ordering needs.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Clock rollback > ID generator"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Distributed ID generation — technical summary",
+      "Distributed IDs can use node allocation, randomness or coordination. Check clock assumptions and collisions; don't confuse uniqueness with globally ordered creation time.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Independent nodes can generate duplicate IDs if they use the same local counter.",
+        "Distributed IDs can use node allocation, randomness or coordination.",
+        "Check collision guarantees, clock assumptions and ordering needs."
+      ],
+      "Node A + Node B > Unique ID scheme"
+    ]
+  ],
+  "routeId": "concept-68"
+}

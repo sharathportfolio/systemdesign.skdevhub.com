@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-15",
+  "title": "HLD read newsfeed",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "HLD read newsfeed",
+      "explanation": "Merge precomputed and on-read candidates. Enforce visibility and stable pagination.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Merge precomputed and on-read candidates. Enforce visibility and stable pagination.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Reader > Feed service > Inbox cache > Post metadata; Feed service > Celebrity posts > Merge"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate HLD read newsfeed",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Reader > Feed service > Inbox cache > Post metadata; Feed service > Celebrity posts > Merge"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+import { field, num, short, bytes, dur, rows, adv, type CalculatorDefinition } from '../shared/formula-utils.ts';
+const definition: CalculatorDefinition = adv('Network latency', 'Estimate sequential path latency.', [field('rtt', 'Round trip ms', 40), field('rounds', 'Sequential round trips', 3), field('service', 'Service processing ms', 25), field('db', 'Database processing ms', 15)], v => [['Network latency', num(v.rtt * v.rounds) + ' ms'], ['Estimated total', num(v.rtt * v.rounds + v.service + v.db) + ' ms']], 'Total = RTT × round trips + service + DB processing', 'Simple sequential model; parallel paths use critical-path timing.');
+export default definition;

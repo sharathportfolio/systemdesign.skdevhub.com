@@ -1,0 +1,74 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "20. Data Modeling",
+  "subtitle": "Instagram Newsfeed · Chapter 20 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Posts",
+      "Example",
+      "Posts schema and lookup keys",
+      "postId, userId, text, mediaUrls and timestamp. Index postId; a (userId, timestamp) index supports recent author posts.",
+      "Metadata references media objects.",
+      [
+        "Metadata references media objects."
+      ],
+      "Post writer > Posts DB > Post ID index",
+      null,
+      null
+    ],
+    [
+      "Feeds",
+      "Example",
+      "Feeds schema and ordering",
+      "The source stores userId and feedItems containing postId and timestamp. Index userId; prefer bounded entries or paginated references over an unbounded array.",
+      "Post references can reduce duplication.",
+      [
+        "Post references can reduce duplication."
+      ],
+      "Feed reader > User ID index > Ordered feed entries",
+      null,
+      null
+    ],
+    [
+      "Comments",
+      "Example",
+      "Comments schema",
+      "commentId, userId, postId, comment and timestamp. Index postId; (postId, timestamp) can support pagination.",
+      "Design for querying comments by post.",
+      [
+        "Design for querying comments by post."
+      ],
+      "Post ID > Comments DB > Ordered comments",
+      null,
+      null
+    ],
+    [
+      "Likes",
+      "Example",
+      "Likes schema and uniqueness",
+      "likeId, userId, postId and timestamp. Access by postId and (postId, userId) to count likes and enforce one like per user/post.",
+      "A composite identity helps avoid duplicate likes.",
+      [
+        "A composite identity helps avoid duplicate likes."
+      ],
+      "Post ID + User ID > Unique like record",
+      null,
+      null
+    ],
+    [
+      "Follow",
+      "Example",
+      "Follow relationships",
+      "The source example includes userId, followers and followees. Large implementations need paginated relationship lookups instead of unlimited arrays.",
+      "Use storage that supports both traversal directions.",
+      [
+        "Use storage that supports both traversal directions."
+      ],
+      "User ID > Follower edges + Followee edges",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-19"
+}

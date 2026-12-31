@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-16",
+  "title": "HLD comments",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "HLD comments",
+      "explanation": "Persist comments before publishing notifications. Paginate comment threads.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Persist comments before publishing notifications. Paginate comment threads.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Client > Comment service > Comment store > Outbox > Notification service"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate HLD comments",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Client > Comment service > Comment store > Outbox > Notification service"
+    }
+  ]
+}

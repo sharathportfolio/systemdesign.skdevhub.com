@@ -1,0 +1,1444 @@
+
+{
+  "id": "generic",
+  "routeId": "step-5",
+  "title": "Bottlenecks & Trade-offs",
+  "group": "Design Framework",
+  "subtitle": "Identify system bottlenecks, analyze failure scenarios, improve scalability and reliability, evaluate architectural trade-offs and validate production readiness.",
+  "scenes": [
+    {
+      "step": "Bottlenecks",
+      "phase": "Problem",
+      "title": "Identifying System Bottlenecks",
+      "explanation": "A bottleneck is a component or resource that limits the overall performance, throughput or scalability of a system. Even if other components have sufficient capacity, the system may become slow or unavailable when a critical dependency reaches its limits.",
+      "keyIdea": "Identify the actual limiting resource using measurements before introducing architectural changes.",
+      "takeaways": [
+        "Identify critical request paths",
+        "Measure throughput and latency",
+        "Analyze CPU and memory utilization",
+        "Monitor database performance",
+        "Identify network and storage limitations",
+        "Analyze queue backlog",
+        "Evaluate peak traffic behavior",
+        "Use load testing to validate assumptions"
+      ],
+      "flow": "Peak traffic > Application + Database + Cache > Bottleneck",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is a Bottleneck?",
+          "content": "A bottleneck occurs when one component cannot process work as quickly as the system requires. Requests begin to wait, queues grow, response latency increases and failures may occur."
+        },
+        {
+          "type": "code",
+          "title": "Simple Bottleneck Example",
+          "content": "Client Traffic: 10,000 RPS\n          |\n          v\nLoad Balancer: 20,000 RPS capacity\n          |\n          v\nApplication: 15,000 RPS capacity\n          |\n          v\nDatabase: 3,000 queries/sec capacity\n\nAssuming one database query per request:\n\nMaximum theoretical system throughput = 3,000 RPS\n\nDatabase is the bottleneck."
+        },
+        {
+          "type": "table",
+          "title": "Common System Bottlenecks",
+          "headers": ["Component", "Possible Bottleneck", "Symptoms"],
+          "rows": [
+            ["Application Server", "CPU saturation", "Slow request processing"],
+            ["Application Memory", "Memory exhaustion", "Restarts or out-of-memory errors"],
+            ["Node.js Event Loop", "Blocking operations", "Delayed request processing"],
+            ["Database", "Slow queries", "High query latency"],
+            ["Database Connections", "Connection pool exhaustion", "Requests waiting for connections"],
+            ["Database Locks", "Concurrent write contention", "Blocked transactions"],
+            ["Redis", "Memory exhaustion", "Evictions and failed writes"],
+            ["Message Queue", "Insufficient consumer capacity", "Growing backlog"],
+            ["Network", "Bandwidth saturation", "Slow transfers and timeouts"],
+            ["Disk", "High I/O latency", "Slow reads and writes"],
+            ["External API", "Slow downstream dependency", "Increasing response latency"],
+            ["CDN Origin", "Excessive cache misses", "High origin traffic"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Resource Saturation Indicators",
+          "headers": ["Resource", "Metrics to Monitor"],
+          "rows": [
+            ["CPU", "Utilization, throttling and run queue"],
+            ["Memory", "Heap usage, RSS and garbage collection"],
+            ["Disk", "IOPS, throughput, latency and queue depth"],
+            ["Network", "Bytes/sec, packet loss and retransmissions"],
+            ["Database", "Query latency, locks and active connections"],
+            ["Cache", "Hit ratio, memory usage and evictions"],
+            ["Queue", "Backlog, message age and consumer lag"],
+            ["Application", "RPS, p95 latency, p99 latency and errors"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Throughput vs Latency",
+          "content": "Throughput measures how much work a system completes per unit of time. Latency measures how long an operation takes. A system can maintain high throughput while individual requests experience unacceptable latency."
+        },
+        {
+          "type": "table",
+          "title": "Throughput vs Latency",
+          "headers": ["Metric", "Meaning", "Example"],
+          "rows": [
+            ["Throughput", "Operations completed per unit of time", "10,000 RPS"],
+            ["Average latency", "Mean request duration", "100 ms"],
+            ["p95 latency", "95% of measured requests complete within this duration", "200 ms"],
+            ["p99 latency", "99% of measured requests complete within this duration", "800 ms"],
+            ["Error rate", "Percentage of unsuccessful requests", "0.1%"],
+            ["Saturation", "Degree to which a resource approaches its capacity", "Growing CPU run queue"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "The Four Golden Signals of Monitoring",
+          "content": "Latency, traffic, errors and saturation provide a useful starting point for understanding service health and identifying resource constraints."
+        },
+        {
+          "type": "table",
+          "title": "Service Health Signals",
+          "headers": ["Signal", "Question"],
+          "rows": [
+            ["Latency", "How long do requests take?"],
+            ["Traffic", "How much demand is reaching the system?"],
+            ["Errors", "How many operations are failing?"],
+            ["Saturation", "How close are critical resources to their limits?"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Little's Law — In-Flight Request Estimation",
+          "content": "L = Lambda x W\n\nL = Average number of requests in the system\nLambda = Average throughput per second\nW = Average time spent in the system in seconds\n\nExample:\nThroughput = 5,000 RPS\nAverage latency = 200 ms = 0.2 seconds\n\nAverage in-flight requests = 5,000 x 0.2\n                           = 1,000\n\nApplies to a stable system over a consistent measurement boundary."
+        },
+        {
+          "type": "code",
+          "title": "Database Bottleneck Example",
+          "content": "Incoming read traffic = 20,000 RPS\nDatabase capacity = 5,000 queries/sec\n\nWithout cache:\nEstimated database reads = 20,000/sec\n\nWith 90% cache hit ratio:\nDatabase reads = 20,000 x 0.10\n               = 2,000/sec\n\nDatabase demand falls below estimated capacity.\n\nAssumes one database read per cache miss and excludes other database workloads."
+        },
+        {
+          "type": "table",
+          "title": "Bottleneck and Possible Solution",
+          "headers": ["Problem", "Possible Solution"],
+          "rows": [
+            ["High application CPU", "Optimize processing or add instances"],
+            ["Memory pressure", "Fix leaks and right-size resources"],
+            ["Blocking Node.js operations", "Move CPU-intensive work to workers"],
+            ["Slow database queries", "Optimize queries and indexes"],
+            ["High database read traffic", "Cache or read replicas"],
+            ["Write contention", "Reduce transaction contention"],
+            ["Large response payloads", "Pagination and compression"],
+            ["Queue backlog", "Scale consumers or reduce producer rate"],
+            ["High network latency", "CDN or regional deployment"],
+            ["Slow third-party dependency", "Timeouts, caching or circuit breakers"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Bottleneck Investigation Process",
+          "items": [
+            "Define the expected performance target",
+            "Identify the affected request path",
+            "Measure traffic, latency and errors",
+            "Inspect application and infrastructure metrics",
+            "Identify saturated resources",
+            "Use traces to locate slow dependencies",
+            "Reproduce the problem using representative workloads",
+            "Apply the smallest effective optimization",
+            "Repeat the measurements",
+            "Check whether another component becomes the next bottleneck"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Performance Consideration",
+          "content": "Optimizing a component that is not limiting the critical request path may provide little improvement. Identify the actual bottleneck, change one important variable and measure the result."
+        }
+      ]
+    },
+    {
+      "step": "Load balancing",
+      "phase": "Optimization",
+      "title": "Load Balancing, Horizontal Scaling and Instance Failures",
+      "explanation": "Load balancing distributes incoming requests across application instances. Horizontal scaling increases aggregate processing capacity, while health checks and redundant instances help maintain availability when individual servers fail.",
+      "keyIdea": "Distribute traffic across healthy instances and maintain enough spare capacity to survive expected failures.",
+      "takeaways": [
+        "Distribute requests across application instances",
+        "Use health checks to detect unhealthy targets",
+        "Remove failed instances from routing",
+        "Maintain sufficient capacity headroom",
+        "Design stateless application instances where possible",
+        "Configure autoscaling based on meaningful metrics",
+        "Distribute instances across failure domains"
+      ],
+      "flow": "Clients > Load balancer > Healthy server + Healthy server + Failed server",
+      "sections": [
+        {
+          "type": "code",
+          "title": "Without Load Balancing",
+          "content": "10,000 RPS\n     |\n     v\nSingle Application Server\nCapacity: 4,000 RPS\n     |\n     v\nOverloaded Server\n\nPossible outcomes:\n- High latency\n- Request timeouts\n- Errors\n- Service interruption"
+        },
+        {
+          "type": "code",
+          "title": "With Load Balancing",
+          "content": "10,000 RPS\n        |\n        v\nLoad Balancer\n        |\n        +--> Server 1: ~3,333 RPS\n        +--> Server 2: ~3,333 RPS\n        +--> Server 3: ~3,334 RPS\n\nEach server capacity = 4,000 RPS\nAggregate nominal capacity = 12,000 RPS\n\nAssumes evenly distributed requests."
+        },
+        {
+          "type": "table",
+          "title": "Load Balancing Algorithms",
+          "headers": ["Algorithm", "Behavior", "Suitable Workload"],
+          "rows": [
+            ["Round Robin", "Rotate traffic across targets", "Similar server capacities"],
+            ["Weighted Round Robin", "Allocate traffic according to configured weights", "Different server capacities"],
+            ["Least Connections", "Prefer targets with fewer active connections", "Long-running connections"],
+            ["IP Hash", "Route using client IP", "Selected session-affinity requirements"],
+            ["Least Response Time", "Prefer responsive targets", "Latency-sensitive workloads"],
+            ["Random", "Select eligible targets randomly", "Simple distributed routing"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Health Checks",
+          "content": "Health checks determine whether application instances are suitable for receiving traffic. An unhealthy instance should be removed from the active routing pool until it recovers."
+        },
+        {
+          "type": "code",
+          "title": "Health Check Flow",
+          "content": "Load Balancer\n      |\n      +--> Server 1: Healthy\n      +--> Server 2: Healthy\n      +--> Server 3: Unhealthy\n\nRemove Server 3 from active routing.\n\nNew requests go to Server 1 and Server 2.\n\nRestore Server 3 only after successful recovery checks."
+        },
+        {
+          "type": "code",
+          "title": "Express.js Health Endpoints",
+          "content": "app.get('/health/live', (req, res) => {\n  res.status(200).json({ status: 'alive' });\n});\n\napp.get('/health/ready', (req, res) => {\n  if (!applicationReady) {\n    return res.status(503).json({ status: 'not-ready' });\n  }\n\n  return res.status(200).json({ status: 'ready' });\n});\n\n// applicationReady represents application-specific readiness state."
+        },
+        {
+          "type": "table",
+          "title": "Liveness vs Readiness vs Startup",
+          "headers": ["Probe", "Purpose", "Typical Action"],
+          "rows": [
+            ["Liveness", "Determine whether the process is functioning", "Restart an unhealthy container"],
+            ["Readiness", "Determine whether the instance can receive traffic", "Remove from service routing"],
+            ["Startup", "Allow application initialization to complete", "Delay other probes during startup"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Failure Capacity Example",
+          "content": "Incoming peak traffic = 10,000 RPS\nServers = 3\nTested capacity per server = 4,000 RPS\n\nNormal capacity = 3 x 4,000\n                = 12,000 RPS\n\nAfter losing one server:\nRemaining capacity = 2 x 4,000\n                   = 8,000 RPS\n\nCapacity shortfall = 10,000 - 8,000\n                   = 2,000 RPS\n\nThe system has redundancy but insufficient failure capacity."
+        },
+        {
+          "type": "code",
+          "title": "Server Estimation with Failure Headroom",
+          "content": "Peak traffic = 10,000 RPS\nTested capacity per server = 4,000 RPS\nTarget utilization = 70%\n\nSafe capacity per server = 4,000 x 0.70\n                         = 2,800 RPS\n\nRequired healthy servers = ceil(10,000 / 2,800)\n                         = 4 servers\n\nTo tolerate one server failure:\nProvisioned servers = 4 + 1\n                    = 5 servers\n\nAfter one failure:\n4 x 2,800 = 11,200 RPS safe capacity"
+        },
+        {
+          "type": "table",
+          "title": "Redundancy Strategies",
+          "headers": ["Strategy", "Description"],
+          "rows": [
+            ["N", "Minimum capacity needed to serve the workload"],
+            ["N+1", "Minimum capacity plus one redundant unit"],
+            ["N+2", "Minimum capacity plus two redundant units"],
+            ["2N", "Two independent sets of required capacity"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Horizontal vs Vertical Scaling",
+          "content": "Vertical scaling increases the resources of an existing instance. Horizontal scaling adds more instances and distributes work between them. The appropriate strategy depends on workload characteristics and architecture."
+        },
+        {
+          "type": "table",
+          "title": "Vertical vs Horizontal Scaling",
+          "headers": ["Feature", "Vertical Scaling", "Horizontal Scaling"],
+          "rows": [
+            ["Approach", "Increase resources per server", "Add servers"],
+            ["Implementation", "Often simpler", "Requires distributed workload management"],
+            ["Maximum capacity", "Limited by instance size", "Can increase across multiple instances"],
+            ["Fault tolerance", "Not automatically improved", "Can improve with redundancy"],
+            ["State management", "Simpler in one instance", "May require shared state"],
+            ["Cost", "Depends on larger instance pricing", "Depends on instance count and infrastructure"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Autoscaling",
+          "content": "Autoscaling adjusts the number of running application instances according to workload and configured policies. Scaling decisions should account for startup time, dependency capacity, traffic patterns and stability."
+        },
+        {
+          "type": "code",
+          "title": "Kubernetes Horizontal Pod Autoscaler Example",
+          "content": "apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: api-hpa\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: api\n  minReplicas: 3\n  maxReplicas: 20\n  metrics:\n    - type: Resource\n      resource:\n        name: cpu\n        target:\n          type: Utilization\n          averageUtilization: 70\n\n# Requires resource requests and a suitable metrics provider."
+        },
+        {
+          "type": "table",
+          "title": "Autoscaling Metrics",
+          "headers": ["Metric", "Suitable For"],
+          "rows": [
+            ["CPU utilization", "CPU-bound application services"],
+            ["Memory utilization", "Selected memory-sensitive workloads"],
+            ["Requests per instance", "HTTP API servers"],
+            ["Concurrent requests", "Long-running request workloads"],
+            ["Queue depth or message age", "Background workers"],
+            ["Custom application metrics", "Workload-specific scaling"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Load Balancing Best Practices",
+          "items": [
+            "Use meaningful readiness checks",
+            "Configure graceful connection draining",
+            "Maintain capacity for expected failures",
+            "Avoid unnecessary instance-local session state",
+            "Use shared session storage when required",
+            "Distribute instances across availability zones",
+            "Set appropriate connection and request timeouts",
+            "Monitor healthy target count",
+            "Test instance termination under load"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Failure Domain Consideration",
+          "content": "N+1 server capacity does not guarantee tolerance of an entire availability-zone failure. Calculate remaining capacity after losing the relevant failure domain, including database, network and load-balancer dependencies."
+        }
+      ]
+    },
+    {
+      "step": "Database failures",
+      "phase": "Limitations",
+      "title": "Database Failures, Replication and Recovery",
+      "explanation": "Databases are critical dependencies for many applications. Database failures can interrupt writes, delay reads, cause connection exhaustion or result in data loss. Reliable database architecture requires replication, controlled failover, backups and tested recovery procedures.",
+      "keyIdea": "Database availability, consistency and durability must be designed together. Replication alone is not a complete recovery strategy.",
+      "takeaways": [
+        "Identify database single points of failure",
+        "Use replication where appropriate",
+        "Account for replication lag",
+        "Design controlled primary failover",
+        "Prevent conflicting primary writers",
+        "Define RPO and RTO",
+        "Maintain independent backups",
+        "Test database restoration",
+        "Monitor database capacity and performance"
+      ],
+      "flow": "Primary DB > Replica 1 + Replica 2 > Controlled failover",
+      "sections": [
+        {
+          "type": "code",
+          "title": "Single Database Architecture",
+          "content": "Application\n      |\n      v\nPrimary Database\n      |\n      X Database Failure\n\nResult:\n- Writes become unavailable\n- Reads may become unavailable\n- Application requests may fail\n- Recovery depends on available backups and infrastructure"
+        },
+        {
+          "type": "code",
+          "title": "Primary-Replica Architecture",
+          "content": "Application\n      |\n      +-- Writes --> Primary Database\n      |                     |\n      |               Replicate changes\n      |                     |\n      |               +-----+-----+\n      |               |           |\n      +-- Reads --> Replica 1   Replica 2\n\nReplica reads must satisfy the application's consistency requirements."
+        },
+        {
+          "type": "text",
+          "title": "Database Failover",
+          "content": "Failover transfers primary database responsibilities to a suitable replacement when the existing primary becomes unavailable. The process must account for replication state, client routing and prevention of conflicting writers."
+        },
+        {
+          "type": "code",
+          "title": "Controlled Failover Lifecycle",
+          "content": "1. Detect primary failure\n2. Confirm failure using coordination mechanisms\n3. Identify an eligible replica\n4. Fence or isolate the old primary\n5. Promote the selected replica\n6. Update database routing\n7. Reconnect application clients\n8. Resume supported read and write operations\n9. Recover or rebuild failed nodes\n10. Restore the intended redundancy level"
+        },
+        {
+          "type": "text",
+          "title": "Replication Lag",
+          "content": "Replication lag is the delay between a change being committed on the primary and becoming visible on a replica. Applications reading from replicas may temporarily receive older data."
+        },
+        {
+          "type": "code",
+          "title": "Stale Replica Read Example",
+          "content": "10:00:00 - User updates profile\n10:00:00 - Primary commits update\n10:00:01 - User reads from replica\n10:00:01 - Replica returns old profile\n10:00:03 - Replica applies update\n\nObserved replica freshness delay = approximately 3 seconds"
+        },
+        {
+          "type": "list",
+          "title": "Handling Replication Lag",
+          "items": [
+            "Route critical reads to the primary",
+            "Use read-your-writes mechanisms",
+            "Monitor replica replay lag",
+            "Remove excessively stale replicas from read routing",
+            "Wait for required replication positions where supported",
+            "Use eventual consistency only where acceptable"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Split-Brain Failure",
+          "content": "Split-brain occurs when multiple nodes incorrectly believe they hold exclusive leadership and accept conflicting operations. Safe failover requires coordination and fencing mechanisms to prevent obsolete leaders from continuing protected writes."
+        },
+        {
+          "type": "code",
+          "title": "Split-Brain Scenario",
+          "content": "Network partition occurs\n        |\n        +--> Old Primary continues accepting writes\n        |\n        +--> Replica promoted as New Primary\n\nBoth nodes accept conflicting changes.\n\nPrevention mechanisms:\n- Consensus or quorum-based coordination\n- Fencing of the old primary\n- Leadership epochs or fencing tokens"
+        },
+        {
+          "type": "table",
+          "title": "Database Failure Scenarios",
+          "headers": ["Failure", "Impact", "Possible Solution"],
+          "rows": [
+            ["Primary crashes", "Write interruption", "Controlled replica promotion"],
+            ["Replica crashes", "Reduced redundancy or read capacity", "Replace or rebuild replica"],
+            ["Replication lag", "Stale reads", "Consistency-aware routing"],
+            ["Connection exhaustion", "Requests wait or fail", "Bounded pools and admission control"],
+            ["Disk full", "Writes fail", "Storage monitoring and expansion"],
+            ["Slow queries", "High database latency", "Indexes and query optimization"],
+            ["Lock contention", "Blocked transactions", "Shorter transactions and better access patterns"],
+            ["Accidental deletion", "Business data loss", "Point-in-time recovery"],
+            ["Data corruption", "Invalid or unreadable data", "Checksums and verified backups"],
+            ["Region failure", "Regional database outage", "Disaster recovery strategy"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "RPO vs RTO",
+          "headers": ["Metric", "Meaning", "Example"],
+          "rows": [
+            ["RPO", "Maximum acceptable data-loss window", "5 minutes"],
+            ["RTO", "Target maximum time to restore a service", "30 minutes"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Recovery Objective Example",
+          "content": "Database failure occurs at 10:00 AM.\n\nRPO target = 5 minutes\nRTO target = 30 minutes\n\nRecovery point should be no earlier than 9:55 AM.\nService recovery target is 10:30 AM.\n\nActual results must be measured during recovery testing."
+        },
+        {
+          "type": "table",
+          "title": "Replication vs Backup",
+          "headers": ["Feature", "Replication", "Backup"],
+          "rows": [
+            ["Purpose", "Redundancy and availability", "Recovery of previous data states"],
+            ["Data changes", "Continuously or periodically propagated", "Captured at defined recovery points"],
+            ["Accidental deletion", "Deletion may propagate", "Earlier state may be recoverable"],
+            ["Data corruption", "Corruption may propagate", "Clean historical copy may be available"],
+            ["Failover", "Can support rapid service recovery", "Usually requires restoration"],
+            ["Independent recovery", "Depends on replica isolation", "Supported by appropriately isolated backups"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Backup Strategies",
+          "headers": ["Strategy", "Description", "Trade-off"],
+          "rows": [
+            ["Full backup", "Complete backup of the selected dataset", "Higher storage and backup duration"],
+            ["Incremental backup", "Changes since the previous relevant backup", "Recovery may require multiple backup parts"],
+            ["Differential backup", "Changes since the last full backup", "Backup size grows between full backups"],
+            ["Continuous log archiving", "Preserve transaction logs", "Requires log retention and restore management"],
+            ["Snapshot", "Point-in-time storage or database copy", "Consistency depends on snapshot mechanism"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "PostgreSQL Logical Backup Example",
+          "content": "# Create a logical backup\npg_dump --format=custom \\\n  --file=app-backup.dump appdb\n\n# Restore into a separate test database\ncreatedb appdb_restore\n\npg_restore --exit-on-error \\\n  --dbname=appdb_restore app-backup.dump\n\n# Validate data, constraints and application queries.\n# Use secure database credentials and independent backup storage."
+        },
+        {
+          "type": "text",
+          "title": "Point-in-Time Recovery",
+          "content": "Point-in-time recovery restores a database to a selected historical state using a suitable base backup and archived transaction logs. It is particularly useful for recovering from accidental changes or corruption discovered after the original operation."
+        },
+        {
+          "type": "table",
+          "title": "Database Scaling Before Sharding",
+          "headers": ["Optimization", "Purpose"],
+          "rows": [
+            ["Query optimization", "Reduce unnecessary database work"],
+            ["Indexes", "Improve frequently executed queries"],
+            ["Connection pooling", "Control database connection usage"],
+            ["Caching", "Reduce repeated database reads"],
+            ["Vertical scaling", "Increase database instance resources"],
+            ["Read replicas", "Distribute eligible read traffic"],
+            ["Partitioning", "Improve selected large-table operations"],
+            ["Sharding", "Distribute data and workload across nodes"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Database Reliability Practices",
+          "items": [
+            "Maintain appropriate database redundancy",
+            "Configure bounded connection pools",
+            "Set query and transaction timeouts",
+            "Monitor replication health",
+            "Use controlled failover mechanisms",
+            "Maintain encrypted independent backups",
+            "Define backup retention policies",
+            "Perform regular restore tests",
+            "Measure actual RPO and RTO",
+            "Document database recovery procedures"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Database Recovery Consideration",
+          "content": "A replica is not a backup. Accidental deletions and incorrect writes can propagate to replicas. A reliable architecture combines suitable replication, isolated backups, recovery procedures and regularly tested restoration."
+        }
+      ]
+    },
+    {
+      "step": "Cache & queues",
+      "phase": "Limitations",
+      "title": "Cache Failures, Queue Overload and Cascading Failures",
+      "explanation": "A distributed application can experience cascading failures when one dependency becomes unavailable or overloaded and transfers additional work to other components. Cache outages, excessive retries and insufficient consumer capacity are common causes.",
+      "keyIdea": "Bound the amount of work entering each component and degrade safely when dependencies cannot handle the expected workload.",
+      "takeaways": [
+        "Protect databases during cache outages",
+        "Avoid unlimited retries",
+        "Limit concurrent dependency calls",
+        "Apply backpressure when consumers are overloaded",
+        "Use rate limiting and load shedding",
+        "Handle duplicate messages safely",
+        "Monitor queue depth and message age",
+        "Isolate failing dependencies"
+      ],
+      "flow": "Traffic > Backpressure > Database + Queue > Workers",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is a Cascading Failure?",
+          "content": "A cascading failure occurs when the failure or overload of one component increases pressure on other components, causing additional failures throughout the system."
+        },
+        {
+          "type": "code",
+          "title": "Cache Failure Cascade",
+          "content": "Redis becomes unavailable\n          |\n          v\nCache hit ratio falls to zero\n          |\n          v\nDatabase receives additional requests\n          |\n          v\nDatabase becomes overloaded\n          |\n          v\nApplication requests time out\n          |\n          v\nClients retry requests\n          |\n          v\nTraffic increases further\n          |\n          v\nWider system outage"
+        },
+        {
+          "type": "code",
+          "title": "Cache Outage Capacity Example",
+          "content": "Read traffic = 100,000 RPS\nCache hit ratio = 95%\n\nNormal database reads:\n100,000 x 0.05 = 5,000 RPS\n\nDuring complete cache outage:\nPotential database reads = 100,000 RPS\n\nDatabase load increase:\n100,000 / 5,000 = 20 times\n\nIf database capacity is 10,000 RPS,\nuncontrolled fallback can overload it.\n\nAssumes one database read per miss."
+        },
+        {
+          "type": "list",
+          "title": "Protecting the Database During Cache Failure",
+          "items": [
+            "Configure short and bounded cache timeouts",
+            "Limit concurrent database fallback operations",
+            "Use request coalescing for duplicate lookups",
+            "Apply client rate limits",
+            "Reject excess requests when necessary",
+            "Serve acceptable stale data where permitted",
+            "Disable nonessential expensive features temporarily",
+            "Restore cache traffic gradually"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Queue Overload",
+          "content": "A queue becomes overloaded when producers generate messages faster than consumers can process them for a sustained period. Queue depth and message age increase until processing catches up, traffic is reduced or storage limits are reached."
+        },
+        {
+          "type": "code",
+          "title": "Queue Backlog Calculation",
+          "content": "Producer rate = 20,000 messages/sec\nConsumer capacity = 15,000 messages/sec\n\nBacklog growth = Producer rate - Consumer capacity\n               = 20,000 - 15,000\n               = 5,000 messages/sec\n\nAfter 10 minutes:\nBacklog = 5,000 x 600\n        = 3,000,000 messages\n\nAssumes constant rates and zero initial backlog."
+        },
+        {
+          "type": "code",
+          "title": "Queue Drain-Time Calculation",
+          "content": "Existing backlog = 3,000,000 messages\nIncoming rate = 20,000 messages/sec\nNew consumer capacity = 25,000 messages/sec\n\nNet drain rate = 25,000 - 20,000\n               = 5,000 messages/sec\n\nDrain time = 3,000,000 / 5,000\n           = 600 seconds\n           = 10 minutes\n\nIf consumer capacity does not exceed incoming traffic,\nthe existing backlog cannot drain under constant rates."
+        },
+        {
+          "type": "code",
+          "title": "Worker Estimation Example",
+          "content": "Incoming messages = 20,000/sec\nTested capacity per worker = 500 messages/sec\nTarget utilization = 80%\n\nSafe worker capacity = 500 x 0.80\n                     = 400 messages/sec\n\nRequired workers = ceil(20,000 / 400)\n                 = 50 workers\n\nTo additionally drain a backlog of 3 million messages in 600 seconds:\n\nExtra processing rate = 3,000,000 / 600\n                      = 5,000 messages/sec\n\nRequired workers = ceil(25,000 / 400)\n                 = 63 workers"
+        },
+        {
+          "type": "text",
+          "title": "Backpressure",
+          "content": "Backpressure communicates or enforces downstream capacity constraints so upstream components do not continue producing unlimited work. Examples include bounded queues, consumer credits, pausing consumption and reducing request admission."
+        },
+        {
+          "type": "code",
+          "title": "Backpressure Flow",
+          "content": "Producer\n    |\n    v\nBounded Queue\n    |\n    v\nConsumer\n\nWhen queue reaches its threshold:\n    |\n    +--> Reduce producer rate\n    +--> Delay selected work\n    +--> Reject excess work\n    +--> Scale consumers if dependencies permit"
+        },
+        {
+          "type": "table",
+          "title": "Rate Limiting vs Throttling vs Load Shedding",
+          "headers": ["Mechanism", "Purpose", "Example"],
+          "rows": [
+            ["Rate limiting", "Limit admitted operations per interval", "100 requests/minute per user"],
+            ["Throttling", "Reduce processing or admission rate", "Slow incoming background jobs"],
+            ["Backpressure", "Control upstream work according to downstream capacity", "Pause a producer when a queue is full"],
+            ["Load shedding", "Reject selected work to preserve system health", "Return 503 during overload"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Rate Limiting Algorithms",
+          "headers": ["Algorithm", "Characteristics"],
+          "rows": [
+            ["Fixed window", "Counts requests within fixed time intervals"],
+            ["Sliding window", "Tracks request activity across a moving interval"],
+            ["Token bucket", "Allows bursts within token capacity and sustained refill rate"],
+            ["Leaky bucket", "Shapes admitted or processed traffic toward a controlled rate"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Retry Storm",
+          "content": "A retry storm occurs when many clients or services repeatedly retry failing requests. These additional requests can amplify traffic and prevent an unhealthy dependency from recovering."
+        },
+        {
+          "type": "code",
+          "title": "Retry Amplification Example",
+          "content": "Original failed requests = 10,000\nAdditional retries per request = 3\n\nMaximum additional attempts = 10,000 x 3\n                            = 30,000\n\nTotal attempts = 10,000 + 30,000\n               = 40,000\n\nThis creates up to 4 times the original request volume."
+        },
+        {
+          "type": "list",
+          "title": "Safe Retry Practices",
+          "items": [
+            "Retry only appropriate transient failures",
+            "Configure maximum attempt limits",
+            "Use exponential backoff",
+            "Add randomized jitter",
+            "Respect server retry instructions",
+            "Use operation deadlines",
+            "Use retry budgets across service boundaries",
+            "Prevent duplicate business effects"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Circuit Breaker",
+          "content": "A circuit breaker temporarily stops calls to an unhealthy dependency after a defined failure threshold. Limited trial requests later determine whether normal traffic can resume."
+        },
+        {
+          "type": "code",
+          "title": "Circuit Breaker States",
+          "content": "CLOSED\nNormal requests allowed\n      |\n      | Failure threshold reached\n      v\nOPEN\nReject or use fallback\n      |\n      | Recovery interval elapsed\n      v\nHALF-OPEN\nAllow limited trial requests\n      |\n      +-- Success --> CLOSED\n      +-- Failure --> OPEN"
+        },
+        {
+          "type": "text",
+          "title": "Bulkhead Isolation",
+          "content": "Bulkhead isolation separates resources used by different workloads. For example, independent connection pools or worker pools can prevent a slow background feature from exhausting resources required by critical API requests."
+        },
+        {
+          "type": "code",
+          "title": "Bulkhead Example",
+          "content": "Application Services\n        |\n        +--> Critical API Pool\n        |      Login, orders, payments\n        |\n        +--> Background Worker Pool\n        |      Email and analytics\n        |\n        +--> Media Processing Pool\n               Images and videos\n\nEach workload has independent resource limits."
+        },
+        {
+          "type": "text",
+          "title": "Dead-Letter Queue",
+          "content": "A dead-letter queue isolates messages that cannot be processed successfully after configured retry conditions. Operators can inspect, repair or safely replay these messages."
+        },
+        {
+          "type": "code",
+          "title": "Dead-Letter Queue Flow",
+          "content": "Main Queue\n    |\n    v\nWorker\n    |\n    +--> Success --> Acknowledge\n    |\n    +--> Retryable failure --> Retry with backoff\n    |\n    +--> Retry limit exceeded --> Dead-Letter Queue\n                                      |\n                                      v\n                              Inspect and resolve\n                                      |\n                                      v\n                              Controlled replay"
+        },
+        {
+          "type": "table",
+          "title": "Graceful Degradation Examples",
+          "headers": ["Unavailable Dependency", "Possible Degraded Behavior"],
+          "rows": [
+            ["Recommendation service", "Display popular or previously generated recommendations"],
+            ["Analytics pipeline", "Delay noncritical analytics processing"],
+            ["Search service", "Temporarily provide limited search functionality"],
+            ["Cache", "Serve bounded database fallback or acceptable stale content"],
+            ["Notification service", "Persist notification work for later processing"],
+            ["Media processing", "Display processing status"],
+            ["Payment service", "Keep transaction pending or reject safely without claiming success"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Failure Protection Mechanisms",
+          "headers": ["Mechanism", "Protects Against"],
+          "rows": [
+            ["Timeout", "Indefinitely waiting for a dependency"],
+            ["Circuit breaker", "Repeated calls to unhealthy services"],
+            ["Rate limiter", "Excessive admitted traffic"],
+            ["Backpressure", "Unbounded upstream production"],
+            ["Bulkhead", "Resource exhaustion spreading between workloads"],
+            ["Load shedding", "Overload beyond available capacity"],
+            ["Request coalescing", "Repeated simultaneous identical work"],
+            ["Dead-letter queue", "Repeatedly failing messages"],
+            ["Idempotency", "Duplicate business side effects"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Reliability Consideration",
+          "content": "Retries, queues and autoscaling do not create unlimited capacity. Every workload needs bounded resource usage, meaningful admission controls and a defined response when dependencies cannot keep up."
+        }
+      ]
+    },
+    {
+      "step": "CDN & region",
+      "phase": "Optimization",
+      "title": "CDN, Availability Zones and Multi-Region Architecture",
+      "explanation": "Geographically distributed infrastructure can reduce network latency and improve resilience. CDN edges serve eligible content closer to users, while multi-zone and multi-region architectures distribute infrastructure across different failure domains.",
+      "keyIdea": "Use geographic distribution according to latency, availability, disaster recovery, data residency and cost requirements.",
+      "takeaways": [
+        "Deliver cacheable content through nearby CDN edges",
+        "Reduce repeated origin requests",
+        "Understand availability zones and regions",
+        "Distribute critical infrastructure across failure domains",
+        "Define regional failover behavior",
+        "Evaluate cross-region consistency",
+        "Estimate data transfer costs",
+        "Test disaster recovery"
+      ],
+      "flow": "Global users > Nearby CDN edge > Origin / region",
+      "sections": [
+        {
+          "type": "code",
+          "title": "Without CDN",
+          "content": "User in India\n      |\n      | Long-distance network connection\n      v\nOrigin Server in United States\n      |\n      v\nReturn media or static content\n\nEach uncached request reaches the distant origin."
+        },
+        {
+          "type": "code",
+          "title": "With CDN",
+          "content": "User in India\n      |\n      v\nNearby CDN Edge\n      |\n      +--> Cache HIT --> Return content\n      |\n      +--> Cache MISS --> Origin Server\n                               |\n                               v\n                       Cache eligible content\n                               |\n                               v\n                         Return content"
+        },
+        {
+          "type": "table",
+          "title": "CDN Benefits and Limitations",
+          "headers": ["Benefit", "Limitation"],
+          "rows": [
+            ["Reduced origin traffic", "Cache misses still reach the origin"],
+            ["Lower content delivery latency", "Uncacheable dynamic operations may remain origin-bound"],
+            ["Distributed content delivery", "Cache configuration becomes more important"],
+            ["Absorb popular content traffic", "Cold-cache traffic can still cause spikes"],
+            ["Reduce repeated origin transfers", "CDN delivery and request charges may apply"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "CDN Origin Request Estimation",
+          "content": "Client requests = 100,000,000/day\nCDN cache hit ratio = 90%\n\nCDN hits = 100,000,000 x 0.90\n         = 90,000,000/day\n\nOrigin requests = 100,000,000 x 0.10\n                = 10,000,000/day\n\nEstimated origin request reduction = 90%\n\nAssumes one origin request per miss without coalescing or revalidation."
+        },
+        {
+          "type": "code",
+          "title": "CDN Bandwidth Estimation",
+          "content": "Daily requests = 100,000,000\nAverage response size = 200 KB\n\nTotal delivered data = 100,000,000 x 200 KB\n                     = 20 TB/day\n\nAssumed byte hit ratio = 90%\n\nOrigin payload transfer = 20 TB x 0.10\n                        = 2 TB/day\n\nCDN still delivers approximately 20 TB/day to users.\n\nDecimal units assumed."
+        },
+        {
+          "type": "text",
+          "title": "Availability Zone",
+          "content": "An availability zone is an infrastructure failure domain within a cloud region. Deploying redundant components across zones can protect against certain localized infrastructure failures."
+        },
+        {
+          "type": "code",
+          "title": "Multi-AZ Architecture",
+          "content": "Regional Load Balancer\n          |\n          +--> Availability Zone A\n          |      Application instances\n          |      Primary database\n          |\n          +--> Availability Zone B\n          |      Application instances\n          |      Standby database\n          |\n          +--> Availability Zone C\n                 Application instances\n\nTraffic can be routed to healthy available zones."
+        },
+        {
+          "type": "text",
+          "title": "Multi-Region Architecture",
+          "content": "Multi-region architecture deploys system components in geographically separate regions. It may support regional resilience, lower latency for geographically distributed users or data residency requirements."
+        },
+        {
+          "type": "table",
+          "title": "Single-AZ vs Multi-AZ vs Multi-Region",
+          "headers": ["Feature", "Single-AZ", "Multi-AZ", "Multi-Region"],
+          "rows": [
+            ["Infrastructure", "One zone", "Multiple zones in one region", "Multiple regions"],
+            ["Zone failure tolerance", "Limited", "Possible with sufficient redundancy", "Possible with suitable regional design"],
+            ["Region failure tolerance", "Limited", "Limited", "Possible with tested failover"],
+            ["Network latency", "One location", "Usually regional", "Can serve geographically distributed users"],
+            ["Complexity", "Lower", "Moderate", "Higher"],
+            ["Cost", "Usually lower", "Additional redundancy", "Additional regional infrastructure and transfer"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Active-Passive Architecture",
+          "content": "An active-passive architecture serves normal traffic from a primary region while maintaining recovery infrastructure in another region. The secondary region becomes active during a controlled failover."
+        },
+        {
+          "type": "code",
+          "title": "Active-Passive Regional Architecture",
+          "content": "Global Traffic Routing\n         |\n         +--> Region A: ACTIVE\n         |       Application\n         |       Primary database\n         |\n         +--> Region B: STANDBY\n                 Recovery application\n                 Replicated data\n\nOn Region A failure:\nConfirm failure --> Promote recovery resources --> Route traffic to Region B"
+        },
+        {
+          "type": "text",
+          "title": "Active-Active Architecture",
+          "content": "An active-active architecture serves live traffic from multiple regions. It can improve geographic responsiveness and regional resilience, but requires careful data placement, conflict management and consistency design."
+        },
+        {
+          "type": "code",
+          "title": "Active-Active Regional Architecture",
+          "content": "Global Traffic Routing\n         |\n         +--> Region A: ACTIVE\n         |       Application services\n         |       Regional data access\n         |\n         +--> Region B: ACTIVE\n                 Application services\n                 Regional data access\n\nCross-region replication or coordinated data ownership\nmust satisfy business consistency requirements."
+        },
+        {
+          "type": "table",
+          "title": "Active-Passive vs Active-Active",
+          "headers": ["Feature", "Active-Passive", "Active-Active"],
+          "rows": [
+            ["Normal traffic", "Primary region", "Multiple regions"],
+            ["Infrastructure utilization", "Standby resources may be underutilized", "Multiple regions serve traffic"],
+            ["Failover", "Activate or promote standby", "Redirect traffic to surviving regions"],
+            ["Data coordination", "Often simpler", "Can be considerably more complex"],
+            ["Latency", "Depends on primary location", "Can route users to closer regions"],
+            ["Cost", "Depends on standby readiness", "Often higher operational cost"],
+            ["Consistency", "Replication lag and promotion concerns", "Cross-region coordination and conflict concerns"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Disaster Recovery Strategies",
+          "headers": ["Strategy", "Description", "Relative Readiness"],
+          "rows": [
+            ["Backup and restore", "Recover infrastructure and data from backups", "Lower"],
+            ["Pilot light", "Maintain essential recovery components", "Moderate"],
+            ["Warm standby", "Maintain a smaller running recovery environment", "Higher"],
+            ["Multi-site active-active", "Maintain multiple live environments", "Higher with greater coordination complexity"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Disaster Recovery Trade-offs",
+          "headers": ["Strategy", "Typical Relative Cost", "Typical Recovery Speed"],
+          "rows": [
+            ["Backup and restore", "Lower", "Slower"],
+            ["Pilot light", "Low to moderate", "Moderate"],
+            ["Warm standby", "Moderate to high", "Faster"],
+            ["Active-active", "Higher", "Potentially fastest"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Availability Zone Failure Capacity",
+          "content": "Peak demand = 12,000 RPS\nAvailability zones = 3\nSafe capacity per server = 2,000 RPS\nServers per zone = 3\n\nNormal safe capacity = 3 x 3 x 2,000\n                     = 18,000 RPS\n\nAfter losing one zone:\nRemaining servers = 2 x 3\n                  = 6\n\nRemaining safe capacity = 6 x 2,000\n                        = 12,000 RPS\n\nThe remaining compute capacity matches peak demand.\nDatabase and network dependencies also need validation."
+        },
+        {
+          "type": "table",
+          "title": "Cross-Region Design Challenges",
+          "headers": ["Challenge", "Consideration"],
+          "rows": [
+            ["Replication lag", "Remote reads may return older data"],
+            ["Write conflicts", "Concurrent regional updates may conflict"],
+            ["Network partitions", "Regions may lose communication"],
+            ["Data residency", "Some data may require geographic restrictions"],
+            ["Failover routing", "Clients may retain old DNS or connection state"],
+            ["Cost", "Additional infrastructure and transfer charges"],
+            ["Observability", "Correlate metrics across regions"],
+            ["Failback", "Safely restore normal regional ownership"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Regional Resilience Practices",
+          "items": [
+            "Define acceptable regional outage behavior",
+            "Choose a disaster recovery strategy",
+            "Define RPO and RTO targets",
+            "Plan regional data replication",
+            "Prevent conflicting writers during failover",
+            "Maintain sufficient capacity in surviving regions",
+            "Configure suitable global traffic routing",
+            "Verify data residency requirements",
+            "Monitor cross-region dependencies",
+            "Test failover and failback"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Geographic Architecture Consideration",
+          "content": "A CDN does not automatically make an application multi-region or protect its database from regional failure. Multi-AZ deployment and multi-region disaster recovery solve different failure scenarios and should be selected according to explicit requirements."
+        }
+      ]
+    },
+    {
+      "step": "Trade-offs",
+      "phase": "Concept",
+      "title": "Architectural Trade-offs and Technology Decisions",
+      "explanation": "Every architectural decision introduces benefits, costs and limitations. Improving one property of a system may reduce another or increase operational complexity. System design requires evaluating alternatives against business requirements rather than selecting technologies independently.",
+      "keyIdea": "Choose the simplest architecture that satisfies the required performance, correctness, reliability and cost constraints.",
+      "takeaways": [
+        "Evaluate benefits and disadvantages",
+        "Understand consistency and availability requirements",
+        "Balance latency and durability",
+        "Balance infrastructure cost and performance",
+        "Consider operational complexity",
+        "Document the reasons behind decisions",
+        "Validate assumptions using evidence"
+      ],
+      "flow": "Design options > Performance + Reliability + Cost > Decision",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is an Architectural Trade-off?",
+          "content": "An architectural trade-off is a decision to accept a limitation or additional cost in exchange for a desired system property. For example, introducing a cache may reduce latency while increasing memory cost and data freshness complexity."
+        },
+        {
+          "type": "table",
+          "title": "Common System Design Trade-offs",
+          "headers": ["Decision", "Benefit", "Trade-off"],
+          "rows": [
+            ["Redis caching", "Lower read latency", "Memory cost and stale values"],
+            ["Read replicas", "Read scalability and redundancy", "Replication lag"],
+            ["Database sharding", "Distributed capacity", "Routing and rebalancing complexity"],
+            ["Database indexes", "Faster selected queries", "Additional storage and write overhead"],
+            ["Denormalization", "Faster selected reads", "Data duplication and synchronization"],
+            ["Message queues", "Decoupling and buffering", "Delayed completion and duplicate delivery"],
+            ["Microservices", "Independent deployment and scaling", "Distributed operational complexity"],
+            ["CDN", "Efficient global content delivery", "Cache invalidation and access-control concerns"],
+            ["Multi-AZ", "Zone-level resilience", "Additional infrastructure cost"],
+            ["Multi-region", "Regional resilience", "Cross-region consistency and operational cost"],
+            ["Compression", "Reduced network transfer", "CPU overhead"],
+            ["Batch processing", "Lower per-operation overhead", "Additional waiting time"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "CAP Theorem",
+          "content": "CAP describes a fundamental constraint on distributed data systems. During a network partition, a system cannot guarantee both linearizable consistency and availability for all requests to non-failing nodes."
+        },
+        {
+          "type": "table",
+          "title": "CAP Properties",
+          "headers": ["Property", "Meaning"],
+          "rows": [
+            ["Consistency", "Operations appear to act on a single up-to-date copy with linearizable behavior"],
+            ["Availability", "Every request to a non-failing node eventually receives a successful response"],
+            ["Partition tolerance", "The system continues operating under network communication partitions according to its chosen guarantees"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Network Partition Example",
+          "content": "Node A <---- Network Partition ----> Node B\n\nBoth nodes cannot communicate.\n\nConsistency-oriented behavior:\nReject or delay operations that cannot be performed safely.\n\nAvailability-oriented behavior:\nContinue eligible operations independently and reconcile later.\n\nThe choice depends on the data and operation requirements."
+        },
+        {
+          "type": "table",
+          "title": "Consistency vs Availability During Partition",
+          "headers": ["Approach", "Benefit", "Trade-off"],
+          "rows": [
+            ["Consistency-oriented", "Preserve required correctness guarantees", "Some requests may fail or become unavailable"],
+            ["Availability-oriented", "Continue responding to eligible operations", "Responses may be stale or conflicting"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "PACELC",
+          "content": "PACELC extends the CAP discussion by considering the relationship between latency and consistency during normal operation. During a partition, systems face availability-versus-consistency choices; otherwise, replication and coordination may create latency-versus-consistency trade-offs."
+        },
+        {
+          "type": "table",
+          "title": "Consistency Models",
+          "headers": ["Model", "Behavior", "Possible Use Case"],
+          "rows": [
+            ["Strong consistency", "Reads observe state according to a strong ordering guarantee", "Critical coordination"],
+            ["Eventual consistency", "Replicas converge if updates stop and communication recovers", "Search indexes and social feeds"],
+            ["Read-your-writes", "A session can observe its own completed writes", "User profile updates"],
+            ["Monotonic reads", "A session does not observe progressively older versions", "User-facing activity history"],
+            ["Causal consistency", "Causally related operations are observed in causal order", "Collaborative or messaging workflows"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "ACID vs BASE",
+          "headers": ["Aspect", "ACID", "BASE"],
+          "rows": [
+            ["Concept", "Transaction properties", "Availability-oriented distributed design philosophy"],
+            ["Correctness", "Defined transaction guarantees", "Application-specific consistency guarantees"],
+            ["State", "Transactional state transitions", "May temporarily change through asynchronous convergence"],
+            ["Typical use", "Transactional business operations", "Selected distributed workloads"],
+            ["Relationship", "Can exist in distributed databases", "Does not prohibit transactions"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Monolith vs Microservices vs Serverless",
+          "headers": ["Feature", "Monolith", "Microservices", "Serverless"],
+          "rows": [
+            ["Deployment", "Single application unit", "Independent service units", "Managed functions or workloads"],
+            ["Scaling", "Usually scale application instances", "Scale individual services", "Provider-managed scaling within limits"],
+            ["Communication", "Often internal function calls", "Network APIs and events", "Events and managed integrations"],
+            ["Transactions", "Local transactions are often easier", "Cross-service coordination may be required", "Depends on selected storage and workflow services"],
+            ["Operational complexity", "Usually lower initially", "Higher distributed complexity", "Managed infrastructure with platform constraints"],
+            ["Latency", "Fewer internal network calls", "Additional service network hops", "May include initialization and integration overhead"],
+            ["Cost model", "Provisioned infrastructure", "Multiple independently scaled resources", "Often usage-based"],
+            ["Suitable starting point", "Small teams and cohesive domains", "Independent domains and scaling needs", "Variable or event-driven workloads"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Synchronous vs Asynchronous Communication",
+          "headers": ["Feature", "Synchronous", "Asynchronous"],
+          "rows": [
+            ["Completion", "Caller waits for result", "Work can finish later"],
+            ["Latency", "Includes awaited dependency work", "Can acknowledge earlier"],
+            ["Coupling", "Runtime dependency", "Reduced temporal coupling"],
+            ["Failure handling", "Immediate response handling", "Retries and eventual processing"],
+            ["Consistency", "May support immediate results", "Often introduces delayed visibility"],
+            ["Complexity", "Often easier for simple operations", "Requires delivery and recovery design"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "REST vs gRPC vs Events",
+          "headers": ["Feature", "REST", "gRPC", "Events"],
+          "rows": [
+            ["Interaction", "HTTP request-response", "RPC and streaming", "Asynchronous publication"],
+            ["Data format", "Often JSON", "Typically Protocol Buffers", "JSON, Avro or other schemas"],
+            ["Browser integration", "Straightforward", "Usually requires suitable browser integration", "Typically indirect"],
+            ["Service coupling", "Request-time dependency", "Request-time dependency for unary calls", "Reduced temporal coupling"],
+            ["Suitable use", "Public APIs and web clients", "Internal typed service APIs", "Domain events and background processing"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Latency vs Durability",
+          "headers": ["Decision", "Latency Impact", "Durability Consideration"],
+          "rows": [
+            ["Acknowledge after memory update", "Potentially low", "Volatile data may be lost"],
+            ["Acknowledge after local durable commit", "Additional persistence latency", "Protects against selected process failures"],
+            ["Wait for required replica acknowledgment", "Additional network and replication latency", "Can improve durability under defined failures"],
+            ["Asynchronous replication", "Potentially faster primary acknowledgment", "Recent writes may be lost during failover"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Cache Cost and Performance Example",
+          "content": "Read traffic = 50,000 RPS\nCache hit ratio = 90%\n\nDatabase reads avoided = 50,000 x 0.90\n                       = 45,000/sec\n\nRemaining database reads = 5,000/sec\n\nPotential benefits:\n- Reduced database read demand\n- Lower latency for cache hits\n\nAdditional costs:\n- Redis memory and infrastructure\n- Cache invalidation logic\n- Monitoring and recovery complexity\n\nValidate whether the measured benefit justifies the total cost."
+        },
+        {
+          "type": "table",
+          "title": "When to Prefer Simpler Alternatives",
+          "headers": ["Requirement", "Possible Starting Point", "Consider More Complexity When"],
+          "rows": [
+            ["Build an MVP", "Modular monolith", "Independent deployment becomes necessary"],
+            ["Improve slow queries", "Query optimization and indexes", "Optimized database capacity remains insufficient"],
+            ["Reduce repeated reads", "Local or shared cache", "Distributed working set requires independent scaling"],
+            ["Process background jobs", "Simple managed queue", "Replay or high-volume streaming is required"],
+            ["Improve availability", "Redundant multi-AZ deployment", "Regional recovery requirements justify another region"],
+            ["Store relational records", "Relational database", "Specialized access patterns justify another storage model"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Architecture Decision Record (ADR)",
+          "content": "An Architecture Decision Record documents an important technical decision, its context, considered alternatives, reasoning and consequences. It helps teams understand why a technology or design was selected."
+        },
+        {
+          "type": "code",
+          "title": "Example Architecture Decision Record",
+          "content": "# ADR-001: Introduce Redis for Profile Reads\n\nStatus: Accepted\n\nContext:\nProfile queries create significant repeated database load.\n\nRequirements:\n- Reduce profile read latency\n- Reduce database read throughput\n- Allow bounded profile staleness\n\nAlternatives:\n1. Database query optimization only\n2. Additional read replicas\n3. Redis cache-aside\n\nDecision:\nIntroduce Redis cache-aside after optimizing database queries.\n\nConsequences:\n- Reduced repeated database reads\n- Additional memory infrastructure\n- Cache invalidation required\n- Database fallback must be bounded\n\nValidation:\nMeasure hit ratio, database demand and p95 latency."
+        },
+        {
+          "type": "list",
+          "title": "Evaluating Architectural Decisions",
+          "items": [
+            "Identify the requirement being addressed",
+            "Define measurable success criteria",
+            "Consider simpler alternatives",
+            "Estimate implementation and infrastructure costs",
+            "Evaluate consistency and correctness",
+            "Evaluate failure and recovery behavior",
+            "Consider operational and team complexity",
+            "Identify assumptions and limitations",
+            "Record the decision and reasoning",
+            "Reevaluate when requirements or measurements change"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Architecture Decision Consideration",
+          "content": "There is no universally best database, architecture style or messaging technology. A suitable decision depends on the workload, correctness requirements, available resources, operational capabilities and measured results."
+        }
+      ]
+    },
+    {
+      "step": "Validation",
+      "phase": "Example",
+      "title": "Validating System Design and Production Readiness",
+      "explanation": "Architecture diagrams and capacity estimates describe expected behavior, but they do not prove that a system meets its requirements. Validation uses automated testing, performance measurements, failure simulations, security verification and recovery exercises.",
+      "keyIdea": "Treat architectural assumptions as hypotheses that must be validated through measurable evidence.",
+      "takeaways": [
+        "Define measurable performance targets",
+        "Validate functional correctness",
+        "Test expected and peak workloads",
+        "Identify maximum sustainable capacity",
+        "Test dependency failures",
+        "Verify recovery procedures",
+        "Validate security boundaries",
+        "Monitor production behavior",
+        "Compare measured results against requirements"
+      ],
+      "flow": "Design > Load test + Failure test + Restore test > Evidence",
+      "sections": [
+        {
+          "type": "table",
+          "title": "Types of System Validation",
+          "headers": ["Test", "Purpose"],
+          "rows": [
+            ["Unit testing", "Validate individual functions and business rules"],
+            ["Integration testing", "Validate interactions between components"],
+            ["Contract testing", "Verify API and event compatibility"],
+            ["End-to-end testing", "Validate complete application workflows"],
+            ["Concurrency testing", "Detect race conditions and conflicting operations"],
+            ["Load testing", "Validate performance at expected traffic levels"],
+            ["Stress testing", "Identify behavior beyond expected capacity"],
+            ["Spike testing", "Evaluate sudden traffic increases"],
+            ["Soak testing", "Identify problems during sustained traffic"],
+            ["Failure testing", "Evaluate partial infrastructure failures"],
+            ["Recovery testing", "Validate restoration and failover"],
+            ["Security testing", "Verify access controls and identify vulnerabilities"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Load Testing",
+          "content": "Load testing evaluates application behavior under a representative expected workload. It measures throughput, latency, error rate and resource usage while checking whether performance targets are satisfied."
+        },
+        {
+          "type": "code",
+          "title": "Illustrative Load Test Plan",
+          "content": "Workload:\n- Expected peak traffic: 5,000 RPS\n- Read traffic: 80%\n- Write traffic: 20%\n\nPerformance targets:\n- p95 latency < 200 ms\n- p99 latency < 500 ms\n- Error rate < 0.1%\n\nObserve:\n- Application CPU and memory\n- Database connections and query latency\n- Cache hit ratio\n- Queue backlog\n- Request timeouts"
+        },
+        {
+          "type": "code",
+          "title": "k6 Load Testing Example",
+          "content": "import http from 'k6/http';\nimport { check } from 'k6';\n\nexport const options = {\n  scenarios: {\n    read_traffic: {\n      executor: 'constant-arrival-rate',\n      rate: 100,\n      timeUnit: '1s',\n      duration: '2m',\n      preAllocatedVUs: 20,\n      maxVUs: 100\n    }\n  },\n  thresholds: {\n    http_req_duration: ['p(95)<200', 'p(99)<500'],\n    http_req_failed: ['rate<0.001']\n  }\n};\n\nexport default function () {\n  const response = http.get(\n    'http://localhost:3000/api/products'\n  );\n\n  check(response, {\n    'status is 200': r => r.status === 200\n  });\n}\n\n// Run against an application you control.\n// This is a small example, not the full 5,000 RPS test plan."
+        },
+        {
+          "type": "code",
+          "title": "Run the Load Test",
+          "content": "k6 run load-test.js\n\nReview:\n- http_reqs\n- http_req_duration\n- http_req_failed\n- dropped_iterations\n- Checks\n\nIncrease workload gradually in a controlled environment."
+        },
+        {
+          "type": "table",
+          "title": "Performance Testing Workloads",
+          "headers": ["Test", "Traffic Pattern", "Goal"],
+          "rows": [
+            ["Baseline", "Low and stable traffic", "Establish normal resource usage"],
+            ["Load", "Expected production traffic", "Validate requirements"],
+            ["Stress", "Gradually increasing traffic", "Find capacity limits"],
+            ["Spike", "Sudden traffic increase", "Validate overload behavior"],
+            ["Soak", "Sustained representative traffic", "Detect leaks and degradation"],
+            ["Recovery", "Traffic during and after failure", "Validate service restoration"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Illustrative Load Test Results",
+          "headers": ["Metric", "Target", "Example Result"],
+          "rows": [
+            ["Throughput", "5,000 RPS", "5,000 RPS"],
+            ["p95 latency", "< 200 ms", "170 ms"],
+            ["p99 latency", "< 500 ms", "430 ms"],
+            ["Error rate", "< 0.1%", "0.04%"],
+            ["Cache hit ratio", "> 85%", "91%"],
+            ["Database CPU", "< 75%", "68%"],
+            ["Queue backlog", "No sustained growth", "Stable"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Failure Testing and Chaos Engineering",
+          "content": "Failure testing evaluates how systems behave when infrastructure components or dependencies become unavailable, slow or unreliable. Experiments should use controlled environments, defined safety boundaries and measurable expected behavior."
+        },
+        {
+          "type": "table",
+          "title": "Failure Validation Scenarios",
+          "headers": ["Experiment", "Expected Behavior"],
+          "rows": [
+            ["Terminate one application instance", "Healthy instances continue serving traffic"],
+            ["Make Redis unavailable", "Bounded fallback or safe degraded behavior"],
+            ["Stop database primary", "Controlled failover within recovery requirements"],
+            ["Increase database latency", "Timeouts and resource protection activate"],
+            ["Stop background workers", "Jobs remain recoverable according to delivery guarantees"],
+            ["Restore workers", "Queue drains without duplicate business effects"],
+            ["Simulate downstream timeout", "Bounded retries and circuit breaker behavior"],
+            ["Simulate zone failure", "Remaining infrastructure handles required demand"],
+            ["Restore database backup", "Data is recoverable within recovery requirements"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "SLI vs SLO vs SLA",
+          "headers": ["Term", "Meaning", "Example"],
+          "rows": [
+            ["SLI", "Measured service-level indicator", "Percentage of eligible successful requests"],
+            ["SLO", "Target for a service-level indicator", "99.9% successful requests over 30 days"],
+            ["SLA", "Service-level agreement with defined commitments", "Contractual availability commitment"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Availability Error Budget Example",
+          "content": "Availability SLO = 99.9%\nMeasurement window = 30 days\n\nAllowed unavailable fraction = 100% - 99.9%\n                             = 0.1%\n\nTotal minutes = 30 x 24 x 60\n              = 43,200 minutes\n\nTime-based error budget = 43,200 x 0.001\n                        = 43.2 minutes\n\nAssumes a time-based availability indicator.\nRequest-based SLOs instead use eligible request counts."
+        },
+        {
+          "type": "table",
+          "title": "Availability Targets",
+          "headers": ["Availability", "Allowed Downtime in 30 Days"],
+          "rows": [
+            ["99%", "7.2 hours"],
+            ["99.9%", "43.2 minutes"],
+            ["99.95%", "21.6 minutes"],
+            ["99.99%", "4.32 minutes"],
+            ["99.999%", "25.92 seconds"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Observability",
+          "content": "Observability provides information about system behavior through logs, metrics and traces. It helps engineers identify problems, understand request paths, correlate failures and evaluate architecture decisions."
+        },
+        {
+          "type": "code",
+          "title": "Structured Log Example",
+          "content": "{\n  \"level\": \"error\",\n  \"service\": \"order-service\",\n  \"requestId\": \"req_123\",\n  \"traceId\": \"trace_456\",\n  \"operation\": \"createOrder\",\n  \"errorCode\": \"DATABASE_TIMEOUT\",\n  \"durationMs\": 1200,\n  \"timestamp\": \"2026-11-18T10:00:00Z\"\n}\n\nAvoid logging credentials, access tokens and unnecessary personal data."
+        },
+        {
+          "type": "code",
+          "title": "Distributed Request Trace Example",
+          "content": "Gateway               5 ms\n  |\n  +--> Order Service 180 ms\n          |\n          +--> Authentication  15 ms\n          +--> Redis              2 ms\n          +--> Database         140 ms\n\nThe database is the largest observed child span.\n\nParent and child span durations overlap and should not be added blindly."
+        },
+        {
+          "type": "table",
+          "title": "Production Monitoring Metrics",
+          "headers": ["Component", "Important Metrics"],
+          "rows": [
+            ["Application", "Throughput, latency, errors and resource utilization"],
+            ["Load Balancer", "Healthy targets and target response latency"],
+            ["Database", "Query latency, locks, connections and replication lag"],
+            ["Redis", "Hit ratio, memory usage, evictions and errors"],
+            ["Message Queue", "Backlog, oldest message age and consumer lag"],
+            ["Workers", "Processing duration, failures and retry count"],
+            ["CDN", "Cache hit ratio, origin traffic and delivery errors"],
+            ["Infrastructure", "CPU, memory, disk and network usage"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Security Validation",
+          "headers": ["Area", "Validation"],
+          "rows": [
+            ["Authentication", "Invalid or expired credentials are rejected"],
+            ["Authorization", "Users cannot access unauthorized resources"],
+            ["Input validation", "Malformed and unexpected inputs are handled safely"],
+            ["Rate limiting", "Excessive requests are controlled"],
+            ["Data protection", "Sensitive data is appropriately protected"],
+            ["Secret management", "Credentials are not embedded in source or logs"],
+            ["Network boundaries", "Private dependencies are not unintentionally exposed"],
+            ["Dependencies", "Known vulnerabilities are reviewed and addressed"],
+            ["Audit logging", "Important security-sensitive operations are recorded"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Deployment Strategies",
+          "headers": ["Strategy", "Behavior", "Consideration"],
+          "rows": [
+            ["Rolling", "Gradually replace instances", "Old and new versions must coexist safely"],
+            ["Blue-Green", "Switch traffic between environments", "Requires additional environment capacity"],
+            ["Canary", "Expose a small portion of traffic to a new version", "Requires monitoring and rollback controls"],
+            ["Feature flags", "Control feature exposure independently", "Requires flag lifecycle management"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Production Readiness Validation",
+          "items": [
+            "Verify core functional requirements",
+            "Validate API and event contracts",
+            "Test peak traffic and sustained workloads",
+            "Verify latency and availability objectives",
+            "Validate database constraints and concurrency",
+            "Test cache outage behavior",
+            "Test queue backlog recovery",
+            "Verify failover and restore procedures",
+            "Validate authentication and authorization",
+            "Configure logs, metrics, traces and alerts",
+            "Document deployment and rollback procedures",
+            "Review infrastructure capacity and cost",
+            "Record unresolved risks and limitations"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Validation Consideration",
+          "content": "The load-test results shown here are illustrative, not measurements from an actual application. Production readiness requires real testing against representative traffic, infrastructure, datasets and failure scenarios."
+        }
+      ]
+    },
+    {
+      "step": "Summary",
+      "phase": "Reference",
+      "title": "Complete System Design Framework Reference",
+      "explanation": "System design is an iterative engineering process that begins with understanding requirements, estimating capacity, defining communication contracts and designing architecture. Detailed design, bottleneck analysis and trade-off evaluation transform the initial architecture into an implementable and testable specification.",
+      "keyIdea": "The final deliverable is a justified system architecture with explicit requirements, assumptions, design decisions, limitations and validation evidence.",
+      "takeaways": [
+        "Understand the problem before selecting technologies",
+        "Define functional and non-functional requirements",
+        "Estimate expected and peak workloads",
+        "Define communication contracts",
+        "Design major architecture components",
+        "Specify critical component internals",
+        "Identify bottlenecks and failure scenarios",
+        "Evaluate architectural trade-offs",
+        "Validate the design using measurements",
+        "Iterate as requirements and evidence change"
+      ],
+      "flow": "Requirements > Estimates > API / HLD > Detailed design > Validate",
+      "sections": [
+        {
+          "type": "code",
+          "title": "Complete System Design Workflow",
+          "content": "SYSTEM DESIGN\n      |\n      v\n1. REQUIREMENT GATHERING\n      |\n      +-- Functional requirements\n      +-- Non-functional requirements\n      +-- User types and scope\n      |\n      v\n2. CAPACITY ESTIMATION\n      |\n      +-- DAU and MAU\n      +-- Average and peak RPS\n      +-- Read/write ratio\n      +-- Storage and cache memory\n      +-- Network bandwidth\n      +-- Server capacity\n      |\n      v\n3. API DESIGN\n      |\n      +-- Endpoints and HTTP methods\n      +-- Request and response contracts\n      +-- Authentication and authorization\n      +-- Error handling\n      |\n      v\n4. HIGH-LEVEL DESIGN\n      |\n      +-- Architecture components\n      +-- Read and write paths\n      +-- Data storage\n      +-- Communication mechanisms\n      |\n      v\n5. DEEP DIVE / LOW-LEVEL DESIGN\n      |\n      +-- Database schemas and indexes\n      +-- Caching and consistency\n      +-- Replication and sharding\n      +-- Distributed workflows\n      |\n      v\n6. BOTTLENECK ANALYSIS\n      |\n      +-- Resource saturation\n      +-- Dependency failures\n      +-- Traffic spikes\n      +-- Recovery mechanisms\n      |\n      v\n7. TRADE-OFFS & VALIDATION\n      |\n      +-- Performance and reliability\n      +-- Security and cost\n      +-- Testing and measurements\n      |\n      v\nVALIDATED ARCHITECTURE\n      |\n      +--> Iterate when evidence changes assumptions"
+        },
+        {
+          "type": "table",
+          "title": "System Design Phase Deliverables",
+          "headers": ["Phase", "Expected Deliverable"],
+          "rows": [
+            ["Requirements", "Functional requirements, quality targets and scope"],
+            ["Capacity estimation", "Traffic, storage, network and compute estimates"],
+            ["API design", "Request, response and communication contracts"],
+            ["High-level design", "Architecture and component responsibilities"],
+            ["Low-level design", "Implementation specifications and data models"],
+            ["Bottleneck analysis", "Capacity limits, failure scenarios and mitigations"],
+            ["Trade-offs", "Documented architectural decisions"],
+            ["Validation", "Test results, recovery evidence and known limitations"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Important System Design Formulas",
+          "headers": ["Metric", "Formula"],
+          "rows": [
+            ["Daily requests", "DAU x requests per user per day"],
+            ["Average RPS", "Daily requests / 86,400"],
+            ["Peak RPS", "Average RPS x peak multiplier"],
+            ["Read RPS", "Total RPS x read fraction"],
+            ["Write RPS", "Total RPS x write fraction"],
+            ["Daily logical storage", "Daily records x average record size"],
+            ["Retained storage", "Daily logical storage x retention days"],
+            ["Replicated storage", "Logical storage x replication factor"],
+            ["Cache payload", "Working-set objects x average object size"],
+            ["Cache hit ratio", "Hits / (hits + misses)"],
+            ["Database reads", "Cache lookups x miss fraction, assuming one read per miss"],
+            ["Bandwidth", "Requests/sec x average payload bytes"],
+            ["Bandwidth in bits/sec", "Bytes/sec x 8"],
+            ["Server capacity", "Tested capacity per instance x target utilization"],
+            ["Required servers", "ceil(peak RPS / safe instance capacity)"],
+            ["Average concurrency", "Throughput x average operation duration in seconds"],
+            ["Queue growth rate", "Arrival rate - processing rate, when positive"],
+            ["Queue drain time", "Existing backlog / positive net drain rate"],
+            ["Downtime budget", "Measurement duration x (1 - availability fraction)"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Technology Selection Reference",
+          "headers": ["Requirement", "Possible Technology"],
+          "rows": [
+            ["Frontend application", "React or Next.js"],
+            ["Backend API", "Node.js and Express.js"],
+            ["Relational data", "PostgreSQL or MySQL"],
+            ["Document data", "MongoDB"],
+            ["Distributed key-value access", "DynamoDB"],
+            ["Caching", "Redis"],
+            ["Event streaming", "Apache Kafka"],
+            ["Message queues", "RabbitMQ or Amazon SQS"],
+            ["Background jobs", "BullMQ"],
+            ["Object storage", "Amazon S3"],
+            ["Content delivery", "CloudFront"],
+            ["Search", "Elasticsearch or OpenSearch"],
+            ["Load balancing and proxying", "AWS ALB or NGINX"],
+            ["Containerization", "Docker"],
+            ["Container orchestration", "Kubernetes or ECS"],
+            ["Infrastructure provisioning", "Terraform"],
+            ["CI/CD", "Jenkins or GitHub Actions"],
+            ["Observability", "CloudWatch or suitable monitoring infrastructure"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Problems and Solutions",
+          "headers": ["Problem", "Possible Solution"],
+          "rows": [
+            ["Increasing API traffic", "Horizontal scaling and load balancing"],
+            ["Slow database reads", "Indexes and query optimization"],
+            ["Repeated database queries", "Caching"],
+            ["High database read load", "Read replicas"],
+            ["Large distributed dataset", "Partitioning or sharding"],
+            ["Duplicate writes", "Idempotency mechanisms"],
+            ["Concurrent resource reservation", "Atomic conditional updates and transactions"],
+            ["Long-running tasks", "Queues and background workers"],
+            ["Database and event inconsistency", "Transactional outbox"],
+            ["Distributed workflow failure", "Saga compensation"],
+            ["Unreliable dependencies", "Timeouts and circuit breakers"],
+            ["Queue overload", "Backpressure and worker scaling"],
+            ["Cache stampede", "Request coalescing"],
+            ["Cache avalanche", "TTL jitter and database protection"],
+            ["Large binary files", "Object storage"],
+            ["Global delivery latency", "CDN"],
+            ["Availability-zone failure", "Multi-zone redundancy"],
+            ["Regional outage", "Disaster recovery architecture"],
+            ["Accidental database deletion", "Backups and point-in-time recovery"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Business Correctness Requirements",
+          "headers": ["System", "Critical Requirement"],
+          "rows": [
+            ["Banking", "Correct balances and transaction integrity"],
+            ["Ticket booking", "Prevent duplicate seat reservations"],
+            ["E-commerce", "Inventory, order and payment consistency"],
+            ["URL shortener", "Unique identifiers and correct redirects"],
+            ["Instagram-like feed", "Reliable post creation and defined feed freshness"],
+            ["Messaging", "Reliable delivery and required message ordering"],
+            ["Video platform", "Durable media storage and efficient delivery"],
+            ["Ride sharing", "Fresh location information and correct ride assignment"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example Architecture Evolution",
+          "content": "Stage 1: Initial application\nClient --> Application --> Database\n\nStage 2: Growing request traffic\nClient --> Load Balancer --> Application instances --> Database\n\nStage 3: Repeated reads\nApplication instances --> Redis + Database\n\nStage 4: Background processing\nApplication --> Database + Durable event publication --> Workers\n\nStage 5: Media and global delivery\nClient --> Object Storage + CDN\n\nStage 6: Higher availability requirements\nRedundant application and database components across zones\n\nIntroduce each stage only when the requirements justify it."
+        },
+        {
+          "type": "table",
+          "title": "Final Architecture Documentation",
+          "headers": ["Document", "Content"],
+          "rows": [
+            ["System overview", "Business purpose and scope"],
+            ["Requirements", "Functional and non-functional requirements"],
+            ["Capacity report", "Workload estimates and assumptions"],
+            ["Architecture diagram", "Components and communication paths"],
+            ["API specification", "Endpoints, schemas and errors"],
+            ["Database design", "Entities, constraints and indexes"],
+            ["Sequence diagrams", "Important request and event flows"],
+            ["Failure analysis", "Failure scenarios and protection mechanisms"],
+            ["Decision records", "Alternatives, reasoning and consequences"],
+            ["Recovery plan", "Backups, failover, RPO and RTO"],
+            ["Validation report", "Testing evidence and unresolved risks"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Final Architecture Review",
+          "items": [
+            "Does the architecture satisfy the business requirements?",
+            "Are assumptions documented?",
+            "Can it handle expected and peak traffic?",
+            "Are critical data invariants protected?",
+            "Are service responsibilities clearly defined?",
+            "Can individual components scale appropriately?",
+            "Are critical single points of failure addressed?",
+            "Can the system recover from expected failures?",
+            "Are security boundaries enforced?",
+            "Are infrastructure costs acceptable?",
+            "Can engineers operate and troubleshoot the system?",
+            "Have performance and recovery assumptions been tested?"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Final System Design Outcome",
+          "content": "System design is not about using the maximum number of technologies. It is about selecting an understandable, maintainable and justified architecture that satisfies the requirements. The architecture should evolve when real workloads, business needs or validation evidence justify changes."
+        }
+      ]
+    }
+  ]
+}

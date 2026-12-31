@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Graceful degradation",
+  "subtitle": "Keep critical features available when nonessential dependencies fail.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Graceful degradation matters",
+      "An optional dependency failure can unnecessarily break an entire response.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Keep critical features available when nonessential dependencies fail.",
+        "Compare the starting state with the next scene."
+      ],
+      "Dependency failure > Entire page fails"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Graceful degradation works",
+      "Graceful degradation keeps essential functionality available while optional features fail.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Core service + Optional service"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Graceful degradation",
+      "Core operations and optional features have different availability requirements.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Core operations and optional features have different availability requirements.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Core service + Recommendations service"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Isolate optional dependencies with deadlines and explicit degraded responses; never silently degrade critical correctness.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Isolate optional dependencies with deadlines and explicit degraded responses; never silently degrade critical correctness.",
+        "Measure the effect with a representative workload."
+      ],
+      "Optional service down > Safe fallback > Core response"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Make degraded behavior explicit and avoid hiding critical data failures.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Make degraded behavior explicit and avoid hiding critical data failures.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Optional failure > Fallback > Core response"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Graceful degradation — technical summary",
+      "Graceful degradation keeps essential functionality available while optional features fail. Isolate optional dependencies with deadlines and explicit degraded responses; never silently degrade critical correctness.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "An optional dependency failure can unnecessarily break an entire response.",
+        "Graceful degradation keeps essential functionality available while optional features fail.",
+        "Make degraded behavior explicit and avoid hiding critical data failures."
+      ],
+      "Client > Core service + Optional service"
+    ]
+  ],
+  "routeId": "concept-83"
+}

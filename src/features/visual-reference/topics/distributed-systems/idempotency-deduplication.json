@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Idempotency & deduplication",
+  "subtitle": "Repeated processing should not create duplicate effects; use unique event or entity keys.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Idempotency & deduplication matters",
+      "A retried payment or event can apply the same effect twice.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Repeated processing should not create duplicate effects; use unique event or entity keys.",
+        "Compare the starting state with the next scene."
+      ],
+      "Retry > Duplicate effects"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Idempotency & deduplication works",
+      "Idempotency ensures repeated attempts do not multiply business effects.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Event ID > Deduplication check > One effect"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Idempotency & deduplication",
+      "A unique request key can identify previously applied work when recorded atomically with the business effect.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A unique request key can identify previously applied work when recorded atomically with the business effect.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Request with key > Deduplication record > One durable effect"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Persist results and validate key reuse; define a retention window appropriate for expected retries.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Persist results and validate key reuse; define a retention window appropriate for expected retries.",
+        "Measure the effect with a representative workload."
+      ],
+      "Concurrent retries > Unique constraint > Existing result"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Persist deduplication atomically with the effect and define retention.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Persist deduplication atomically with the effect and define retention.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Concurrent duplicate > Unique constraint"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Idempotency & deduplication — technical summary",
+      "Idempotency ensures repeated attempts do not multiply business effects. Persist results and validate key reuse; define a retention window appropriate for expected retries.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A retried payment or event can apply the same effect twice.",
+        "Idempotency ensures repeated attempts do not multiply business effects.",
+        "Persist deduplication atomically with the effect and define retention."
+      ],
+      "Event ID > Deduplication check > One effect"
+    ]
+  ],
+  "routeId": "concept-66"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-youtube-3",
+  "title": "Throughput",
+  "group": "YouTube System Design",
+  "subtitle": "Upload, process and stream video through a distributed delivery system.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Throughput",
+      "explanation": "Average uploads are about 4.63/s and plays about 11,574/s. Segment requests add separate load.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Average uploads are about 4.63/s and plays about 11,574/s. Segment requests add separate load.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "100M users > 1 upload per 250 users > 400K uploads/day; Viewers > 10 plays/day > 1B plays/day"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Throughput",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "100M users > 1 upload per 250 users > 400K uploads/day; Viewers > 10 plays/day > 1B plays/day"
+    }
+  ]
+}

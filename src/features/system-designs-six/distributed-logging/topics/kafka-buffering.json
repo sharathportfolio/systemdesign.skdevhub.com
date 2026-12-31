@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-distributed-logging-4",
+  "title": "Kafka buffering",
+  "group": "Distributed Logging System",
+  "subtitle": "Collect, process, search and retain logs across services.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Kafka buffering",
+      "explanation": "Partition by a suitable key, replicate brokers and monitor consumer lag. At-least-once delivery can produce duplicates.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Partition by a suitable key, replicate brokers and monitor consumer lag. At-least-once delivery can produce duplicates.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Agents > Kafka partitions > Consumers"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Kafka buffering",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Agents > Kafka partitions > Consumers"
+    }
+  ]
+}

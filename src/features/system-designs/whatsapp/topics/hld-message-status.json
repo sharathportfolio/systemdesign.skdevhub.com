@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-16",
+  "title": "HLD · Message status",
+  "group": "High-Level Design",
+  "subtitle": "WhatsApp System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Delivery lifecycle",
+      "phase": "High-Level Design",
+      "title": "Delivery lifecycle",
+      "explanation": "Return state changes asynchronously to the sender after corresponding acknowledgments.",
+      "keyIdea": "Read state may be disabled by user preference; do not infer it.",
+      "takeaways": [
+        "Return state changes asynchronously to the sender after corresponding acknowledgments.",
+        "Read state may be disabled by user preference; do not infer it."
+      ],
+      "flow": "Sender > Message service > Sent; Recipient > Receipt service > Delivered > Read",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Persist receipt state monotonically; tolerate retries and reordering."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 28–30."
+        }
+      ]
+    },
+    {
+      "step": "Status persistence",
+      "phase": "High-Level Design",
+      "title": "Status persistence",
+      "explanation": "Persist receipt state monotonically; tolerate retries and reordering.",
+      "keyIdea": "Read state may be disabled by user preference; do not infer it.",
+      "takeaways": [
+        "Persist receipt state monotonically; tolerate retries and reordering.",
+        "Read state may be disabled by user preference; do not infer it."
+      ],
+      "flow": "Receipt event > Receipt DB > Sender gateway > Sender",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Return state changes asynchronously to the sender after corresponding acknowledgments."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 28–30."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-3",
+  "title": "Throughput",
+  "group": "Capacity Estimation",
+  "subtitle": "Search Systems Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Query volume",
+      "phase": "Capacity Estimation",
+      "title": "Query volume",
+      "explanation": "500M/86,400 ≈ 5,787 QPS on average; peaks require a separate multiplier.",
+      "keyIdea": "Use measured shard fan-out, cache efficiency and peak QPS.",
+      "takeaways": [
+        "500M/86,400 ≈ 5,787 QPS on average; peaks require a separate multiplier.",
+        "Use measured shard fan-out, cache efficiency and peak QPS."
+      ],
+      "flow": "100M users > 5 searches each > 500M daily searches",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "A single search may contact several shards and fetch multiple documents."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 6."
+        }
+      ]
+    },
+    {
+      "step": "Amplification",
+      "phase": "Capacity Estimation",
+      "title": "Amplification",
+      "explanation": "A single search may contact several shards and fetch multiple documents.",
+      "keyIdea": "Use measured shard fan-out, cache efficiency and peak QPS.",
+      "takeaways": [
+        "A single search may contact several shards and fetch multiple documents.",
+        "Use measured shard fan-out, cache efficiency and peak QPS."
+      ],
+      "flow": "Search request > Shard fanout > Merged results",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "500M/86,400 ≈ 5,787 QPS on average; peaks require a separate multiplier."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 6."
+        }
+      ]
+    }
+  ]
+}

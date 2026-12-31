@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-2",
+  "title": "DAU and throughput",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "DAU and throughput",
+      "explanation": "The source assumes 10% post once daily and 100 post views per user. Batch feed responses and distinguish views from API requests.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "The source assumes 10% post once daily and 100 post views per user. Batch feed responses and distinguish views from API requests.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "500M DAU > 50M creators; 500M DAU > 50B daily views"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate DAU and throughput",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "500M DAU > 50M creators; 500M DAU > 50B daily views"
+    }
+  ]
+}

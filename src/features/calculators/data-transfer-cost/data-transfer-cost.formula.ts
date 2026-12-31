@@ -1,0 +1,3 @@
+import { field, num, short, bytes, dur, rows, adv, type CalculatorDefinition } from '../shared/formula-utils.ts';
+const definition: CalculatorDefinition = adv('Data transfer cost', 'Estimate monthly and annual transfer spend.', [field('in', 'Ingress GB/month', 1000), field('out', 'Egress GB/month', 5000), field('ip', 'Ingress ₹/GB', 0), field('op', 'Egress ₹/GB', 8)], v => [['Monthly total', '₹' + num(v.in * v.ip + v.out * v.op)], ['Yearly total', '₹' + num(12 * (v.in * v.ip + v.out * v.op))]], 'Monthly = ingress × unit price + egress × unit price', 'Editable illustrative prices; not live AWS quotes.');
+export default definition;

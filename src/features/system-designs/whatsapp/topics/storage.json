@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-4",
+  "title": "Storage",
+  "group": "Capacity Estimation",
+  "subtitle": "WhatsApp System Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Payload",
+      "phase": "Capacity Estimation",
+      "title": "Payload",
+      "explanation": "At 100 B text and 250 KB media, logical payload ≈25.99 TB/day, not ~78 TB unless storing three full payload copies.",
+      "keyIdea": "Separate ciphertext, media, receipts, metadata and physical copies.",
+      "takeaways": [
+        "At 100 B text and 250 KB media, logical payload ≈25.99 TB/day, not ~78 TB unless storing three full payload copies.",
+        "Separate ciphertext, media, receipts, metadata and physical copies."
+      ],
+      "flow": "10B messages > 99% text + 1% media",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Ten years of full payload retention would be ~94.86 PB logical; actual retention depends on product policy."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 5–6."
+        }
+      ]
+    },
+    {
+      "step": "Retention",
+      "phase": "Capacity Estimation",
+      "title": "Retention",
+      "explanation": "Ten years of full payload retention would be ~94.86 PB logical; actual retention depends on product policy.",
+      "keyIdea": "Separate ciphertext, media, receipts, metadata and physical copies.",
+      "takeaways": [
+        "Ten years of full payload retention would be ~94.86 PB logical; actual retention depends on product policy.",
+        "Separate ciphertext, media, receipts, metadata and physical copies."
+      ],
+      "flow": "Payload > Retention > Replicas",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "At 100 B text and 250 KB media, logical payload ≈25.99 TB/day, not ~78 TB unless storing three full payload copies."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 5–6."
+        }
+      ]
+    }
+  ]
+}

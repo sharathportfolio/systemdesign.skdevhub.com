@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-12",
+  "title": "HLD · One-to-one messaging",
+  "group": "High-Level Design",
+  "subtitle": "WhatsApp System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Online delivery",
+      "phase": "High-Level Design",
+      "title": "Online delivery",
+      "explanation": "Persist before forwarding. Resolve receiver device and route to its current gateway.",
+      "keyIdea": "Use recipient acknowledgements, not socket writes, as delivery evidence.",
+      "takeaways": [
+        "Persist before forwarding. Resolve receiver device and route to its current gateway.",
+        "Use recipient acknowledgements, not socket writes, as delivery evidence."
+      ],
+      "flow": "Sender > Handler A > Message service > Message DB; Handler A > Connection directory > Handler B > Recipient",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "A transport send can fail after lookup; durable pending messages remain available."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 20–22."
+        }
+      ]
+    },
+    {
+      "step": "Disconnect race",
+      "phase": "High-Level Design",
+      "title": "Disconnect race",
+      "explanation": "A transport send can fail after lookup; durable pending messages remain available.",
+      "keyIdea": "Use recipient acknowledgements, not socket writes, as delivery evidence.",
+      "takeaways": [
+        "A transport send can fail after lookup; durable pending messages remain available.",
+        "Use recipient acknowledgements, not socket writes, as delivery evidence."
+      ],
+      "flow": "Handler A > Handler B > Disconnected recipient",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Persist before forwarding. Resolve receiver device and route to its current gateway."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 20–22."
+        }
+      ]
+    }
+  ]
+}

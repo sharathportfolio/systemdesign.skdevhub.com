@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-0",
+  "title": "What is a notification system",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "What is a notification system",
+      "explanation": "Accept notification requests and route eligible messages to SMS, email or push channels.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Accept notification requests and route eligible messages to SMS, email or push channels.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Client service > Notification API > Delivery provider > Recipient"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate What is a notification system",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Client service > Notification API > Delivery provider > Recipient"
+    }
+  ]
+}

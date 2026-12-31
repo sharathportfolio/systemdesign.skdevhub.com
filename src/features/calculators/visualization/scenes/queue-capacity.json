@@ -1,0 +1,8 @@
+[
+  "Bursts can outpace workers",
+  "Compare producer rate with total worker processing capacity.",
+  "Estimate backlog during the burst and drain time once producers stop.",
+  "Account for retries, variable processing time and deadlines separately.",
+  "Producers|Queue|Workers",
+  "Queue rates"
+]

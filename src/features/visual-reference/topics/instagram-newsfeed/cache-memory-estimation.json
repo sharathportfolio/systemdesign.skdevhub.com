@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "5. Cache Memory Estimation",
+  "subtitle": "Instagram Newsfeed · Chapter 5 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Repeated database reads increase latency",
+      "Frequently accessed feeds can trigger repeated database access. A memory cache can serve hot data faster.",
+      "Caching targets repeated reads rather than replacing persistent storage.",
+      [
+        "Caching targets repeated reads rather than replacing persistent storage."
+      ],
+      "Client > Feed reader > Feeds DB",
+      null,
+      null
+    ],
+    [
+      "Hit",
+      "Concept",
+      "Return cached feed entries",
+      "Newsfeed Reader checks Redis. A hit returns cached feed entries to the client.",
+      "Keep hot feed IDs, metadata and like counts in cache.",
+      [
+        "Keep hot feed IDs, metadata and like counts in cache."
+      ],
+      "Client > Feed reader > Redis hit > Feed metadata",
+      null,
+      null
+    ],
+    [
+      "Miss",
+      "Example",
+      "Load from the database on a miss",
+      "The reader retrieves the feed from Feeds DB, populates Redis and returns the response.",
+      "The database remains the authoritative source.",
+      [
+        "The database remains the authoritative source."
+      ],
+      "Client > Feed reader > Redis miss > Feeds DB > Cache fill",
+      null,
+      null
+    ],
+    [
+      "Estimate",
+      "Limitations",
+      "Treat the 1% cache estimate as a rough starting point",
+      "216 TB/day × 1% = 2.16 TB. The source explicitly warns that media upload volume is not a reliable cache sizing basis.",
+      "Actual sizing uses hot entries, TTL and Redis memory overhead; avoid caching full videos.",
+      [
+        "Actual sizing uses hot entries, TTL and Redis memory overhead; avoid caching full videos."
+      ],
+      "216 TB daily > 1% assumption > 2.16 TB",
+      null,
+      "cache"
+    ]
+  ],
+  "routeId": "ig-4"
+}

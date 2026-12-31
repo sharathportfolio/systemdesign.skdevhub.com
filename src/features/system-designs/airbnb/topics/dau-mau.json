@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-2",
+  "title": "DAU & MAU",
+  "group": "Capacity Estimation",
+  "subtitle": "Airbnb System Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "User segments",
+      "phase": "Capacity Estimation",
+      "title": "User segments",
+      "explanation": "The source assumes 10M DAU and 100M MAU; 2% of daily users are owners.",
+      "keyIdea": "DAU and MAU count unique active users, not concurrent connections.",
+      "takeaways": [
+        "The source assumes 10M DAU and 100M MAU; 2% of daily users are owners.",
+        "DAU and MAU count unique active users, not concurrent connections."
+      ],
+      "flow": "10M DAU > 200K owners + 9.8M guests",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Owner and guest event frequencies differ, so estimate each path separately."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 4."
+        }
+      ]
+    },
+    {
+      "step": "Activity",
+      "phase": "Capacity Estimation",
+      "title": "Activity",
+      "explanation": "Owner and guest event frequencies differ, so estimate each path separately.",
+      "keyIdea": "DAU and MAU count unique active users, not concurrent connections.",
+      "takeaways": [
+        "Owner and guest event frequencies differ, so estimate each path separately.",
+        "DAU and MAU count unique active users, not concurrent connections."
+      ],
+      "flow": "Owners > Listing changes; Guests > Search + Property views + Booking",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "The source assumes 10M DAU and 100M MAU; 2% of daily users are owners."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 4."
+        }
+      ]
+    }
+  ]
+}

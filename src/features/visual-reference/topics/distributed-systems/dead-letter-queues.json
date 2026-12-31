@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Dead-letter queues",
+  "subtitle": "Isolate messages that cannot be processed after retry policies are exhausted.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Dead-letter queues matters",
+      "A poison message repeatedly fails and delays useful work.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Isolate messages that cannot be processed after retry policies are exhausted.",
+        "Compare the starting state with the next scene."
+      ],
+      "Queue > Repeated failing worker"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Dead-letter queues works",
+      "A dead-letter queue isolates messages that cannot be processed within policy.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Queue > Retry policy > Dead-letter queue"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Dead-letter queues",
+      "After the retry policy is exhausted, isolate the message with enough diagnostic context.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "After the retry policy is exhausted, isolate the message with enough diagnostic context.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Message > Bounded retries > Dead-letter queue"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Replay only after fixing the cause, with throttling and idempotency; monitor age and size.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Replay only after fixing the cause, with throttling and idempotency; monitor age and size.",
+        "Measure the effect with a representative workload."
+      ],
+      "DLQ alert > Fix root cause > Controlled replay"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Alert on failures and replay only after fixing the cause; preserve context.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Alert on failures and replay only after fixing the cause; preserve context.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "DLQ > Inspect and repair > Replay"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Dead-letter queues — technical summary",
+      "A dead-letter queue isolates messages that cannot be processed within policy. Replay only after fixing the cause, with throttling and idempotency; monitor age and size.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A poison message repeatedly fails and delays useful work.",
+        "A dead-letter queue isolates messages that cannot be processed within policy.",
+        "Alert on failures and replay only after fixing the cause; preserve context."
+      ],
+      "Queue > Retry policy > Dead-letter queue"
+    ]
+  ],
+  "routeId": "concept-60"
+}

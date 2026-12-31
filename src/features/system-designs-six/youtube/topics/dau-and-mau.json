@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-youtube-2",
+  "title": "DAU and MAU",
+  "group": "YouTube System Design",
+  "subtitle": "Upload, process and stream video through a distributed delivery system.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "DAU and MAU",
+      "explanation": "The source assumes 100M daily and 2.5B monthly active users. Model active viewers and creators separately.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "The source assumes 100M daily and 2.5B monthly active users. Model active viewers and creators separately.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "2.5B MAU > 100M DAU"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate DAU and MAU",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "2.5B MAU > 100M DAU"
+    }
+  ]
+}

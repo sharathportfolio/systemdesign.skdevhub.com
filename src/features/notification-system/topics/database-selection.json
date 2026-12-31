@@ -1,0 +1,66 @@
+{
+  "id": "generic",
+  "routeId": "ntf-18",
+  "group": "Deep Dive",
+  "title": "19. Database selection",
+  "subtitle": "Choose data stores from access patterns and guarantees.",
+  "scenes": [
+    {
+      "step": "User info",
+      "phase": "Concept",
+      "title": "User info",
+      "explanation": "Source selects SQL for structured user records.",
+      "keyIdea": "Choose data stores from access patterns and guarantees.",
+      "takeaways": [
+        "UsersInfo DB: SQL. UserPreference DB: NoSQL. Index by userId.",
+        "Do not assume NoSQL is universally faster. PostgreSQL JSONB may also suit preferences; benchmark alternatives."
+      ],
+      "flow": "Validation > User lookup > SQL database",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 33–34"
+        }
+      ]
+    },
+    {
+      "step": "Preferences",
+      "phase": "Concept",
+      "title": "Preferences",
+      "explanation": "Source selects NoSQL for evolving preference documents.",
+      "keyIdea": "Choose data stores from access patterns and guarantees.",
+      "takeaways": [
+        "UsersInfo DB: SQL. UserPreference DB: NoSQL. Index by userId.",
+        "Do not assume NoSQL is universally faster. PostgreSQL JSONB may also suit preferences; benchmark alternatives."
+      ],
+      "flow": "Preference service > Lookup by userId > Document database",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 33–34"
+        }
+      ]
+    },
+    {
+      "step": "Delivery records",
+      "phase": "Concept",
+      "title": "Delivery records",
+      "explanation": "Extension: preserve request and delivery lifecycle.",
+      "keyIdea": "Choose data stores from access patterns and guarantees.",
+      "takeaways": [
+        "UsersInfo DB: SQL. UserPreference DB: NoSQL. Index by userId.",
+        "Do not assume NoSQL is universally faster. PostgreSQL JSONB may also suit preferences; benchmark alternatives."
+      ],
+      "flow": "Notification API > Notification database > Outbox",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 33–34"
+        }
+      ]
+    }
+  ]
+}

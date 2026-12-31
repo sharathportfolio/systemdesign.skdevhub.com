@@ -1,0 +1,49 @@
+{
+  "id": "generic",
+  "routeId": "ntf-3",
+  "group": "Requirement Gathering",
+  "title": "04. Non-functional requirements",
+  "subtitle": "Define measurable quality objectives.",
+  "scenes": [
+    {
+      "step": "Availability",
+      "phase": "Concept",
+      "title": "Availability",
+      "explanation": "Redundancy helps meet availability goals.",
+      "keyIdea": "Define measurable quality objectives.",
+      "takeaways": [
+        "99.99999% uptime; almost immediate urgent delivery; global traffic; 1,000 clients, 50M DAU and up to 100M notifications/day.",
+        "Seven-nines implies about 3.15 seconds annual downtime. Treat it as an aspirational source target, not a guaranteed SLA. Define API acceptance separately from provider acceptance and device delivery.",
+        "Example: p95 API acceptance under 200 ms; p95 OTP provider acceptance under 2 s; expiry and per-channel delivery metrics. At-least-once processing with deduplication; no absolute end-to-end exactly-once claim."
+      ],
+      "flow": "Clients > Load balancer > Healthy API A + Healthy API B",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF p. 5"
+        }
+      ]
+    },
+    {
+      "step": "Reliability",
+      "phase": "Concept",
+      "title": "Reliability",
+      "explanation": "Durable acceptance and bounded retry help prevent loss.",
+      "keyIdea": "Define measurable quality objectives.",
+      "takeaways": [
+        "99.99999% uptime; almost immediate urgent delivery; global traffic; 1,000 clients, 50M DAU and up to 100M notifications/day.",
+        "Seven-nines implies about 3.15 seconds annual downtime. Treat it as an aspirational source target, not a guaranteed SLA. Define API acceptance separately from provider acceptance and device delivery.",
+        "Example: p95 API acceptance under 200 ms; p95 OTP provider acceptance under 2 s; expiry and per-channel delivery metrics. At-least-once processing with deduplication; no absolute end-to-end exactly-once claim."
+      ],
+      "flow": "Accepted request > Durable queue > Delivery worker",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF p. 5"
+        }
+      ]
+    }
+  ]
+}

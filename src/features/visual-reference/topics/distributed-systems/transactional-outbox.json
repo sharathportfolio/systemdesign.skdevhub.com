@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Transactional outbox",
+  "subtitle": "Persist business changes and an event record in the same transaction; relay the event later.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Transactional outbox matters",
+      "A database commit and message publish can succeed independently, leaving missing events.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Persist business changes and an event record in the same transaction; relay the event later.",
+        "Compare the starting state with the next scene."
+      ],
+      "DB commit > Publish may fail"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Transactional outbox works",
+      "The outbox saves the business change and event in one local transaction.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Transaction > Business row + Outbox row"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Transactional outbox",
+      "Store the business change and event record in the same local transaction.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Store the business change and event record in the same local transaction.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Transaction > Order row + Outbox row"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Retry publishing safely, track relay lag and clean up processed rows without losing events.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Retry publishing safely, track relay lag and clean up processed rows without losing events.",
+        "Measure the effect with a representative workload."
+      ],
+      "Outbox poller > Broker publish > Idempotent consumer"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Relay may publish duplicates; consumers must deduplicate or be idempotent.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Relay may publish duplicates; consumers must deduplicate or be idempotent.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Outbox relay > Broker > Consumer"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Transactional outbox — technical summary",
+      "The outbox saves the business change and event in one local transaction. Retry publishing safely, track relay lag and clean up processed rows without losing events.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A database commit and message publish can succeed independently, leaving missing events.",
+        "The outbox saves the business change and event in one local transaction.",
+        "Relay may publish duplicates; consumers must deduplicate or be idempotent."
+      ],
+      "Transaction > Business row + Outbox row"
+    ]
+  ],
+  "routeId": "concept-59"
+}

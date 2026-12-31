@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-0",
+  "title": "Functional requirements",
+  "group": "Requirement Gathering",
+  "subtitle": "Search Systems Design · Requirement Gathering",
+  "scenes": [
+    {
+      "step": "Text discovery",
+      "phase": "Requirement Gathering",
+      "title": "Text discovery",
+      "explanation": "Search keywords, hashtags and usernames; return matching posts latest-first in the source scope.",
+      "keyIdea": "Exclude web crawling and semantic/vector search from initial scope.",
+      "takeaways": [
+        "Search keywords, hashtags and usernames; return matching posts latest-first in the source scope.",
+        "Exclude web crawling and semantic/vector search from initial scope."
+      ],
+      "flow": "User > Search query > Matching posts",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use fuzzy matching or suggestions without silently overcorrecting exact identifiers."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 2–4."
+        }
+      ]
+    },
+    {
+      "step": "Typo tolerance",
+      "phase": "Requirement Gathering",
+      "title": "Typo tolerance",
+      "explanation": "Use fuzzy matching or suggestions without silently overcorrecting exact identifiers.",
+      "keyIdea": "Exclude web crawling and semantic/vector search from initial scope.",
+      "takeaways": [
+        "Use fuzzy matching or suggestions without silently overcorrecting exact identifiers.",
+        "Exclude web crawling and semantic/vector search from initial scope."
+      ],
+      "flow": "quantom computing > Query correction > quantum computing > Results",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Search keywords, hashtags and usernames; return matching posts latest-first in the source scope."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 2–4."
+        }
+      ]
+    }
+  ]
+}

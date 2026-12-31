@@ -1,0 +1,3 @@
+import { field, num, short, bytes, dur, rows, adv, type CalculatorDefinition } from '../shared/formula-utils.ts';
+const definition: CalculatorDefinition = ['Availability', 'Calculate allowed downtime.', [field('slo', 'Availability target %', 99.999, 0, 100)], v => { let a = 86400 * (1 - v.slo / 100); return [[['Daily downtime', dur(a)], ['Monthly downtime', dur(a * 30)], ['Annual downtime', dur(a * 365)], ['Objective', v.slo + '%']], rows([['Downtime', a]], dur), 'Downtime = Period seconds × (1 − Availability/100)', 'Time-based availability model; request-based SLOs use eligible successful requests.']; }];
+export default definition;

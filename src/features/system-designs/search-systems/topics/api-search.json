@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-7",
+  "title": "API · Search",
+  "group": "API Design",
+  "subtitle": "Search Systems Design · API Design",
+  "scenes": [
+    {
+      "step": "HTTP contract",
+      "phase": "API Design",
+      "title": "HTTP contract",
+      "explanation": "Accept a URL-encoded query, limit, sort and cursor; return result summaries and next cursor.",
+      "keyIdea": "Example route is an illustrative contract, not a documented company API.",
+      "takeaways": [
+        "Accept a URL-encoded query, limit, sort and cursor; return result summaries and next cursor.",
+        "Example route is an illustrative contract, not a documented company API."
+      ],
+      "flow": "User > GET /v1/search > Search gateway",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use stable tie-breaking, authorization and bounded page size."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 8–10."
+        }
+      ]
+    },
+    {
+      "step": "Result page",
+      "phase": "API Design",
+      "title": "Result page",
+      "explanation": "Use stable tie-breaking, authorization and bounded page size.",
+      "keyIdea": "Example route is an illustrative contract, not a documented company API.",
+      "takeaways": [
+        "Use stable tie-breaking, authorization and bounded page size.",
+        "Example route is an illustrative contract, not a documented company API."
+      ],
+      "flow": "Search service > Ranked hits > Cursor + Results",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Accept a URL-encoded query, limit, sort and cursor; return result summaries and next cursor."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 8–10."
+        }
+      ]
+    }
+  ]
+}

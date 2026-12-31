@@ -1,0 +1,853 @@
+[
+  {
+    "key": "distributed-logging",
+    "title": "Distributed Logging System",
+    "rootId": "sd6-logging",
+    "path": "/system-designs/distributed-logging/",
+    "description": "Collect, process, search and retain logs across services.",
+    "pdf": "Distributed Logging System Design",
+    "chapters": [
+      {
+        "id": "sd6-distributed-logging-0",
+        "title": "Functional requirements",
+        "slug": "functional-requirements",
+        "file": "system-designs/distributed-logging/guide/functional-requirements.md",
+        "source": "2-3"
+      },
+      {
+        "id": "sd6-distributed-logging-1",
+        "title": "Non-functional requirements",
+        "slug": "non-functional-requirements",
+        "file": "system-designs/distributed-logging/guide/non-functional-requirements.md",
+        "source": "3"
+      },
+      {
+        "id": "sd6-distributed-logging-2",
+        "title": "Correlation IDs",
+        "slug": "correlation-ids",
+        "file": "system-designs/distributed-logging/guide/correlation-ids.md",
+        "source": "4"
+      },
+      {
+        "id": "sd6-distributed-logging-3",
+        "title": "Log collection",
+        "slug": "log-collection",
+        "file": "system-designs/distributed-logging/guide/log-collection.md",
+        "source": "5"
+      },
+      {
+        "id": "sd6-distributed-logging-4",
+        "title": "Kafka buffering",
+        "slug": "kafka-buffering",
+        "file": "system-designs/distributed-logging/guide/kafka-buffering.md",
+        "source": "6"
+      },
+      {
+        "id": "sd6-distributed-logging-5",
+        "title": "Stream processing",
+        "slug": "stream-processing",
+        "file": "system-designs/distributed-logging/guide/stream-processing.md",
+        "source": "7"
+      },
+      {
+        "id": "sd6-distributed-logging-6",
+        "title": "Window aggregation",
+        "slug": "window-aggregation",
+        "file": "system-designs/distributed-logging/guide/window-aggregation.md",
+        "source": "8"
+      },
+      {
+        "id": "sd6-distributed-logging-7",
+        "title": "Search storage",
+        "slug": "search-storage",
+        "file": "system-designs/distributed-logging/guide/search-storage.md",
+        "source": "9-10"
+      },
+      {
+        "id": "sd6-distributed-logging-8",
+        "title": "Dashboards and alerts",
+        "slug": "dashboards-and-alerts",
+        "file": "system-designs/distributed-logging/guide/dashboards-and-alerts.md",
+        "source": "10-11"
+      },
+      {
+        "id": "sd6-distributed-logging-9",
+        "title": "Final architecture",
+        "slug": "final-architecture",
+        "file": "system-designs/distributed-logging/guide/final-architecture.md",
+        "source": "11"
+      },
+      {
+        "id": "sd6-distributed-logging-10",
+        "title": "Serialization",
+        "slug": "serialization",
+        "file": "system-designs/distributed-logging/guide/serialization.md",
+        "source": "12"
+      },
+      {
+        "id": "sd6-distributed-logging-11",
+        "title": "Flink processing",
+        "slug": "flink-processing",
+        "file": "system-designs/distributed-logging/guide/flink-processing.md",
+        "source": "13-14"
+      },
+      {
+        "id": "sd6-distributed-logging-12",
+        "title": "Capacity and recovery",
+        "slug": "capacity-and-recovery",
+        "file": "system-designs/distributed-logging/guide/capacity-and-recovery.md",
+        "source": "Extension"
+      }
+    ]
+  },
+  {
+    "key": "rate-limiter",
+    "title": "Rate Limiter System Design",
+    "rootId": "case-0",
+    "path": "/system-designs/rate-limiter/",
+    "description": "Protect shared services with bounded request rates.",
+    "pdf": "Rate Limiter System Design",
+    "chapters": [
+      {
+        "id": "sd6-rate-limiter-0",
+        "title": "Rate limiter introduction",
+        "slug": "rate-limiter-introduction",
+        "file": "system-designs/rate-limiter/guide/rate-limiter-introduction.md",
+        "source": "3-4"
+      },
+      {
+        "id": "sd6-rate-limiter-1",
+        "title": "Why rate limiting",
+        "slug": "why-rate-limiting",
+        "file": "system-designs/rate-limiter/guide/why-rate-limiting.md",
+        "source": "4-5"
+      },
+      {
+        "id": "sd6-rate-limiter-2",
+        "title": "Functional requirements",
+        "slug": "functional-requirements",
+        "file": "system-designs/rate-limiter/guide/functional-requirements.md",
+        "source": "5-6"
+      },
+      {
+        "id": "sd6-rate-limiter-3",
+        "title": "Non-functional requirements",
+        "slug": "non-functional-requirements",
+        "file": "system-designs/rate-limiter/guide/non-functional-requirements.md",
+        "source": "6"
+      },
+      {
+        "id": "sd6-rate-limiter-4",
+        "title": "DAU and throughput",
+        "slug": "dau-and-throughput",
+        "file": "system-designs/rate-limiter/guide/dau-and-throughput.md",
+        "source": "7"
+      },
+      {
+        "id": "sd6-rate-limiter-5",
+        "title": "Storage and memory",
+        "slug": "storage-and-memory",
+        "file": "system-designs/rate-limiter/guide/storage-and-memory.md",
+        "source": "8"
+      },
+      {
+        "id": "sd6-rate-limiter-6",
+        "title": "Network and bandwidth",
+        "slug": "network-and-bandwidth",
+        "file": "system-designs/rate-limiter/guide/network-and-bandwidth.md",
+        "source": "9"
+      },
+      {
+        "id": "sd6-rate-limiter-7",
+        "title": "Limiter placement",
+        "slug": "limiter-placement",
+        "file": "system-designs/rate-limiter/guide/limiter-placement.md",
+        "source": "9-10"
+      },
+      {
+        "id": "sd6-rate-limiter-8",
+        "title": "Basic flow",
+        "slug": "basic-flow",
+        "file": "system-designs/rate-limiter/guide/basic-flow.md",
+        "source": "11"
+      },
+      {
+        "id": "sd6-rate-limiter-9",
+        "title": "Counter storage",
+        "slug": "counter-storage",
+        "file": "system-designs/rate-limiter/guide/counter-storage.md",
+        "source": "12"
+      },
+      {
+        "id": "sd6-rate-limiter-10",
+        "title": "Policy storage",
+        "slug": "policy-storage",
+        "file": "system-designs/rate-limiter/guide/policy-storage.md",
+        "source": "13"
+      },
+      {
+        "id": "sd6-rate-limiter-11",
+        "title": "Token bucket",
+        "slug": "token-bucket",
+        "file": "system-designs/rate-limiter/guide/token-bucket.md",
+        "source": "14-17"
+      },
+      {
+        "id": "sd6-rate-limiter-12",
+        "title": "Leaky bucket",
+        "slug": "leaky-bucket",
+        "file": "system-designs/rate-limiter/guide/leaky-bucket.md",
+        "source": "18-19"
+      },
+      {
+        "id": "sd6-rate-limiter-13",
+        "title": "Fixed window counter",
+        "slug": "fixed-window-counter",
+        "file": "system-designs/rate-limiter/guide/fixed-window-counter.md",
+        "source": "20-21"
+      },
+      {
+        "id": "sd6-rate-limiter-14",
+        "title": "Sliding window log",
+        "slug": "sliding-window-log",
+        "file": "system-designs/rate-limiter/guide/sliding-window-log.md",
+        "source": "22-23"
+      },
+      {
+        "id": "sd6-rate-limiter-15",
+        "title": "Sliding window counter",
+        "slug": "sliding-window-counter",
+        "file": "system-designs/rate-limiter/guide/sliding-window-counter.md",
+        "source": "24-27"
+      },
+      {
+        "id": "sd6-rate-limiter-16",
+        "title": "Race conditions",
+        "slug": "race-conditions",
+        "file": "system-designs/rate-limiter/guide/race-conditions.md",
+        "source": "28"
+      },
+      {
+        "id": "sd6-rate-limiter-17",
+        "title": "Validation and trade-offs",
+        "slug": "validation-and-trade-offs",
+        "file": "system-designs/rate-limiter/guide/validation-and-trade-offs.md",
+        "source": "Extension"
+      }
+    ]
+  },
+  {
+    "key": "url-shortener",
+    "title": "URL Shortener System Design",
+    "rootId": "url",
+    "path": "/system-designs/url-shortener/",
+    "description": "Create compact links and resolve them with low latency.",
+    "pdf": "Tinyurl System Design",
+    "chapters": [
+      {
+        "id": "sd6-url-shortener-0",
+        "title": "What is a URL shortener",
+        "slug": "what-is-a-url-shortener",
+        "file": "system-designs/url-shortener/guide/what-is-a-url-shortener.md",
+        "source": "3"
+      },
+      {
+        "id": "sd6-url-shortener-1",
+        "title": "Why shorten URLs",
+        "slug": "why-shorten-urls",
+        "file": "system-designs/url-shortener/guide/why-shorten-urls.md",
+        "source": "3-4"
+      },
+      {
+        "id": "sd6-url-shortener-2",
+        "title": "Functional requirements",
+        "slug": "functional-requirements",
+        "file": "system-designs/url-shortener/guide/functional-requirements.md",
+        "source": "5"
+      },
+      {
+        "id": "sd6-url-shortener-3",
+        "title": "Non-functional requirements",
+        "slug": "non-functional-requirements",
+        "file": "system-designs/url-shortener/guide/non-functional-requirements.md",
+        "source": "5"
+      },
+      {
+        "id": "sd6-url-shortener-4",
+        "title": "DAU and throughput",
+        "slug": "dau-and-throughput",
+        "file": "system-designs/url-shortener/guide/dau-and-throughput.md",
+        "source": "6"
+      },
+      {
+        "id": "sd6-url-shortener-5",
+        "title": "Storage",
+        "slug": "storage",
+        "file": "system-designs/url-shortener/guide/storage.md",
+        "source": "7"
+      },
+      {
+        "id": "sd6-url-shortener-6",
+        "title": "Memory and bandwidth",
+        "slug": "memory-and-bandwidth",
+        "file": "system-designs/url-shortener/guide/memory-and-bandwidth.md",
+        "source": "8"
+      },
+      {
+        "id": "sd6-url-shortener-7",
+        "title": "API create URL",
+        "slug": "api-create-url",
+        "file": "system-designs/url-shortener/guide/api-create-url.md",
+        "source": "9-10"
+      },
+      {
+        "id": "sd6-url-shortener-8",
+        "title": "API resolve URL",
+        "slug": "api-resolve-url",
+        "file": "system-designs/url-shortener/guide/api-resolve-url.md",
+        "source": "11"
+      },
+      {
+        "id": "sd6-url-shortener-9",
+        "title": "Generate short URL",
+        "slug": "generate-short-url",
+        "file": "system-designs/url-shortener/guide/generate-short-url.md",
+        "source": "12"
+      },
+      {
+        "id": "sd6-url-shortener-10",
+        "title": "Collision problem",
+        "slug": "collision-problem",
+        "file": "system-designs/url-shortener/guide/collision-problem.md",
+        "source": "13-14"
+      },
+      {
+        "id": "sd6-url-shortener-11",
+        "title": "Random generation",
+        "slug": "random-generation",
+        "file": "system-designs/url-shortener/guide/random-generation.md",
+        "source": "15"
+      },
+      {
+        "id": "sd6-url-shortener-12",
+        "title": "Check and retry",
+        "slug": "check-and-retry",
+        "file": "system-designs/url-shortener/guide/check-and-retry.md",
+        "source": "16"
+      },
+      {
+        "id": "sd6-url-shortener-13",
+        "title": "Counter allocation",
+        "slug": "counter-allocation",
+        "file": "system-designs/url-shortener/guide/counter-allocation.md",
+        "source": "17-20"
+      },
+      {
+        "id": "sd6-url-shortener-14",
+        "title": "Base62 encoding",
+        "slug": "base62-encoding",
+        "file": "system-designs/url-shortener/guide/base62-encoding.md",
+        "source": "21-22"
+      },
+      {
+        "id": "sd6-url-shortener-15",
+        "title": "Final create design",
+        "slug": "final-create-design",
+        "file": "system-designs/url-shortener/guide/final-create-design.md",
+        "source": "23"
+      },
+      {
+        "id": "sd6-url-shortener-16",
+        "title": "Redirect path",
+        "slug": "redirect-path",
+        "file": "system-designs/url-shortener/guide/redirect-path.md",
+        "source": "24, 27-28"
+      },
+      {
+        "id": "sd6-url-shortener-17",
+        "title": "Database selection",
+        "slug": "database-selection",
+        "file": "system-designs/url-shortener/guide/database-selection.md",
+        "source": "25"
+      },
+      {
+        "id": "sd6-url-shortener-18",
+        "title": "Data modeling",
+        "slug": "data-modeling",
+        "file": "system-designs/url-shortener/guide/data-modeling.md",
+        "source": "26"
+      },
+      {
+        "id": "sd6-url-shortener-19",
+        "title": "Validation and trade-offs",
+        "slug": "validation-and-trade-offs",
+        "file": "system-designs/url-shortener/guide/validation-and-trade-offs.md",
+        "source": "Extension"
+      }
+    ]
+  },
+  {
+    "key": "instagram",
+    "title": "Instagram Newsfeed",
+    "rootId": "feed",
+    "path": "/system-designs/instagram-newsfeed/",
+    "description": "Publish posts and assemble personalized feeds at scale.",
+    "pdf": "Instagram Newsfeed Design",
+    "chapters": [
+      {
+        "id": "sd6-instagram-0",
+        "title": "Functional requirements",
+        "slug": "functional-requirements",
+        "file": "system-designs/instagram/guide/functional-requirements.md",
+        "source": "3"
+      },
+      {
+        "id": "sd6-instagram-1",
+        "title": "Non-functional requirements",
+        "slug": "non-functional-requirements",
+        "file": "system-designs/instagram/guide/non-functional-requirements.md",
+        "source": "3"
+      },
+      {
+        "id": "sd6-instagram-2",
+        "title": "DAU and throughput",
+        "slug": "dau-and-throughput",
+        "file": "system-designs/instagram/guide/dau-and-throughput.md",
+        "source": "4"
+      },
+      {
+        "id": "sd6-instagram-3",
+        "title": "Storage",
+        "slug": "storage",
+        "file": "system-designs/instagram/guide/storage.md",
+        "source": "5"
+      },
+      {
+        "id": "sd6-instagram-4",
+        "title": "Cache memory",
+        "slug": "cache-memory",
+        "file": "system-designs/instagram/guide/cache-memory.md",
+        "source": "6"
+      },
+      {
+        "id": "sd6-instagram-5",
+        "title": "Network bandwidth",
+        "slug": "network-bandwidth",
+        "file": "system-designs/instagram/guide/network-bandwidth.md",
+        "source": "7"
+      },
+      {
+        "id": "sd6-instagram-6",
+        "title": "API create text post",
+        "slug": "api-create-text-post",
+        "file": "system-designs/instagram/guide/api-create-text-post.md",
+        "source": "8"
+      },
+      {
+        "id": "sd6-instagram-7",
+        "title": "API create media post",
+        "slug": "api-create-media-post",
+        "file": "system-designs/instagram/guide/api-create-media-post.md",
+        "source": "9-10"
+      },
+      {
+        "id": "sd6-instagram-8",
+        "title": "API like and comment",
+        "slug": "api-like-and-comment",
+        "file": "system-designs/instagram/guide/api-like-and-comment.md",
+        "source": "11"
+      },
+      {
+        "id": "sd6-instagram-9",
+        "title": "API follow and unfollow",
+        "slug": "api-follow-and-unfollow",
+        "file": "system-designs/instagram/guide/api-follow-and-unfollow.md",
+        "source": "12"
+      },
+      {
+        "id": "sd6-instagram-10",
+        "title": "API read feed",
+        "slug": "api-read-feed",
+        "file": "system-designs/instagram/guide/api-read-feed.md",
+        "source": "13"
+      },
+      {
+        "id": "sd6-instagram-11",
+        "title": "HLD follow relationships",
+        "slug": "hld-follow-relationships",
+        "file": "system-designs/instagram/guide/hld-follow-relationships.md",
+        "source": "14-15"
+      },
+      {
+        "id": "sd6-instagram-12",
+        "title": "HLD create text post",
+        "slug": "hld-create-text-post",
+        "file": "system-designs/instagram/guide/hld-create-text-post.md",
+        "source": "16"
+      },
+      {
+        "id": "sd6-instagram-13",
+        "title": "HLD fan-out on write",
+        "slug": "hld-fan-out-on-write",
+        "file": "system-designs/instagram/guide/hld-fan-out-on-write.md",
+        "source": "17-18"
+      },
+      {
+        "id": "sd6-instagram-14",
+        "title": "HLD media upload",
+        "slug": "hld-media-upload",
+        "file": "system-designs/instagram/guide/hld-media-upload.md",
+        "source": "19-21"
+      },
+      {
+        "id": "sd6-instagram-15",
+        "title": "HLD read newsfeed",
+        "slug": "hld-read-newsfeed",
+        "file": "system-designs/instagram/guide/hld-read-newsfeed.md",
+        "source": "22-23"
+      },
+      {
+        "id": "sd6-instagram-16",
+        "title": "HLD comments",
+        "slug": "hld-comments",
+        "file": "system-designs/instagram/guide/hld-comments.md",
+        "source": "24-25"
+      },
+      {
+        "id": "sd6-instagram-17",
+        "title": "HLD likes",
+        "slug": "hld-likes",
+        "file": "system-designs/instagram/guide/hld-likes.md",
+        "source": "26"
+      },
+      {
+        "id": "sd6-instagram-18",
+        "title": "Database selection",
+        "slug": "database-selection",
+        "file": "system-designs/instagram/guide/database-selection.md",
+        "source": "27-28"
+      },
+      {
+        "id": "sd6-instagram-19",
+        "title": "Data modeling",
+        "slug": "data-modeling",
+        "file": "system-designs/instagram/guide/data-modeling.md",
+        "source": "29-31"
+      },
+      {
+        "id": "sd6-instagram-20",
+        "title": "Media processing",
+        "slug": "media-processing",
+        "file": "system-designs/instagram/guide/media-processing.md",
+        "source": "32-33"
+      },
+      {
+        "id": "sd6-instagram-21",
+        "title": "Pre-signed URLs",
+        "slug": "pre-signed-urls",
+        "file": "system-designs/instagram/guide/pre-signed-urls.md",
+        "source": "32-33"
+      },
+      {
+        "id": "sd6-instagram-22",
+        "title": "Validation and trade-offs",
+        "slug": "validation-and-trade-offs",
+        "file": "system-designs/instagram/guide/validation-and-trade-offs.md",
+        "source": "Extension"
+      }
+    ]
+  },
+  {
+    "key": "notification",
+    "title": "Notification System",
+    "rootId": "case-1",
+    "path": "/system-designs/notification-system/",
+    "description": "Deliver transactional and promotional notifications across channels.",
+    "pdf": "Notification System Design(1)",
+    "chapters": [
+      {
+        "id": "sd6-notification-0",
+        "title": "What is a notification system",
+        "slug": "what-is-a-notification-system",
+        "file": "system-designs/notification/guide/what-is-a-notification-system.md",
+        "source": "3"
+      },
+      {
+        "id": "sd6-notification-1",
+        "title": "Why notifications",
+        "slug": "why-notifications",
+        "file": "system-designs/notification/guide/why-notifications.md",
+        "source": "3-4"
+      },
+      {
+        "id": "sd6-notification-2",
+        "title": "Functional requirements",
+        "slug": "functional-requirements",
+        "file": "system-designs/notification/guide/functional-requirements.md",
+        "source": "4"
+      },
+      {
+        "id": "sd6-notification-3",
+        "title": "Non-functional requirements",
+        "slug": "non-functional-requirements",
+        "file": "system-designs/notification/guide/non-functional-requirements.md",
+        "source": "5"
+      },
+      {
+        "id": "sd6-notification-4",
+        "title": "DAU and MAU",
+        "slug": "dau-and-mau",
+        "file": "system-designs/notification/guide/dau-and-mau.md",
+        "source": "6"
+      },
+      {
+        "id": "sd6-notification-5",
+        "title": "Throughput",
+        "slug": "throughput",
+        "file": "system-designs/notification/guide/throughput.md",
+        "source": "6-7"
+      },
+      {
+        "id": "sd6-notification-6",
+        "title": "Storage",
+        "slug": "storage",
+        "file": "system-designs/notification/guide/storage.md",
+        "source": "8"
+      },
+      {
+        "id": "sd6-notification-7",
+        "title": "Memory",
+        "slug": "memory",
+        "file": "system-designs/notification/guide/memory.md",
+        "source": "9"
+      },
+      {
+        "id": "sd6-notification-8",
+        "title": "Network bandwidth",
+        "slug": "network-bandwidth",
+        "file": "system-designs/notification/guide/network-bandwidth.md",
+        "source": "9"
+      },
+      {
+        "id": "sd6-notification-9",
+        "title": "Send notification API",
+        "slug": "send-notification-api",
+        "file": "system-designs/notification/guide/send-notification-api.md",
+        "source": "10-11"
+      },
+      {
+        "id": "sd6-notification-10",
+        "title": "Basic flow",
+        "slug": "basic-flow",
+        "file": "system-designs/notification/guide/basic-flow.md",
+        "source": "12-16"
+      },
+      {
+        "id": "sd6-notification-11",
+        "title": "Basic design problems",
+        "slug": "basic-design-problems",
+        "file": "system-designs/notification/guide/basic-design-problems.md",
+        "source": "17-18"
+      },
+      {
+        "id": "sd6-notification-12",
+        "title": "Validation and priority",
+        "slug": "validation-and-priority",
+        "file": "system-designs/notification/guide/validation-and-priority.md",
+        "source": "19-20"
+      },
+      {
+        "id": "sd6-notification-13",
+        "title": "Rate limiting",
+        "slug": "rate-limiting",
+        "file": "system-designs/notification/guide/rate-limiting.md",
+        "source": "20-21"
+      },
+      {
+        "id": "sd6-notification-14",
+        "title": "User preferences",
+        "slug": "user-preferences",
+        "file": "system-designs/notification/guide/user-preferences.md",
+        "source": "21-22"
+      },
+      {
+        "id": "sd6-notification-15",
+        "title": "Channel delivery",
+        "slug": "channel-delivery",
+        "file": "system-designs/notification/guide/channel-delivery.md",
+        "source": "22-23"
+      },
+      {
+        "id": "sd6-notification-16",
+        "title": "Reorganizing services",
+        "slug": "reorganizing-services",
+        "file": "system-designs/notification/guide/reorganizing-services.md",
+        "source": "24-28"
+      },
+      {
+        "id": "sd6-notification-17",
+        "title": "Decoupling and optimization",
+        "slug": "decoupling-and-optimization",
+        "file": "system-designs/notification/guide/decoupling-and-optimization.md",
+        "source": "29-33"
+      },
+      {
+        "id": "sd6-notification-18",
+        "title": "Database selection",
+        "slug": "database-selection",
+        "file": "system-designs/notification/guide/database-selection.md",
+        "source": "34-35"
+      },
+      {
+        "id": "sd6-notification-19",
+        "title": "Data modeling",
+        "slug": "data-modeling",
+        "file": "system-designs/notification/guide/data-modeling.md",
+        "source": "35"
+      },
+      {
+        "id": "sd6-notification-20",
+        "title": "Complete notification flow",
+        "slug": "complete-notification-flow",
+        "file": "system-designs/notification/guide/complete-notification-flow.md",
+        "source": "36-40"
+      },
+      {
+        "id": "sd6-notification-21",
+        "title": "Validation and trade-offs",
+        "slug": "validation-and-trade-offs",
+        "file": "system-designs/notification/guide/validation-and-trade-offs.md",
+        "source": "Extension"
+      }
+    ]
+  },
+  {
+    "key": "youtube",
+    "title": "YouTube System Design",
+    "rootId": "case-10",
+    "path": "/system-designs/youtube/",
+    "description": "Upload, process and stream video through a distributed delivery system.",
+    "pdf": "Youtube System Design",
+    "chapters": [
+      {
+        "id": "sd6-youtube-0",
+        "title": "Functional requirements",
+        "slug": "functional-requirements",
+        "file": "system-designs/youtube/guide/functional-requirements.md",
+        "source": "2-3"
+      },
+      {
+        "id": "sd6-youtube-1",
+        "title": "Non-functional requirements",
+        "slug": "non-functional-requirements",
+        "file": "system-designs/youtube/guide/non-functional-requirements.md",
+        "source": "3-4"
+      },
+      {
+        "id": "sd6-youtube-2",
+        "title": "DAU and MAU",
+        "slug": "dau-and-mau",
+        "file": "system-designs/youtube/guide/dau-and-mau.md",
+        "source": "4"
+      },
+      {
+        "id": "sd6-youtube-3",
+        "title": "Throughput",
+        "slug": "throughput",
+        "file": "system-designs/youtube/guide/throughput.md",
+        "source": "5"
+      },
+      {
+        "id": "sd6-youtube-4",
+        "title": "Storage",
+        "slug": "storage",
+        "file": "system-designs/youtube/guide/storage.md",
+        "source": "6"
+      },
+      {
+        "id": "sd6-youtube-5",
+        "title": "Memory",
+        "slug": "memory",
+        "file": "system-designs/youtube/guide/memory.md",
+        "source": "7"
+      },
+      {
+        "id": "sd6-youtube-6",
+        "title": "Network bandwidth",
+        "slug": "network-bandwidth",
+        "file": "system-designs/youtube/guide/network-bandwidth.md",
+        "source": "8"
+      },
+      {
+        "id": "sd6-youtube-7",
+        "title": "API upload",
+        "slug": "api-upload",
+        "file": "system-designs/youtube/guide/api-upload.md",
+        "source": "9-11"
+      },
+      {
+        "id": "sd6-youtube-8",
+        "title": "API stream",
+        "slug": "api-stream",
+        "file": "system-designs/youtube/guide/api-stream.md",
+        "source": "12-14"
+      },
+      {
+        "id": "sd6-youtube-9",
+        "title": "HLD upload",
+        "slug": "hld-upload",
+        "file": "system-designs/youtube/guide/hld-upload.md",
+        "source": "15-17"
+      },
+      {
+        "id": "sd6-youtube-10",
+        "title": "HLD upload processing",
+        "slug": "hld-upload-processing",
+        "file": "system-designs/youtube/guide/hld-upload-processing.md",
+        "source": "17-19"
+      },
+      {
+        "id": "sd6-youtube-11",
+        "title": "HLD streaming",
+        "slug": "hld-streaming",
+        "file": "system-designs/youtube/guide/hld-streaming.md",
+        "source": "20-22"
+      },
+      {
+        "id": "sd6-youtube-12",
+        "title": "Processor workflow",
+        "slug": "processor-workflow",
+        "file": "system-designs/youtube/guide/processor-workflow.md",
+        "source": "23-24"
+      },
+      {
+        "id": "sd6-youtube-13",
+        "title": "Database selection",
+        "slug": "database-selection",
+        "file": "system-designs/youtube/guide/database-selection.md",
+        "source": "25-26"
+      },
+      {
+        "id": "sd6-youtube-14",
+        "title": "Data modeling",
+        "slug": "data-modeling",
+        "file": "system-designs/youtube/guide/data-modeling.md",
+        "source": "26-27"
+      },
+      {
+        "id": "sd6-youtube-15",
+        "title": "HLS encoding",
+        "slug": "hls-encoding",
+        "file": "system-designs/youtube/guide/hls-encoding.md",
+        "source": "27-29"
+      },
+      {
+        "id": "sd6-youtube-16",
+        "title": "Validation and trade-offs",
+        "slug": "validation-and-trade-offs",
+        "file": "system-designs/youtube/guide/validation-and-trade-offs.md",
+        "source": "Extension"
+      }
+    ]
+  }
+]

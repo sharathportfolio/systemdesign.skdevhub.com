@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Authentication & authorization",
+  "subtitle": "Verify identity and enforce permissions independently.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Authentication & authorization matters",
+      "A valid login does not imply permission to every object.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Verify identity and enforce permissions independently.",
+        "Compare the starting state with the next scene."
+      ],
+      "Request > Unchecked resource"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Authentication & authorization works",
+      "Authentication verifies identity; authorization evaluates access to an action or object.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Request > Identity check > Permission check > Resource"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Authentication & authorization",
+      "Authenticate the caller, then authorize the requested operation on the specific object.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Authenticate the caller, then authorize the requested operation on the specific object.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Request > Verify identity > Check object access > Resource"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Enforce permissions server-side for each protected resource; use least privilege and audit sensitive changes.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Enforce permissions server-side for each protected resource; use least privilege and audit sensitive changes.",
+        "Measure the effect with a representative workload."
+      ],
+      "Valid user > Denied object permission > 403"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Enforce object-level permissions on the server; identity alone is not authorization.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Enforce object-level permissions on the server; identity alone is not authorization.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Valid identity > Denied permission"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Authentication & authorization — technical summary",
+      "Authentication verifies identity; authorization evaluates access to an action or object. Enforce permissions server-side for each protected resource; use least privilege and audit sensitive changes.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A valid login does not imply permission to every object.",
+        "Authentication verifies identity; authorization evaluates access to an action or object.",
+        "Enforce object-level permissions on the server; identity alone is not authorization."
+      ],
+      "Request > Identity check > Permission check > Resource"
+    ]
+  ],
+  "routeId": "concept-78"
+}

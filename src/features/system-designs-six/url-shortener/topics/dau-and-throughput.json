@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-url-shortener-4",
+  "title": "DAU and throughput",
+  "group": "URL Shortener System Design",
+  "subtitle": "Create compact links and resolve them with low latency.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "DAU and throughput",
+      "explanation": "Estimate create and redirect rates independently, including peak factors.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Estimate create and redirect rates independently, including peak factors.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Users > Links per user > Writes; Redirect traffic > Reads"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate DAU and throughput",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Users > Links per user > Writes; Redirect traffic > Reads"
+    }
+  ]
+}

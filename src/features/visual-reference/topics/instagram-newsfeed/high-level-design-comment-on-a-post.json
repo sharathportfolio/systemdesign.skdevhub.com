@@ -1,0 +1,48 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "17. High-Level Design — Comment on a Post",
+  "subtitle": "Instagram Newsfeed · Chapter 17 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Request",
+      "Example",
+      "Submit a comment",
+      "The client submits a comment on a post through API Gateway to Comment Service.",
+      "The comment identifies the target post.",
+      [
+        "The comment identifies the target post."
+      ],
+      "Client > API gateway > Comment service",
+      null,
+      null
+    ],
+    [
+      "Persist",
+      "Concept",
+      "Save the comment",
+      "Comment Service stores the comment in Comments DB and confirms creation.",
+      "Store the comment before reporting success.",
+      [
+        "Store the comment before reporting success."
+      ],
+      "Comment service > Comments DB > Confirmation",
+      null,
+      null
+    ],
+    [
+      "Notify",
+      "Example",
+      "Emit COMMENT_CREATED",
+      "The event contains postId, commentId and userId. Notification Service consumes the message and notifies the post owner.",
+      "Notification delivery is asynchronous; retries and duplicates need handling.",
+      [
+        "Notification delivery is asynchronous; retries and duplicates need handling."
+      ],
+      "Comment service > Message queue > Notification service > Post owner",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-16"
+}

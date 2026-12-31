@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "18. High-Level Design — Like a Post",
+  "subtitle": "Instagram Newsfeed · Chapter 18 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Record",
+      "Concept",
+      "Persist the like",
+      "Client sends POST /v1/likes to Like Service, which records the like in Likes DB.",
+      "The durable user/post relationship is authoritative.",
+      [
+        "The durable user/post relationship is authoritative."
+      ],
+      "Client > API gateway > Like service > Likes DB",
+      null,
+      null
+    ],
+    [
+      "Cache",
+      "Optimization",
+      "Maintain a fast like count",
+      "Update Likes Cache, e.g. post:123:likes → 1500. Repeated counts can be returned without scanning every like.",
+      "A count cache must remain consistent with actual likes.",
+      [
+        "A count cache must remain consistent with actual likes."
+      ],
+      "Likes DB > Likes cache > Client",
+      null,
+      null
+    ],
+    [
+      "Notify",
+      "Example",
+      "Notify the post owner",
+      "Like Service publishes an event; Notification Service consumes it and sends a notification to the owner.",
+      "Separate notification latency from like persistence.",
+      [
+        "Separate notification latency from like persistence."
+      ],
+      "Like service > Message queue > Notification service > Post owner",
+      null,
+      null
+    ],
+    [
+      "Duplicates",
+      "Limitations",
+      "Prevent duplicate likes",
+      "A production design should enforce one like per user per post and handle consistency between the database and cache.",
+      "Do not increment cached counts twice for a duplicate like.",
+      [
+        "Do not increment cached counts twice for a duplicate like."
+      ],
+      "Repeated like > Unique user/post key > Likes DB",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-17"
+}

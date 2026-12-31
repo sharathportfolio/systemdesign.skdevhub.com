@@ -1,0 +1,8 @@
+[
+  "Network links can saturate",
+  "Multiply inbound and outbound transfer counts by their respective payload sizes.",
+  "Convert bytes per second to bits per second and apply the peak multiplier.",
+  "Size ingress and egress separately; account for protocol overhead and internal traffic.",
+  "Incoming transfers|Service|Outgoing transfers",
+  "Link bandwidth"
+]

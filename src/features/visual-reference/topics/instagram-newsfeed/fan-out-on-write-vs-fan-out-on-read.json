@@ -1,0 +1,74 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "13. Fan-Out on Write vs Fan-Out on Read",
+  "subtitle": "Instagram Newsfeed · Chapter 13 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Write",
+      "Concept",
+      "Fan-out on write",
+      "Precompute followers' feeds when an author posts. Reads are fast, but the number of feed writes grows with follower count.",
+      "Extra writes and feed storage are the cost of faster reads.",
+      [
+        "Extra writes and feed storage are the cost of faster reads."
+      ],
+      "New post > Fan-out workers > Follower feeds",
+      null,
+      "fanout"
+    ],
+    [
+      "Read",
+      "Concept",
+      "Fan-out on read",
+      "Store the author's post without distributing it to every follower. Merge recent posts when a follower opens their feed.",
+      "Avoid mass feed writes, at the cost of extra read-time work.",
+      [
+        "Avoid mass feed writes, at the cost of extra read-time work."
+      ],
+      "Author post > Posts DB > Feed reader > Merge",
+      null,
+      null
+    ],
+    [
+      "Celebrity",
+      "Problem",
+      "One post can trigger 100M updates",
+      "A celebrity with 100 million followers can create 100 million logical feed inserts for one post.",
+      "This is the source's example of write amplification.",
+      [
+        "This is the source's example of write amplification."
+      ],
+      "Celebrity post > 100M feed updates",
+      null,
+      "celebrity"
+    ],
+    [
+      "Hybrid",
+      "Optimization",
+      "Use different strategies for different authors",
+      "Normal accounts use fan-out on write; celebrity posts are merged at read time with precomputed feed entries.",
+      "Celebrity posts also enter the merge at read time; threshold depends on workload.",
+      [
+        "Celebrity posts also enter the merge at read time; threshold depends on workload."
+      ],
+      "Normal authors > Prepared feeds > Merge > Client",
+      null,
+      null
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Choose based on workload",
+      "Fan-out on write trades storage and writes for faster reads. Fan-out on read reduces writes but increases read work. Hybrid controls extreme follower amplification.",
+      "The hybrid approach is an additional design consideration in the source.",
+      [
+        "The hybrid approach is an additional design consideration in the source."
+      ],
+      "Write strategy + Read strategy > Hybrid feed",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-12"
+}

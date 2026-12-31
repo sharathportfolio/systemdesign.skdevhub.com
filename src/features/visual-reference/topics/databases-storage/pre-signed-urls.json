@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "Pre-signed URLs",
+  "subtitle": "Temporary bearer credentials for specific object operations; scope and expiry matter.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Pre-signed URLs matters",
+      "Proxying large uploads through the application consumes bandwidth and exposes credentials if handled poorly.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Temporary bearer credentials for specific object operations; scope and expiry matter.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > App-proxied upload"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Pre-signed URLs works",
+      "A pre-signed URL authorizes a specific object operation for a limited time.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Signing service > Temporary URL"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Pre-signed URLs",
+      "After authorizing the operation, the API signs a short-lived URL for a specific object and action.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "After authorizing the operation, the API signs a short-lived URL for a specific object and action.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Signing API > Scoped signed URL"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Upload directly, then validate content and ownership before publishing. Restrict expiry and permissions.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Upload directly, then validate content and ownership before publishing. Restrict expiry and permissions.",
+        "Measure the effect with a representative workload."
+      ],
+      "Client > Signed PUT > Object storage > Verify metadata"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Treat it like a bearer credential; scope key, operation and expiry.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Treat it like a bearer credential; scope key, operation and expiry.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Client > Signed URL > Object store"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Pre-signed URLs — technical summary",
+      "A pre-signed URL authorizes a specific object operation for a limited time. Upload directly, then validate content and ownership before publishing. Restrict expiry and permissions.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Proxying large uploads through the application consumes bandwidth and exposes credentials if handled poorly.",
+        "A pre-signed URL authorizes a specific object operation for a limited time.",
+        "Treat it like a bearer credential; scope key, operation and expiry."
+      ],
+      "Client > Signing service > Temporary URL"
+    ]
+  ],
+  "routeId": "concept-39"
+}

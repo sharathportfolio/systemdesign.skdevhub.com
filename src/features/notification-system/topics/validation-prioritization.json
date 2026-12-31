@@ -1,0 +1,47 @@
+{
+  "id": "generic",
+  "routeId": "ntf-12",
+  "group": "High-Level Design",
+  "title": "13. Validation & prioritization",
+  "subtitle": "Validate user details and distinguish urgency.",
+  "scenes": [
+    {
+      "step": "Validation",
+      "phase": "Concept",
+      "title": "Validation",
+      "explanation": "Check identity, destination and request content.",
+      "keyIdea": "Validate user details and distinguish urgency.",
+      "takeaways": [
+        "Check user and destination from authoritative records, request content and sender permissions.",
+        "OTP and security alerts before promotional work. Priority requires worker capacity or queues; it is not a global delivery ordering guarantee."
+      ],
+      "flow": "Client > API gateway > Validation service > UsersInfo DB",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 19–20"
+        }
+      ]
+    },
+    {
+      "step": "Priority",
+      "phase": "Concept",
+      "title": "Priority",
+      "explanation": "Urgent notifications need independent scheduling.",
+      "keyIdea": "Validate user details and distinguish urgency.",
+      "takeaways": [
+        "Check user and destination from authoritative records, request content and sender permissions.",
+        "OTP and security alerts before promotional work. Priority requires worker capacity or queues; it is not a global delivery ordering guarantee."
+      ],
+      "flow": "Validated request > Prioritization > High priority + Normal priority + Low priority",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 19–20"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-1",
+  "title": "Non-functional requirements",
+  "group": "Requirement Gathering",
+  "subtitle": "Airbnb System Design · Requirement Gathering",
+  "scenes": [
+    {
+      "step": "Correctness",
+      "phase": "Requirement Gathering",
+      "title": "Correctness",
+      "explanation": "Only one active reservation may occupy a property's overlapping dates. Availability and latency objectives must be defined separately.",
+      "keyIdea": "Search may be eventually consistent, but booking confirmation needs atomic conflict prevention.",
+      "takeaways": [
+        "Only one active reservation may occupy a property's overlapping dates. Availability and latency objectives must be defined separately.",
+        "Search may be eventually consistent, but booking confirmation needs atomic conflict prevention."
+      ],
+      "flow": "Guest A + Guest B > Reservation transaction > Inventory DB",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "The PDF proposes 99.999% uptime. Treat it as an aspirational SLO; test failover and define measurement boundaries."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 3."
+        }
+      ]
+    },
+    {
+      "step": "Availability",
+      "phase": "Requirement Gathering",
+      "title": "Availability",
+      "explanation": "The PDF proposes 99.999% uptime. Treat it as an aspirational SLO; test failover and define measurement boundaries.",
+      "keyIdea": "Search may be eventually consistent, but booking confirmation needs atomic conflict prevention.",
+      "takeaways": [
+        "The PDF proposes 99.999% uptime. Treat it as an aspirational SLO; test failover and define measurement boundaries.",
+        "Search may be eventually consistent, but booking confirmation needs atomic conflict prevention."
+      ],
+      "flow": "Clients > Gateway > Service A + Service B",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Only one active reservation may occupy a property's overlapping dates. Availability and latency objectives must be defined separately."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 3."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+
+{
+  "id": "generic",
+  "group": "Fundamentals",
+  "title": "Vertical scaling",
+  "subtitle": "Scale up or down by changing instance resources, identify hardware bottlenecks and understand resource sizing, resizing and machine limitations.",
+  "routeId": "concept-3",
+  "scenes": [
+    {
+      "step": "Problem",
+      "phase": "Problem",
+      "title": "Why Vertical Scaling Matters",
+      "explanation": "A single server has limited CPU, memory, storage and network resources. As workload increases, one or more resources may become saturated and reduce application performance.",
+      "keyIdea": "Increase the capacity of the constrained resource when the application can benefit from additional resources on one instance.",
+      "takeaways": [
+        "Understand individual machine capacity",
+        "Identify CPU and memory bottlenecks",
+        "Identify storage and network limitations",
+        "Recognize when a larger instance is useful",
+        "Measure resource saturation before upgrading"
+      ],
+      "flows": [
+        {
+          "title": "CPU Bottleneck",
+          "flow": "Growing demand > CPU saturation > Slow processing"
+        },
+        {
+          "title": "Memory Bottleneck",
+          "flow": "Growing dataset > Memory pressure > Garbage collection or disk I/O"
+        },
+        {
+          "title": "Storage Bottleneck",
+          "flow": "Database workload > Disk I/O saturation > Slow queries"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Vertical Scaling?",
+          "content": "Vertical scaling increases or decreases the resources available to an existing logical server or instance. The number of application instances remains unchanged."
+        },
+        {
+          "type": "list",
+          "title": "Why Vertical Scaling is Required",
+          "items": [
+            "Increase individual server processing capacity",
+            "Support larger in-memory datasets",
+            "Improve resource-constrained database performance",
+            "Handle increasing workload without immediately distributing the application",
+            "Reduce complexity for applications with centralized state",
+            "Improve capacity using compatible hardware configurations"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Reasons to Scale Vertically",
+          "headers": ["Resource", "Symptom", "Possible Upgrade"],
+          "rows": [
+            ["CPU", "Sustained high CPU utilization", "More or faster CPU cores"],
+            ["RAM", "Memory pressure or frequent garbage collection", "Additional memory"],
+            ["Storage capacity", "Insufficient free disk space", "Larger storage volume"],
+            ["Storage IOPS", "High disk waiting time", "Higher provisioned IOPS or faster storage"],
+            ["Network", "Network bandwidth saturation", "Higher network capacity"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Fixed Server Limitation Example",
+          "content": "Application server:\n- 2 vCPU\n- 4 GB RAM\n- Tested sustainable throughput: 400 RPS\n\nNew workload = 800 RPS\n\nIncoming demand exceeds tested capacity.\n\nPossible results:\n- Increasing request queue\n- Higher response latency\n- Request timeouts\n- Increased error rate\n\nA larger server may help if its resources address the actual bottleneck."
+        },
+        {
+          "type": "callout",
+          "title": "Identify the Actual Bottleneck",
+          "content": "High latency does not automatically mean insufficient CPU or memory. Slow database queries, inefficient algorithms, shared locks and external dependencies may require optimization instead of a hardware upgrade."
+        }
+      ]
+    },
+    {
+      "step": "Core idea",
+      "phase": "Concept",
+      "title": "How Vertical Scaling Works",
+      "explanation": "Vertical scaling changes the resource configuration of a single logical instance. Depending on the infrastructure, this can involve resizing a virtual machine, increasing container resource allocations, adding storage or replacing an instance with a larger one.",
+      "keyIdea": "Increase resources per instance, not the number of instances.",
+      "takeaways": [
+        "Understand scale up and scale down",
+        "Understand CPU scaling",
+        "Understand memory scaling",
+        "Understand storage scaling",
+        "Understand network capacity scaling",
+        "Understand virtual machine and container resource changes"
+      ],
+      "flows": [
+        {
+          "title": "Scale Up",
+          "flow": "Server 1 (2 vCPU / 4 GB RAM) > Resource upgrade > Server 1 (8 vCPU / 16 GB RAM)"
+        },
+        {
+          "title": "Scale Down",
+          "flow": "Server 1 (8 vCPU / 16 GB RAM) > Resource reduction > Server 1 (4 vCPU / 8 GB RAM)"
+        },
+        {
+          "title": "Before Scaling",
+          "flow": "Clients > Server 1 (2 vCPU / 4 GB RAM)"
+        },
+        {
+          "title": "After Scaling",
+          "flow": "Clients > Server 1 (8 vCPU / 16 GB RAM)"
+        }
+      ],
+      "sections": [
+        {
+          "type": "table",
+          "title": "Before and After Vertical Scaling",
+          "headers": ["Resource", "Before", "After"],
+          "rows": [
+            ["Server count", "1", "1"],
+            ["CPU", "2 vCPU", "8 vCPU"],
+            ["Memory", "4 GB", "16 GB"],
+            ["Storage", "100 GB", "100 GB"],
+            ["Application instances", "1", "1"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "1. CPU Scaling",
+          "content": "Increasing CPU resources can improve performance for CPU-intensive workloads. The benefit depends on processor characteristics, application parallelism and the number of independent operations that can execute concurrently."
+        },
+        {
+          "type": "text",
+          "title": "2. Memory Scaling",
+          "content": "Increasing memory can support larger datasets, larger caches and more concurrent operations. It may reduce garbage collection pressure or disk access when insufficient memory is the actual constraint."
+        },
+        {
+          "type": "text",
+          "title": "3. Storage Capacity Scaling",
+          "content": "Storage capacity scaling increases the amount of available persistent storage. Increasing capacity alone does not necessarily improve disk IOPS or throughput."
+        },
+        {
+          "type": "text",
+          "title": "4. Storage Performance Scaling",
+          "content": "Storage performance scaling increases available IOPS, bandwidth or reduces access latency. It can improve database performance when storage access is the limiting factor."
+        },
+        {
+          "type": "text",
+          "title": "5. Network Scaling",
+          "content": "Increasing network capacity can improve workloads limited by data transfer throughput. It does not eliminate propagation delay caused by geographic distance."
+        },
+        {
+          "type": "table",
+          "title": "Scaling Resources by Workload",
+          "headers": ["Workload", "Potential Resource Requirement"],
+          "rows": [
+            ["Image processing", "CPU and memory"],
+            ["Video transcoding", "CPU or GPU"],
+            ["In-memory cache", "Memory"],
+            ["Transactional database", "CPU, memory, storage IOPS"],
+            ["Large file delivery", "Network bandwidth"],
+            ["Search and analytics", "CPU, memory and storage throughput"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Vertical Scaling Across Environments",
+          "headers": ["Environment", "Possible Action"],
+          "rows": [
+            ["Physical server", "Upgrade compatible hardware"],
+            ["Virtual machine", "Resize to a larger supported instance configuration"],
+            ["Amazon EC2", "Change to a compatible instance type"],
+            ["Docker", "Adjust container CPU and memory allocations"],
+            ["Kubernetes", "Adjust workload resource requests and limits"],
+            ["Managed database", "Change database instance or storage configuration"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Upgrade vs Request Flow",
+          "content": "The Scale Up diagram represents a resource configuration transition, not a request being forwarded from one server to another. The logical instance is upgraded or replaced with a larger configuration."
+        }
+      ]
+    },
+    {
+      "step": "In action",
+      "phase": "Example",
+      "title": "Vertical Scaling Calculations and Resource Benchmarking",
+      "explanation": "A larger instance may increase application capacity when the upgraded resource is the actual bottleneck. Benchmark throughput, latency, error rates and resource utilization to determine the real improvement.",
+      "keyIdea": "Increasing resources by a certain multiplier does not guarantee the same throughput multiplier.",
+      "takeaways": [
+        "Calculate resource growth",
+        "Measure actual throughput improvement",
+        "Compare latency before and after resizing",
+        "Estimate CPU and memory requirements",
+        "Understand cost per unit of capacity"
+      ],
+      "flows": [
+        {
+          "title": "CPU Upgrade",
+          "flow": "4 vCPU server > 8 vCPU server > Benchmark"
+        },
+        {
+          "title": "Memory Upgrade",
+          "flow": "4 GB RAM server > 16 GB RAM server > Benchmark"
+        },
+        {
+          "title": "Storage Upgrade",
+          "flow": "Storage bottleneck > Higher IOPS storage > Benchmark"
+        }
+      ],
+      "sections": [
+        {
+          "type": "table",
+          "title": "Illustrative Benchmark Comparison",
+          "headers": ["Metric", "Before", "After"],
+          "rows": [
+            ["CPU", "2 vCPU", "8 vCPU"],
+            ["RAM", "4 GB", "16 GB"],
+            ["Tested sustainable throughput", "400 RPS", "1,200 RPS"],
+            ["p95 at the same 400 RPS workload", "180 ms", "80 ms"],
+            ["Instance cost per hour", "0.05 USD", "0.18 USD"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "CPU Resource Increase",
+          "content": "Original CPU = 2 vCPU\nNew CPU = 8 vCPU\n\nResource multiplier = 8 / 2\n                    = 4x\n\nResource increase = (8 - 2) / 2 x 100\n                  = 300%"
+        },
+        {
+          "type": "code",
+          "title": "Measured Throughput Improvement",
+          "content": "Original throughput = 400 RPS\nNew throughput = 1,200 RPS\n\nActual speedup = 1,200 / 400\n               = 3x\n\nThroughput improvement:\n(1,200 - 400) / 400 x 100\n= 200%\n\nCPU resource multiplier = 4x\n\nIllustrative CPU-relative scaling efficiency:\n3 / 4 x 100 = 75%\n\nMemory also changed, so this ratio does not isolate the CPU contribution."
+        },
+        {
+          "type": "code",
+          "title": "CPU Capacity Estimation",
+          "content": "Peak throughput = 2,000 RPS\nAverage CPU time per request = 5 ms = 0.005 seconds\nTarget CPU utilization = 70%\n\nRequired CPU processing capacity:\n2,000 x 0.005 = 10 CPU-core equivalents\n\nProvisioned CPU estimate:\nceil(10 / 0.70) = 15 vCPU equivalents\n\nThis is a simplified estimate assuming comparable CPU performance and sufficient application parallelism."
+        },
+        {
+          "type": "code",
+          "title": "Memory Capacity Estimation",
+          "content": "Base application memory = 512 MB\nAverage in-flight requests = 2,000\nAdditional memory per request = 200 KB\n\nRequest-related memory:\n2,000 x 200 KB = 400 MB\n\nEstimated application memory:\n512 + 400 = 912 MB\n\nWith a 70% planning utilization target:\n912 / 0.70 = approximately 1,303 MB\n\nDecimal units assumed.\nInclude runtime, operating system, cache and allocation overhead separately where applicable."
+        },
+        {
+          "type": "code",
+          "title": "Latency Improvement Example",
+          "content": "p95 before upgrade = 180 ms\np95 after upgrade = 80 ms\n\nImprovement = (180 - 80) / 180 x 100\n            = approximately 55.56%\n\nCompare at equivalent request rates, payloads, dependencies and measurement boundaries."
+        },
+        {
+          "type": "code",
+          "title": "Cost Efficiency Example",
+          "content": "Before:\nCost = 0.05 USD/hour\nThroughput = 400 RPS\nCapacity per hourly dollar = 400 / 0.05 = 8,000\n\nAfter:\nCost = 0.18 USD/hour\nThroughput = 1,200 RPS\nCapacity per hourly dollar = 1,200 / 0.18 = 6,666.67\n\nThe larger instance provides more absolute capacity but less capacity per hourly dollar in this example.\n\nThese prices and benchmark results are hypothetical."
+        },
+        {
+          "type": "callout",
+          "title": "Benchmarking Consideration",
+          "content": "A single-threaded workload may not benefit substantially from additional CPU cores. Confirm that the application can use the additional resources before selecting a larger instance."
+        }
+      ]
+    },
+    {
+      "step": "Improve",
+      "phase": "Optimization",
+      "title": "Resource Profiling and Safe Instance Resizing",
+      "explanation": "Effective vertical scaling requires measuring resource consumption, selecting the appropriate instance configuration and planning the transition to avoid unnecessary downtime or data loss.",
+      "keyIdea": "Right-size the constrained resource and validate the application after resizing.",
+      "takeaways": [
+        "Profile CPU and memory usage",
+        "Identify storage and network pressure",
+        "Select appropriate instance families",
+        "Understand container resource limits",
+        "Plan safe instance resizing",
+        "Validate performance after resource changes"
+      ],
+      "flows": [
+        {
+          "title": "Resource Profiling",
+          "flow": "Collect metrics > Identify bottleneck > Select resource configuration > Benchmark"
+        },
+        {
+          "title": "Instance Resizing",
+          "flow": "Drain traffic > Stop instance if required > Resize instance > Health check > Restore traffic"
+        },
+        {
+          "title": "Database Resizing",
+          "flow": "Verify backup > Resize standby > Controlled failover > Resize former primary"
+        },
+        {
+          "title": "Memory Optimization",
+          "flow": "Memory pressure > More RAM > Reduced memory pressure"
+        }
+      ],
+      "sections": [
+        {
+          "type": "table",
+          "title": "Resource Profiling Metrics",
+          "headers": ["Metric", "What to Investigate"],
+          "rows": [
+            ["CPU utilization", "Sustained CPU saturation"],
+            ["CPU throttling", "Container CPU limits or burst-credit restrictions"],
+            ["Run queue", "Processes waiting for CPU"],
+            ["Memory usage", "Working-set size and available memory"],
+            ["Garbage collection", "Runtime memory pressure"],
+            ["Swap activity", "Memory-related disk access"],
+            ["Disk IOPS", "Number of storage operations"],
+            ["Disk latency", "Time required for storage operations"],
+            ["Network throughput", "Bandwidth utilization"],
+            ["Application p95", "User-facing performance impact"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Linux Resource Monitoring Commands",
+          "content": "# CPU and process utilization\ntop\n\n# Memory usage\nfree -h\n\n# CPU, memory and system activity\nvmstat 1\n\n# Storage utilization and latency\niostat -xz 1\n\n# Filesystem capacity\ndf -h\n\n# Network interface throughput\nsar -n DEV 1\n\nSome utilities require additional packages. Interpret metrics alongside application workload."
+        },
+        {
+          "type": "table",
+          "title": "Instance Resource Profiles",
+          "headers": ["Instance Profile", "Suitable Workload"],
+          "rows": [
+            ["General purpose", "Balanced CPU and memory requirements"],
+            ["Compute optimized", "CPU-intensive processing"],
+            ["Memory optimized", "Large caches and in-memory datasets"],
+            ["Storage optimized", "Storage-intensive workloads"],
+            ["Accelerated computing", "GPU or other accelerator workloads"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Vertical Scaling in Node.js",
+          "content": "JavaScript execution in a typical Node.js process uses a main event-loop thread. Additional CPU cores can support other runtime work, worker threads or multiple processes, but do not automatically make a single CPU-bound JavaScript task parallel."
+        },
+        {
+          "type": "code",
+          "title": "Docker Resource Allocation Example",
+          "content": "# Smaller resource allocation\ndocker run --cpus=2 --memory=4g my-api\n\n# Larger resource allocation\ndocker run --cpus=4 --memory=8g my-api\n\nThese examples start containers with different resource limits.\nThe host must have sufficient available resources."
+        },
+        {
+          "type": "code",
+          "title": "Kubernetes Resource Sizing Example",
+          "content": "resources:\n  requests:\n    cpu: '2'\n    memory: '4Gi'\n  limits:\n    cpu: '4'\n    memory: '8Gi'\n\nRequests influence scheduling and resource allocation.\nLimits constrain resource consumption.\nChanging resources may require pod recreation depending on cluster capabilities and configuration."
+        },
+        {
+          "type": "text",
+          "title": "Vertical Pod Autoscaling",
+          "content": "Vertical Pod Autoscaling can recommend or manage CPU and memory resource requests based on observed workload usage. Depending on the update policy and cluster capabilities, applying changes may involve pod replacement."
+        },
+        {
+          "type": "table",
+          "title": "Resizing Approaches",
+          "headers": ["Approach", "Consideration"],
+          "rows": [
+            ["Stop and resize", "May introduce service downtime"],
+            ["Online resizing", "Available only for supported resources and platforms"],
+            ["Replace with larger instance", "Requires traffic and state migration planning"],
+            ["Rolling replacement", "Requires additional healthy instances"],
+            ["Standby upgrade and failover", "Requires suitable replication and failover support"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Safe Resizing Checklist",
+          "items": [
+            "Measure resource usage under representative load",
+            "Confirm the constrained resource",
+            "Check application and instance compatibility",
+            "Verify infrastructure quotas and capacity",
+            "Verify persistent storage and backups",
+            "Plan traffic draining or failover",
+            "Resize or replace the instance",
+            "Validate health checks",
+            "Run performance and correctness tests",
+            "Keep an appropriate rollback strategy"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Resizing Consideration",
+          "content": "Vertical scaling may require a restart, instance replacement or workload migration. Verify the actual platform capabilities and persistence guarantees before performing a production resize."
+        }
+      ]
+    },
+    {
+      "step": "Trade-offs",
+      "phase": "Limitations",
+      "title": "Vertical Scaling Advantages, Disadvantages and Limits",
+      "explanation": "Vertical scaling is often operationally simpler than distributing an application across many machines. However, maximum machine size, resource cost, downtime and single-instance failure risk limit its usefulness.",
+      "keyIdea": "A larger server is still subject to machine limits and failure domains.",
+      "takeaways": [
+        "Understand maximum machine capacity",
+        "Understand single-instance failure risk",
+        "Understand resizing downtime",
+        "Understand diminishing performance returns",
+        "Understand cost limitations",
+        "Recognize when horizontal scaling becomes appropriate"
+      ],
+      "flows": [
+        {
+          "title": "Machine Capacity Limit",
+          "flow": "Increasing demand > Largest available server > Capacity exhausted"
+        },
+        {
+          "title": "Single Point of Failure",
+          "flow": "Clients > Large server failure > Service unavailable"
+        },
+        {
+          "title": "Diminishing Returns",
+          "flow": "More CPU > Shared lock contention > Limited throughput gain"
+        }
+      ],
+      "sections": [
+        {
+          "type": "list",
+          "title": "Advantages of Vertical Scaling",
+          "items": [
+            "Often simpler infrastructure management",
+            "Fewer distributed communication requirements",
+            "May require fewer architectural changes",
+            "Useful for centralized state",
+            "Can improve local resource-constrained workloads",
+            "Can be an effective initial scaling strategy"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Disadvantages of Vertical Scaling",
+          "items": [
+            "Limited by maximum supported machine size",
+            "May require downtime during resizing",
+            "Does not automatically improve availability",
+            "Larger instances may have higher unit-capacity cost",
+            "May provide diminishing performance improvements",
+            "Concentrates more workload on each instance",
+            "Cannot solve bottlenecks in unrelated dependencies"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Single Point of Failure",
+          "content": "If the application depends on one instance, failure of that instance can interrupt service regardless of its CPU or memory capacity. Availability requires appropriate redundancy and recovery mechanisms."
+        },
+        {
+          "type": "text",
+          "title": "Resource Contention",
+          "content": "Additional cores do not eliminate serialized operations, database locks or application-level synchronization. A workload constrained by contention may require application redesign instead of further resource upgrades."
+        },
+        {
+          "type": "table",
+          "title": "When Vertical Scaling Stops Helping",
+          "headers": ["Situation", "Possible Next Strategy"],
+          "rows": [
+            ["Largest supported machine reached", "Horizontal scaling"],
+            ["Single-threaded CPU bottleneck", "Optimize code or introduce suitable parallel processing"],
+            ["Shared database saturated", "Optimize or scale the database"],
+            ["Machine failures interrupt service", "Introduce redundant instances"],
+            ["Scaling cost becomes inefficient", "Evaluate horizontal or hybrid scaling"],
+            ["Geographic network delay", "Regional deployment or CDN"],
+            ["Shared lock contention", "Reduce contention or partition workload"]
+          ]
+        },
+        {
+          "type": "related-concepts",
+          "title": "Alternative Scaling Approach",
+          "items": [
+            {
+              "routeId": "concept-4",
+              "description": "Distribute workload across additional instances when vertical scaling reaches its practical limits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Summary",
+      "phase": "Reference",
+      "title": "Vertical Scaling — Technical Reference",
+      "explanation": "Vertical scaling increases or decreases the resource capacity of an individual logical instance. It is useful when a workload benefits from more local resources without requiring distributed processing.",
+      "keyIdea": "Measure the resource constraint, choose the right instance size and validate the improvement.",
+      "takeaways": [
+        "Scale up to increase instance resources",
+        "Scale down to reduce unnecessary resources",
+        "Benchmark before and after resizing",
+        "Account for downtime and failure risk",
+        "Evaluate cost efficiency",
+        "Combine with horizontal scaling when necessary"
+      ],
+      "flow": "Resource profiling > Right-size instance > Validate performance",
+      "sections": [
+        {
+          "type": "table",
+          "title": "Vertical Scaling Quick Reference",
+          "headers": ["Concept", "Meaning"],
+          "rows": [
+            ["Scale up", "Increase resources per instance"],
+            ["Scale down", "Decrease resources per instance"],
+            ["Right-sizing", "Match resource capacity to workload requirements"],
+            ["CPU scaling", "Increase processing capacity"],
+            ["Memory scaling", "Increase available memory"],
+            ["Storage scaling", "Increase storage capacity or performance"],
+            ["Vertical Pod Autoscaling", "Recommend or manage workload resource requests"],
+            ["Resource saturation", "Demand approaches or exceeds available resource capacity"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "When to Use Vertical Scaling",
+          "headers": ["Scenario", "Suitability"],
+          "rows": [
+            ["Small or medium application", "Often a reasonable initial approach"],
+            ["Single database needs more RAM", "Suitable if memory is the constraint"],
+            ["Application requires centralized state", "May simplify operation"],
+            ["Need more CPU for parallel local work", "Suitable if the application can use additional cores"],
+            ["Need more storage IOPS", "Suitable if storage performance is the constraint"],
+            ["Require redundancy across failure domains", "Vertical scaling alone is insufficient"],
+            ["Need capacity beyond machine limits", "Horizontal or hybrid scaling may be necessary"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Vertical Scaling Formulas",
+          "headers": ["Metric", "Formula"],
+          "rows": [
+            ["Resource multiplier", "New resource capacity / Old resource capacity"],
+            ["Throughput speedup", "New throughput / Old throughput"],
+            ["Throughput improvement", "(New throughput - Old throughput) / Old throughput x 100"],
+            ["Latency improvement", "(Old latency - New latency) / Old latency x 100"],
+            ["Estimated CPU requirement", "RPS x Average CPU seconds per request / Target utilization"],
+            ["Estimated memory requirement", "Base memory + Workload memory + Additional overhead"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Production Checklist",
+          "items": [
+            "Confirm the resource bottleneck",
+            "Check infrastructure limits",
+            "Select an appropriate instance configuration",
+            "Verify backups and recovery",
+            "Plan resizing interruptions",
+            "Run representative load tests",
+            "Measure latency, throughput and errors",
+            "Compare actual infrastructure cost",
+            "Verify application correctness"
+          ]
+        },
+        {
+          "type": "related-concepts",
+          "title": "Related Technical References",
+          "items": [
+            {
+              "routeId": "concept-2",
+              "description": "Understand overall scalability, capacity estimation and component-level scaling."
+            },
+            {
+              "routeId": "concept-4",
+              "description": "Compare vertical scaling with horizontal scaling and autoscaling."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

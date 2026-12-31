@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-22",
+  "title": "Final architecture & trade-offs",
+  "group": "Trade-offs & Validation",
+  "subtitle": "WhatsApp System Design · Trade-offs & Validation",
+  "scenes": [
+    {
+      "step": "Real-time architecture",
+      "phase": "Trade-offs & Validation",
+      "title": "Real-time architecture",
+      "explanation": "Keep durable storage, connection routing, media and group fan-out separated.",
+      "keyIdea": "Validate device reconnection, duplicate receipt, retention and slow recipient scenarios.",
+      "takeaways": [
+        "Keep durable storage, connection routing, media and group fan-out separated.",
+        "Validate device reconnection, duplicate receipt, retention and slow recipient scenarios."
+      ],
+      "flow": "Sender > Gateway A > Message service > Message DB > Outbox > Delivery workers > Gateway B > Recipient; Delivery workers > Connection directory; Gateway A > Presence cache; Sender > Object storage; Delivery workers > Membership DB",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use bounded retries, cursor recovery, backpressure and monitoring of queue age and end-to-end delivery latency."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Engineering extension: design validation and trade-offs."
+        }
+      ]
+    },
+    {
+      "step": "Failure recovery",
+      "phase": "Trade-offs & Validation",
+      "title": "Failure recovery",
+      "explanation": "Use bounded retries, cursor recovery, backpressure and monitoring of queue age and end-to-end delivery latency.",
+      "keyIdea": "Validate device reconnection, duplicate receipt, retention and slow recipient scenarios.",
+      "takeaways": [
+        "Use bounded retries, cursor recovery, backpressure and monitoring of queue age and end-to-end delivery latency.",
+        "Validate device reconnection, duplicate receipt, retention and slow recipient scenarios."
+      ],
+      "flow": "Network failure > Reconnect > Pending sync > Deduplication > Receipt update",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Keep durable storage, connection routing, media and group fan-out separated."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Engineering extension: design validation and trade-offs."
+        }
+      ]
+    }
+  ]
+}

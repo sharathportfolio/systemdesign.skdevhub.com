@@ -1,0 +1,2676 @@
+{
+  "id": "generic",
+  "routeId": "step-0",
+  "title": "Requirement Gathering",
+  "group": "Design Framework",
+  "subtitle": "Understand the problem, define system boundaries, identify functional requirements, establish measurable non-functional requirements and document design constraints before selecting technologies.",
+  "scenes": [
+    {
+      "step": "Scope",
+      "phase": "Problem",
+      "title": "Understand the Problem and Define System Scope",
+      "explanation": "Requirement gathering is the first step in system design. It identifies what problem the system must solve, who will use it, which features are required and what constraints must be considered. Architecture decisions should follow these requirements rather than precede them.",
+      "takeaways": [
+        "Understand the business problem",
+        "Identify the different types of users",
+        "Identify stakeholder expectations",
+        "Define the system boundary",
+        "Identify core business operations",
+        "Separate required and optional features",
+        "Document assumptions and constraints",
+        "Explicitly identify out-of-scope features",
+        "Define measurable success criteria"
+      ],
+      "flow": "Problem > Users + Scope > Requirements",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Requirement Gathering?",
+          "content": "Requirement gathering is the process of understanding, collecting, analyzing and documenting the needs of users, stakeholders and external systems. The objective is to establish a clear understanding of what the software must accomplish and how well it must operate."
+        },
+        {
+          "type": "list",
+          "title": "Why Requirement Gathering?",
+          "items": [
+            "Understand the actual problem",
+            "Avoid building unnecessary features",
+            "Identify the expected system workload",
+            "Establish clear business expectations",
+            "Reduce unnecessary architectural complexity",
+            "Identify technical and business constraints",
+            "Improve communication between engineering teams",
+            "Reduce expensive redesigns during implementation"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Without Proper Requirement Gathering",
+          "items": [
+            "May solve the wrong business problem",
+            "May choose an unsuitable architecture",
+            "May introduce unnecessary microservices",
+            "May underestimate expected traffic",
+            "May overlook important security requirements",
+            "May design incorrect data models",
+            "May introduce expensive infrastructure without justification",
+            "May experience repeated changes during development"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Core Questions Before System Design",
+          "headers": ["Question", "Purpose"],
+          "rows": [
+            [
+              "What problem are we solving?",
+              "Understand the business objective"
+            ],
+            [
+              "Who will use the system?",
+              "Identify user types and access patterns"
+            ],
+            ["What are the core features?", "Define functional requirements"],
+            [
+              "How many users are expected?",
+              "Understand the approximate workload"
+            ],
+            [
+              "How quickly should requests complete?",
+              "Define performance requirements"
+            ],
+            [
+              "How available must the system be?",
+              "Define reliability requirements"
+            ],
+            ["How should data be protected?", "Define security requirements"],
+            ["What happens during failure?", "Define recovery behavior"],
+            ["What is the available budget?", "Identify financial constraints"],
+            ["What is excluded?", "Establish system boundaries"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Types of Requirements",
+          "headers": ["Type", "Description", "Example"],
+          "rows": [
+            [
+              "Business requirements",
+              "Business objectives",
+              "Enable users to purchase tickets"
+            ],
+            [
+              "User requirements",
+              "User needs and expectations",
+              "Users can search available events"
+            ],
+            [
+              "Functional requirements",
+              "Operations the system performs",
+              "Reserve a ticket"
+            ],
+            [
+              "Non-functional requirements",
+              "Expected quality of system behavior",
+              "Reservation API p95 below 300 ms"
+            ],
+            [
+              "Data requirements",
+              "Data that must be managed",
+              "Store reservation and payment records"
+            ],
+            [
+              "Integration requirements",
+              "Communication with external systems",
+              "Integrate with a payment provider"
+            ],
+            [
+              "Constraints",
+              "Restrictions on design or implementation",
+              "Limited infrastructure budget"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Example User Types",
+          "headers": ["User Type", "Responsibility"],
+          "rows": [
+            ["Guest", "Browse public information"],
+            ["Registered user", "Access authenticated application features"],
+            ["Administrator", "Manage platform configuration and users"],
+            ["Content creator", "Publish and manage content"],
+            ["Business partner", "Manage business-specific resources"],
+            ["External system", "Interact through APIs or events"],
+            ["Support operator", "Investigate and resolve operational issues"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "System Boundary",
+          "content": "A system boundary defines which responsibilities belong to the system being designed and which responsibilities belong to external services or other systems. Clear boundaries reduce ambiguity and prevent unnecessary expansion of project scope."
+        },
+        {
+          "type": "table",
+          "title": "Example Scope: Instagram Newsfeed",
+          "headers": ["In Scope", "Out of Scope"],
+          "rows": [
+            ["Create posts", "Live streaming"],
+            ["Follow and unfollow users", "Advertising platform"],
+            ["Generate personalized feeds", "Direct messaging"],
+            ["Like and comment on posts", "Video editing"],
+            ["Basic notifications", "E-commerce marketplace"],
+            ["Image and video references", "Advanced recommendation models"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Design Constraints",
+          "headers": ["Constraint", "Possible Impact"],
+          "rows": [
+            ["Budget", "Limits infrastructure and operational spending"],
+            ["Development time", "Influences implementation complexity"],
+            [
+              "Team size",
+              "Limits the number of independently maintained services"
+            ],
+            ["Existing infrastructure", "May influence technology choices"],
+            ["Data residency", "May restrict geographic data placement"],
+            ["External APIs", "Introduce integration limits and dependencies"],
+            ["Device limitations", "Influence frontend performance"],
+            ["Network conditions", "Influence latency and delivery strategy"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Requirement Gathering Workflow",
+          "content": "Understand Business Problem\n          |\n          v\nIdentify Users and Stakeholders\n          |\n          v\nDefine System Scope\n          |\n          v\nIdentify Functional Requirements\n          |\n          v\nIdentify Non-Functional Requirements\n          |\n          v\nDocument Constraints and Assumptions\n          |\n          v\nDefine Acceptance Criteria\n          |\n          v\nReview Requirements\n          |\n          v\nBegin Capacity Estimation"
+        }
+      ]
+    },
+    {
+      "step": "Functional",
+      "phase": "Concept",
+      "title": "Functional and Non-Functional Requirements",
+      "explanation": "Functional requirements define what the system must do. Non-functional requirements define the quality, performance, reliability, security and operational characteristics expected from those functions.",
+      "keyIdea": "Functional requirements define WHAT the system does. Non-functional requirements define HOW WELL the system performs its responsibilities.",
+      "takeaways": [
+        "Identify user-facing operations",
+        "Define business rules",
+        "Identify system-to-system operations",
+        "Separate functional and quality requirements",
+        "Prioritize required features",
+        "Document expected failure behavior",
+        "Define acceptance criteria",
+        "Make non-functional requirements measurable"
+      ],
+      "flow": "Users > Core features + Out of scope > Feature contract",
+      "sections": [
+        {
+          "type": "text",
+          "title": "1. Functional Requirements",
+          "content": "Functional requirements describe the features, operations and business behaviors that a system must provide. They define the expected interactions between users, application components and external systems."
+        },
+        {
+          "type": "list",
+          "title": "Example: Instagram Functional Requirements",
+          "items": [
+            "Users can create posts",
+            "Users can upload media",
+            "Users can follow other accounts",
+            "Users can unfollow accounts",
+            "Users can view personalized newsfeeds",
+            "Users can like and unlike posts",
+            "Users can comment on posts",
+            "Users can delete their own posts",
+            "Users can receive notifications",
+            "Users can view permitted user profiles"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Example: YouTube Functional Requirements",
+          "items": [
+            "Users can upload videos",
+            "Users can watch videos",
+            "Users can search available videos",
+            "Users can subscribe to channels",
+            "Users can like videos",
+            "Users can comment on videos",
+            "Creators can manage uploaded videos"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Example: Ticket Booking Functional Requirements",
+          "items": [
+            "Users can search events",
+            "Users can view available seats",
+            "Users can temporarily reserve seats",
+            "Users can complete payments",
+            "Users can receive booking confirmations",
+            "Users can view booking history",
+            "Expired reservations are released",
+            "Eligible bookings can be cancelled"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "2. Non-Functional Requirements",
+          "content": "Non-functional requirements describe the quality attributes and constraints associated with system behavior. These include availability, consistency, latency, scalability, durability, security, usability and maintainability."
+        },
+        {
+          "type": "table",
+          "title": "Important Non-Functional Requirements",
+          "headers": ["Requirement", "Purpose"],
+          "rows": [
+            ["Availability", "Ensure the service remains accessible"],
+            [
+              "Consistency",
+              "Ensure data visibility follows defined guarantees"
+            ],
+            ["Latency", "Control response and processing time"],
+            ["Scalability", "Handle increasing workload"],
+            ["Extensibility", "Support future features"],
+            ["Usability", "Provide an understandable user experience"],
+            [
+              "Accessibility",
+              "Support users with different accessibility needs"
+            ],
+            ["Security", "Protect identities, resources and data"],
+            ["Durability", "Preserve accepted data"],
+            ["Reliability", "Perform intended operations correctly over time"],
+            ["Maintainability", "Make the system easier to modify and operate"],
+            ["Recoverability", "Restore service and data after failures"],
+            ["Observability", "Understand internal system behavior"],
+            [
+              "Cost efficiency",
+              "Meet requirements within financial constraints"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Functional vs Non-Functional Requirements",
+          "headers": ["Feature", "Functional", "Non-Functional"],
+          "rows": [
+            [
+              "Question",
+              "What should the system do?",
+              "How well should it operate?"
+            ],
+            [
+              "Focus",
+              "Features and business behavior",
+              "Quality attributes and constraints"
+            ],
+            ["Example", "Create a post", "Create-post API p95 below 200 ms"],
+            [
+              "Example",
+              "Search products",
+              "Search results returned within defined latency"
+            ],
+            [
+              "Example",
+              "Reserve seats",
+              "Prevent conflicting reservations under concurrency"
+            ],
+            [
+              "Validation",
+              "Functional acceptance tests",
+              "Performance, security and reliability tests"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Feature Requirements and Quality Targets",
+          "headers": ["Functional Requirement", "Example Quality Requirement"],
+          "rows": [
+            [
+              "Create post",
+              "Successful acknowledgment only after required persistence"
+            ],
+            ["View newsfeed", "p95 feed response below 2 seconds"],
+            ["Search suggestions", "p95 latency below 150 ms"],
+            ["Send message", "Delivery within the defined service target"],
+            ["Reserve ticket", "No seat can have two confirmed bookings"],
+            ["Upload video", "Support specified file sizes and formats"],
+            [
+              "Login",
+              "Reject invalid credentials and control excessive attempts"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Business Rules",
+          "content": "Business rules define conditions and restrictions that must remain true when a system performs an operation. They are especially important for applications involving money, inventory, access permissions and reservations."
+        },
+        {
+          "type": "list",
+          "title": "Example Ticket Booking Business Rules",
+          "items": [
+            "A seat cannot have more than one confirmed booking",
+            "A reservation expires after the configured reservation period",
+            "Expired reservations release their seats",
+            "Payment must be verified before confirming a booking",
+            "Duplicate payment notifications must not create duplicate bookings",
+            "Users can access only their permitted booking records"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Requirement Prioritization — MoSCoW",
+          "headers": ["Priority", "Meaning", "Example"],
+          "rows": [
+            [
+              "Must Have",
+              "Essential for the current release",
+              "Create and view posts"
+            ],
+            [
+              "Should Have",
+              "Important but not essential to basic operation",
+              "Notifications"
+            ],
+            [
+              "Could Have",
+              "Useful if time and resources permit",
+              "Advanced feed filters"
+            ],
+            [
+              "Won't Have",
+              "Explicitly excluded from the current release",
+              "Live streaming"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example Functional Requirement Specification",
+          "content": "Requirement ID: FR-001\nFeature: Create Post\nActor: Registered User\nPriority: Must Have\n\nPreconditions:\n- User is authenticated\n- User has permission to publish\n\nInput:\n- Post content\n- Optional media references\n\nExpected Behavior:\n1. Validate input\n2. Verify permissions\n3. Persist the post\n4. Return the created resource\n\nExpected Output:\n- Post identifier\n- Creation timestamp\n- Successful creation status\n\nFailure Conditions:\n- Invalid input\n- Missing authentication\n- Insufficient permissions\n- Database failure"
+        },
+        {
+          "type": "code",
+          "title": "Example Acceptance Criteria",
+          "content": "Feature: Create Post\n\nScenario 1: Valid request\nGiven an authenticated user\nAnd valid post content\nWhen the user submits a post\nThen the system creates one post\nAnd returns its identifier\n\nScenario 2: Invalid request\nGiven an authenticated user\nWhen the user submits invalid content\nThen the system rejects the request\nAnd does not create a post\n\nScenario 3: Unauthorized request\nGiven a user without publishing permission\nWhen the user attempts to create a post\nThen the system rejects the operation"
+        },
+        {
+          "type": "table",
+          "title": "Vague vs Measurable Requirements",
+          "headers": ["Vague Requirement", "Measurable Requirement"],
+          "rows": [
+            [
+              "System should be fast",
+              "Feed API p95 below 2 seconds at expected peak load"
+            ],
+            [
+              "System should be reliable",
+              "99.99% time-based availability over 365 days"
+            ],
+            [
+              "System should scale",
+              "Handle 10,000 RPS within defined latency and error targets"
+            ],
+            [
+              "Data should be safe",
+              "Define RPO, retention and verified recovery requirements"
+            ],
+            ["Search should be quick", "Search suggestions p95 below 150 ms"],
+            [
+              "Users should receive updates quickly",
+              "99% of eligible feed updates visible within 2 seconds"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Requirement Design Consideration",
+          "content": "Some requirements combine functional correctness and quality attributes. For example, preventing duplicate ticket reservations is a business invariant, while preserving that invariant under high concurrency is also a system design concern. Authentication is discussed here as a technical requirement for example applications, not as a feature being added to SystemCraft."
+        }
+      ]
+    },
+    {
+      "step": "Availability",
+      "phase": "Concept",
+      "title": "High Availability and Service-Level Objectives",
+      "explanation": "Availability measures the proportion of a defined period or eligible requests for which a system provides acceptable service. High availability architecture reduces service interruptions through redundancy, health checks, controlled failover and failure isolation.",
+      "keyIdea": "Define availability as a measurable service target before designing redundant infrastructure.",
+      "takeaways": [
+        "Understand uptime and downtime",
+        "Define service availability targets",
+        "Distinguish time-based and request-based availability",
+        "Understand SLI, SLO and SLA",
+        "Identify single points of failure",
+        "Introduce appropriate redundancy",
+        "Calculate acceptable downtime",
+        "Test failover and recovery"
+      ],
+      "flow": "Users > Load balancer > Healthy server + Backup server",
+      "simulation": "availability",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Availability?",
+          "content": "Availability describes whether a service can be accessed and used successfully according to its defined requirements. A running server is not necessarily providing an available service if critical user operations are failing."
+        },
+        {
+          "type": "code",
+          "title": "Time-Based Availability Formula",
+          "content": "Availability (%) = Uptime / Total measurement time x 100\n\nTotal time = Uptime + Downtime\n\nAllowed downtime = Total time x (1 - Availability fraction)"
+        },
+        {
+          "type": "code",
+          "title": "Example: 99.99% Annual Availability",
+          "content": "Availability target = 99.99%\nMeasurement period = 365 days\n\nTotal minutes = 365 x 24 x 60\n              = 525,600 minutes\n\nUnavailable fraction = 1 - 0.9999\n                     = 0.0001\n\nAllowed downtime = 525,600 x 0.0001\n                 = 52.56 minutes/year\n\nEquivalent downtime:\n52 minutes and 33.6 seconds"
+        },
+        {
+          "type": "table",
+          "title": "Availability Levels and Allowed Downtime",
+          "headers": ["Availability", "30-Day Downtime", "365-Day Downtime"],
+          "rows": [
+            ["90%", "3 days", "36.5 days"],
+            ["99%", "7.2 hours", "87.6 hours"],
+            ["99.9%", "43.2 minutes", "8.76 hours"],
+            ["99.95%", "21.6 minutes", "4.38 hours"],
+            ["99.99%", "4.32 minutes", "52.56 minutes"],
+            ["99.999%", "25.92 seconds", "5.256 minutes"],
+            ["99.9999%", "2.592 seconds", "31.536 seconds"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Request-Based Availability",
+          "content": "Request-based availability measures the proportion of eligible requests that complete successfully. It is often more representative of user experience than simply measuring whether infrastructure is running."
+        },
+        {
+          "type": "code",
+          "title": "Request-Based Availability Example",
+          "content": "Eligible requests = 1,000,000\nSuccessful requests = 999,900\nFailed requests = 100\n\nAvailability = 999,900 / 1,000,000 x 100\n             = 99.99%\n\nDefine which requests qualify as eligible and what counts as success."
+        },
+        {
+          "type": "text",
+          "title": "Single Point of Failure (SPOF)",
+          "content": "A single point of failure is a component whose failure can interrupt a required system operation because no suitable alternative is available."
+        },
+        {
+          "type": "code",
+          "title": "Architecture with a Single Point of Failure",
+          "content": "Client\n  |\n  v\nSingle Application Server\n  |\n  v\nSingle Database\n\nApplication server failure may interrupt service.\nDatabase failure may interrupt persistent operations."
+        },
+        {
+          "type": "code",
+          "title": "High Availability Architecture",
+          "content": "Clients\n   |\n   v\nRedundant Load Balancing Layer\n   |\n   +--> Application Server 1\n   +--> Application Server 2\n   +--> Application Server 3\n              |\n              v\n       Primary Database\n              |\n              v\n       Standby / Replica\n\nUse health checks, controlled failover and sufficient remaining capacity."
+        },
+        {
+          "type": "table",
+          "title": "Availability Improvement Techniques",
+          "headers": ["Technique", "Purpose"],
+          "rows": [
+            ["Load balancing", "Distribute traffic across healthy instances"],
+            ["Health checks", "Identify unavailable or unready components"],
+            ["Redundancy", "Maintain alternative processing capacity"],
+            ["Database replication", "Maintain additional data copies"],
+            ["Failover", "Transfer responsibility after failure"],
+            ["Multi-AZ deployment", "Reduce exposure to zone-level failures"],
+            [
+              "Multi-region deployment",
+              "Address selected regional failure scenarios"
+            ],
+            ["Circuit breakers", "Limit repeated dependency failures"],
+            [
+              "Graceful degradation",
+              "Preserve essential features during partial failure"
+            ],
+            [
+              "Rolling deployment",
+              "Reduce deployment-related service interruption"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Dependency Availability",
+          "content": "A request may depend on several mandatory components. The availability of the complete operation can be lower than the availability of each component individually."
+        },
+        {
+          "type": "code",
+          "title": "Illustrative Series Dependency Calculation",
+          "content": "Application availability = 99.9%\nDatabase availability = 99.9%\n\nAssume both components are required and failures are independent.\n\nCombined availability = 0.999 x 0.999\n                      = 0.998001\n                      = 99.8001%\n\nReal systems may have correlated failures, fallbacks and different request paths."
+        },
+        {
+          "type": "code",
+          "title": "Illustrative Redundant Component Calculation",
+          "content": "Server A availability = 99%\nServer B availability = 99%\n\nAssume independent failures and either server can handle the required workload.\n\nProbability both servers fail:\n(1 - 0.99) x (1 - 0.99)\n= 0.0001\n\nCombined availability = 1 - 0.0001\n                      = 99.99%\n\nShared infrastructure and correlated failures can reduce actual availability."
+        },
+        {
+          "type": "table",
+          "title": "Availability Requirements by Application",
+          "headers": ["Application", "Important Availability Concern"],
+          "rows": [
+            ["Banking", "Critical transactions and account access"],
+            ["E-commerce", "Product browsing and checkout"],
+            ["Messaging", "Message submission and delivery"],
+            ["Social Media", "Feed access and content creation"],
+            ["Video Streaming", "Playback and media delivery"],
+            ["Ticket Booking", "Reservation and payment during demand spikes"]
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Consistency",
+      "phase": "Concept",
+      "title": "Data Consistency and Distributed System Guarantees",
+      "explanation": "Consistency defines which versions of data users and services are permitted to observe when operations occur concurrently or data is replicated across multiple components. Different business operations require different consistency guarantees.",
+      "keyIdea": "Choose consistency requirements per operation according to business correctness, latency and availability needs.",
+      "takeaways": [
+        "Understand strong and eventual consistency",
+        "Understand replica lag",
+        "Define read-after-write behavior",
+        "Identify critical business invariants",
+        "Understand transaction isolation",
+        "Evaluate consistency and latency trade-offs",
+        "Define acceptable data freshness",
+        "Avoid unnecessary strong coordination for every operation"
+      ],
+      "flow": "Write > Primary DB > Replica + Reader",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Data Consistency?",
+          "content": "Consistency describes the guarantees that determine what data becomes visible to readers and in which order updates are observed. Distributed consistency models are distinct from the consistency property of ACID transactions, which concerns preserving applicable data invariants."
+        },
+        {
+          "type": "text",
+          "title": "1. Strong Consistency",
+          "content": "Strong consistency is a broad term for stronger visibility and ordering guarantees. Linearizability is one precise model in which completed operations appear to take effect atomically in an order compatible with real time."
+        },
+        {
+          "type": "code",
+          "title": "Linearizable Read-After-Write Example",
+          "content": "Initial account balance = 10,000\n\n10:00:00 - User transfers 2,000\n10:00:01 - Write completes successfully\n10:00:02 - User reads the account balance\n\nExpected balance = 8,000\n\nAssumes no intervening updates.\nA linearizable read started after the completed write cannot return the older balance."
+        },
+        {
+          "type": "list",
+          "title": "Operations Requiring Strong Correctness Guarantees",
+          "items": [
+            "Bank account transfers",
+            "Payment state transitions",
+            "Inventory reservations",
+            "Ticket and seat booking",
+            "Unique resource allocation",
+            "Critical account permission changes",
+            "Distributed ownership coordination"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "2. Eventual Consistency",
+          "content": "Eventual consistency allows different replicas or derived views to temporarily contain different values. When new updates stop and communication recovers, the replicas converge according to the system's reconciliation mechanism."
+        },
+        {
+          "type": "code",
+          "title": "Eventual Consistency Example",
+          "content": "10:00:00 - User creates a post\n10:00:01 - Post stored successfully\n10:00:02 - Feed generation event processed\n10:00:03 - Followers' feeds contain the post\n\nDuring propagation, some followers may not see the new post immediately.\n\nThis delay is illustrative, not guaranteed by eventual consistency."
+        },
+        {
+          "type": "list",
+          "title": "Possible Eventual Consistency Use Cases",
+          "items": [
+            "Social media newsfeeds",
+            "Like and view counters",
+            "Search indexes",
+            "Recommendation results",
+            "Analytics dashboards",
+            "Derived activity summaries",
+            "Noncritical cached metadata"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Strong vs Eventual Consistency",
+          "headers": ["Feature", "Strong Consistency", "Eventual Consistency"],
+          "rows": [
+            [
+              "Data visibility",
+              "Stronger defined visibility guarantees",
+              "Temporary differences permitted"
+            ],
+            [
+              "Coordination",
+              "May require additional coordination",
+              "Updates may propagate asynchronously"
+            ],
+            [
+              "Latency",
+              "May increase due to coordination",
+              "Can reduce immediate coordination"
+            ],
+            [
+              "Availability during partition",
+              "Some operations may become unavailable",
+              "Eligible operations may continue"
+            ],
+            [
+              "Complexity",
+              "Coordination and conflict prevention",
+              "Reconciliation and stale data handling"
+            ],
+            [
+              "Use case",
+              "Critical resource ownership",
+              "Derived social feed data"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Replication Lag",
+          "content": "Replication lag is the delay between a change becoming committed on one database node and becoming visible on another node. Asynchronous replication can therefore cause reads to return older values."
+        },
+        {
+          "type": "code",
+          "title": "Replication Lag Example",
+          "content": "Application writes new username to Primary DB\n                  |\n                  v\nPrimary: username = Alex\n                  |\n           Async replication\n                  |\n                  v\nReplica: username = John\n\nA replica read may temporarily return John.\n\nAfter replication completes:\nReplica: username = Alex"
+        },
+        {
+          "type": "list",
+          "title": "Handling Stale Replica Reads",
+          "items": [
+            "Route correctness-sensitive reads to an authoritative node",
+            "Use session-level read-your-writes mechanisms",
+            "Wait for required replication positions where supported",
+            "Monitor replica lag",
+            "Avoid excessively stale replicas",
+            "Display freshness information where appropriate"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "CAP Theorem",
+          "content": "During a network partition, a distributed data system cannot guarantee both linearizable consistency and availability for every request to non-failing nodes. Different operations may choose different behavior according to their correctness requirements."
+        },
+        {
+          "type": "table",
+          "title": "CAP Properties",
+          "headers": ["Property", "Meaning"],
+          "rows": [
+            ["Consistency", "Linearizable data behavior"],
+            [
+              "Availability",
+              "Every request to a non-failing node eventually receives a successful response"
+            ],
+            [
+              "Partition tolerance",
+              "Operation under network communication failures according to selected guarantees"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "ACID Transaction Properties",
+          "content": "ACID describes transaction guarantees. These properties help databases and applications preserve correct business state when operations succeed, fail or execute concurrently."
+        },
+        {
+          "type": "table",
+          "title": "ACID Properties",
+          "headers": ["Property", "Purpose"],
+          "rows": [
+            ["Atomicity", "Apply all transaction changes or none"],
+            ["Consistency", "Preserve defined data constraints and invariants"],
+            [
+              "Isolation",
+              "Control interference between concurrent transactions"
+            ],
+            [
+              "Durability",
+              "Preserve committed changes under defined failure guarantees"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example: Prevent Double Booking",
+          "content": "BEGIN;\n\nUPDATE seats\nSET status = 'RESERVED'\nWHERE id = 123\nAND status = 'AVAILABLE'\nRETURNING id;\n\n-- If one row is returned:\n-- Create the reservation in the same transaction.\n-- Otherwise roll back and report unavailable seat.\n\nCOMMIT;\n\nThe application must handle transaction conflicts and failures."
+        },
+        {
+          "type": "table",
+          "title": "Consistency Requirements by Operation",
+          "headers": ["Operation", "Possible Requirement"],
+          "rows": [
+            [
+              "Bank transfer",
+              "Atomic debit and credit with protected balance invariants"
+            ],
+            ["Ticket reservation", "Exclusive seat ownership"],
+            ["Product inventory", "Prevent invalid concurrent stock updates"],
+            ["User profile update", "Read-your-writes"],
+            [
+              "Feed generation",
+              "Eventual consistency with freshness objective"
+            ],
+            ["Like count", "Eventual consistency may be acceptable"],
+            [
+              "Search indexing",
+              "Eventual consistency with indexing-delay objective"
+            ],
+            ["Analytics", "Defined freshness and accuracy targets"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example Feed Freshness Requirement",
+          "content": "Operation: Publish Post\n\nConsistency requirement:\nFollowers' derived feeds may temporarily be stale.\n\nFreshness objective:\n99% of eligible new posts should become visible\nin followers' feeds within 2 seconds.\n\nMeasurement:\nFeed visibility timestamp - Post commit timestamp\n\nThis is a separate performance SLO, not an automatic guarantee of eventual consistency."
+        }
+      ]
+    },
+    {
+      "step": "Latency",
+      "phase": "Example",
+      "title": "Latency, Response Time and Performance Requirements",
+      "explanation": "Latency measures how long an operation takes to complete. Performance requirements should define expected response times for important operations under representative traffic, rather than relying only on average latency.",
+      "takeaways": [
+        "Understand end-to-end latency",
+        "Distinguish latency and throughput",
+        "Measure p50, p95 and p99 latency",
+        "Identify network and dependency delays",
+        "Define operation-specific latency targets",
+        "Allocate latency budgets",
+        "Optimize critical request paths",
+        "Validate performance during peak traffic"
+      ],
+      "flow": "Client > Network > Application > Database",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Latency?",
+          "content": "Latency is the elapsed time between initiating an operation and receiving its defined result. End-to-end latency may include network communication, queue waiting, application processing, database queries and response serialization."
+        },
+        {
+          "type": "table",
+          "title": "Sources of Request Latency",
+          "headers": ["Component", "Latency Source"],
+          "rows": [
+            ["DNS", "Domain resolution when required"],
+            ["Network", "Transmission and propagation delay"],
+            ["TLS", "Connection and encryption-related overhead"],
+            ["Load Balancer", "Routing and connection handling"],
+            ["Application", "Business logic and request processing"],
+            ["Cache", "Lookup and network communication"],
+            ["Database", "Query execution, locks and storage access"],
+            ["External API", "Remote dependency processing"],
+            ["Queue", "Waiting for available processing capacity"],
+            ["Serialization", "Encoding and decoding request or response data"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Illustrative End-to-End Latency Calculation",
+          "content": "Client and network overhead = 40 ms\nGateway processing = 10 ms\nApplication processing = 30 ms\nDatabase query = 80 ms\nResponse serialization = 10 ms\n\nTotal sequential latency = 40 + 10 + 30 + 80 + 10\n                         = 170 ms\n\nAssumes non-overlapping sequential durations."
+        },
+        {
+          "type": "table",
+          "title": "Latency vs Throughput",
+          "headers": ["Feature", "Latency", "Throughput"],
+          "rows": [
+            [
+              "Meaning",
+              "Time required for an operation",
+              "Operations completed per unit of time"
+            ],
+            [
+              "Unit",
+              "Milliseconds or seconds",
+              "Requests or operations per second"
+            ],
+            [
+              "Desired result",
+              "Lower latency within requirements",
+              "Sufficient processing capacity"
+            ],
+            ["Example", "200 ms per request", "5,000 requests per second"],
+            ["Measurement", "Response duration", "Completed operation rate"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Why Average Latency is Not Enough",
+          "content": "Average latency can hide a small percentage of very slow requests. Percentile latency helps engineers understand the experience of users who receive slower responses."
+        },
+        {
+          "type": "code",
+          "title": "Average Latency Can Hide Slow Requests",
+          "content": "Total requests = 100\n\n99 requests complete in 100 ms.\n1 request completes in 5,000 ms.\n\nAverage latency = (99 x 100 + 5,000) / 100\n                = 14,900 / 100\n                = 149 ms\n\nThe average looks acceptable,\nbut one user waits 5 seconds."
+        },
+        {
+          "type": "table",
+          "title": "Latency Percentiles",
+          "headers": ["Percentile", "Meaning"],
+          "rows": [
+            [
+              "p50",
+              "Approximately 50% of requests finish within this duration"
+            ],
+            ["p90", "Approximately 90% finish within this duration"],
+            ["p95", "Approximately 95% finish within this duration"],
+            ["p99", "Approximately 99% finish within this duration"],
+            ["p99.9", "Approximately 99.9% finish within this duration"],
+            ["Maximum", "Slowest observed request in the measurement set"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Illustrative Latency Distribution",
+          "headers": ["Metric", "Example"],
+          "rows": [
+            ["p50", "80 ms"],
+            ["Average", "120 ms"],
+            ["p90", "150 ms"],
+            ["p95", "200 ms"],
+            ["p99", "700 ms"],
+            ["Maximum", "3,000 ms"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Understand a p95 Latency Target",
+          "content": "Measured requests = 10,000\np95 latency = 200 ms\n\nApproximately 9,500 requests finish within 200 ms.\nApproximately 500 requests may take longer.\n\nA p95 target does not define how slow the remaining requests can become.\nUse additional tail-latency and timeout requirements where necessary."
+        },
+        {
+          "type": "table",
+          "title": "Example Operation-Specific Latency Targets",
+          "headers": ["Operation", "Illustrative Target"],
+          "rows": [
+            ["General API response", "p95 below 200 ms"],
+            ["Newsfeed retrieval", "p95 below 2 seconds"],
+            ["Search suggestions", "p95 below 150 ms"],
+            ["URL redirect", "p95 below 100 ms"],
+            ["Real-time message submission", "p95 below 300 ms"],
+            ["Product search", "p95 below 500 ms"],
+            [
+              "Payment submission",
+              "Operation-specific target based on provider behavior"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Latency Budget",
+          "content": "A latency budget allocates portions of an end-to-end performance target to the components in the critical request path. It helps identify where delays must be reduced."
+        },
+        {
+          "type": "code",
+          "title": "Example 200 ms Latency Budget",
+          "content": "End-to-end latency target = 200 ms\n\nNetwork budget        = 40 ms\nGateway budget        = 10 ms\nApplication budget    = 40 ms\nDatabase budget       = 80 ms\nSerialization budget  = 10 ms\nSafety margin         = 20 ms\n\nTotal planned budget = 200 ms\n\nThis is a planning allocation.\nIndividual component p95 values cannot simply be added to calculate end-to-end p95."
+        },
+        {
+          "type": "table",
+          "title": "Sequential vs Parallel Operations",
+          "headers": ["Approach", "Example", "Illustrative Duration"],
+          "rows": [
+            [
+              "Sequential",
+              "Fetch user for 100 ms, then posts for 200 ms",
+              "300 ms"
+            ],
+            [
+              "Parallel",
+              "Fetch independent user and posts concurrently",
+              "Approximately 200 ms plus overhead"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Latency Optimization Techniques",
+          "headers": ["Technique", "Benefit"],
+          "rows": [
+            ["Database indexing", "Reduce selected query execution time"],
+            ["Caching", "Avoid repeated expensive operations"],
+            ["CDN", "Reduce latency for eligible content"],
+            ["Connection pooling", "Avoid repeated connection establishment"],
+            ["Pagination", "Limit response size"],
+            ["Compression", "Reduce transferred payload size"],
+            [
+              "Parallel processing",
+              "Reduce waiting for independent operations"
+            ],
+            [
+              "Asynchronous processing",
+              "Remove suitable work from the response path"
+            ],
+            ["Regional deployment", "Reduce selected network distances"],
+            ["Timeouts", "Bound dependency waiting time"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Complete Performance Requirement Example",
+          "content": "Operation: GET /api/v1/feed\n\nWorkload:\n- Peak traffic: 5,000 RPS\n- Representative feed size: 20 posts\n- Representative cache hit ratio and database workload\n\nTargets:\n- p95 response latency < 2 seconds\n- p99 response latency < 3 seconds\n- Eligible request failure rate < 0.1%\n\nMeasurement:\n- End-to-end API request duration\n- Rolling 30-day production window\n- Separate controlled peak-load validation"
+        },
+        {
+          "type": "related-concepts",
+          "title": "Explore Related Concepts",
+          "items": [
+            {
+              "routeId": "concept-0",
+              "description": "Explore latency fundamentals, percentiles, calculations, visual examples and optimization techniques."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Scalability",
+      "phase": "Optimization",
+      "title": "Scalability, Vertical Scaling and Horizontal Scaling",
+      "explanation": "Scalability describes the ability of a system to support increasing workload by adding resources or improving resource efficiency while continuing to meet its required performance and correctness targets.",
+      "keyIdea": "Define how much workload growth the system must support and select scaling strategies according to component limitations.",
+      "takeaways": [
+        "Understand vertical scaling",
+        "Understand horizontal scaling",
+        "Distinguish scalability and elasticity",
+        "Identify independent scaling requirements",
+        "Understand stateful and stateless services",
+        "Estimate resource capacity",
+        "Plan for peak traffic",
+        "Validate scaling using load tests"
+      ],
+      "flows": [
+        {
+          "title": "Vertical Scaling",
+          "flow": "Server 1 (2 vCPU / 4 GB RAM) > Scale Up > Server 1 (8 vCPU / 16 GB RAM)"
+        },
+        {
+          "title": "Horizontal Scaling",
+          "flow": "Clients > Load balancer > Server 1 (2 vCPU / 4 GB RAM) + Server 2 (2 vCPU / 4 GB RAM) + Server 3 (2 vCPU / 4 GB RAM)"
+        },
+        {
+          "title": "Autoscaling (optional)",
+          "flow": "CPU usage + Request rate + Queue depth > Autoscaler > Scale Out + Scale In"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Scalability?",
+          "content": "A scalable system can support increasing users, requests, stored data or processing requirements while maintaining acceptable service behavior. Scalability applies to application servers, databases, caches, message brokers, workers and network resources."
+        },
+        {
+          "type": "text",
+          "title": "1. Vertical Scaling — Scale Up",
+          "content": "Vertical scaling increases the resources of an existing machine or instance, such as CPU, memory, disk capacity or network throughput."
+        },
+        {
+          "type": "code",
+          "title": "Vertical Scaling Example",
+          "content": "Initial Server:\n- 2 vCPU\n- 4 GB RAM\n\n                 |\n                 v\n\nUpgraded Server:\n- 8 vCPU\n- 16 GB RAM\n\nThe application still runs on one larger server."
+        },
+        {
+          "type": "list",
+          "title": "Vertical Scaling Advantages",
+          "items": [
+            "Often simpler to implement",
+            "Fewer distributed coordination requirements",
+            "May require fewer application changes",
+            "Useful for workloads with centralized state",
+            "Can improve performance when resource constrained"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Vertical Scaling Disadvantages",
+          "items": [
+            "Limited by available machine sizes",
+            "May require instance replacement or restart",
+            "Larger machines can become expensive",
+            "Does not automatically remove single points of failure",
+            "May not improve workloads limited by another dependency"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "2. Horizontal Scaling — Scale Out",
+          "content": "Horizontal scaling increases the number of application instances or processing nodes. Incoming work is distributed between these instances using suitable routing, partitioning or scheduling mechanisms."
+        },
+        {
+          "type": "code",
+          "title": "Horizontal Scaling Example",
+          "content": "                  Clients\n                     |\n                     v\n               Load Balancer\n                     |\n         +-----------+-----------+\n         |           |           |\n         v           v           v\n      Server 1    Server 2    Server 3\n      4 vCPU      4 vCPU      4 vCPU\n      8 GB RAM    8 GB RAM    8 GB RAM\n         |           |           |\n         +-----------+-----------+\n                     |\n                     v\n                Shared Services"
+        },
+        {
+          "type": "list",
+          "title": "Horizontal Scaling Advantages",
+          "items": [
+            "Increase aggregate application capacity",
+            "Distribute incoming traffic",
+            "Support redundant application instances",
+            "Scale selected workloads independently",
+            "Support gradual capacity increases",
+            "Can reduce the impact of individual instance failures"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Horizontal Scaling Disadvantages",
+          "items": [
+            "Requires workload distribution",
+            "Introduces network communication and coordination",
+            "May require shared session management",
+            "Can increase database connection usage",
+            "Requires additional monitoring and deployment management",
+            "Scaling may be limited by shared dependencies"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Vertical vs Horizontal Scaling",
+          "headers": ["Feature", "Vertical Scaling", "Horizontal Scaling"],
+          "rows": [
+            [
+              "Approach",
+              "Increase resources per instance",
+              "Increase instance count"
+            ],
+            [
+              "Complexity",
+              "Often lower initially",
+              "Distributed workload management"
+            ],
+            [
+              "Maximum capacity",
+              "Limited by machine size",
+              "Limited by architecture and dependencies"
+            ],
+            [
+              "Availability",
+              "Not automatically improved",
+              "Can improve with suitable redundancy"
+            ],
+            [
+              "State management",
+              "Often simpler",
+              "May require shared or partitioned state"
+            ],
+            [
+              "Load balancer",
+              "Not required solely for scaling up",
+              "Commonly required for replicated HTTP services"
+            ],
+            [
+              "Example",
+              "Upgrade EC2 instance size",
+              "Add ECS tasks or Kubernetes pods"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Scalability vs Elasticity",
+          "headers": ["Feature", "Scalability", "Elasticity"],
+          "rows": [
+            [
+              "Purpose",
+              "Support increasing workload",
+              "Adjust resources according to changing demand"
+            ],
+            [
+              "Time scale",
+              "Short-term or long-term growth",
+              "Dynamic workload changes"
+            ],
+            [
+              "Example",
+              "Increase capacity from 1,000 to 10,000 RPS",
+              "Add instances at peak and remove them afterward"
+            ],
+            [
+              "Requirement",
+              "Architecture supports growth",
+              "Resources can be adjusted appropriately"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Stateful vs Stateless Services",
+          "headers": ["Feature", "Stateful", "Stateless"],
+          "rows": [
+            [
+              "State",
+              "Depends on locally retained or owned state",
+              "Request processing does not require instance-local session state"
+            ],
+            [
+              "Routing",
+              "May require state-aware routing",
+              "Requests can often reach any healthy instance"
+            ],
+            [
+              "Scaling",
+              "May require state transfer or partitioning",
+              "Often simpler to replicate"
+            ],
+            [
+              "Recovery",
+              "State recovery may be necessary",
+              "Instance replacement is often easier"
+            ],
+            [
+              "Example",
+              "Database or stateful stream processor",
+              "Typical REST API with external storage"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Application Scaling Calculation",
+          "content": "Peak request traffic = 10,000 RPS\nTested capacity per instance = 1,000 RPS\nTarget utilization = 70%\n\nSafe instance capacity = 1,000 x 0.70\n                       = 700 RPS\n\nRequired healthy instances = ceil(10,000 / 700)\n                           = 15 instances\n\nTo tolerate one instance failure:\nProvisioned instances = 15 + 1\n                      = 16 instances\n\nAssumes effective traffic distribution and sufficient dependency capacity."
+        },
+        {
+          "type": "table",
+          "title": "Scaling Strategies by Component",
+          "headers": ["Component", "Possible Scaling Strategy"],
+          "rows": [
+            ["Application", "Vertical or horizontal scaling"],
+            ["Database reads", "Query optimization, caching and read replicas"],
+            [
+              "Database writes",
+              "Transaction optimization, partitioning and sharding"
+            ],
+            ["Redis", "Memory scaling, replication and clustering"],
+            ["Message broker", "Broker scaling and partitioning"],
+            [
+              "Background workers",
+              "Add workers or increase processing concurrency"
+            ],
+            ["Object storage", "Use scalable storage infrastructure"],
+            ["CDN", "Distributed edge delivery"],
+            ["Search engine", "Index partitioning and replicas"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Autoscaling",
+          "content": "Autoscaling adjusts provisioned resources according to workload and configured metrics. It must account for application startup time, cooldown behavior, resource limits and downstream capacity."
+        },
+        {
+          "type": "table",
+          "title": "Example Scaling Metrics",
+          "headers": ["Metric", "Use Case"],
+          "rows": [
+            ["CPU utilization", "CPU-intensive services"],
+            ["Memory utilization", "Memory-sensitive workloads"],
+            ["Requests per instance", "HTTP application servers"],
+            ["Concurrent connections", "WebSocket services"],
+            ["Queue depth", "Background processing"],
+            ["Oldest message age", "Latency-sensitive asynchronous workflows"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Measurable Scalability Requirement",
+          "content": "Initial workload:\n- 1 million DAU\n- 5,000 peak RPS\n\nGrowth requirement:\n- Support up to 5 million DAU\n- Support 25,000 peak RPS under the same activity assumptions\n\nPerformance targets:\n- API p95 < 200 ms\n- Eligible request error rate < 0.1%\n\nValidation:\n- Benchmark increasing instance counts\n- Verify database and cache capacity\n- Test traffic distribution and instance failures\n\nFive times the users implies five times the traffic only if activity assumptions remain unchanged."
+        },
+        {
+          "type": "callout",
+          "title": "Scalability Consideration",
+          "content": "Adding more application servers does not guarantee a proportional throughput increase. The database, cache, network, shared locks or external services may become the next bottleneck. Validate the complete system rather than only individual servers."
+        }
+      ]
+    },
+    {
+      "step": "Extensibility",
+      "phase": "Concept",
+      "title": "Extensibility, Maintainability and Future Growth",
+      "explanation": "Extensibility is the ability to introduce new capabilities without requiring unnecessary changes throughout the system. Maintainability is the ability to understand, modify, test and operate existing functionality efficiently.",
+      "keyIdea": "Use clear component boundaries, stable contracts and appropriate abstractions to support future changes without premature architectural complexity.",
+      "takeaways": [
+        "Define clear module responsibilities",
+        "Separate business logic from infrastructure",
+        "Reduce unnecessary coupling",
+        "Maintain high cohesion within modules",
+        "Define stable API and event contracts",
+        "Support backward-compatible changes",
+        "Use automated tests",
+        "Document important architectural decisions"
+      ],
+      "flow": "Core features > Modules + API contracts > Future features",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Extensibility?",
+          "content": "Extensibility allows a system to support new business features, integrations or implementation alternatives without redesigning unrelated components."
+        },
+        {
+          "type": "text",
+          "title": "What is Maintainability?",
+          "content": "Maintainability describes how efficiently engineers can understand, diagnose, modify, test and deploy a system. Readable code, clear responsibilities, automated testing and documentation contribute to maintainability."
+        },
+        {
+          "type": "table",
+          "title": "Extensibility vs Scalability vs Maintainability",
+          "headers": ["Quality Attribute", "Purpose"],
+          "rows": [
+            ["Extensibility", "Support new functionality"],
+            ["Scalability", "Support increasing workload"],
+            ["Maintainability", "Support efficient changes and maintenance"],
+            ["Modifiability", "Limit the effort and impact of changes"],
+            ["Testability", "Enable reliable verification of behavior"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Example Social Media Feature Evolution",
+          "headers": ["Initial Features", "Possible Future Features"],
+          "rows": [
+            ["Create posts", "Stories and scheduled posts"],
+            ["Like posts", "Multiple reaction types"],
+            ["Comment on posts", "Nested replies"],
+            ["Follow users", "Recommendations"],
+            ["Basic newsfeed", "Ranked or personalized feeds"],
+            ["Basic notifications", "Email and push notification preferences"],
+            ["Image upload", "Video and other media types"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Coupling and Cohesion",
+          "content": "Coupling describes the dependencies between components. Cohesion describes how closely related the responsibilities within a component are. Clear module boundaries generally aim for meaningful cohesion and limited unnecessary coupling."
+        },
+        {
+          "type": "table",
+          "title": "Coupling and Cohesion",
+          "headers": ["Concept", "Example"],
+          "rows": [
+            [
+              "High coupling",
+              "Post service directly modifies notification database tables"
+            ],
+            [
+              "Lower coupling",
+              "Post service publishes a documented PostCreated event"
+            ],
+            [
+              "High cohesion",
+              "Post module owns post-related business operations"
+            ],
+            [
+              "Low cohesion",
+              "One module mixes payment, media, notification and unrelated logic"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Poorly Separated Application Structure",
+          "content": "src/\n  app.js\n  routes.js\n  database.js\n  helpers.js\n\nPossible problems as the application grows:\n- Unclear module ownership\n- Unrelated business logic mixed together\n- Difficult isolated testing\n- Changes may affect multiple features"
+        },
+        {
+          "type": "code",
+          "title": "Modular Backend Structure",
+          "content": "src/\n  modules/\n    auth/\n      controllers/\n      services/\n      repositories/\n      validators/\n      tests/\n    users/\n      controllers/\n      services/\n      repositories/\n    posts/\n      controllers/\n      services/\n      repositories/\n      events/\n    notifications/\n      services/\n      handlers/\n  infrastructure/\n    database/\n    cache/\n    messaging/\n  shared/\n    middleware/\n    errors/\n    utilities/"
+        },
+        {
+          "type": "text",
+          "title": "Separation of Concerns",
+          "content": "Separation of concerns divides a system into components with distinct responsibilities. HTTP routing, input validation, business rules, data access and external integrations should not be unnecessarily mixed."
+        },
+        {
+          "type": "table",
+          "title": "Component Responsibilities",
+          "headers": ["Component", "Responsibility"],
+          "rows": [
+            ["Router", "Map requests to handlers"],
+            ["Middleware", "Handle shared request concerns"],
+            ["Controller", "Translate HTTP requests and responses"],
+            ["Service", "Implement application and business operations"],
+            ["Repository", "Abstract persistence operations where useful"],
+            ["Validator", "Validate input contracts"],
+            ["Event handler", "Process documented domain events"],
+            ["Infrastructure adapter", "Communicate with external technologies"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Dependency Injection Example",
+          "content": "class UserService {\n  constructor(userRepository) {\n    this.userRepository = userRepository;\n  }\n\n  async getUser(id) {\n    return this.userRepository.findById(id);\n  }\n}\n\nconst userService = new UserService(\n  postgresUserRepository\n);\n\n// Tests can inject an in-memory repository.\n// The business service is not tied directly to database initialization."
+        },
+        {
+          "type": "text",
+          "title": "Event-Driven Extensibility",
+          "content": "When an operation produces a domain event, additional consumers can react to that event without requiring the original producer to contain every downstream feature. Reliable event delivery and contract evolution must still be designed."
+        },
+        {
+          "type": "code",
+          "title": "Extend Features Using Events",
+          "content": "Post Service\n     |\n     v\nPostCreated Event\n     |\n     +--> Feed Generation\n     +--> Notification Processing\n     +--> Analytics\n\nFuture consumers:\n     +--> Search Indexing\n     +--> Content Recommendations\n     +--> Moderation Workflow\n\nNew consumers use the documented event contract."
+        },
+        {
+          "type": "code",
+          "title": "Versioned Event Contract",
+          "content": "{\n  \"eventId\": \"evt_123\",\n  \"eventType\": \"PostCreated\",\n  \"version\": 1,\n  \"data\": {\n    \"postId\": \"post_123\",\n    \"authorId\": \"user_1\"\n  }\n}\n\nConsumers should tolerate compatible optional fields.\nBreaking changes require an explicit compatibility strategy."
+        },
+        {
+          "type": "table",
+          "title": "Backward-Compatible vs Breaking Changes",
+          "headers": ["Change", "Compatibility Consideration"],
+          "rows": [
+            [
+              "Add optional response field",
+              "Often backward-compatible if consumers tolerate unknown fields"
+            ],
+            ["Add optional request field", "Often backward-compatible"],
+            ["Remove response field", "May break existing consumers"],
+            ["Rename required field", "Breaking change"],
+            ["Change field data type", "Potentially breaking change"],
+            [
+              "Change operation semantics",
+              "May break consumers even if schema is unchanged"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Modular Monolith vs Microservices for Extensibility",
+          "headers": ["Feature", "Modular Monolith", "Microservices"],
+          "rows": [
+            [
+              "Deployment",
+              "Single deployable application",
+              "Independent service deployments"
+            ],
+            [
+              "Module boundaries",
+              "Enforced within application",
+              "Enforced through service contracts"
+            ],
+            ["Communication", "Often internal calls", "Network APIs or events"],
+            [
+              "Operational complexity",
+              "Usually lower initially",
+              "Usually higher"
+            ],
+            [
+              "Feature evolution",
+              "Can support clear modular changes",
+              "Can support independent service evolution"
+            ],
+            [
+              "Selection",
+              "Suitable for many initial systems",
+              "Useful when independent ownership or scaling is justified"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Extensibility and Maintainability Practices",
+          "items": [
+            "Use meaningful module boundaries",
+            "Keep responsibilities focused",
+            "Avoid circular dependencies",
+            "Define stable contracts",
+            "Separate business logic from infrastructure",
+            "Use automated unit and integration tests",
+            "Maintain contract tests for shared interfaces",
+            "Document configuration and deployment",
+            "Maintain architecture decision records",
+            "Refactor when complexity becomes measurable",
+            "Avoid abstractions that have no current justification"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Extensibility Consideration",
+          "content": "Extensibility does not require microservices. A well-structured modular monolith can support substantial feature growth. Introduce independently deployed services when domain ownership, team autonomy, deployment or scaling requirements justify the additional complexity."
+        }
+      ]
+    },
+    {
+      "step": "Usability & UX",
+      "phase": "Example",
+      "title": "Usability, Accessibility and User Experience",
+      "explanation": "Usability describes how easily users can understand and operate a system. User experience includes responsiveness, visual feedback, accessibility, error handling and behavior under real-world conditions such as slow networks and limited device resources.",
+      "keyIdea": "Backend performance is important, but the system must also provide an understandable, responsive and accessible experience.",
+      "takeaways": [
+        "Understand real user behavior",
+        "Support responsive application layouts",
+        "Provide loading and progress feedback",
+        "Handle empty and error states",
+        "Support accessibility",
+        "Optimize slow-network behavior",
+        "Prevent duplicate user actions",
+        "Measure frontend performance",
+        "Provide meaningful recovery options"
+      ],
+      "flow": "Network + Device + Buffer > Quality selection > Video playback",
+      "sections": [
+        {
+          "type": "table",
+          "title": "Important User Experience Requirements",
+          "headers": ["Requirement", "Example"],
+          "rows": [
+            ["Responsive design", "Support desktop, tablet and mobile layouts"],
+            [
+              "Accessibility",
+              "Support keyboard navigation and assistive technologies"
+            ],
+            ["Loading feedback", "Display progress or skeleton UI"],
+            ["Empty state", "Explain when no data is available"],
+            ["Error state", "Explain failures and provide recovery actions"],
+            ["Navigation", "Maintain understandable page organization"],
+            ["Network resilience", "Handle slow or interrupted connections"],
+            ["Feedback", "Confirm successful or failed user operations"],
+            ["Performance", "Reduce unnecessary rendering and data transfers"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Frontend Application States",
+          "headers": ["State", "Expected Behavior"],
+          "rows": [
+            ["Idle", "Display the initial interface"],
+            ["Loading", "Show meaningful progress feedback"],
+            ["Success", "Display the requested data or result"],
+            ["Empty", "Explain why no items are available"],
+            ["Error", "Provide understandable error information"],
+            [
+              "Offline",
+              "Indicate connection loss and available offline functionality"
+            ],
+            [
+              "Refreshing",
+              "Update data without unnecessary interface disruption"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "React UI State Example",
+          "content": "function ProductList({ products, loading, error }) {\n  if (loading) {\n    return <p role=\"status\">Loading products...</p>;\n  }\n\n  if (error) {\n    return <p role=\"alert\">Unable to load products.</p>;\n  }\n\n  if (products.length === 0) {\n    return <p>No products found.</p>;\n  }\n\n  return (\n    <ul>\n      {products.map(product => (\n        <li key={product.id}>{product.name}</li>\n      ))}\n    </ul>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "title": "Frontend Performance",
+          "content": "Frontend performance affects how quickly users can see content, interact with controls and complete their tasks. A fast API does not guarantee a fast interface if the browser must download large assets or execute expensive JavaScript."
+        },
+        {
+          "type": "table",
+          "title": "Frontend Performance Metrics",
+          "headers": ["Metric", "Meaning"],
+          "rows": [
+            ["TTFB", "Time until the first response byte is received"],
+            ["FCP", "Time until the browser first renders content"],
+            [
+              "LCP",
+              "Time until the largest qualifying visible content element is rendered"
+            ],
+            ["INP", "Measures responsiveness to user interactions"],
+            ["CLS", "Measures unexpected layout movement"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Illustrative Frontend Quality Targets",
+          "headers": ["Metric", "Example Target"],
+          "rows": [
+            ["LCP", "At most 2.5 seconds"],
+            ["INP", "At most 200 ms"],
+            ["CLS", "At most 0.1"],
+            [
+              "Measurement",
+              "75th percentile of representative real-user visits"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Frontend Performance Techniques",
+          "items": [
+            "Optimize images and media formats",
+            "Lazy-load noncritical resources",
+            "Avoid unnecessarily large JavaScript bundles",
+            "Use code splitting",
+            "Use caching for static assets",
+            "Avoid unnecessary React re-renders",
+            "Use pagination or virtualization for large lists",
+            "Reduce unnecessary API requests",
+            "Provide predictable loading states",
+            "Measure real-user performance"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Accessibility",
+          "content": "Accessibility ensures that people with different abilities can understand, navigate and interact with the application. Accessibility requirements should be defined early rather than treated as optional visual improvements."
+        },
+        {
+          "type": "list",
+          "title": "Accessibility Requirements",
+          "items": [
+            "Use semantic HTML elements",
+            "Support keyboard navigation",
+            "Provide visible focus indicators",
+            "Associate form inputs with labels",
+            "Provide meaningful image alternative text",
+            "Provide sufficient color contrast",
+            "Avoid communicating state using color alone",
+            "Support screen-reader announcements where necessary",
+            "Respect reduced-motion preferences",
+            "Provide accessible error messages"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Adaptive Bitrate Streaming",
+          "content": "Adaptive bitrate streaming selects among available media representations according to estimated network throughput, playback buffer conditions and device capabilities. It helps reduce playback interruptions when network conditions change."
+        },
+        {
+          "type": "table",
+          "title": "Illustrative Video Quality Levels",
+          "headers": ["Resolution", "Example Video Bitrate"],
+          "rows": [
+            ["240p", "300 Kbps"],
+            ["360p", "750 Kbps"],
+            ["480p", "1.5 Mbps"],
+            ["720p", "3 Mbps"],
+            ["1080p", "5 Mbps"],
+            ["4K", "15 Mbps"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Adaptive Streaming Example",
+          "content": "Initial network throughput = 10 Mbps\nSelected quality = 1080p\n\nNetwork throughput drops to 2 Mbps.\nPlayer detects reduced throughput and buffer pressure.\nPlayer switches to a lower available bitrate.\n\nNetwork throughput later improves.\nPlayer increases quality when conditions permit.\n\nActual quality selection depends on bitrate ladder, buffer state and adaptation algorithm."
+        },
+        {
+          "type": "code",
+          "title": "Adaptive Streaming Architecture",
+          "content": "Uploaded Video\n      |\n      v\nTranscoding Workers\n      |\n      +--> 360p Representation\n      +--> 480p Representation\n      +--> 720p Representation\n      +--> 1080p Representation\n      |\n      v\nObject Storage + CDN\n      |\n      v\nVideo Player\n      |\n      +--> Estimate network throughput\n      +--> Observe playback buffer\n      +--> Consider device capabilities\n      |\n      v\nSelect suitable media representation"
+        },
+        {
+          "type": "table",
+          "title": "Optimistic vs Pessimistic UI Updates",
+          "headers": ["Feature", "Optimistic UI", "Pessimistic UI"],
+          "rows": [
+            [
+              "Behavior",
+              "Show expected result before confirmation",
+              "Wait for server confirmation"
+            ],
+            [
+              "Responsiveness",
+              "Can feel immediate",
+              "Depends on server latency"
+            ],
+            [
+              "Failure handling",
+              "Rollback or reconcile failed changes",
+              "Display failure without confirming success"
+            ],
+            [
+              "Suitable example",
+              "Reversible like operation",
+              "Payment confirmation"
+            ],
+            [
+              "Correctness concern",
+              "Temporary displayed state may differ from server",
+              "Users may wait longer"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Network Failure UX",
+          "headers": ["Scenario", "Expected User Experience"],
+          "rows": [
+            ["Slow API", "Display loading or progress feedback"],
+            ["Request timeout", "Explain timeout and offer safe retry"],
+            ["Offline", "Display connection status"],
+            ["Upload interrupted", "Support resumable upload where required"],
+            [
+              "Expired session",
+              "Request authentication without unnecessary data loss"
+            ],
+            [
+              "Payment response uncertain",
+              "Display pending status until verified"
+            ],
+            [
+              "No search results",
+              "Explain empty results and allow query changes"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example Usability Requirement",
+          "content": "Feature: Product Search\n\nRequirements:\n- Support desktop and mobile layouts\n- Search controls must be keyboard accessible\n- Display loading feedback while retrieving results\n- Display an empty state if no products match\n- Display an understandable error on failure\n- Allow users to retry failed requests\n- Preserve entered search criteria when appropriate\n\nPerformance:\nSearch suggestions p95 < 150 ms under defined load.\n\nValidation:\n- Keyboard accessibility tests\n- Mobile and desktop browser tests\n- Slow-network tests\n- Representative user task completion tests"
+        },
+        {
+          "type": "callout",
+          "title": "User Experience Consideration",
+          "content": "A fast response does not guarantee a successful user experience. Users also need understandable feedback, accessible controls and reliable behavior during failures. Example video bitrates and performance targets must be validated against the actual media, devices and network conditions."
+        }
+      ]
+    },
+    {
+      "step": "Security",
+      "phase": "Concept",
+      "title": "Security, Authentication, Authorization and Data Protection",
+      "explanation": "Security requirements define how the system protects identities, application resources, sensitive information and business operations. Security must be considered at client, application, network, storage and operational boundaries.",
+      "keyIdea": "Identify sensitive data, trust boundaries and permitted operations before implementing security mechanisms.",
+      "takeaways": [
+        "Authenticate users and services",
+        "Authorize every protected operation",
+        "Apply least-privilege access",
+        "Protect data in transit and at rest",
+        "Validate untrusted input",
+        "Store passwords securely",
+        "Manage credentials and secrets",
+        "Prevent excessive or abusive requests",
+        "Protect private media",
+        "Maintain appropriate security audit records"
+      ],
+      "flow": "Client > Identity check > Permission check > Protected resource",
+      "sections": [
+        {
+          "type": "table",
+          "title": "Core Security Properties",
+          "headers": ["Property", "Purpose"],
+          "rows": [
+            ["Confidentiality", "Prevent unauthorized information disclosure"],
+            ["Integrity", "Prevent unauthorized modification of data"],
+            ["Availability", "Maintain access to required system operations"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Authentication",
+          "content": "Authentication verifies the identity of a user, service or client. Common mechanisms include passwords, session identifiers, access tokens, passkeys and multi-factor authentication."
+        },
+        {
+          "type": "text",
+          "title": "Authorization",
+          "content": "Authorization determines whether an authenticated or otherwise identified principal is permitted to perform a specific operation on a resource."
+        },
+        {
+          "type": "table",
+          "title": "Authentication vs Authorization",
+          "headers": ["Feature", "Authentication", "Authorization"],
+          "rows": [
+            ["Question", "Who are you?", "What are you allowed to do?"],
+            ["Purpose", "Verify identity", "Verify permission"],
+            [
+              "Example",
+              "Validate login credentials",
+              "Check ownership of a post"
+            ],
+            [
+              "Mechanism",
+              "Session or token verification",
+              "Roles, policies and resource permissions"
+            ],
+            [
+              "Failure response",
+              "Usually 401 for missing or invalid HTTP authentication",
+              "Often 403 for a refused operation"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Authentication Mechanisms",
+          "headers": ["Mechanism", "Description"],
+          "rows": [
+            [
+              "Session-based authentication",
+              "Client sends a session identifier associated with server-managed session state"
+            ],
+            [
+              "Token-based authentication",
+              "Client presents a token representing granted access"
+            ],
+            ["API key", "Identifies an API client or integration"],
+            ["OAuth 2.0", "Framework for delegated authorization"],
+            ["OpenID Connect", "Identity layer built on OAuth 2.0"],
+            [
+              "Multi-factor authentication",
+              "Requires additional authentication factors"
+            ],
+            ["Passkeys", "Public-key-based authentication"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Token-Based Request Flow",
+          "content": "1. Client submits authentication request\n2. Server verifies credentials\n3. Server issues applicable access credentials\n4. Client sends access token with protected request\n5. Backend verifies token signature and required claims\n6. Backend verifies resource permissions\n7. Backend executes authorized operation\n8. Backend returns response"
+        },
+        {
+          "type": "code",
+          "title": "Protected API Request",
+          "content": "GET /api/v1/users/me\nAuthorization: Bearer <access_token>\nAccept: application/json\n\nBackend checks:\n- Token validity\n- Token expiration\n- Expected issuer and audience where applicable\n- Required permissions\n- Resource-level access rules"
+        },
+        {
+          "type": "table",
+          "title": "Session-Based vs Token-Based Authentication",
+          "headers": ["Feature", "Session-Based", "Self-Contained Token-Based"],
+          "rows": [
+            ["Client credential", "Session identifier", "Access token"],
+            [
+              "Server state",
+              "Usually requires session state",
+              "Can validate some claims without session lookup"
+            ],
+            [
+              "Revocation",
+              "Can invalidate stored session",
+              "May require short lifetimes or revocation mechanisms"
+            ],
+            [
+              "Scaling",
+              "May require shared session infrastructure",
+              "Can reduce some shared-session lookups"
+            ],
+            [
+              "Security concerns",
+              "Session theft and cookie-related risks",
+              "Token theft, validation and token lifecycle"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Authorization Models",
+          "headers": ["Model", "Description", "Example"],
+          "rows": [
+            [
+              "RBAC",
+              "Role-Based Access Control",
+              "Administrator, editor, viewer"
+            ],
+            [
+              "ABAC",
+              "Attribute-Based Access Control",
+              "Allow based on department and resource classification"
+            ],
+            [
+              "ACL",
+              "Access Control List",
+              "Specific users can access a document"
+            ],
+            [
+              "Relationship-based",
+              "Permissions based on resource relationships",
+              "A user can edit their own post"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Express.js Resource Authorization Example",
+          "content": "async function deletePost(req, res) {\n  const post = await postRepository.findById(req.params.id);\n\n  if (!post) {\n    return res.status(404).json({ message: 'Post not found' });\n  }\n\n  if (post.authorId !== req.user.id) {\n    return res.status(403).json({ message: 'Forbidden' });\n  }\n\n  await postRepository.deleteOwnedPost(\n    post.id,\n    req.user.id\n  );\n\n  return res.sendStatus(204);\n}\n\n// Assumes authentication middleware already verified req.user.\n// Ownership must also be enforced in the write operation where relevant."
+        },
+        {
+          "type": "table",
+          "title": "Encryption vs Hashing vs Encoding",
+          "headers": ["Mechanism", "Purpose", "Example"],
+          "rows": [
+            [
+              "Encryption",
+              "Protect confidentiality using a cryptographic key",
+              "AES-GCM"
+            ],
+            ["Hashing", "Produce a digest from input data", "SHA-256"],
+            [
+              "Password hashing",
+              "Protect password verification against offline guessing",
+              "Argon2id, bcrypt or scrypt"
+            ],
+            ["Encoding", "Represent data in another format", "Base64"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Secure Password Storage",
+          "content": "Passwords should not be stored as plaintext or using ordinary fast cryptographic hashes alone. Use a dedicated password-hashing algorithm with a unique salt and appropriate resource parameters."
+        },
+        {
+          "type": "code",
+          "title": "Illustrative Node.js Password Hashing",
+          "content": "import argon2 from 'argon2';\n\nconst passwordHash = await argon2.hash(password, {\n  type: argon2.argon2id\n});\n\nconst isValid = await argon2.verify(\n  storedPasswordHash,\n  submittedPassword\n);\n\n// Configure resource parameters appropriate to the deployment.\n// Never log submitted passwords or stored credentials."
+        },
+        {
+          "type": "table",
+          "title": "Data Protection",
+          "headers": ["Area", "Possible Protection"],
+          "rows": [
+            ["Data in transit", "TLS"],
+            ["Data at rest", "Database and storage encryption"],
+            ["Passwords", "Dedicated salted password hashing"],
+            ["API credentials", "Secret management infrastructure"],
+            [
+              "Private objects",
+              "Access policies and time-limited signed access"
+            ],
+            ["Backups", "Encryption and restricted recovery access"],
+            ["Sensitive logs", "Redaction and controlled access"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Application Security Risks",
+          "headers": ["Risk", "Possible Mitigation"],
+          "rows": [
+            ["SQL injection", "Parameterized queries and input validation"],
+            [
+              "Cross-site scripting",
+              "Context-aware output encoding and safe rendering"
+            ],
+            [
+              "Cross-site request forgery",
+              "Appropriate CSRF controls and cookie policies"
+            ],
+            ["Broken access control", "Server-side resource permission checks"],
+            [
+              "Credential guessing",
+              "Rate limiting and authentication protections"
+            ],
+            ["Sensitive data exposure", "Encryption and restricted access"],
+            [
+              "Server-side request forgery",
+              "Validate destinations and restrict outbound access"
+            ],
+            [
+              "Insecure file uploads",
+              "Verify size, type and actual file content"
+            ],
+            [
+              "Excessive resource consumption",
+              "Request limits, quotas and timeouts"
+            ],
+            ["Secret leakage", "Secret management and controlled logging"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Parameterized PostgreSQL Query",
+          "content": "const result = await pool.query(\n  'SELECT id, name FROM users WHERE id = $1',\n  [userId]\n);\n\n// Input is passed separately from the SQL statement.\n// Authorization must still be checked independently."
+        },
+        {
+          "type": "text",
+          "title": "Rate Limiting",
+          "content": "Rate limiting controls how many operations a client can perform within a defined interval. It can help protect authentication endpoints, public APIs and expensive resources from excessive usage."
+        },
+        {
+          "type": "code",
+          "title": "Illustrative Rate Limiting Policy",
+          "content": "General API:\n100 requests/minute per authenticated user\n\nLogin endpoint:\nSeparate limits based on relevant account and client signals\n\nLarge upload endpoint:\nApply upload-size and request-rate limits\n\nWhen rate limit is exceeded:\n429 Too Many Requests\n\nActual thresholds should be selected using workload and abuse-risk analysis."
+        },
+        {
+          "type": "text",
+          "title": "Private Media Access",
+          "content": "Private media should require appropriate authorization before delivery. Short-lived signed URLs can grant temporary access to specific storage or CDN resources without making the entire storage origin publicly accessible."
+        },
+        {
+          "type": "code",
+          "title": "Protected Media Delivery Flow",
+          "content": "Client requests private video\n          |\n          v\nApplication verifies authentication\n          |\n          v\nApplication verifies viewing permission\n          |\n          v\nGenerate short-lived signed URL\n          |\n          v\nClient requests authorized media\n          |\n          v\nCDN / Protected Object Storage"
+        },
+        {
+          "type": "table",
+          "title": "Security Architecture Boundaries",
+          "headers": ["Boundary", "Security Responsibility"],
+          "rows": [
+            [
+              "Client to gateway",
+              "TLS, request limits and appropriate filtering"
+            ],
+            [
+              "Gateway to application",
+              "Identity propagation and protected routing"
+            ],
+            ["Application to database", "Least-privilege database permissions"],
+            ["Service to service", "Service identity and authorization"],
+            ["Application to storage", "Scoped object permissions"],
+            [
+              "Deployment pipeline",
+              "Protected credentials and deployment permissions"
+            ],
+            ["Operations", "Restricted administrative access and auditing"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Security Requirements Checklist",
+          "items": [
+            "Identify sensitive data",
+            "Define user and service permissions",
+            "Enforce authentication for protected operations",
+            "Enforce resource-level authorization",
+            "Encrypt appropriate network and stored data",
+            "Use secure password verification",
+            "Validate untrusted input",
+            "Manage secrets outside application source code",
+            "Apply least-privilege permissions",
+            "Apply suitable abuse and rate limits",
+            "Protect private storage resources",
+            "Log relevant security-sensitive events",
+            "Review dependencies and deployment configuration",
+            "Test authorization and security boundaries"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Security Consideration",
+          "content": "Authentication does not automatically provide authorization. HTTPS does not prevent application-level access-control failures. Signed URLs and encryption reduce unauthorized media access but cannot eliminate every form of copying or piracy. Security requires multiple coordinated controls."
+        }
+      ]
+    },
+    {
+      "step": "Durability",
+      "phase": "Limitations",
+      "title": "Durability, Reliability and Disaster Recovery",
+      "explanation": "Durability describes the ability to preserve accepted data despite defined failures. Reliability describes the ability to perform intended operations correctly over time. Disaster recovery defines how the system restores service and data following significant failures.",
+      "keyIdea": "Define data-loss tolerance and recovery objectives independently from service availability.",
+      "takeaways": [
+        "Understand durability and availability separately",
+        "Identify critical persistent data",
+        "Define successful write acknowledgment",
+        "Understand replication and backups",
+        "Define Recovery Point Objective",
+        "Define Recovery Time Objective",
+        "Protect against corruption and accidental deletion",
+        "Test restoration and failover",
+        "Document disaster recovery procedures"
+      ],
+      "flow": "Write > Object storage + Replica > Backup > Restore test",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Durability?",
+          "content": "Durability describes whether successfully committed or acknowledged data survives the failures covered by the system's persistence guarantees. The exact guarantee depends on storage technology, replication, acknowledgment policy and failure model."
+        },
+        {
+          "type": "table",
+          "title": "Availability vs Durability vs Reliability",
+          "headers": ["Property", "Question", "Example"],
+          "rows": [
+            [
+              "Availability",
+              "Can users access the service?",
+              "API accepts requests"
+            ],
+            [
+              "Durability",
+              "Will accepted data survive failures?",
+              "Committed order remains stored after restart"
+            ],
+            [
+              "Reliability",
+              "Does the system perform intended operations correctly?",
+              "Order processing preserves expected business behavior"
+            ],
+            [
+              "Recoverability",
+              "Can service and data be restored?",
+              "Restore database after infrastructure failure"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Availability and Durability Scenarios",
+          "headers": ["Scenario", "Availability", "Durability"],
+          "rows": [
+            [
+              "Service unavailable but stored data remains intact",
+              "Reduced",
+              "Preserved under the scenario"
+            ],
+            [
+              "Service running but recent accepted records were lost",
+              "May remain available",
+              "Violated"
+            ],
+            [
+              "Service running and committed records preserved",
+              "Available",
+              "Preserved"
+            ],
+            [
+              "Temporary stale replica read",
+              "May remain available",
+              "Data may remain durable despite stale visibility"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Volatile vs Persistent Storage",
+          "content": "Volatile memory normally loses its contents when the process or machine loses power. Persistent storage is designed to retain data beyond process lifetime, subject to the guarantees of the storage mechanism."
+        },
+        {
+          "type": "table",
+          "title": "Storage Types",
+          "headers": ["Storage", "Characteristic", "Example"],
+          "rows": [
+            ["RAM", "Generally volatile", "Application memory"],
+            [
+              "Persistent local disk",
+              "Retains data across process restart within storage guarantees",
+              "SSD"
+            ],
+            [
+              "Database",
+              "Provides database-specific persistence guarantees",
+              "PostgreSQL"
+            ],
+            ["Object storage", "Stores persistent binary objects", "Amazon S3"],
+            [
+              "Replicated storage",
+              "Maintains additional copies",
+              "Database replicas"
+            ],
+            [
+              "Backup storage",
+              "Preserves selected historical recovery points",
+              "Independent backup repository"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Unsafe Write Acknowledgment Example",
+          "content": "Client submits order\n        |\n        v\nApplication stores order only in RAM\n        |\n        v\nApplication returns success\n        |\n        X Process crashes\n\nResult:\nThe acknowledged order may be permanently lost.\n\nCritical business operations require appropriate durable acknowledgment."
+        },
+        {
+          "type": "code",
+          "title": "Durable Write Acknowledgment Example",
+          "content": "Client submits order\n        |\n        v\nApplication validates business rules\n        |\n        v\nDatabase transaction commits\n        |\n        v\nRequired durability conditions satisfied\n        |\n        v\nApplication returns success\n\nActual failure guarantees depend on database and replication configuration."
+        },
+        {
+          "type": "text",
+          "title": "Replication",
+          "content": "Replication creates additional copies of data across nodes or failure domains. It can improve redundancy and recovery, but does not necessarily protect against incorrect writes, accidental deletion or correlated failures."
+        },
+        {
+          "type": "text",
+          "title": "Backups",
+          "content": "Backups preserve recoverable copies of data from selected points in time. Independent backups help recover from scenarios that may also damage or modify replicated data."
+        },
+        {
+          "type": "table",
+          "title": "Replication vs Backups",
+          "headers": ["Feature", "Replication", "Backups"],
+          "rows": [
+            [
+              "Primary goal",
+              "Redundancy and availability",
+              "Historical recovery"
+            ],
+            [
+              "Data freshness",
+              "Often near current state",
+              "Depends on backup and log retention"
+            ],
+            [
+              "Accidental deletion",
+              "May propagate to replicas",
+              "Earlier copy may remain recoverable"
+            ],
+            [
+              "Failover",
+              "Can support rapid service recovery",
+              "Usually requires restoration"
+            ],
+            [
+              "Recovery scope",
+              "Current replicated state",
+              "Selected historical state"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Backup Strategies",
+          "headers": ["Strategy", "Description"],
+          "rows": [
+            ["Full backup", "Complete selected dataset"],
+            [
+              "Incremental backup",
+              "Changes since the relevant previous backup"
+            ],
+            ["Differential backup", "Changes since the last full backup"],
+            ["Snapshot", "Point-in-time storage or database state"],
+            [
+              "Continuous log archiving",
+              "Retain transaction logs for historical recovery"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Recovery Point Objective (RPO)",
+          "content": "RPO defines the maximum acceptable data-loss window measured backward from a failure. It expresses how recent the recovered data must be."
+        },
+        {
+          "type": "text",
+          "title": "Recovery Time Objective (RTO)",
+          "content": "RTO defines the target maximum duration within which the required service must be restored following a disruption."
+        },
+        {
+          "type": "table",
+          "title": "RPO vs RTO",
+          "headers": ["Feature", "RPO", "RTO"],
+          "rows": [
+            [
+              "Question",
+              "How much recent data can be lost?",
+              "How long can recovery take?"
+            ],
+            ["Measurement", "Time before failure", "Time after failure"],
+            ["Example target", "5 minutes", "30 minutes"],
+            [
+              "Influenced by",
+              "Persistence, backups and replication lag",
+              "Failover and restoration procedures"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Recovery Objective Timeline",
+          "content": "09:55 - Earliest acceptable recovery point\n10:00 - Database failure\n10:30 - Target service restoration deadline\n\nRPO = 5 minutes\nRTO = 30 minutes\n\nRecovery requirements:\n- Restore data to 09:55 or later\n- Restore required service by 10:30\n\nActual recovery performance must be verified."
+        },
+        {
+          "type": "table",
+          "title": "Illustrative Recovery Requirements",
+          "headers": ["Data Category", "Possible Requirement"],
+          "rows": [
+            [
+              "Confirmed financial transactions",
+              "Preserve acknowledged transactions under the specified failure model"
+            ],
+            [
+              "Confirmed ticket bookings",
+              "Preserve confirmed reservation records"
+            ],
+            [
+              "User-generated content",
+              "Define acceptable recovery-point and retention targets"
+            ],
+            [
+              "Search indexes",
+              "Rebuild from authoritative data when necessary"
+            ],
+            ["Temporary cache", "Data may be reconstructable"],
+            [
+              "Analytics aggregates",
+              "Define acceptable recomputation and recovery window"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Data Integrity",
+          "content": "Data integrity ensures information remains correct and protected against unintended modification or corruption. Database constraints, checksums, validation and reconciliation procedures help detect or prevent different forms of integrity failure."
+        },
+        {
+          "type": "table",
+          "title": "Failure Scenarios and Recovery Requirements",
+          "headers": ["Failure", "Possible Recovery Mechanism"],
+          "rows": [
+            ["Application crash", "Restart and recover from durable state"],
+            ["Database primary failure", "Controlled replica promotion"],
+            ["Disk failure", "Recover from redundant storage or backups"],
+            ["Accidental deletion", "Restore historical data"],
+            ["Database corruption", "Recover verified clean data"],
+            [
+              "Availability-zone failure",
+              "Use redundant infrastructure in surviving zones"
+            ],
+            ["Regional failure", "Execute regional disaster recovery plan"],
+            ["Lost search index", "Rebuild from authoritative database"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Disaster Recovery Strategies",
+          "headers": ["Strategy", "Description"],
+          "rows": [
+            [
+              "Backup and restore",
+              "Recreate service and data from stored recovery material"
+            ],
+            ["Pilot light", "Maintain essential recovery infrastructure"],
+            ["Warm standby", "Maintain a smaller running recovery environment"],
+            [
+              "Active-active",
+              "Serve traffic from multiple environments with suitable recovery capacity"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Durability and Recovery Practices",
+          "items": [
+            "Identify authoritative data stores",
+            "Define durable acknowledgment requirements",
+            "Use suitable transaction guarantees",
+            "Maintain appropriate replication",
+            "Maintain independently recoverable backups",
+            "Protect backups against unauthorized access and deletion",
+            "Verify backup completeness",
+            "Perform periodic restoration tests",
+            "Measure actual recovery time",
+            "Document failover and failback procedures",
+            "Monitor replication and backup failures",
+            "Define retention policies"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example Durability Requirement",
+          "content": "Resource: Confirmed Orders\n\nWrite acknowledgment:\nReturn success only after required transaction durability conditions are satisfied.\n\nRecovery requirements:\n- Preserve acknowledged orders under specified single-node failure conditions\n- Regional disaster recovery RPO: 5 minutes\n- Regional disaster recovery RTO: 30 minutes\n\nValidation:\n- Crash application after successful order creation\n- Simulate database primary failure\n- Verify restored order records\n- Test regional recovery procedures\n\nDocument which failure scenarios each guarantee covers."
+        },
+        {
+          "type": "callout",
+          "title": "Durability Consideration",
+          "content": "Replication is not a replacement for backups, and having backups does not prove recoverability. Recovery requires valid backup data, necessary credentials, restoration procedures, sufficient infrastructure and successful recovery testing."
+        }
+      ]
+    },
+    {
+      "step": "Summary",
+      "phase": "Reference",
+      "title": "Complete Requirement Gathering and System Specification",
+      "explanation": "A complete requirement gathering document identifies the business objective, users, system scope, functional requirements, measurable quality targets, data requirements, constraints, assumptions and acceptance criteria. This document becomes the foundation for capacity estimation and subsequent architectural decisions.",
+      "keyIdea": "The final deliverable should be a clear and testable requirements contract rather than a list of technologies.",
+      "takeaways": [
+        "Define the business problem",
+        "Identify user types",
+        "Define in-scope and out-of-scope features",
+        "Document functional requirements",
+        "Define measurable non-functional requirements",
+        "Identify important business invariants",
+        "Document data and integration requirements",
+        "Record constraints and assumptions",
+        "Define acceptance criteria",
+        "Identify unresolved requirements",
+        "Use the requirements as input to capacity estimation"
+      ],
+      "flow": "Scope + Functional needs + Quality targets > Requirements contract",
+      "sections": [
+        {
+          "type": "table",
+          "title": "Complete Requirement Gathering Reference",
+          "headers": ["Category", "What to Define"],
+          "rows": [
+            ["Business objective", "Problem and expected business outcome"],
+            ["Users", "Actors and responsibilities"],
+            ["Scope", "Included and excluded capabilities"],
+            ["Functional requirements", "Features and business operations"],
+            ["Business rules", "Correctness conditions and constraints"],
+            ["Availability", "Measurable service availability target"],
+            ["Consistency", "Data visibility and correctness guarantees"],
+            ["Latency", "Operation-specific response-time targets"],
+            ["Scalability", "Current and future workload requirements"],
+            ["Extensibility", "Expected feature evolution"],
+            ["Maintainability", "Change, testing and operational requirements"],
+            ["Usability", "User experience and accessibility"],
+            ["Security", "Identity, permissions and data protection"],
+            ["Durability", "Accepted data preservation requirements"],
+            ["Recoverability", "RPO, RTO and restoration requirements"],
+            ["Observability", "Monitoring and diagnostic requirements"],
+            [
+              "Constraints",
+              "Cost, time, infrastructure and external limitations"
+            ],
+            [
+              "Acceptance criteria",
+              "Evidence required to consider a requirement satisfied"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Additional Quality Attributes",
+          "content": "Depending on the system, requirements may also include interoperability, compatibility, testability, portability, auditability, privacy, supportability and operational efficiency."
+        },
+        {
+          "type": "table",
+          "title": "Additional Non-Functional Requirements",
+          "headers": ["Requirement", "Example"],
+          "rows": [
+            [
+              "Interoperability",
+              "Communicate with external systems through documented contracts"
+            ],
+            ["Compatibility", "Support defined browsers and client versions"],
+            ["Portability", "Deploy within required supported environments"],
+            [
+              "Testability",
+              "Verify critical business operations automatically"
+            ],
+            [
+              "Auditability",
+              "Record relevant sensitive administrative operations"
+            ],
+            [
+              "Privacy",
+              "Limit access, collection and retention of personal data"
+            ],
+            ["Observability", "Measure important service behavior"],
+            ["Operability", "Support safe deployments, rollback and recovery"],
+            [
+              "Cost efficiency",
+              "Operate within the approved infrastructure budget"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Example System: Instagram Newsfeed",
+          "content": "Design an Instagram-like newsfeed system that allows users to publish posts, follow accounts, retrieve personalized feeds and interact with published content."
+        },
+        {
+          "type": "table",
+          "title": "User Types and Scope",
+          "headers": ["Category", "Requirement"],
+          "rows": [
+            ["Primary user", "Registered application user"],
+            [
+              "Core objective",
+              "Share content and discover followed users' posts"
+            ],
+            [
+              "In scope",
+              "Posts, follows, feed, likes, comments and notifications"
+            ],
+            ["Out of scope", "Direct messages, live streaming and advertising"],
+            ["Media", "Store and deliver supported images and videos"],
+            [
+              "External dependencies",
+              "Define required media and notification integrations"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Functional Requirements Specification",
+          "headers": ["ID", "Requirement", "Priority"],
+          "rows": [
+            ["FR-001", "Create a post", "Must Have"],
+            ["FR-002", "Follow another user", "Must Have"],
+            ["FR-003", "Unfollow another user", "Must Have"],
+            ["FR-004", "Retrieve personalized newsfeed", "Must Have"],
+            ["FR-005", "Like and unlike posts", "Must Have"],
+            ["FR-006", "Comment on posts", "Must Have"],
+            ["FR-007", "Delete permitted content", "Must Have"],
+            ["FR-008", "Receive notifications", "Should Have"],
+            ["FR-009", "View permitted user profiles", "Must Have"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Non-Functional Requirements Specification",
+          "headers": ["ID", "Quality Attribute", "Illustrative Requirement"],
+          "rows": [
+            [
+              "NFR-001",
+              "Availability",
+              "99.99% time-based availability over 365 days"
+            ],
+            [
+              "NFR-002",
+              "Feed latency",
+              "p95 below 2 seconds under expected peak load"
+            ],
+            [
+              "NFR-003",
+              "General API latency",
+              "p95 below 200 ms for selected operations"
+            ],
+            [
+              "NFR-004",
+              "Feed freshness",
+              "99% of eligible updates visible within 2 seconds"
+            ],
+            [
+              "NFR-005",
+              "Consistency",
+              "Eventual consistency permitted for derived feeds"
+            ],
+            [
+              "NFR-006",
+              "Scalability",
+              "Handle defined peak traffic and planned growth"
+            ],
+            [
+              "NFR-007",
+              "Security",
+              "Enforce identity and resource access permissions"
+            ],
+            [
+              "NFR-008",
+              "Durability",
+              "Preserve accepted posts under defined failure conditions"
+            ],
+            [
+              "NFR-009",
+              "Recovery",
+              "Illustrative RPO of 5 minutes and RTO of 30 minutes"
+            ],
+            [
+              "NFR-010",
+              "Usability",
+              "Responsive, accessible UI with meaningful error states"
+            ],
+            [
+              "NFR-011",
+              "Extensibility",
+              "Support additional features through clear module boundaries"
+            ],
+            [
+              "NFR-012",
+              "Observability",
+              "Monitor latency, traffic, errors and resource saturation"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Example Business Invariants",
+          "headers": ["Operation", "Invariant"],
+          "rows": [
+            ["Create post", "Each accepted creation has a unique identifier"],
+            [
+              "Follow user",
+              "Duplicate requests must not create duplicate active follow relationships"
+            ],
+            ["Like post", "A user has at most one active like per post"],
+            ["Delete post", "Only authorized actors can delete the resource"],
+            [
+              "Private content",
+              "Unauthorized users cannot retrieve protected content"
+            ],
+            [
+              "Notifications",
+              "Retries must not cause unintended duplicate business effects"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Data Requirements",
+          "headers": ["Entity", "Information Required"],
+          "rows": [
+            ["User", "Identifier, profile and account metadata"],
+            ["Post", "Identifier, author, content and creation time"],
+            ["Follow", "Follower and followed account relationship"],
+            ["Like", "User and post relationship"],
+            ["Comment", "Identifier, author, post and content"],
+            ["Media", "Object reference, ownership and processing state"],
+            ["Feed entry", "User, post reference and ordering information"],
+            ["Notification", "Recipient, event reference and delivery state"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Initial Workload Assumptions",
+          "headers": ["Metric", "Illustrative Assumption"],
+          "rows": [
+            ["Monthly active users", "10 million"],
+            ["Daily active users", "1 million"],
+            ["Requests per active user per day", "100"],
+            ["Read traffic", "80%"],
+            ["Write traffic", "20%"],
+            ["Peak multiplier", "5x"],
+            ["Media size", "Estimate independently by media type"],
+            ["Data retention", "365 days for the selected estimation example"],
+            ["Growth", "Define expected future user and traffic increases"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Assumptions vs Constraints vs Requirements",
+          "content": "Requirements describe what must be satisfied. Assumptions describe conditions believed to be true but requiring validation. Constraints restrict available solutions."
+        },
+        {
+          "type": "table",
+          "title": "Requirements, Assumptions and Constraints",
+          "headers": ["Category", "Example"],
+          "rows": [
+            ["Requirement", "Feed API p95 below 2 seconds"],
+            ["Assumption", "Users generate 100 requests per day"],
+            ["Assumption", "80% of requests are reads"],
+            ["Constraint", "Infrastructure spending must remain within budget"],
+            ["Constraint", "Existing clients must remain compatible"],
+            ["Requirement", "Unauthorized users cannot access private posts"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Requirement Traceability",
+          "content": "Requirement traceability connects each important requirement to its design decision, implementation and validation evidence. It helps ensure that required behavior is not lost during architecture or implementation."
+        },
+        {
+          "type": "table",
+          "title": "Example Requirement Traceability Matrix",
+          "headers": ["Requirement", "Possible Design Decision", "Validation"],
+          "rows": [
+            [
+              "FR-001: Create post",
+              "Post API and durable database write",
+              "Integration test"
+            ],
+            [
+              "FR-004: Retrieve feed",
+              "Feed service and bounded query",
+              "End-to-end test"
+            ],
+            [
+              "NFR-001: Availability",
+              "Redundant application and storage infrastructure",
+              "Failure and recovery testing"
+            ],
+            [
+              "NFR-002: Feed latency",
+              "Query optimization, caching and pagination",
+              "Load testing"
+            ],
+            [
+              "NFR-004: Feed freshness",
+              "Reliable event publication and feed processing",
+              "Propagation-latency measurement"
+            ],
+            [
+              "NFR-007: Security",
+              "Resource-level authorization",
+              "Authorization tests"
+            ],
+            [
+              "NFR-009: Recovery",
+              "Replication, backups and recovery procedures",
+              "Restore test"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Requirements to Architecture Decisions",
+          "headers": ["Requirement", "Possible Architecture Component"],
+          "rows": [
+            [
+              "High request throughput",
+              "Load balancer and horizontally scaled application instances"
+            ],
+            ["Repeated data retrieval", "Application or distributed cache"],
+            ["Transactional correctness", "Suitable transactional database"],
+            ["Large media storage", "Object storage"],
+            ["Global media delivery", "CDN"],
+            ["Background processing", "Message queue and workers"],
+            [
+              "Event-driven integrations",
+              "Event broker and reliable publication"
+            ],
+            ["High availability", "Redundancy and controlled failover"],
+            ["Data recovery", "Independent backups and restoration procedures"],
+            [
+              "Security",
+              "Authentication, authorization and protected boundaries"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Reusable Requirements Document Template",
+          "content": "# System Requirements Specification\n\n## 1. System Overview\n- System name\n- Business problem\n- Business objective\n\n## 2. Users and Stakeholders\n- Primary users\n- Secondary users\n- External systems\n\n## 3. System Scope\n- In-scope features\n- Out-of-scope features\n\n## 4. Functional Requirements\n- Requirement ID\n- Actor\n- Operation\n- Business rules\n- Expected result\n- Failure conditions\n- Priority\n\n## 5. Non-Functional Requirements\n- Availability\n- Consistency\n- Latency\n- Scalability\n- Extensibility\n- Maintainability\n- Usability\n- Security\n- Durability\n- Recoverability\n- Observability\n\n## 6. Data Requirements\n- Entities\n- Data ownership\n- Retention\n- Privacy and access requirements\n\n## 7. Integration Requirements\n- External APIs\n- Events\n- Dependency constraints\n\n## 8. Assumptions\n- Active users\n- Activity frequency\n- Workload characteristics\n- Growth expectations\n\n## 9. Constraints\n- Budget\n- Timeline\n- Infrastructure\n- Team capabilities\n\n## 10. Acceptance Criteria\n- Functional validation\n- Performance validation\n- Security validation\n- Recovery validation\n\n## 11. Open Questions\n- Unresolved requirements\n- Owner\n- Required decision\n\n## 12. Requirement Traceability\n- Requirement ID\n- Design decision\n- Validation evidence"
+        },
+        {
+          "type": "list",
+          "title": "Requirement Gathering Checklist",
+          "items": [
+            "Understand the business problem",
+            "Identify stakeholders and user types",
+            "Define system boundaries",
+            "Identify required and optional features",
+            "Document out-of-scope capabilities",
+            "Define business rules",
+            "Define acceptance criteria",
+            "Define availability targets",
+            "Define data consistency requirements",
+            "Define operation-specific latency targets",
+            "Define expected scalability and growth",
+            "Define extensibility and maintainability requirements",
+            "Define usability and accessibility requirements",
+            "Define security and privacy requirements",
+            "Define data durability requirements",
+            "Define RPO and RTO",
+            "Identify data and integration requirements",
+            "Document workload assumptions",
+            "Document technical and business constraints",
+            "Identify unresolved questions",
+            "Review requirements before architecture decisions"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Next Step: Capacity Estimation",
+          "content": "Requirement Gathering Output\n          |\n          +--> Active users\n          +--> User activity assumptions\n          +--> Read / write characteristics\n          +--> Data requirements\n          +--> Performance targets\n          +--> Availability requirements\n          |\n          v\nCapacity Estimation\n          |\n          +--> Average and peak RPS\n          +--> Database workload\n          +--> Storage capacity\n          +--> Cache memory\n          +--> Network bandwidth\n          +--> Server count\n          +--> Infrastructure cost\n          |\n          v\nAPI Design and High-Level Architecture"
+        },
+        {
+          "type": "callout",
+          "title": "Final Requirement Gathering Outcome",
+          "content": "Requirement gathering establishes the foundation for every architectural decision. A successful requirements document clearly explains what the system must do, how well it must operate, which constraints apply and how the requirements will be validated. Revise assumptions and targets when business needs or measured evidence change."
+        }
+      ]
+    }
+  ]
+}

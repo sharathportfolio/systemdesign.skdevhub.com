@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "15. CDN — Delivering Images and Videos",
+  "subtitle": "Instagram Newsfeed · Chapter 15 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Distant origin adds latency and traffic",
+      "Fetching the same image from distant object storage for each user repeats origin transfers.",
+      "Cacheable media can be delivered closer to users.",
+      [
+        "Cacheable media can be delivered closer to users."
+      ],
+      "Client > Distant object storage",
+      null,
+      null
+    ],
+    [
+      "Hit",
+      "Concept",
+      "Edge cache serves media",
+      "The client requests a media URL and a nearby CDN edge serves cached content if present.",
+      "The origin does not need to serve this hit.",
+      [
+        "The origin does not need to serve this hit."
+      ],
+      "Client > CDN edge hit > Media",
+      null,
+      null
+    ],
+    [
+      "Miss",
+      "Example",
+      "Fetch from object storage",
+      "On a cache miss, CDN fetches the media from origin object storage and returns it to the client.",
+      "The source example is an image requested by a user in India.",
+      [
+        "The source example is an image requested by a user in India."
+      ],
+      "Client > CDN miss > Object storage > Media",
+      null,
+      null
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Separate CDN media from feed metadata",
+      "A CDN reduces origin traffic and improves global media delivery for cacheable objects.",
+      "Actual egress still depends on content and cache behavior.",
+      [
+        "Actual egress still depends on content and cache behavior."
+      ],
+      "Feed reader + CDN > Client",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-14"
+}

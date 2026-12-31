@@ -1,0 +1,506 @@
+{
+  "framework": [
+    [
+      "Requirement Gathering",
+      "Define the users, scope, functional requirements and non-functional requirements.",
+      "Identify user roles, features, out-of-scope items, latency, availability, consistency, scalability, security and usability.",
+      "Deliverables: feature list, scope boundaries and measurable service targets."
+    ],
+    [
+      "Capacity Estimation",
+      "Translate assumptions into workloads and infrastructure requirements.",
+      "Estimate DAU and MAU, reads and writes, average and peak RPS, storage, cache working set and network bandwidth. Distinguish user operations from API requests.",
+      "Deliverables: assumptions, calculation steps, workload table, retention and capacity headroom."
+    ],
+    [
+      "API Design",
+      "Specify how clients interact with the system.",
+      "Define endpoints, HTTP methods, request and response bodies, authorization, error responses, pagination and idempotency.",
+      "Deliverables: API contract and examples."
+    ],
+    [
+      "High-Level Design",
+      "Connect the major components and trace each request.",
+      "Start simple: client, gateway, load balancer, application services, storage, cache and asynchronous queues. Draw separate read and write paths.",
+      "Deliverables: component diagram, sequence diagrams, responsibilities."
+    ],
+    [
+      "Deep Dive & Low-Level Design",
+      "Choose data models, algorithms and internal mechanisms.",
+      "Design schemas, indexes, partition keys, replication, cache invalidation, asynchronous event handling and critical algorithms.",
+      "Deliverables: schema, access patterns, decision rationale and alternatives."
+    ],
+    [
+      "Bottlenecks & Trade-offs",
+      "Evaluate failure scenarios and scalability.",
+      "Consider hotspots, overload, stale reads, dependency failures, recovery, cost, security and observability. Compare alternatives against requirements.",
+      "Deliverables: failure-mode analysis, mitigation plan, trade-offs and final summary."
+    ]
+  ],
+  "concepts": [
+    {
+      "group": "Fundamentals",
+      "name": "Latency",
+      "desc": "Time taken for an operation; use p95 and p99 to expose slow requests."
+    },
+    {
+      "group": "Fundamentals",
+      "name": "Throughput",
+      "desc": "Completed operations per time interval. Estimate average and peak rates separately."
+    },
+    {
+      "group": "Fundamentals",
+      "name": "Scalability",
+      "desc": "Ability to handle growing demand by increasing resources or improving efficiency."
+    },
+    {
+      "group": "Fundamentals",
+      "name": "Vertical scaling",
+      "desc": "Increase capacity of an existing machine; limited by machine size and failure domain."
+    },
+    {
+      "group": "Fundamentals",
+      "name": "Horizontal scaling",
+      "desc": "Distribute work across more instances; requires coordination and partitioning."
+    },
+    {
+      "group": "Fundamentals",
+      "name": "Availability",
+      "desc": "Fraction of time or eligible requests for which a service is usable."
+    },
+    {
+      "group": "Fundamentals",
+      "name": "Reliability",
+      "desc": "Ability to deliver correct service over time despite failures."
+    },
+    {
+      "group": "Fundamentals",
+      "name": "CAP theorem",
+      "desc": "During a network partition, a distributed system cannot guarantee both linearizable consistency and availability for all operations."
+    },
+    {
+      "group": "Fundamentals",
+      "name": "Consistency models",
+      "desc": "Define which values readers may observe; eventual consistency permits convergence after updates stop."
+    },
+    {
+      "group": "Fundamentals",
+      "name": "SLA, SLO & SLI",
+      "desc": "An SLI measures service behavior, an SLO sets a target, and an SLA defines contractual commitments."
+    },
+    {
+      "group": "Fundamentals",
+      "name": "Capacity estimation",
+      "desc": "Use workload assumptions and measured capacity to size infrastructure."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "DNS",
+      "desc": "Resolves domain names to records that help clients locate services."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "HTTP & HTTPS",
+      "desc": "Web request and response semantics; HTTPS encrypts transport with TLS."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "TCP & UDP",
+      "desc": "TCP offers ordered reliable byte streams; UDP sends datagrams without built-in delivery guarantees."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "Load balancer",
+      "desc": "Distributes traffic across healthy service instances."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "Forward proxy",
+      "desc": "Acts on behalf of clients when reaching upstream destinations."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "Reverse proxy",
+      "desc": "Receives requests on behalf of backend services and forwards them."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "API gateway",
+      "desc": "API entry point for routing, authentication, quotas and policies."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "REST API",
+      "desc": "Resource-oriented interface commonly using HTTP methods and status codes."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "GraphQL",
+      "desc": "Typed query language that allows clients to select response fields."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "gRPC",
+      "desc": "Typed remote procedure calls, commonly using Protocol Buffers and HTTP/2."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "WebSockets",
+      "desc": "Persistent bidirectional communication channel."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "Server-sent events",
+      "desc": "One-way server-to-client events streamed over HTTP."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "Monolith",
+      "desc": "Single deployable application, potentially organized into separate modules."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "Microservices",
+      "desc": "Independently deployable services with explicit boundaries and distributed-system trade-offs."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "Serverless",
+      "desc": "Managed compute and services; consider cold starts, quotas and billing."
+    },
+    {
+      "group": "Networking & Architecture",
+      "name": "Ingress & egress",
+      "desc": "Data entering and leaving a system; estimate them separately."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "SQL vs NoSQL",
+      "desc": "Choose data stores by access patterns, consistency, constraints and operational needs."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "ACID & BASE",
+      "desc": "ACID describes transaction properties; BASE is a broad eventual-consistency-oriented design philosophy."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Database indexing",
+      "desc": "Speeds selected queries at the cost of storage and write overhead."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Compound indexes",
+      "desc": "Indexes multiple fields in an order suited to query filters and sorting."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Replication",
+      "desc": "Maintains copies of data for resilience; asynchronous copies may lag."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Sharding & partitioning",
+      "desc": "Divide a data set across partitions to distribute storage and workload."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Consistent hashing",
+      "desc": "Reduces key remapping when nodes join or leave a distributed hash space."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Normalization & denormalization",
+      "desc": "Reduce duplication or intentionally duplicate data for efficient reads."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Graph database",
+      "desc": "Models entities as nodes and relationships as edges; useful for traversal."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Key-value database",
+      "desc": "Stores values addressed by keys, suited to direct lookups."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Data modeling",
+      "desc": "Design data structures around access patterns and integrity constraints."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Object storage",
+      "desc": "Stores large objects by key, separately from application metadata."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Pre-signed URLs",
+      "desc": "Temporary bearer credentials for specific object operations; scope and expiry matter."
+    },
+    {
+      "group": "Databases & Storage",
+      "name": "Hot partitions",
+      "desc": "Uneven load concentrated on a small set of partitions; mitigate with appropriate key design."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "Caching & Redis",
+      "desc": "Reuse hot data to reduce database work and latency. Redis is an in-memory data store often used as a cache."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "Cache hit & miss",
+      "desc": "A hit serves cached data; a miss requires fetching or computing the data."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "Cache-aside",
+      "desc": "Application reads cache first, then retrieves source data and populates cache on misses."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "Read-through & write-through",
+      "desc": "Cache abstraction loads data on reads or synchronously coordinates writes with backing storage."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "Write-back",
+      "desc": "Acknowledges writes before persistence to backing storage; durability requires care."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "Cache invalidation",
+      "desc": "Remove or update stale entries following source changes."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "TTL & eviction",
+      "desc": "TTL controls expiry; eviction removes entries under memory pressure."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "LRU & LFU",
+      "desc": "Evict less recently or less frequently used entries respectively."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "Cache stampede & coalescing",
+      "desc": "Concurrent misses can overload a database; coalesce requests and stagger expiry."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "Redis Cluster",
+      "desc": "Distributes keys across slots and supports cluster-aware routing and failover."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "CDN",
+      "desc": "Edge delivery caches media close to users and reduces origin traffic."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "Pagination",
+      "desc": "Return bounded pages; cursor pagination is useful for changing feeds."
+    },
+    {
+      "group": "Caching & Performance",
+      "name": "Connection pooling",
+      "desc": "Reuse connections to avoid setup overhead and bound resource consumption."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Message queues",
+      "desc": "Buffer asynchronous work between producers and consumers."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Producers, consumers & workers",
+      "desc": "Producers publish work; consumers read it; workers execute tasks."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Kafka",
+      "desc": "Partitioned durable event stream with ordering within partitions."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Pub/sub",
+      "desc": "Publish events to independent subscribers without direct coupling."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Event-driven architecture",
+      "desc": "Components respond asynchronously to events."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Transactional outbox",
+      "desc": "Persist business changes and an event record in the same transaction; relay the event later."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Dead-letter queues",
+      "desc": "Isolate messages that cannot be processed after retry policies are exhausted."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Fan-out on write",
+      "desc": "Precompute feed entries on post creation; fast reads trade off against write amplification."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Fan-out on read",
+      "desc": "Fetch and merge posts at read time; less precomputation, more read work."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Hybrid fan-out",
+      "desc": "Push ordinary-account posts and pull high-follower posts at read time."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Celebrity problem",
+      "desc": "A single popular account may cause millions of feed writes per post."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Chronological ordering",
+      "desc": "Sort by timestamp plus a stable tie-breaker for predictable pagination."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Idempotency & deduplication",
+      "desc": "Repeated processing should not create duplicate effects; use unique event or entity keys."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Distributed locks",
+      "desc": "Coordinate access to shared resources; lease expiry and fencing matter."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Distributed ID generation",
+      "desc": "Generate IDs across nodes with a uniqueness guarantee or collision checks."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Base62 & hashing",
+      "desc": "Base62 encodes an integer using 62 symbols; hashing maps inputs into a finite space and can collide."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Media processing",
+      "desc": "Generate validated, compressed and transcoded derivatives of uploads."
+    },
+    {
+      "group": "Distributed Systems",
+      "name": "Adaptive bitrate streaming",
+      "desc": "Select or switch video renditions according to playback conditions."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Rate limiting",
+      "desc": "Restrict request volume per identity or scope using explicit quotas."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Token bucket & leaky bucket",
+      "desc": "Token bucket allows bounded bursts; leaky bucket smooths output under a configured model."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Timeouts, retries & backoff",
+      "desc": "Bound wait time and retry transient failures with jitter and retry budgets."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Circuit breaker",
+      "desc": "Stop calls temporarily to an unhealthy dependency to prevent cascading failures."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Fault tolerance & failover",
+      "desc": "Continue service or recover using redundant components and failure detection."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Multi-zone deployment",
+      "desc": "Distribute capacity across separate failure domains."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Authentication & authorization",
+      "desc": "Verify identity and enforce permissions independently."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "JWT & OAuth 2.0",
+      "desc": "JWT is a token format; OAuth 2.0 is an authorization framework."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Observability",
+      "desc": "Use metrics, logs and traces to diagnose service behavior."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Health checks",
+      "desc": "Determine whether an instance is healthy or ready to receive traffic."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Backpressure & load shedding",
+      "desc": "Limit work or reject lower-priority requests when resources are saturated."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Graceful degradation",
+      "desc": "Keep critical features available when nonessential dependencies fail."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Disaster recovery",
+      "desc": "Use tested backups and recovery procedures aligned with RPO and RTO."
+    },
+    {
+      "group": "Reliability & Security",
+      "name": "Load testing",
+      "desc": "Measure behavior under realistic demand, including peaks and failure scenarios."
+    }
+  ],
+  "url": [
+    [
+      "Overview & Requirements",
+      "Create short links; redirect by code; optional custom aliases, expiry, deletion and click analytics. Non-functional goals: low latency, high availability and durable unique mappings."
+    ],
+    [
+      "Capacity Estimation",
+      "Illustrative workload: 1 million new URLs and 100 million redirects daily. Average creation rate ≈ 11.57/s; redirects ≈ 1,157.41/s. At 1 KB per mapping: 1 GB/day before indexes and replication. Use calculators for other assumptions."
+    ],
+    [
+      "API Design",
+      "POST /v1/urls — create a short link. GET /{code} — redirect. DELETE /v1/urls/{code} — deactivate an owned link. GET /v1/urls/{code}/stats — return analytics. Validate destination URL, ownership, expiry and quotas."
+    ],
+    [
+      "Three-tier Monolith",
+      "Client → load balancer → modular application → Redis / PostgreSQL. Separate presentation, business logic and persistence. Good starting point for modest traffic; application scaling remains coupled."
+    ],
+    [
+      "Microservices",
+      "API gateway → creation service / redirect service / analytics service. Redis caches mappings, authoritative storage enforces unique codes, event queue decouples click analytics. Independent scaling costs more operational complexity."
+    ],
+    [
+      "Serverless",
+      "API gateway → managed functions → managed key-value database. Conditional writes protect code uniqueness; async events deliver analytics. Consider cold starts, quotas and cost under sustained high load."
+    ],
+    [
+      "Deep Dive & Data Model",
+      "Mapping: short_code (unique), destination_url, owner_id, created_at, expires_at, status. Encode allocated unique IDs as Base62, or retry conditional writes for randomly generated codes. Cache-aside for reads; invalidate disabled links."
+    ],
+    [
+      "Bottlenecks & Trade-offs",
+      "Avoid hot keys, cache stampedes, open redirect abuse, phishing and collisions. Use rate limits, URL validation, bounded retry and observability. Prefer 302 for mutable links; 301 only for deliberately permanent redirects."
+    ]
+  ]
+}

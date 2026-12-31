@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-14",
+  "title": "HLD · Search properties",
+  "group": "High-Level Design",
+  "subtitle": "Airbnb System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Baseline scan",
+      "phase": "High-Level Design",
+      "title": "Baseline scan",
+      "explanation": "Direct filtering is simple but complex queries can overload transactional storage.",
+      "keyIdea": "Track index lag and use versioned upserts; a search result is not a booking guarantee.",
+      "takeaways": [
+        "Direct filtering is simple but complex queries can overload transactional storage.",
+        "Track index lag and use versioned upserts; a search result is not a booking guarantee."
+      ],
+      "flow": "Guest > Search service > Property DB",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Asynchronously index city, price, amenities and availability to support scalable filters."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 22–25."
+        }
+      ]
+    },
+    {
+      "step": "Indexing",
+      "phase": "High-Level Design",
+      "title": "Indexing",
+      "explanation": "Asynchronously index city, price, amenities and availability to support scalable filters.",
+      "keyIdea": "Track index lag and use versioned upserts; a search result is not a booking guarantee.",
+      "takeaways": [
+        "Asynchronously index city, price, amenities and availability to support scalable filters.",
+        "Track index lag and use versioned upserts; a search result is not a booking guarantee."
+      ],
+      "flow": "Property DB > Outbox > Search ingestion > Search index; Guest > Search service > Search index",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Direct filtering is simple but complex queries can overload transactional storage."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 22–25."
+        }
+      ]
+    }
+  ]
+}

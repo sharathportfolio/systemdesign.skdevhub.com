@@ -1,0 +1,8 @@
+[
+  "A database partition has finite capacity",
+  "Estimate retained bytes including index overhead and compare against safe partition size.",
+  "Compute partitions needed for storage and peak writes; choose the larger lower bound.",
+  "Validate read throughput, partition skew and replica placement before provisioning.",
+  "Writes|Primary partitions|Copies",
+  "Partition lower bounds"
+]

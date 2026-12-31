@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "Data modeling",
+  "subtitle": "Design data structures around access patterns and integrity constraints.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Data modeling matters",
+      "A schema built without query or consistency requirements causes expensive redesigns.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Design data structures around access patterns and integrity constraints.",
+        "Compare the starting state with the next scene."
+      ],
+      "Feature > Unclear schema"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Data modeling works",
+      "Model data around invariants and required reads and writes.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Access patterns > Data model > Constraints"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Data modeling",
+      "Model entities, cardinality, ownership and invariants around intended operations.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Model entities, cardinality, ownership and invariants around intended operations.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Required queries > Entities and relations > Keys and constraints"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Validate with representative data, migration paths and measured query performance.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Validate with representative data, migration paths and measured query performance.",
+        "Measure the effect with a representative workload."
+      ],
+      "Query workload > Index / projection > Tested model"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Document keys, cardinality, indexes, migration and ownership.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Document keys, cardinality, indexes, migration and ownership.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "New query > Index or projection"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Data modeling — technical summary",
+      "Model data around invariants and required reads and writes. Validate with representative data, migration paths and measured query performance.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A schema built without query or consistency requirements causes expensive redesigns.",
+        "Model data around invariants and required reads and writes.",
+        "Document keys, cardinality, indexes, migration and ownership."
+      ],
+      "Access patterns > Data model > Constraints"
+    ]
+  ],
+  "routeId": "concept-37"
+}

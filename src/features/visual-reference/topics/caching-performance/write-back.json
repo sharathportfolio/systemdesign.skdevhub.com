@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "Write-back",
+  "subtitle": "Acknowledges writes before persistence to backing storage; durability requires care.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Write-back matters",
+      "Synchronous persistence can delay writes during bursts.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Acknowledges writes before persistence to backing storage; durability requires care.",
+        "Compare the starting state with the next scene."
+      ],
+      "Write > Slow database"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Write-back works",
+      "Write-back defers backing-store persistence after accepting a write.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Write > Buffer / cache > Acknowledgement"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Write-back",
+      "A write-back cache accepts changes before asynchronously writing them to the backing store.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A write-back cache accepts changes before asynchronously writing them to the backing store.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Application > Write-back cache > Async flush"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Bound dirty data and preserve durability where required; a cache crash can otherwise lose acknowledged writes.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Bound dirty data and preserve durability where required; a cache crash can otherwise lose acknowledged writes.",
+        "Measure the effect with a representative workload."
+      ],
+      "Dirty entries > Durable buffer > Batched flush"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use durable buffering and recovery if acknowledged data must survive failures.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use durable buffering and recovery if acknowledged data must survive failures.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Dirty buffer > Async flush > Database"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Write-back — technical summary",
+      "Write-back defers backing-store persistence after accepting a write. Bound dirty data and preserve durability where required; a cache crash can otherwise lose acknowledged writes.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Synchronous persistence can delay writes during bursts.",
+        "Write-back defers backing-store persistence after accepting a write.",
+        "Use durable buffering and recovery if acknowledged data must survive failures."
+      ],
+      "Write > Buffer / cache > Acknowledgement"
+    ]
+  ],
+  "routeId": "concept-45"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "Replication",
+  "subtitle": "Maintains copies of data for resilience; asynchronous copies may lag.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Replication matters",
+      "One database is both a read bottleneck and a failure risk.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Maintains copies of data for resilience; asynchronous copies may lag.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Primary"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Replication works",
+      "Replication keeps data copies across nodes; acknowledgement and lag depend on the replication mode.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Write > Primary > Replica A + Replica B"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Replication",
+      "The primary writes changes to a log; replicas receive and apply changes according to the configured replication protocol.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The primary writes changes to a log; replicas receive and apply changes according to the configured replication protocol.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Write v2 > Primary > Replica A + Replica B"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Route suitable stale-tolerant reads to replicas, monitor lag and test primary promotion with fencing.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Route suitable stale-tolerant reads to replicas, monitor lag and test primary promotion with fencing.",
+        "Measure the effect with a representative workload."
+      ],
+      "Read router > Healthy replicas > Read capacity"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Replicas are not backups; test promotion and read consistency.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Replicas are not backups; test promotion and read consistency.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Reader > Lagging replica"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Replication — technical summary",
+      "Replication keeps data copies across nodes; acknowledgement and lag depend on the replication mode. Route suitable stale-tolerant reads to replicas, monitor lag and test primary promotion with fencing.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "One database is both a read bottleneck and a failure risk.",
+        "Replication keeps data copies across nodes; acknowledgement and lag depend on the replication mode.",
+        "Replicas are not backups; test promotion and read consistency."
+      ],
+      "Write > Primary > Replica A + Replica B"
+    ]
+  ],
+  "routeId": "concept-31"
+}

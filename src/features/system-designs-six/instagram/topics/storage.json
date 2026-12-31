@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-3",
+  "title": "Storage",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Storage",
+      "explanation": "The source assumes 20% text at 100 KB, 60% images at 0.5 MB, 20% video at 20 MB. Weighted mean is 4.32 MB and 50M posts give 216 TB/day.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "The source assumes 20% text at 100 KB, 60% images at 0.5 MB, 20% video at 20 MB. Weighted mean is 4.32 MB and 50M posts give 216 TB/day.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Post payload > Text + Image + Video > Object storage"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Storage",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Post payload > Text + Image + Video > Object storage"
+    }
+  ]
+}

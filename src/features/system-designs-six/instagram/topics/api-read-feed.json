@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-10",
+  "title": "API read feed",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "API read feed",
+      "explanation": "Use cursor pagination and filter content against current visibility.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Use cursor pagination and filter content against current visibility.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Client > GET /v1/feed > Feed reader"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate API read feed",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Client > GET /v1/feed > Feed reader"
+    }
+  ]
+}

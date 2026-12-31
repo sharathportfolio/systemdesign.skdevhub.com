@@ -1,0 +1,93 @@
+{
+  "id": "queue",
+  "group": "Distributed Systems",
+  "num": "03",
+  "title": "Message queues",
+  "subtitle": "Decouple producers and asynchronous consumers.",
+  "scenes": [
+    [
+      "Synchronous",
+      "Problem",
+      "The client waits for work",
+      "An application performs a slow task directly in the request path. Request latency includes the task duration.",
+      "Move suitable non-interactive work off the synchronous path.",
+      [
+        "Slow task increases request duration."
+      ],
+      "sync"
+    ],
+    [
+      "Publish",
+      "Concept",
+      "Accept an event for later processing",
+      "The producer sends a message to a durable queue. A consumer processes it independently of the original client request.",
+      "A queue decouples timing, not correctness. Define the delivery and acknowledgement contract.",
+      [
+        "Publish event.",
+        "Process asynchronously."
+      ],
+      "publish"
+    ],
+    [
+      "Consumers",
+      "Scaling",
+      "Increase consumer capacity",
+      "Multiple consumers share work from the queue, subject to broker semantics and ordering constraints.",
+      "Backlog grows when incoming messages exceed sustainable processing capacity.",
+      [
+        "Scale consumers carefully.",
+        "Watch queue depth and age."
+      ],
+      "workers"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Size workers for sustained demand",
+      "For 1000 incoming messages per second and 400 messages per second per worker, at least three equally capable workers are required to avoid steady backlog in this model.",
+      "A temporary backlog is normal; persistent growth signals insufficient processing capacity.",
+      [
+        "Monitor oldest message age.",
+        "Reserve spare capacity for failure."
+      ],
+      "workers"
+    ],
+    [
+      "Retry",
+      "Reliability",
+      "Retry failed work safely",
+      "A failed delivery may become visible again or be retried by the broker/application. Repeatedly failing messages can be isolated in a dead-letter queue.",
+      "Design consumers to handle duplicate deliveries idempotently.",
+      [
+        "Bound retries.",
+        "Use a dead-letter queue for investigation."
+      ],
+      "retry"
+    ],
+    [
+      "Failure",
+      "Resilience",
+      "One consumer stops processing",
+      "If a worker fails, remaining consumers may recover unacknowledged work according to broker semantics. Processing capacity falls until the worker is replaced.",
+      "Acknowledge only after durable effects, and design for duplicate delivery.",
+      [
+        "Compare arrival and service rates.",
+        "Test consumer recovery."
+      ],
+      "worker-failure"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Balance arrival and service rates",
+      "Queue systems absorb temporary bursts and decouple services. A persistent mismatch between arrival and processing rates still creates an unbounded backlog.",
+      "Use the sandbox to estimate backlog growth; real queues also need retention and size limits.",
+      [
+        "Monitor oldest message age.",
+        "Provision sustainable processing capacity."
+      ],
+      "workers"
+    ]
+  ],
+  "routeId": "concept-54"
+}

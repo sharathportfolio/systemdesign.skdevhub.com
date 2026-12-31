@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-11",
+  "title": "API · Book property",
+  "group": "API Design",
+  "subtitle": "Airbnb System Design · API Design",
+  "scenes": [
+    {
+      "step": "Create reservation hold",
+      "phase": "API Design",
+      "title": "Create reservation hold",
+      "explanation": "Reserve a short-lived hold and return session ID and checkout reference.",
+      "keyIdea": "The PDF describes payment before final booking; a hold reduces the risk of charging for unavailable inventory.",
+      "takeaways": [
+        "Reserve a short-lived hold and return session ID and checkout reference.",
+        "The PDF describes payment before final booking; a hold reduces the risk of charging for unavailable inventory."
+      ],
+      "flow": "Guest > POST /v1/booking-sessions > Inventory transaction",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Verify provider outcome server-side, convert hold to confirmed reservation and return booking ID. Duplicate confirmations must be idempotent."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 14–18."
+        }
+      ]
+    },
+    {
+      "step": "Confirm",
+      "phase": "API Design",
+      "title": "Confirm",
+      "explanation": "Verify provider outcome server-side, convert hold to confirmed reservation and return booking ID. Duplicate confirmations must be idempotent.",
+      "keyIdea": "The PDF describes payment before final booking; a hold reduces the risk of charging for unavailable inventory.",
+      "takeaways": [
+        "Verify provider outcome server-side, convert hold to confirmed reservation and return booking ID. Duplicate confirmations must be idempotent.",
+        "The PDF describes payment before final booking; a hold reduces the risk of charging for unavailable inventory."
+      ],
+      "flow": "Guest > Payment provider > Verified webhook > Booking service",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Reserve a short-lived hold and return session ID and checkout reference."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 14–18."
+        }
+      ]
+    }
+  ]
+}

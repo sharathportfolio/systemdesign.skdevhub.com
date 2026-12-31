@@ -1,0 +1,8 @@
+[
+  "Sequential calls accumulate latency",
+  "Multiply network round-trip time by sequential round trips, then add processing times.",
+  "Reduce sequential hops or processing time; parallel work uses critical-path timing.",
+  "This simple model is not a measured p99 latency or a full queueing model.",
+  "Client|Service|Database",
+  "Latency contributions"
+]

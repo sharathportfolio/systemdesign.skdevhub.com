@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-17",
+  "title": "Final architecture & trade-offs",
+  "group": "Trade-offs & Validation",
+  "subtitle": "Search Systems Design · Trade-offs & Validation",
+  "scenes": [
+    {
+      "step": "Read architecture",
+      "phase": "Trade-offs & Validation",
+      "title": "Read architecture",
+      "explanation": "Keep correction optional, cache safe, and partial failure visible.",
+      "keyIdea": "Trade off recall, precision, latency, index size and freshness. Validate with labeled queries and load testing.",
+      "takeaways": [
+        "Keep correction optional, cache safe, and partial failure visible.",
+        "Trade off recall, precision, latency, index size and freshness. Validate with labeled queries and load testing."
+      ],
+      "flow": "Client > Gateway > Query service > Search shards > Rank merge > Client; Query service > Correction service; Query service > Query cache",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Replay events and reindex behind an atomic alias switch; avoid serving stale private content."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Engineering extension: design validation and trade-offs."
+        }
+      ]
+    },
+    {
+      "step": "Index lifecycle",
+      "phase": "Trade-offs & Validation",
+      "title": "Index lifecycle",
+      "explanation": "Replay events and reindex behind an atomic alias switch; avoid serving stale private content.",
+      "keyIdea": "Trade off recall, precision, latency, index size and freshness. Validate with labeled queries and load testing.",
+      "takeaways": [
+        "Replay events and reindex behind an atomic alias switch; avoid serving stale private content.",
+        "Trade off recall, precision, latency, index size and freshness. Validate with labeled queries and load testing."
+      ],
+      "flow": "Post DB > Outbox > Index workers > Search index; Post DB > Reindex job > New index",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Keep correction optional, cache safe, and partial failure visible."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Engineering extension: design validation and trade-offs."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-9",
+  "title": "HLD · Search indexing",
+  "group": "High-Level Design",
+  "subtitle": "Search Systems Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Build index",
+      "phase": "High-Level Design",
+      "title": "Build index",
+      "explanation": "Store each normalized term with postings of matching document IDs.",
+      "keyIdea": "Include positions for phrase search, use bounded postings and efficient intersections.",
+      "takeaways": [
+        "Store each normalized term with postings of matching document IDs.",
+        "Include positions for phrase search, use bounded postings and efficient intersections."
+      ],
+      "flow": "Post event > Tokenizer > Inverted index",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Example: quantum=[1001,1002,1003,1005], computing=[1002,1003,1005]; intersection=[1002,1003,1005]."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 11–13."
+        }
+      ]
+    },
+    {
+      "step": "Query intersection",
+      "phase": "High-Level Design",
+      "title": "Query intersection",
+      "explanation": "Example: quantum=[1001,1002,1003,1005], computing=[1002,1003,1005]; intersection=[1002,1003,1005].",
+      "keyIdea": "Include positions for phrase search, use bounded postings and efficient intersections.",
+      "takeaways": [
+        "Example: quantum=[1001,1002,1003,1005], computing=[1002,1003,1005]; intersection=[1002,1003,1005].",
+        "Include positions for phrase search, use bounded postings and efficient intersections."
+      ],
+      "flow": "quantum + computing > Posting lists > Intersection > Document fetch",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Store each normalized term with postings of matching document IDs."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 11–13."
+        }
+      ]
+    }
+  ]
+}

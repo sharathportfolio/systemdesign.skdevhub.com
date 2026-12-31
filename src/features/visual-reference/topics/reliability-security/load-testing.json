@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Load testing",
+  "subtitle": "Measure behavior under realistic demand, including peaks and failure scenarios.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Load testing matters",
+      "Average traffic estimates do not reveal bottlenecks or failure behavior.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Measure behavior under realistic demand, including peaks and failure scenarios.",
+        "Compare the starting state with the next scene."
+      ],
+      "Unmeasured demand > Service"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Load testing works",
+      "Load testing measures performance under representative traffic and failures.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Load generator > System under test > Metrics"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Load testing",
+      "A representative workload measures throughput, latency, errors and resource usage over increasing load.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A representative workload measures throughput, latency, errors and resource usage over increasing load.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Load generator > Target service > Latency and error metrics"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use realistic traffic mix, warmup and repeatable thresholds; include degraded and recovery tests.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use realistic traffic mix, warmup and repeatable thresholds; include degraded and recovery tests.",
+        "Measure the effect with a representative workload."
+      ],
+      "Peak test > Saturation point > Capacity decision"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use realistic mix, warmup, thresholds and repeatable test conditions.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use realistic mix, warmup, thresholds and repeatable test conditions.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Peak workload > Saturation > Analysis"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Load testing — technical summary",
+      "Load testing measures performance under representative traffic and failures. Use realistic traffic mix, warmup and repeatable thresholds; include degraded and recovery tests.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Average traffic estimates do not reveal bottlenecks or failure behavior.",
+        "Load testing measures performance under representative traffic and failures.",
+        "Use realistic mix, warmup, thresholds and repeatable test conditions."
+      ],
+      "Load generator > System under test > Metrics"
+    ]
+  ],
+  "routeId": "concept-85"
+}

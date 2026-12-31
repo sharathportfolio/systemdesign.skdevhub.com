@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-14",
+  "title": "HLD media upload",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "HLD media upload",
+      "explanation": "Validate uploaded media and publish processed assets only after successful processing.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Validate uploaded media and publish processed assets only after successful processing.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Client > Upload service > Signed URL; Client > Object storage > Media processor > CDN"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate HLD media upload",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Client > Upload service > Signed URL; Client > Object storage > Media processor > CDN"
+    }
+  ]
+}

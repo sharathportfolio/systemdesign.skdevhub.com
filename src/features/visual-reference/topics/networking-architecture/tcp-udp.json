@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "TCP & UDP",
+  "subtitle": "TCP offers ordered reliable byte streams; UDP sends datagrams without built-in delivery guarantees.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why TCP & UDP matters",
+      "Applications have different delivery and latency needs.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "TCP offers ordered reliable byte streams; UDP sends datagrams without built-in delivery guarantees.",
+        "Compare the starting state with the next scene."
+      ],
+      "Sender > Unreliable network"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How TCP & UDP works",
+      "TCP supplies reliable ordered byte streams; UDP sends datagrams without delivery guarantees.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Sender > TCP stream + UDP datagrams"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of TCP & UDP",
+      "TCP handles retransmission and ordered delivery; UDP exposes datagram loss or reordering to the application.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "TCP handles retransmission and ordered delivery; UDP exposes datagram loss or reordering to the application.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Sender > TCP ordered bytes + UDP datagrams"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Choose the transport based on semantics. UDP applications may still need congestion control and recovery.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Choose the transport based on semantics. UDP applications may still need congestion control and recovery.",
+        "Measure the effect with a representative workload."
+      ],
+      "Real-time stream > UDP protocol > Loss handling"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Applications may add reliability or congestion control over UDP where needed.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Applications may add reliability or congestion control over UDP where needed.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "UDP sender > Lost datagram"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "TCP & UDP — technical summary",
+      "TCP supplies reliable ordered byte streams; UDP sends datagrams without delivery guarantees. Choose the transport based on semantics. UDP applications may still need congestion control and recovery.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Applications have different delivery and latency needs.",
+        "TCP supplies reliable ordered byte streams; UDP sends datagrams without delivery guarantees.",
+        "Applications may add reliability or congestion control over UDP where needed."
+      ],
+      "Sender > TCP stream + UDP datagrams"
+    ]
+  ],
+  "routeId": "concept-13"
+}

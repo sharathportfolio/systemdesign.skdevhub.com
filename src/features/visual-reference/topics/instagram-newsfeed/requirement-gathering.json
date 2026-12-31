@@ -1,0 +1,74 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "2. Step 1 — Requirement Gathering",
+  "subtitle": "Instagram Newsfeed · Chapter 2 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Features",
+      "Concept",
+      "Functional requirements",
+      "Support creating and editing posts, follow/unfollow, reading the feed, likes, comments and notifications. These describe what the system does.",
+      "Separate functional requirements from performance goals.",
+      [
+        "Separate functional requirements from performance goals."
+      ],
+      "Client > Post + Follow + Feed + Engagement",
+      null,
+      null
+    ],
+    [
+      "Ordering",
+      "Example",
+      "Newest posts first",
+      "The source design orders posts by timestamp in reverse chronological order, rather than personalized ranking.",
+      "Scope is chronological ordering.",
+      [
+        "Scope is chronological ordering."
+      ],
+      "Followed accounts > Recent posts > Newest first > Feed",
+      null,
+      null
+    ],
+    [
+      "Availability",
+      "Optimization",
+      "Keep the system accessible",
+      "The target is 99.999% availability. Load balancing, replication, multiple availability zones and failover are possible techniques.",
+      "An availability target is not a measured result or guaranteed by redundancy alone.",
+      [
+        "An availability target is not a measured result or guaranteed by redundancy alone."
+      ],
+      "Client > Load balancer > AZ A + AZ B",
+      null,
+      null
+    ],
+    [
+      "Consistency",
+      "Concept",
+      "Asynchronous feed propagation",
+      "A saved post can reach followers after feed generation runs. The goal is propagation in 1–2 seconds under normal conditions, not immediate global visibility.",
+      "Eventual consistency does not itself guarantee a specific delay.",
+      [
+        "Eventual consistency does not itself guarantee a specific delay."
+      ],
+      "Author > Posts DB > Feed generator > Followers",
+      null,
+      null
+    ],
+    [
+      "Latency & scale",
+      "Reference",
+      "Performance and future growth",
+      "Aim for 1–2 second feed loading, 500M DAU and 2B MAU. Precomputation, Redis, efficient database reads and CDN delivery support fast rendering; leave room for future features.",
+      "Extensibility and usability remain requirements alongside scale.",
+      [
+        "Extensibility and usability remain requirements alongside scale."
+      ],
+      "Global clients > Cache + CDN > Data services",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-1"
+}

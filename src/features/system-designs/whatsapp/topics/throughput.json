@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-3",
+  "title": "Throughput",
+  "group": "Capacity Estimation",
+  "subtitle": "WhatsApp System Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Logical messages",
+      "phase": "Capacity Estimation",
+      "title": "Logical messages",
+      "explanation": "Logical message ingress ≈115,741/s average.",
+      "keyIdea": "Receipt writes and group fan-out are amplification, not extra copies of message content.",
+      "takeaways": [
+        "Logical message ingress ≈115,741/s average.",
+        "Receipt writes and group fan-out are amplification, not extra copies of message content."
+      ],
+      "flow": "1B users > 10 messages/day > 10B messages/day",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Three writes per message imply 30B operations/day ≈347,222/s; source also assumes 3 reads."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 4–5."
+        }
+      ]
+    },
+    {
+      "step": "Database operations",
+      "phase": "Capacity Estimation",
+      "title": "Database operations",
+      "explanation": "Three writes per message imply 30B operations/day ≈347,222/s; source also assumes 3 reads.",
+      "keyIdea": "Receipt writes and group fan-out are amplification, not extra copies of message content.",
+      "takeaways": [
+        "Three writes per message imply 30B operations/day ≈347,222/s; source also assumes 3 reads.",
+        "Receipt writes and group fan-out are amplification, not extra copies of message content."
+      ],
+      "flow": "Messages > Initial write + Delivered update + Read update",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Logical message ingress ≈115,741/s average."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 4–5."
+        }
+      ]
+    }
+  ]
+}

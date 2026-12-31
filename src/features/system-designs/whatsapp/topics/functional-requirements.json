@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-0",
+  "title": "Functional requirements",
+  "group": "Requirement Gathering",
+  "subtitle": "WhatsApp System Design · Requirement Gathering",
+  "scenes": [
+    {
+      "step": "Conversation",
+      "phase": "Requirement Gathering",
+      "title": "Conversation",
+      "explanation": "Support one-to-one text and attachments with offline recovery.",
+      "keyIdea": "Voice/video calls and channels out of scope.",
+      "takeaways": [
+        "Support one-to-one text and attachments with offline recovery.",
+        "Voice/video calls and channels out of scope."
+      ],
+      "flow": "Sender > Messaging service > Recipient",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Support groups, sent/delivered/read state, online and last seen subject to privacy."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 2."
+        }
+      ]
+    },
+    {
+      "step": "Groups & status",
+      "phase": "Requirement Gathering",
+      "title": "Groups & status",
+      "explanation": "Support groups, sent/delivered/read state, online and last seen subject to privacy.",
+      "keyIdea": "Voice/video calls and channels out of scope.",
+      "takeaways": [
+        "Support groups, sent/delivered/read state, online and last seen subject to privacy.",
+        "Voice/video calls and channels out of scope."
+      ],
+      "flow": "User > Chat service > Group messaging + Delivery receipts + Presence",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Support one-to-one text and attachments with offline recovery."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 2."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-rate-limiter-4",
+  "title": "DAU and throughput",
+  "group": "Rate Limiter System Design",
+  "subtitle": "Protect shared services with bounded request rates.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "DAU and throughput",
+      "explanation": "Estimate daily requests and divide by 86,400. Measure burst traffic and cardinality separately.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Estimate daily requests and divide by 86,400. Measure burst traffic and cardinality separately.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Daily users > Requests per user > Average RPS > Peak RPS"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate DAU and throughput",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Daily users > Requests per user > Average RPS > Peak RPS"
+    }
+  ]
+}

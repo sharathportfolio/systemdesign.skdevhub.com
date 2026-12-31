@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-10",
+  "title": "API · View property",
+  "group": "API Design",
+  "subtitle": "Airbnb System Design · API Design",
+  "scenes": [
+    {
+      "step": "Property details",
+      "phase": "API Design",
+      "title": "Property details",
+      "explanation": "Return listing metadata, photos, nightly price and availability snapshot.",
+      "keyIdea": "Use authorization for unpublished listings and include pricing currency.",
+      "takeaways": [
+        "Return listing metadata, photos, nightly price and availability snapshot.",
+        "Use authorization for unpublished listings and include pricing currency."
+      ],
+      "flow": "Guest > GET /v1/properties/{id} > Property service",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use separate media URLs and lazy loading."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 13–14."
+        }
+      ]
+    },
+    {
+      "step": "Media",
+      "phase": "API Design",
+      "title": "Media",
+      "explanation": "Use separate media URLs and lazy loading.",
+      "keyIdea": "Use authorization for unpublished listings and include pricing currency.",
+      "takeaways": [
+        "Use separate media URLs and lazy loading.",
+        "Use authorization for unpublished listings and include pricing currency."
+      ],
+      "flow": "Guest > CDN > Object storage",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Return listing metadata, photos, nightly price and availability snapshot."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 13–14."
+        }
+      ]
+    }
+  ]
+}

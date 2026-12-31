@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-1",
+  "title": "Non-functional requirements",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Non-functional requirements",
+      "explanation": "Define feed latency, availability and bounded propagation delay. Access control must apply to private posts.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Define feed latency, availability and bounded propagation delay. Access control must apply to private posts.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Reader > Feed service > Cache + Post store"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Non-functional requirements",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Reader > Feed service > Cache + Post store"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "25. Final System Design Summary",
+  "subtitle": "Instagram Newsfeed · Chapter 25 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Requirements",
+      "Reference",
+      "Recap the target system",
+      "Create posts, follow/unfollow, view chronological feeds, like, comment and receive notifications. Availability goal 99.999%, feed latency and propagation goal 1–2 seconds.",
+      "These are targets, not production statistics.",
+      [
+        "These are targets, not production statistics."
+      ],
+      "Requirements > Chronological feed > Performance targets",
+      null,
+      null
+    ],
+    [
+      "Capacity",
+      "Reference",
+      "Recap the estimated workload",
+      "500M DAU, 2B MAU, 50M creates/day (~579 RPS), 50B views/day (~579K/s), 216 TB/day, 788.4 PB/10 years. Average ingress 2.5 GB/s and theoretical egress 2.5 TB/s.",
+      "The actual infrastructure requires overhead, peaks and workload measurement.",
+      [
+        "The actual infrastructure requires overhead, peaks and workload measurement."
+      ],
+      "Traffic > Throughput + Storage + Bandwidth",
+      null,
+      "network"
+    ],
+    [
+      "Decisions",
+      "Reference",
+      "Recap the main architecture decisions",
+      "Use precomputed feeds plus cache, queue-backed workers, separate databases, object storage, CDN, pre-signed uploads, media processing and hybrid fan-out for celebrity accounts.",
+      "Optimize the frequent read path while controlling distribution cost.",
+      [
+        "Optimize the frequent read path while controlling distribution cost."
+      ],
+      "Post writer > Queue > Feed workers > Feeds DB > Cache",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-24"
+}

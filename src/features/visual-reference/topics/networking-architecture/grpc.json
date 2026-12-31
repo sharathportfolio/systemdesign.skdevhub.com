@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "gRPC",
+  "subtitle": "Typed remote procedure calls, commonly using Protocol Buffers and HTTP/2.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why gRPC matters",
+      "Ad hoc service payloads can drift and break integrations.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Typed remote procedure calls, commonly using Protocol Buffers and HTTP/2.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Ad hoc payload"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How gRPC works",
+      "Typed RPC contracts define messages and procedures, often with Protocol Buffers.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client stub > HTTP/2 channel > Server stub"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of gRPC",
+      "A schema defines message fields and RPC methods; generated stubs encode and decode requests.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A schema defines message fields and RPC methods; generated stubs encode and decode requests.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client stub > Protobuf request > Server stub"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Preserve field numbering, use deadlines, and retry only operations with safe retry semantics.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Preserve field numbering, use deadlines, and retry only operations with safe retry semantics.",
+        "Measure the effect with a representative workload."
+      ],
+      "RPC call > Deadline > Compatible service"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use deadlines and compatible schema evolution; retries need idempotency.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use deadlines and compatible schema evolution; retries need idempotency.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "RPC client > Deadline > RPC service"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "gRPC — technical summary",
+      "Typed RPC contracts define messages and procedures, often with Protocol Buffers. Preserve field numbering, use deadlines, and retry only operations with safe retry semantics.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Ad hoc service payloads can drift and break integrations.",
+        "Typed RPC contracts define messages and procedures, often with Protocol Buffers.",
+        "Use deadlines and compatible schema evolution; retries need idempotency."
+      ],
+      "Client stub > HTTP/2 channel > Server stub"
+    ]
+  ],
+  "routeId": "concept-20"
+}

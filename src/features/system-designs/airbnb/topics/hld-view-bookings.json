@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-13",
+  "title": "HLD · View bookings",
+  "group": "High-Level Design",
+  "subtitle": "Airbnb System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "History query",
+      "phase": "High-Level Design",
+      "title": "History query",
+      "explanation": "Query by owner ID with authorization and pagination.",
+      "keyIdea": "Privacy and strongly consistent booking state are more important than a stale cache.",
+      "takeaways": [
+        "Query by owner ID with authorization and pagination.",
+        "Privacy and strongly consistent booking state are more important than a stale cache."
+      ],
+      "flow": "Owner > Gateway > Booking service > Booking DB",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Query bookings by guest ID using a dedicated index."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 21–22, 29."
+        }
+      ]
+    },
+    {
+      "step": "Guest view",
+      "phase": "High-Level Design",
+      "title": "Guest view",
+      "explanation": "Query bookings by guest ID using a dedicated index.",
+      "keyIdea": "Privacy and strongly consistent booking state are more important than a stale cache.",
+      "takeaways": [
+        "Query bookings by guest ID using a dedicated index.",
+        "Privacy and strongly consistent booking state are more important than a stale cache."
+      ],
+      "flow": "Guest > Gateway > Booking service > Booking DB",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Query by owner ID with authorization and pagination."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 21–22, 29."
+        }
+      ]
+    }
+  ]
+}

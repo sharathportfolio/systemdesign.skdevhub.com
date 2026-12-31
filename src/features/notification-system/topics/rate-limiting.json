@@ -1,0 +1,66 @@
+{
+  "id": "generic",
+  "routeId": "ntf-13",
+  "group": "High-Level Design",
+  "title": "14. Rate limiting",
+  "subtitle": "Control notification frequency per user.",
+  "scenes": [
+    {
+      "step": "Allowed",
+      "phase": "Concept",
+      "title": "Allowed",
+      "explanation": "Pass notifications within policy.",
+      "keyIdea": "Control notification frequency per user.",
+      "takeaways": [
+        "Delay or discard excess promotional notifications.",
+        "Separate client ingress limits from per-user category quotas. Authenticate before using quota keys; reserve or count quota only according to a defined policy."
+      ],
+      "flow": "Request > Rate limiter > Validation service",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 20–22"
+        }
+      ]
+    },
+    {
+      "step": "Exceeded",
+      "phase": "Concept",
+      "title": "Exceeded",
+      "explanation": "Prevent notification overload.",
+      "keyIdea": "Control notification frequency per user.",
+      "takeaways": [
+        "Delay or discard excess promotional notifications.",
+        "Separate client ingress limits from per-user category quotas. Authenticate before using quota keys; reserve or count quota only according to a defined policy."
+      ],
+      "flow": "Request > Rate limiter > Delay or reject",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 20–22"
+        }
+      ]
+    },
+    {
+      "step": "Counters",
+      "phase": "Concept",
+      "title": "Counters",
+      "explanation": "Extension: use atomic scoped counters.",
+      "keyIdea": "Control notification frequency per user.",
+      "takeaways": [
+        "Delay or discard excess promotional notifications.",
+        "Separate client ingress limits from per-user category quotas. Authenticate before using quota keys; reserve or count quota only according to a defined policy."
+      ],
+      "flow": "Rate limiter > Redis atomic counter > Quota decision",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 20–22"
+        }
+      ]
+    }
+  ]
+}

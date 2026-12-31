@@ -1,0 +1,66 @@
+{
+  "id": "generic",
+  "routeId": "ntf-5",
+  "group": "Capacity Estimation",
+  "title": "06. Throughput",
+  "subtitle": "Estimate baseline and peak notification requests.",
+  "scenes": [
+    {
+      "step": "Average",
+      "phase": "Example",
+      "title": "Average",
+      "explanation": "Compute arrival rate from daily volume.",
+      "keyIdea": "Estimate baseline and peak notification requests.",
+      "takeaways": [
+        "Daily notifications = clients × notifications/client/day. Average RPS = daily notifications / 86,400.",
+        "50M/day ≈ 579 requests/sec (source truncates to 578). No explicit user-read API in the core flow. Validation and preference lookups still generate database reads."
+      ],
+      "flow": "Clients > Daily notifications > Average RPS",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 6–7"
+        }
+      ]
+    },
+    {
+      "step": "Peak",
+      "phase": "Example",
+      "title": "Peak",
+      "explanation": "Peak traffic is a planning assumption.",
+      "keyIdea": "Estimate baseline and peak notification requests.",
+      "takeaways": [
+        "Daily notifications = clients × notifications/client/day. Average RPS = daily notifications / 86,400.",
+        "50M/day ≈ 579 requests/sec (source truncates to 578). No explicit user-read API in the core flow. Validation and preference lookups still generate database reads."
+      ],
+      "flow": "Average RPS > Peak multiplier > Peak RPS",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 6–7"
+        }
+      ]
+    },
+    {
+      "step": "Delivery",
+      "phase": "Example",
+      "title": "Delivery",
+      "explanation": "Internal reads and retries add workload.",
+      "keyIdea": "Estimate baseline and peak notification requests.",
+      "takeaways": [
+        "Daily notifications = clients × notifications/client/day. Average RPS = daily notifications / 86,400.",
+        "50M/day ≈ 579 requests/sec (source truncates to 578). No explicit user-read API in the core flow. Validation and preference lookups still generate database reads."
+      ],
+      "flow": "Accepted notifications > Filter policy > Delivery attempts",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 6–7"
+        }
+      ]
+    }
+  ]
+}

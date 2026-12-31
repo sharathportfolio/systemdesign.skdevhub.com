@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-20",
+  "title": "Media processing",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Media processing",
+      "explanation": "Validate file type, transcode supported variants and mark assets ready. Retry idempotently.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Validate file type, transcode supported variants and mark assets ready. Retry idempotently.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Upload > Object storage > Processing queue > Transcode > CDN"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Media processing",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Upload > Object storage > Processing queue > Transcode > CDN"
+    }
+  ]
+}

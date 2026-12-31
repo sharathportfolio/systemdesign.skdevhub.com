@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "Database indexing",
+  "subtitle": "Speeds selected queries at the cost of storage and write overhead.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Database indexing matters",
+      "A full scan becomes expensive as a table grows.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Speeds selected queries at the cost of storage and write overhead.",
+        "Compare the starting state with the next scene."
+      ],
+      "Query > Full table scan"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Database indexing works",
+      "An index provides a lookup structure that can reduce scanning.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Query > Index lookup > Matching rows"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Database indexing",
+      "A suitable index narrows the rows visited; the optimizer may still prefer a scan for some queries.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A suitable index narrows the rows visited; the optimizer may still prefer a scan for some queries.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "WHERE id=42 > B-tree index > Matching row"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Inspect EXPLAIN and actual execution statistics. Remove redundant indexes that add unnecessary write work.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Inspect EXPLAIN and actual execution statistics. Remove redundant indexes that add unnecessary write work.",
+        "Measure the effect with a representative workload."
+      ],
+      "Query plan > Targeted index > Lower scan work"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Each index costs storage and write work; inspect the actual query plan.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Each index costs storage and write work; inspect the actual query plan.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Write > Table + Index update"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Database indexing — technical summary",
+      "An index provides a lookup structure that can reduce scanning. Inspect EXPLAIN and actual execution statistics. Remove redundant indexes that add unnecessary write work.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A full scan becomes expensive as a table grows.",
+        "An index provides a lookup structure that can reduce scanning.",
+        "Each index costs storage and write work; inspect the actual query plan."
+      ],
+      "Query > Index lookup > Matching rows"
+    ]
+  ],
+  "routeId": "concept-29"
+}

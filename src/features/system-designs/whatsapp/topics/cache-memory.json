@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-5",
+  "title": "Cache memory",
+  "group": "Capacity Estimation",
+  "subtitle": "WhatsApp System Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Presence",
+      "phase": "Capacity Estimation",
+      "title": "Presence",
+      "explanation": "Cache connection leases and presence so routing does not query durable storage for each message.",
+      "keyIdea": "Model active devices, TTL, overhead, replication and hot conversation data separately.",
+      "takeaways": [
+        "Cache connection leases and presence so routing does not query durable storage for each message.",
+        "Model active devices, TTL, overhead, replication and hot conversation data separately."
+      ],
+      "flow": "Heartbeat > Connection cache > Gateway lookup",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Source's 0.5% daily payload heuristic is not a sound presence cache sizing rule."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 6."
+        }
+      ]
+    },
+    {
+      "step": "Working set",
+      "phase": "Capacity Estimation",
+      "title": "Working set",
+      "explanation": "Source's 0.5% daily payload heuristic is not a sound presence cache sizing rule.",
+      "keyIdea": "Model active devices, TTL, overhead, replication and hot conversation data separately.",
+      "takeaways": [
+        "Source's 0.5% daily payload heuristic is not a sound presence cache sizing rule.",
+        "Model active devices, TTL, overhead, replication and hot conversation data separately."
+      ],
+      "flow": "Active connections > Entry size > Memory",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Cache connection leases and presence so routing does not query durable storage for each message."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 6."
+        }
+      ]
+    }
+  ]
+}

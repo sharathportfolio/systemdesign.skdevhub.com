@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-3",
+  "title": "Non-functional requirements",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Non-functional requirements",
+      "explanation": "Define delivery latency, availability, retry limits and capacity for 1,000 clients and up to 100M notifications/day.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Define delivery latency, availability, retry limits and capacity for 1,000 clients and up to 100M notifications/day.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Gateway > Durable acceptance > Delivery workers"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Non-functional requirements",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Gateway > Durable acceptance > Delivery workers"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Fault tolerance & failover",
+  "subtitle": "Continue service or recover using redundant components and failure detection.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Fault tolerance & failover matters",
+      "A failed instance can interrupt service when no alternative path is ready.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Continue service or recover using redundant components and failure detection.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Single failed server"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Fault tolerance & failover works",
+      "Redundancy and failure detection help maintain service during failures.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Router > Healthy replica"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Fault tolerance & failover",
+      "After detection, routing can exclude the failed component and use healthy capacity.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "After detection, routing can exclude the failed component and use healthy capacity.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Router > Healthy replica + Failed replica"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Test failover, state recovery and capacity in degraded operation; define what can be lost.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Test failover, state recovery and capacity in degraded operation; define what can be lost.",
+        "Measure the effect with a representative workload."
+      ],
+      "Primary failure > Promote fenced replica > Restore service"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Check recovery time, state consistency and capacity after failover.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Check recovery time, state consistency and capacity after failover.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Failover > State recovery > Service"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Fault tolerance & failover — technical summary",
+      "Redundancy and failure detection help maintain service during failures. Test failover, state recovery and capacity in degraded operation; define what can be lost.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A failed instance can interrupt service when no alternative path is ready.",
+        "Redundancy and failure detection help maintain service during failures.",
+        "Check recovery time, state consistency and capacity after failover."
+      ],
+      "Client > Router > Healthy replica"
+    ]
+  ],
+  "routeId": "concept-76"
+}

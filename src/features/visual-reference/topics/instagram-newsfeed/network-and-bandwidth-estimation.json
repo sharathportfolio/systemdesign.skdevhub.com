@@ -1,0 +1,48 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "6. Network and Bandwidth Estimation",
+  "subtitle": "Instagram Newsfeed · Chapter 6 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Ingress",
+      "Example",
+      "Calculate incoming bandwidth",
+      "Text, image and video uploads total 216 TB/day. 216 TB ÷ 86,400 = 2.5 GB/s average ingress.",
+      "This is average payload ingress, not peak link capacity.",
+      [
+        "This is average payload ingress, not peak link capacity."
+      ],
+      "Uploads > 216 TB/day > 2.5 GB/s",
+      null,
+      "network"
+    ],
+    [
+      "Egress",
+      "Example",
+      "Calculate theoretical outgoing bandwidth",
+      "Weighted post size is 4.32 MB. If each of 50B views transfers the entire payload, the result is 216 PB/day or 2.5 TB/s.",
+      "This is a theoretical full-payload model, not observed media traffic.",
+      [
+        "This is a theoretical full-payload model, not observed media traffic."
+      ],
+      "50B views > 4.32 MB each > 216 PB/day > 2.5 TB/s",
+      null,
+      "network"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Separate metadata and media delivery",
+      "CDN caching, compression, partial playback, adaptive bitrate, resolution and client caching affect actual traffic. Estimate API metadata and media separately.",
+      "A feed API response is not the same as downloading every media file.",
+      [
+        "A feed API response is not the same as downloading every media file."
+      ],
+      "Client > Feed metadata + CDN media",
+      null,
+      "network"
+    ]
+  ],
+  "routeId": "ig-5"
+}

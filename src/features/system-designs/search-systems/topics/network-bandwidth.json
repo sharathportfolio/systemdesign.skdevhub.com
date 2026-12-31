@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-6",
+  "title": "Network & bandwidth",
+  "group": "Capacity Estimation",
+  "subtitle": "Search Systems Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Ingress",
+      "phase": "Capacity Estimation",
+      "title": "Ingress",
+      "explanation": "20 GB/day ≈ 231 KB/s in source payload-only model.",
+      "keyIdea": "Index replication and inter-shard traffic are additional.",
+      "takeaways": [
+        "20 GB/day ≈ 231 KB/s in source payload-only model.",
+        "Index replication and inter-shard traffic are additional."
+      ],
+      "flow": "Post ingest > Document store",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Average egress ≈ 11.57 MB/s, before overhead and metadata."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 7–8."
+        }
+      ]
+    },
+    {
+      "step": "Egress",
+      "phase": "Capacity Estimation",
+      "title": "Egress",
+      "explanation": "Average egress ≈ 11.57 MB/s, before overhead and metadata.",
+      "keyIdea": "Index replication and inter-shard traffic are additional.",
+      "takeaways": [
+        "Average egress ≈ 11.57 MB/s, before overhead and metadata.",
+        "Index replication and inter-shard traffic are additional."
+      ],
+      "flow": "500M searches > 10 results × 200 B > 1 TB/day",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "20 GB/day ≈ 231 KB/s in source payload-only model."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 7–8."
+        }
+      ]
+    }
+  ]
+}

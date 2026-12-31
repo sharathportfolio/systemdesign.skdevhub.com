@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "CDN",
+  "subtitle": "Edge delivery caches media close to users and reduces origin traffic.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why CDN matters",
+      "Every distant user fetching from the origin increases latency and origin load.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Edge delivery caches media close to users and reduces origin traffic.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Distant origin"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How CDN works",
+      "A CDN caches eligible content near clients, reducing origin traffic.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Nearby edge cache > Origin"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of CDN",
+      "A CDN serves cacheable content from an edge location; misses retrieve content from the origin.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A CDN serves cacheable content from an edge location; misses retrieve content from the origin.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Edge cache > Origin on miss"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Set cache keys and TTLs carefully; avoid caching private responses and monitor origin miss traffic.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Set cache keys and TTLs carefully; avoid caching private responses and monitor origin miss traffic.",
+        "Measure the effect with a representative workload."
+      ],
+      "Versioned asset > Edge hit > Lower origin demand"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use correct cache keys, TTL, authorization and invalidation for dynamic content.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use correct cache keys, TTL, authorization and invalidation for dynamic content.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Cache miss > Edge > Origin"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "CDN — technical summary",
+      "A CDN caches eligible content near clients, reducing origin traffic. Set cache keys and TTLs carefully; avoid caching private responses and monitor origin miss traffic.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Every distant user fetching from the origin increases latency and origin load.",
+        "A CDN caches eligible content near clients, reducing origin traffic.",
+        "Use correct cache keys, TTL, authorization and invalidation for dynamic content."
+      ],
+      "Client > Nearby edge cache > Origin"
+    ]
+  ],
+  "routeId": "concept-51"
+}

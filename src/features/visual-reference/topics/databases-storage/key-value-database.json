@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "Key-value database",
+  "subtitle": "Stores values addressed by keys, suited to direct lookups.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Key-value database matters",
+      "A predictable key lookup can be overcomplicated by arbitrary query structures.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Stores values addressed by keys, suited to direct lookups.",
+        "Compare the starting state with the next scene."
+      ],
+      "Lookup > Table scan"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Key-value database works",
+      "Key-value stores access a value by its key.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Key > Hash lookup > Value"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Key-value database",
+      "The store resolves a key and returns its associated value; supported operations vary by product.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The store resolves a key and returns its associated value; supported operations vary by product.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "GET user:42 > Key partition > Stored value"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Cache repeated reads or split aggregations to handle hot keys; plan range queries and durability separately.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Cache repeated reads or split aggregations to handle hot keys; plan range queries and durability separately.",
+        "Measure the effect with a representative workload."
+      ],
+      "Hot key > Local cache > Key store"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Model range queries, hot keys, TTL and consistency separately.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Model range queries, hot keys, TTL and consistency separately.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Popular key > Single partition"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Key-value database — technical summary",
+      "Key-value stores access a value by its key. Cache repeated reads or split aggregations to handle hot keys; plan range queries and durability separately.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A predictable key lookup can be overcomplicated by arbitrary query structures.",
+        "Key-value stores access a value by its key.",
+        "Model range queries, hot keys, TTL and consistency separately."
+      ],
+      "Key > Hash lookup > Value"
+    ]
+  ],
+  "routeId": "concept-36"
+}

@@ -1,0 +1,8 @@
+[
+  "Different workloads need different designs",
+  "Compare daily read and write operations and compute the total average RPS.",
+  "Use the workload mix to inform indexing, caching and write-path design.",
+  "Logical workload mix is not necessarily the physical I/O ratio.",
+  "Operations|Read path|Write path",
+  "Daily operation mix"
+]

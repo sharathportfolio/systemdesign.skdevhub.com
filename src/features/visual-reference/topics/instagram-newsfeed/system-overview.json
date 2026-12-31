@@ -1,0 +1,48 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "1. System Overview",
+  "subtitle": "Instagram Newsfeed · Chapter 1 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Personalized feeds at very large scale",
+      "Hundreds of millions of users need fast access to posts from accounts they follow. The central challenge is generating and serving each personalized chronological feed efficiently.",
+      "Feed generation and feed delivery are different workloads.",
+      [
+        "Feed generation and feed delivery are different workloads."
+      ],
+      "Authors + Followers > Personalized feed > Client",
+      null,
+      null
+    ],
+    [
+      "Scope",
+      "Concept",
+      "What the system supports",
+      "Users create text, image and video posts, follow or unfollow accounts, read feeds, like and comment, and receive notifications.",
+      "This is a chronological feed, not Instagram's production recommendation algorithm.",
+      [
+        "This is a chronological feed, not Instagram's production recommendation algorithm."
+      ],
+      "User > Post + Follow + Feed + Like / comment",
+      null,
+      null
+    ],
+    [
+      "Roadmap",
+      "Reference",
+      "Six steps of system design",
+      "Start with requirements, estimate capacity, define APIs, design services, then deep dive into data, media and caching before evaluating bottlenecks.",
+      "Use workload and access patterns to justify the architecture.",
+      [
+        "Use workload and access patterns to justify the architecture."
+      ],
+      "Requirements > Capacity > APIs > HLD > Deep dive > Trade-offs",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-0"
+}

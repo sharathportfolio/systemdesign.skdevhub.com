@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "API gateway",
+  "subtitle": "API entry point for routing, authentication, quotas and policies.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why API gateway matters",
+      "Clients otherwise need to know every internal service address and policy.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "API entry point for routing, authentication, quotas and policies.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Multiple API endpoints"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How API gateway works",
+      "A gateway centralizes routing and selected API policies.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > API gateway > Users API + Orders API"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of API gateway",
+      "The gateway can authenticate requests, apply rate limits and route by path or method.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The gateway can authenticate requests, apply rate limits and route by path or method.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > API gateway > Catalog API + Orders API"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Keep business logic in services, apply consistent limits and make gateway instances redundant.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Keep business logic in services, apply consistent limits and make gateway instances redundant.",
+        "Measure the effect with a representative workload."
+      ],
+      "Request > Gateway policy > Versioned API"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Avoid putting all business logic in the gateway; plan redundancy and limits.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Avoid putting all business logic in the gateway; plan redundancy and limits.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Client > Gateway policy > Rate limited request"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "API gateway — technical summary",
+      "A gateway centralizes routing and selected API policies. Keep business logic in services, apply consistent limits and make gateway instances redundant.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Clients otherwise need to know every internal service address and policy.",
+        "A gateway centralizes routing and selected API policies.",
+        "Avoid putting all business logic in the gateway; plan redundancy and limits."
+      ],
+      "Client > API gateway > Users API + Orders API"
+    ]
+  ],
+  "routeId": "concept-17"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-4",
+  "title": "Storage",
+  "group": "Capacity Estimation",
+  "subtitle": "Search Systems Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Document payload",
+      "phase": "Capacity Estimation",
+      "title": "Document payload",
+      "explanation": "100M text posts/day × 200 bytes = 20 GB/day; ten years = 73 TB logical payload.",
+      "keyIdea": "Model actual document and index bytes separately.",
+      "takeaways": [
+        "100M text posts/day × 200 bytes = 20 GB/day; ten years = 73 TB logical payload.",
+        "Model actual document and index bytes separately."
+      ],
+      "flow": "New posts > Document DB > Retention",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Index data, stored fields, replicas and deleted document segments increase physical storage."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 6–7."
+        }
+      ]
+    },
+    {
+      "step": "Index overhead",
+      "phase": "Capacity Estimation",
+      "title": "Index overhead",
+      "explanation": "Index data, stored fields, replicas and deleted document segments increase physical storage.",
+      "keyIdea": "Model actual document and index bytes separately.",
+      "takeaways": [
+        "Index data, stored fields, replicas and deleted document segments increase physical storage.",
+        "Model actual document and index bytes separately."
+      ],
+      "flow": "Post data > Tokenization > Inverted index",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "100M text posts/day × 200 bytes = 20 GB/day; ten years = 73 TB logical payload."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 6–7."
+        }
+      ]
+    }
+  ]
+}

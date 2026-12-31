@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "WebSockets",
+  "subtitle": "Persistent bidirectional communication channel.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why WebSockets matters",
+      "Frequent polling wastes requests for sparse real-time updates.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Persistent bidirectional communication channel.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Repeated polling"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How WebSockets works",
+      "A WebSocket provides a persistent bidirectional channel.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > WebSocket connection > Server"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of WebSockets",
+      "After the handshake both sides can send messages over the persistent connection.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "After the handshake both sides can send messages over the persistent connection.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > HTTP upgrade > WebSocket channel"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use heartbeats, connection limits and a resynchronization strategy for missed events.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use heartbeats, connection limits and a resynchronization strategy for missed events.",
+        "Measure the effect with a representative workload."
+      ],
+      "Disconnected client > Reconnect with cursor > Resume updates"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Handle reconnect, heartbeats, authentication and per-connection resource limits.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Handle reconnect, heartbeats, authentication and per-connection resource limits.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Disconnected client > Reconnect > Server"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "WebSockets — technical summary",
+      "A WebSocket provides a persistent bidirectional channel. Use heartbeats, connection limits and a resynchronization strategy for missed events.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Frequent polling wastes requests for sparse real-time updates.",
+        "A WebSocket provides a persistent bidirectional channel.",
+        "Handle reconnect, heartbeats, authentication and per-connection resource limits."
+      ],
+      "Client > WebSocket connection > Server"
+    ]
+  ],
+  "routeId": "concept-21"
+}

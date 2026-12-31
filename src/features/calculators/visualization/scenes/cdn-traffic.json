@@ -1,0 +1,8 @@
+[
+  "Origin traffic can dominate bandwidth",
+  "Compute total delivery bytes, then split them by CDN byte hit ratio.",
+  "Improve cacheability and examine the origin traffic reduction.",
+  "Byte hit ratio is distinct from request hit ratio; include uncacheable requests separately.",
+  "Client requests|CDN cache|Origin",
+  "Delivery split"
+]

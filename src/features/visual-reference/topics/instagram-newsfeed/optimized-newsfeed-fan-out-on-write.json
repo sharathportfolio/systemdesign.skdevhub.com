@@ -1,0 +1,100 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "12. Optimized Newsfeed — Fan-Out on Write",
+  "subtitle": "Instagram Newsfeed · Chapter 12 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Synchronous fan-out delays post creation",
+      "Saving a post and updating millions of follower feeds before returning makes the creation path expensive.",
+      "Separate acknowledgement from background distribution.",
+      [
+        "Separate acknowledgement from background distribution."
+      ],
+      "Create post > Save > Update followers > Return",
+      null,
+      null
+    ],
+    [
+      "Idea",
+      "Concept",
+      "Fan-out on write",
+      "Store a new post and publish POST_CREATED to a message queue. Workers distribute references asynchronously.",
+      "Post creation can return while distribution proceeds.",
+      [
+        "Post creation can return while distribution proceeds."
+      ],
+      "Client > Post writer > Posts DB > Message queue > Feed generator",
+      null,
+      null
+    ],
+    [
+      "Event",
+      "Example",
+      "Publish and consume the event",
+      "The event contains eventType POST_CREATED, postId post_123 and userId user_456. Newsfeed Generator consumes it and fetches post information.",
+      "A transactional outbox is one possible way to avoid saved posts with missing events.",
+      [
+        "A transactional outbox is one possible way to avoid saved posts with missing events."
+      ],
+      "Post writer > POST_CREATED > Queue > Generator > Posts DB",
+      null,
+      null
+    ],
+    [
+      "Followers",
+      "Example",
+      "Find followers of the author",
+      "The generator queries Follow DB to identify followers B, C and D of author A.",
+      "A post reference is distributed to followers, not a full media copy.",
+      [
+        "A post reference is distributed to followers, not a full media copy."
+      ],
+      "Feed generator > Follow DB > User B + User C + User D",
+      null,
+      null
+    ],
+    [
+      "Update",
+      "Example",
+      "Write each follower's feed",
+      "Insert the post reference into the feeds of B, C and D; then update or invalidate the feed cache.",
+      "Idempotent feed entries prevent duplicates from repeated events.",
+      [
+        "Idempotent feed entries prevent duplicates from repeated events."
+      ],
+      "Post A > Feed B + Feed C + Feed D",
+      null,
+      "fanout"
+    ],
+    [
+      "Cache",
+      "Optimization",
+      "Serve precomputed feeds quickly",
+      "After feed entries are saved, update or invalidate Feed Cache. Readers can use prepared entries rather than querying every author.",
+      "Queues buffer bursts and workers can scale independently.",
+      [
+        "Queues buffer bursts and workers can scale independently."
+      ],
+      "Feeds DB > Feed cache > Feed reader > Client",
+      null,
+      null
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Asynchronous distribution changes the workload",
+      "The queue separates the synchronous post write from expensive fan-out. Reliability, write amplification and feed lag still need monitoring.",
+      "Fan-out on write suits manageable follower counts.",
+      [
+        "Fan-out on write suits manageable follower counts."
+      ],
+      "Posts DB > Queue > Feed workers > Feeds DB > Feed cache",
+      null,
+      "fanout"
+    ]
+  ],
+  "routeId": "ig-11"
+}

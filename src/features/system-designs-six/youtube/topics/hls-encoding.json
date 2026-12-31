@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-youtube-15",
+  "title": "HLS encoding",
+  "group": "YouTube System Design",
+  "subtitle": "Upload, process and stream video through a distributed delivery system.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "HLS encoding",
+      "explanation": "A master playlist lists variants and media playlists list segments. The player selects based on throughput and buffer.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "A master playlist lists variants and media playlists list segments. The player selects based on throughput and buffer.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Source video > Multiple bitrates > HLS segments + Manifest > Player"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate HLS encoding",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Source video > Multiple bitrates > HLS segments + Manifest > Player"
+    }
+  ]
+}

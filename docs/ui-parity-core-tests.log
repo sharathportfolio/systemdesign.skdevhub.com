@@ -1,0 +1,414 @@
+
+> systemcraft-v7-modular@7.1.0 test:core
+> node --experimental-strip-types --test tests/*.node.mjs
+
+TAP version 13
+# Subtest: all legacy identifiers retained
+ok 1 - all legacy identifiers retained
+  ---
+  duration_ms: 0.827662
+  type: 'test'
+  ...
+# Subtest: original note content unchanged
+ok 2 - original note content unchanged
+  ---
+  duration_ms: 4.3366
+  type: 'test'
+  ...
+# Subtest: canonical paths and IDs unique
+ok 3 - canonical paths and IDs unique
+  ---
+  duration_ms: 0.395253
+  type: 'test'
+  ...
+# Subtest: no removed feature pages
+ok 4 - no removed feature pages
+  ---
+  duration_ms: 0.611548
+  type: 'test'
+  ...
+# Subtest: all content files exist
+ok 5 - all content files exist
+  ---
+  duration_ms: 1.743257
+  type: 'test'
+  ...
+# Subtest: monolithic workspace removed
+ok 6 - monolithic workspace removed
+  ---
+  duration_ms: 0.180621
+  type: 'test'
+  ...
+# (node:2593) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 1 Throughput default
+ok 7 - 1 Throughput default
+  ---
+  duration_ms: 15.770551
+  type: 'test'
+  ...
+# Subtest: 1 Throughput rejects invalid input
+ok 8 - 1 Throughput rejects invalid input
+  ---
+  duration_ms: 0.255643
+  type: 'test'
+  ...
+# Subtest: 2 Storage default
+ok 9 - 2 Storage default
+  ---
+  duration_ms: 1.338599
+  type: 'test'
+  ...
+# Subtest: 2 Storage rejects invalid input
+ok 10 - 2 Storage rejects invalid input
+  ---
+  duration_ms: 0.131117
+  type: 'test'
+  ...
+# Subtest: 3 Cache memory default
+ok 11 - 3 Cache memory default
+  ---
+  duration_ms: 0.432119
+  type: 'test'
+  ...
+# Subtest: 3 Cache memory rejects invalid input
+ok 12 - 3 Cache memory rejects invalid input
+  ---
+  duration_ms: 0.108823
+  type: 'test'
+  ...
+# Subtest: 4 Network bandwidth default
+ok 13 - 4 Network bandwidth default
+  ---
+  duration_ms: 0.778328
+  type: 'test'
+  ...
+# Subtest: 4 Network bandwidth rejects invalid input
+ok 14 - 4 Network bandwidth rejects invalid input
+  ---
+  duration_ms: 0.155814
+  type: 'test'
+  ...
+# Subtest: 5 Availability default
+ok 15 - 5 Availability default
+  ---
+  duration_ms: 0.903466
+  type: 'test'
+  ...
+# Subtest: 5 Availability rejects invalid input
+ok 16 - 5 Availability rejects invalid input
+  ---
+  duration_ms: 0.55998
+  type: 'test'
+  ...
+# Subtest: 6 Server estimation default
+ok 17 - 6 Server estimation default
+  ---
+  duration_ms: 0.569275
+  type: 'test'
+  ...
+# Subtest: 6 Server estimation rejects invalid input
+ok 18 - 6 Server estimation rejects invalid input
+  ---
+  duration_ms: 0.134953
+  type: 'test'
+  ...
+# Subtest: 7 Database capacity default
+ok 19 - 7 Database capacity default
+  ---
+  duration_ms: 0.683495
+  type: 'test'
+  ...
+# Subtest: 7 Database capacity rejects invalid input
+ok 20 - 7 Database capacity rejects invalid input
+  ---
+  duration_ms: 0.123946
+  type: 'test'
+  ...
+# Subtest: 8 Fan-out default
+ok 21 - 8 Fan-out default
+  ---
+  duration_ms: 1.217678
+  type: 'test'
+  ...
+# Subtest: 8 Fan-out rejects invalid input
+ok 22 - 8 Fan-out rejects invalid input
+  ---
+  duration_ms: 0.131146
+  type: 'test'
+  ...
+# Subtest: 9 CDN & origin default
+ok 23 - 9 CDN & origin default
+  ---
+  duration_ms: 0.901794
+  type: 'test'
+  ...
+# Subtest: 9 CDN & origin rejects invalid input
+ok 24 - 9 CDN & origin rejects invalid input
+  ---
+  duration_ms: 0.161202
+  type: 'test'
+  ...
+# Subtest: 10 Infrastructure cost default
+ok 25 - 10 Infrastructure cost default
+  ---
+  duration_ms: 0.73317
+  type: 'test'
+  ...
+# Subtest: 10 Infrastructure cost rejects invalid input
+ok 26 - 10 Infrastructure cost rejects invalid input
+  ---
+  duration_ms: 0.123235
+  type: 'test'
+  ...
+# Subtest: 11 Base62 & ID capacity default
+ok 27 - 11 Base62 & ID capacity default
+  ---
+  duration_ms: 0.543927
+  type: 'test'
+  ...
+# Subtest: 11 Base62 & ID capacity rejects invalid input
+ok 28 - 11 Base62 & ID capacity rejects invalid input
+  ---
+  duration_ms: 0.135654
+  type: 'test'
+  ...
+# Subtest: 12 Data units default
+ok 29 - 12 Data units default
+  ---
+  duration_ms: 0.811308
+  type: 'test'
+  ...
+# Subtest: 12 Data units rejects invalid input
+ok 30 - 12 Data units rejects invalid input
+  ---
+  duration_ms: 0.117286
+  type: 'test'
+  ...
+# Subtest: 13 Traffic growth default
+ok 31 - 13 Traffic growth default
+  ---
+  duration_ms: 0.756806
+  type: 'test'
+  ...
+# Subtest: 13 Traffic growth rejects invalid input
+ok 32 - 13 Traffic growth rejects invalid input
+  ---
+  duration_ms: 0.208332
+  type: 'test'
+  ...
+# Subtest: 14 Cache hit ratio default
+ok 33 - 14 Cache hit ratio default
+  ---
+  duration_ms: 0.352749
+  type: 'test'
+  ...
+# Subtest: 14 Cache hit ratio rejects invalid input
+ok 34 - 14 Cache hit ratio rejects invalid input
+  ---
+  duration_ms: 0.11933
+  type: 'test'
+  ...
+# Subtest: 15 Read/write ratio default
+ok 35 - 15 Read/write ratio default
+  ---
+  duration_ms: 0.257597
+  type: 'test'
+  ...
+# Subtest: 15 Read/write ratio rejects invalid input
+ok 36 - 15 Read/write ratio rejects invalid input
+  ---
+  duration_ms: 0.11998
+  type: 'test'
+  ...
+# Subtest: 16 Database connections default
+ok 37 - 16 Database connections default
+  ---
+  duration_ms: 0.274822
+  type: 'test'
+  ...
+# Subtest: 16 Database connections rejects invalid input
+ok 38 - 16 Database connections rejects invalid input
+  ---
+  duration_ms: 0.11348
+  type: 'test'
+  ...
+# Subtest: 17 Queue capacity default
+ok 39 - 17 Queue capacity default
+  ---
+  duration_ms: 0.254502
+  type: 'test'
+  ...
+# Subtest: 17 Queue capacity rejects invalid input
+ok 40 - 17 Queue capacity rejects invalid input
+  ---
+  duration_ms: 0.110866
+  type: 'test'
+  ...
+# Subtest: 18 Rate limiter default
+ok 41 - 18 Rate limiter default
+  ---
+  duration_ms: 0.278628
+  type: 'test'
+  ...
+# Subtest: 18 Rate limiter rejects invalid input
+ok 42 - 18 Rate limiter rejects invalid input
+  ---
+  duration_ms: 0.118868
+  type: 'test'
+  ...
+# Subtest: 19 Network latency default
+ok 43 - 19 Network latency default
+  ---
+  duration_ms: 0.232859
+  type: 'test'
+  ...
+# Subtest: 19 Network latency rejects invalid input
+ok 44 - 19 Network latency rejects invalid input
+  ---
+  duration_ms: 0.115734
+  type: 'test'
+  ...
+# Subtest: 20 Concurrency default
+ok 45 - 20 Concurrency default
+  ---
+  duration_ms: 0.180861
+  type: 'test'
+  ...
+# Subtest: 20 Concurrency rejects invalid input
+ok 46 - 20 Concurrency rejects invalid input
+  ---
+  duration_ms: 0.145959
+  type: 'test'
+  ...
+# Subtest: 21 Replication overhead default
+ok 47 - 21 Replication overhead default
+  ---
+  duration_ms: 0.262334
+  type: 'test'
+  ...
+# Subtest: 21 Replication overhead rejects invalid input
+ok 48 - 21 Replication overhead rejects invalid input
+  ---
+  duration_ms: 0.114542
+  type: 'test'
+  ...
+# Subtest: 22 Data transfer cost default
+ok 49 - 22 Data transfer cost default
+  ---
+  duration_ms: 0.223766
+  type: 'test'
+  ...
+# Subtest: 22 Data transfer cost rejects invalid input
+ok 50 - 22 Data transfer cost rejects invalid input
+  ---
+  duration_ms: 0.125578
+  type: 'test'
+  ...
+# Subtest: 23 Hash collision probability default
+ok 51 - 23 Hash collision probability default
+  ---
+  duration_ms: 0.308823
+  type: 'test'
+  ...
+# Subtest: 23 Hash collision probability rejects invalid input
+ok 52 - 23 Hash collision probability rejects invalid input
+  ---
+  duration_ms: 0.27274
+  type: 'test'
+  ...
+# Subtest: 24 Capacity planner quick estimate default
+ok 53 - 24 Capacity planner quick estimate default
+  ---
+  duration_ms: 0.31372
+  type: 'test'
+  ...
+# Subtest: 24 Capacity planner quick estimate rejects invalid input
+ok 54 - 24 Capacity planner quick estimate rejects invalid input
+  ---
+  duration_ms: 0.18685
+  type: 'test'
+  ...
+# Subtest: Instagram throughput and storage figures
+ok 55 - Instagram throughput and storage figures
+  ---
+  duration_ms: 3.780815
+  type: 'test'
+  ...
+# Subtest: cache hit extremes
+ok 56 - cache hit extremes
+  ---
+  duration_ms: 0.3394
+  type: 'test'
+  ...
+# Subtest: database and server bounds
+ok 57 - database and server bounds
+  ---
+  duration_ms: 0.10688
+  type: 'test'
+  ...
+# Subtest: zero traffic concurrency
+ok 58 - zero traffic concurrency
+  ---
+  duration_ms: 0.45305
+  type: 'test'
+  ...
+# Subtest: unknown calculator
+ok 59 - unknown calculator
+  ---
+  duration_ms: 0.167231
+  type: 'test'
+  ...
+# Subtest: invalid unit
+ok 60 - invalid unit
+  ---
+  duration_ms: 0.090025
+  type: 'test'
+  ...
+# (node:2594) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: zero growth retained storage
+ok 61 - zero growth retained storage
+  ---
+  duration_ms: 1.096316
+  type: 'test'
+  ...
+# Subtest: invalid regions
+ok 62 - invalid regions
+  ---
+  duration_ms: 0.284337
+  type: 'test'
+  ...
+# Subtest: invalid peak share
+ok 63 - invalid peak share
+  ---
+  duration_ms: 0.194933
+  type: 'test'
+  ...
+# Subtest: worst exceeds best
+ok 64 - worst exceeds best
+  ---
+  duration_ms: 0.234843
+  type: 'test'
+  ...
+# Subtest: regions distribute instance counts
+ok 65 - regions distribute instance counts
+  ---
+  duration_ms: 0.245078
+  type: 'test'
+  ...
+# Subtest: zero requests
+ok 66 - zero requests
+  ---
+  duration_ms: 0.190997
+  type: 'test'
+  ...
+1..66
+# tests 66
+# suites 0
+# pass 66
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 243.943573

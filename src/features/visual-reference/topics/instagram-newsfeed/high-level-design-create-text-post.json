@@ -1,0 +1,48 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "10. High-Level Design — Create Text Post",
+  "subtitle": "Instagram Newsfeed · Chapter 10 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Request",
+      "Example",
+      "Create a text post",
+      "User writes a post and submits POST /v1/posts to the API Gateway.",
+      "The writer validates the post before storing it.",
+      [
+        "The writer validates the post before storing it."
+      ],
+      "Client > API gateway > Post writer",
+      null,
+      null
+    ],
+    [
+      "Save",
+      "Concept",
+      "Persist post metadata",
+      "Post Writer stores the text post in Posts DB and returns confirmation.",
+      "The post is now durable, but followers may not yet see it.",
+      [
+        "The post is now durable, but followers may not yet see it."
+      ],
+      "Post writer > Posts DB > Confirmation",
+      null,
+      null
+    ],
+    [
+      "Next problem",
+      "Problem",
+      "How do followers discover the post?",
+      "Saving a post does not populate followers' feeds. Feed generation must be addressed separately.",
+      "The next chapters compare on-demand generation and precomputation.",
+      [
+        "The next chapters compare on-demand generation and precomputation."
+      ],
+      "Saved post > Feed generation > Followers",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-9"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-1",
+  "title": "Non-functional requirements",
+  "group": "Requirement Gathering",
+  "subtitle": "Search Systems Design · Requirement Gathering",
+  "scenes": [
+    {
+      "step": "Fast reads",
+      "phase": "Requirement Gathering",
+      "title": "Fast reads",
+      "explanation": "Support high query volume with bounded pagination and latency under peak traffic.",
+      "keyIdea": "Search can tolerate bounded indexing delay, but deleted or private content needs stricter visibility enforcement.",
+      "takeaways": [
+        "Support high query volume with bounded pagination and latency under peak traffic.",
+        "Search can tolerate bounded indexing delay, but deleted or private content needs stricter visibility enforcement."
+      ],
+      "flow": "User > Gateway > Search service > Index shards",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "The source proposes 99.9999% availability; define measurable SLO and index freshness targets."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 5."
+        }
+      ]
+    },
+    {
+      "step": "Freshness",
+      "phase": "Requirement Gathering",
+      "title": "Freshness",
+      "explanation": "The source proposes 99.9999% availability; define measurable SLO and index freshness targets.",
+      "keyIdea": "Search can tolerate bounded indexing delay, but deleted or private content needs stricter visibility enforcement.",
+      "takeaways": [
+        "The source proposes 99.9999% availability; define measurable SLO and index freshness targets.",
+        "Search can tolerate bounded indexing delay, but deleted or private content needs stricter visibility enforcement."
+      ],
+      "flow": "Post change > Index ingestion > Search results",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Support high query volume with bounded pagination and latency under peak traffic."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 5."
+        }
+      ]
+    }
+  ]
+}

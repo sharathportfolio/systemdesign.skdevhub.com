@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Celebrity problem",
+  "subtitle": "A single popular account may cause millions of feed writes per post.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Celebrity problem matters",
+      "One source with millions of recipients can create a sudden write explosion.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "A single popular account may cause millions of feed writes per post.",
+        "Compare the starting state with the next scene."
+      ],
+      "Popular source > Millions of recipients"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Celebrity problem works",
+      "A high-follower source can create excessive fan-out writes.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Popular source > Shared stream"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Celebrity problem",
+      "Fan-out work scales with recipients; a small number of highly popular sources can dominate the queue.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Fan-out work scales with recipients; a small number of highly popular sources can dominate the queue.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Popular publisher > Millions of delivery jobs > Backlog"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use hybrid fan-out, bounded scheduling and skew-aware capacity planning.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use hybrid fan-out, bounded scheduling and skew-aware capacity planning.",
+        "Measure the effect with a representative workload."
+      ],
+      "Popular publisher > Shared stream > Read-time merge"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use hybrid delivery, batching and bounded queues; measure skew.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use hybrid delivery, batching and bounded queues; measure skew.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Reader > Merge > Ordinary projection + Popular stream"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Celebrity problem — technical summary",
+      "A high-follower source can create excessive fan-out writes. Use hybrid fan-out, bounded scheduling and skew-aware capacity planning.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "One source with millions of recipients can create a sudden write explosion.",
+        "A high-follower source can create excessive fan-out writes.",
+        "Use hybrid delivery, batching and bounded queues; measure skew."
+      ],
+      "Popular source > Shared stream"
+    ]
+  ],
+  "routeId": "concept-64"
+}

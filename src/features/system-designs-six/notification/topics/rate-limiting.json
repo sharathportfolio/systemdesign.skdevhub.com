@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-13",
+  "title": "Rate limiting",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Rate limiting",
+      "explanation": "Apply category-aware frequency rules with atomic counters.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Apply category-aware frequency rules with atomic counters.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Notification > Per-user quota > Allow + Suppress"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Rate limiting",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Notification > Per-user quota > Allow + Suppress"
+    }
+  ]
+}

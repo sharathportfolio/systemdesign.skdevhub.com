@@ -1,0 +1,1083 @@
+
+{
+  "id": "generic",
+  "routeId": "step-3",
+  "title": "High-Level Design",
+  "group": "Design Framework",
+  "subtitle": "Design scalable system architectures by identifying components, responsibilities, communication patterns, request flows and storage requirements.",
+  "scenes": [
+    {
+      "step": "Starting point",
+      "phase": "Concept",
+      "title": "Understanding High-Level Design",
+      "explanation": "High-Level Design (HLD) defines the overall architecture of a software system. It identifies the major components, their responsibilities, communication mechanisms and relationships without focusing on internal implementation details.",
+      "keyIdea": "Start with the simplest architecture that satisfies the functional and non-functional requirements. Introduce additional components only when justified.",
+      "takeaways": [
+        "Identify major system components",
+        "Define component responsibilities",
+        "Establish communication boundaries",
+        "Choose appropriate storage mechanisms",
+        "Design for expected traffic",
+        "Avoid unnecessary architectural complexity"
+      ],
+      "flow": "Client > Application server > Database",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is High-Level Design?",
+          "content": "High-Level Design provides a bird's-eye view of a system. It explains how users interact with the application, how requests are processed, where data is stored and how different components communicate."
+        },
+        {
+          "type": "list",
+          "title": "Why High-Level Design?",
+          "items": [
+            "Understand the overall system architecture",
+            "Identify infrastructure requirements",
+            "Define responsibilities between components",
+            "Understand request and data flows",
+            "Identify potential bottlenecks",
+            "Evaluate scalability and reliability",
+            "Communicate architectural decisions across teams"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Basic Architecture Components",
+          "headers": [
+            "Component",
+            "Responsibility",
+            "Example"
+          ],
+          "rows": [
+            ["Client", "User interaction", "React, Next.js, Mobile App"],
+            ["Application Server", "Business logic", "Node.js, Express.js"],
+            ["Database", "Persistent data storage", "PostgreSQL, MongoDB"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Basic Three-Tier Architecture",
+          "content": "Presentation Layer\n    Client / Browser / Mobile App\n                |\n                v\nApplication Layer\n    Backend / Business Logic\n                |\n                v\nData Layer\n    Database / Persistent Storage"
+        },
+        {
+          "type": "list",
+          "title": "Basic Request Lifecycle",
+          "items": [
+            "User performs an action",
+            "Client sends an HTTP request",
+            "Application server receives the request",
+            "Application validates the request",
+            "Business logic executes",
+            "Database is accessed when necessary",
+            "Application prepares the response",
+            "Client displays the result"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "HLD vs LLD",
+          "headers": [
+            "Aspect",
+            "High-Level Design",
+            "Low-Level Design"
+          ],
+          "rows": [
+            ["Focus", "Overall architecture", "Internal implementation"],
+            ["Scope", "System components", "Classes, functions and modules"],
+            ["Database", "Database selection", "Schema and indexes"],
+            ["API", "Service communication", "Detailed API implementation"],
+            ["Diagrams", "Architecture diagrams", "Class and sequence diagrams"],
+            ["Scaling", "Scaling strategy", "Implementation mechanisms"],
+            ["Output", "System architecture", "Implementation specification"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Architecture Styles",
+          "headers": [
+            "Architecture",
+            "Description",
+            "Suitable For"
+          ],
+          "rows": [
+            ["Monolith", "Single deployable application", "Small to medium applications"],
+            ["Modular Monolith", "Single deployment with internal module boundaries", "Growing applications"],
+            ["Microservices", "Independently deployable services", "Complex systems with independent scaling needs"],
+            ["Serverless", "Managed event-driven compute", "Variable and event-driven workloads"],
+            ["Event-Driven", "Components communicate through events", "Asynchronous and loosely coupled systems"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Limitations of Basic Architecture",
+          "items": [
+            "A single application server can become overloaded",
+            "A single database may become a bottleneck",
+            "Single points of failure may exist",
+            "Repeated database reads can increase latency",
+            "Large files may consume application bandwidth",
+            "Slow synchronous tasks may delay responses"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Architecture Decision",
+          "content": "Do not introduce microservices, Kafka, Redis, sharding or Kubernetes simply because they are popular. Every component should address a measurable requirement or an identified architectural problem."
+        }
+      ]
+    },
+    {
+      "step": "Ingress",
+      "phase": "Concept",
+      "title": "How Traffic Enters the System",
+      "explanation": "Ingress architecture determines how incoming client traffic reaches application services. DNS resolves service names, CDN edges serve cacheable content, load balancers distribute traffic and API gateways apply routing and common API policies.",
+      "keyIdea": "Each ingress component solves a different problem. Their placement depends on the infrastructure and requirements.",
+      "takeaways": [
+        "DNS resolves domain names",
+        "CDN serves cacheable content closer to users",
+        "Load balancer distributes incoming traffic",
+        "Reverse proxy forwards requests to backend services",
+        "API gateway manages API routing and policies",
+        "TLS protects network communication",
+        "Health checks identify unhealthy application instances"
+      ],
+      "flow": "Client > DNS / CDN > Load balancer > API gateway > App service",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Ingress?",
+          "content": "Ingress represents the entry path through which external users and systems access application services. A well-designed ingress layer improves security, availability, scalability and traffic management."
+        },
+        {
+          "type": "table",
+          "title": "Ingress Component Responsibilities",
+          "headers": [
+            "Component",
+            "Responsibility",
+            "Example"
+          ],
+          "rows": [
+            ["DNS", "Domain name resolution", "AWS Route 53"],
+            ["CDN", "Edge caching and content delivery", "Amazon CloudFront"],
+            ["WAF", "Filter malicious web requests", "AWS WAF"],
+            ["Load Balancer", "Distribute traffic across healthy targets", "AWS ALB"],
+            ["Reverse Proxy", "Forward requests to upstream services", "NGINX"],
+            ["API Gateway", "API routing and common policies", "AWS API Gateway"],
+            ["Application Server", "Execute business logic", "Express.js"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "1. Domain Name System (DNS)",
+          "content": "DNS translates domain names into DNS records that help clients locate the appropriate service. DNS resolution can be cached and does not occur for every individual HTTP request."
+        },
+        {
+          "type": "code",
+          "title": "DNS Resolution Example",
+          "content": "api.example.com\n        |\n        v\nDNS Resolver\n        |\n        v\nDNS Records\n        |\n        v\nLoad Balancer / CDN Endpoint\n        |\n        v\nClient establishes connection"
+        },
+        {
+          "type": "text",
+          "title": "2. Content Delivery Network (CDN)",
+          "content": "A CDN distributes cacheable content through geographically distributed edge locations. It can reduce response latency, origin traffic and origin bandwidth consumption."
+        },
+        {
+          "type": "list",
+          "title": "Common CDN Use Cases",
+          "items": [
+            "Images and videos",
+            "JavaScript and CSS files",
+            "Static websites",
+            "Downloadable documents",
+            "Cacheable API responses"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "CDN Hit and Miss Flow",
+          "content": "Client\n  |\n  v\nCDN Edge\n  |\n  +-- Cache HIT --> Return cached content\n  |\n  +-- Cache MISS --> Origin server\n                           |\n                           v\n                     Cache response if eligible\n                           |\n                           v\n                     Return content"
+        },
+        {
+          "type": "text",
+          "title": "3. Load Balancer",
+          "content": "A load balancer distributes incoming network or application traffic across multiple healthy backend instances. It helps prevent individual instances from becoming overloaded and improves availability."
+        },
+        {
+          "type": "table",
+          "title": "Load Balancing Algorithms",
+          "headers": [
+            "Algorithm",
+            "How It Works",
+            "Use Case"
+          ],
+          "rows": [
+            ["Round Robin", "Rotate requests across targets", "Similar backend instances"],
+            ["Weighted Round Robin", "Distribute requests according to weights", "Different instance capacities"],
+            ["Least Connections", "Prefer targets with fewer active connections", "Variable connection durations"],
+            ["IP Hash", "Select targets using client IP", "Certain session-affinity requirements"],
+            ["Least Response Time", "Prefer targets based on measured responsiveness", "Latency-sensitive workloads"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Layer 4 vs Layer 7 Load Balancing",
+          "headers": [
+            "Feature",
+            "Layer 4",
+            "Layer 7"
+          ],
+          "rows": [
+            ["Layer", "Transport layer", "Application layer"],
+            ["Routing", "IP address and port", "HTTP host, path and headers"],
+            ["Protocols", "TCP / UDP depending on implementation", "HTTP / HTTPS and supported application protocols"],
+            ["Awareness", "Limited application awareness", "Application-aware routing"],
+            ["AWS Example", "Network Load Balancer", "Application Load Balancer"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "4. API Gateway",
+          "content": "An API gateway provides a common entry point for APIs. Depending on the implementation, it can handle routing, authentication, rate limiting, request transformations and API monitoring."
+        },
+        {
+          "type": "code",
+          "title": "API Gateway Routing Example",
+          "content": "GET  /api/users/*    --> User Service\nPOST /api/posts/*    --> Post Service\nGET  /api/feed/*     --> Feed Service\nPOST /api/payments/* --> Payment Service"
+        },
+        {
+          "type": "table",
+          "title": "Load Balancer vs Reverse Proxy vs API Gateway",
+          "headers": [
+            "Feature",
+            "Load Balancer",
+            "Reverse Proxy",
+            "API Gateway"
+          ],
+          "rows": [
+            ["Traffic distribution", "Primary purpose", "Often supported", "Implementation dependent"],
+            ["Request forwarding", "Supported", "Primary purpose", "Supported"],
+            ["API authentication", "Implementation dependent", "Can be configured", "Common feature"],
+            ["Rate limiting", "Implementation dependent", "Often supported", "Common feature"],
+            ["API version routing", "Possible at Layer 7", "Supported", "Common feature"],
+            ["Health checks", "Common feature", "Implementation dependent", "Implementation dependent"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example AWS Ingress Architecture",
+          "content": "User\n  |\n  v\nCloudFront + WAF\n  |\n  v\nApplication Load Balancer\n  |\n  +--> ECS Application Instance 1\n  +--> ECS Application Instance 2\n  +--> ECS Application Instance 3\n\nRoute 53 provides DNS resolution."
+        },
+        {
+          "type": "list",
+          "title": "Ingress Security Considerations",
+          "items": [
+            "Use HTTPS and TLS certificates",
+            "Apply web application firewall rules when needed",
+            "Validate authentication tokens",
+            "Enforce request size limits",
+            "Apply rate limiting",
+            "Restrict direct access to protected origins",
+            "Monitor request latency and errors"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Important Architecture Consideration",
+          "content": "DNS is not a forwarding proxy. CDN cache hits may never reach the load balancer or application. A load balancer, reverse proxy and API gateway may have overlapping capabilities, so not every architecture requires all three."
+        }
+      ]
+    },
+    {
+      "step": "Read path",
+      "phase": "Example",
+      "title": "Understanding the Read Path and Cache Hits",
+      "explanation": "The read path describes how an application retrieves information requested by a client. A caching layer can serve frequently accessed data without repeatedly querying the authoritative database.",
+      "keyIdea": "Use caching to reduce repeated database work, improve response latency and increase read throughput.",
+      "takeaways": [
+        "Read requests retrieve existing data",
+        "Frequently accessed data can be cached",
+        "A cache hit avoids an unnecessary database query",
+        "Cache entries should have appropriate expiration policies",
+        "Cache keys should represent the requested resource",
+        "Authorization must still be enforced"
+      ],
+      "flow": "Client > Application > Redis cache > Response",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is a Read Path?",
+          "content": "A read path is the sequence of components involved in retrieving and returning data. Examples include loading a user profile, displaying a product catalog, retrieving a newsfeed or viewing a post."
+        },
+        {
+          "type": "code",
+          "title": "Without Cache",
+          "content": "Client\n  |\n  v\nApplication Server\n  |\n  v\nDatabase\n  |\n  v\nApplication Server\n  |\n  v\nClient Response"
+        },
+        {
+          "type": "code",
+          "title": "With Cache — Cache Hit",
+          "content": "Client\n  |\n  v\nApplication Server\n  |\n  v\nRedis: GET user:123\n  |\n  v\nCached Data Found\n  |\n  v\nApplication Server\n  |\n  v\nClient Response\n\nDatabase query avoided."
+        },
+        {
+          "type": "list",
+          "title": "Cache-Hit Request Lifecycle",
+          "items": [
+            "Client requests a resource",
+            "Application authenticates the client when required",
+            "Application checks authorization",
+            "Application constructs the cache key",
+            "Application checks Redis",
+            "Redis returns the cached value",
+            "Application prepares the response",
+            "Client receives the requested data"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example Redis Commands",
+          "content": "SET user:123 '{\"id\":123,\"name\":\"John\"}' EX 300\n\nGET user:123\n\nTTL user:123"
+        },
+        {
+          "type": "code",
+          "title": "Example Node.js Cache-Hit Logic",
+          "content": "async function getCachedUser(userId) {\n  const key = `user:${userId}`;\n  const cached = await redis.get(key);\n\n  if (cached !== null) {\n    return {\n      source: 'cache',\n      data: JSON.parse(cached)\n    };\n  }\n\n  return null;\n}"
+        },
+        {
+          "type": "table",
+          "title": "Illustrative Latency Comparison",
+          "headers": [
+            "Operation",
+            "Example Latency"
+          ],
+          "rows": [
+            ["In-process memory lookup", "0.01 ms"],
+            ["Redis lookup", "1 ms"],
+            ["Indexed database query", "20 ms"],
+            ["Complex database query", "100 ms"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Example: Cache Hit Ratio",
+          "content": "Assume the application receives 10,000 read requests per second and achieves an 80% cache hit ratio. Approximately 8,000 requests are served from cache and 2,000 requests require database access, assuming one database query per miss."
+        },
+        {
+          "type": "code",
+          "title": "Cache Hit Ratio Formula",
+          "content": "Cache Hit Ratio = Cache Hits / Total Cache Lookups\n\nCache Hits = 10,000 × 0.80\n           = 8,000 RPS\n\nCache Misses = 10,000 × 0.20\n             = 2,000 RPS\n\nEstimated database reads = 2,000 RPS"
+        },
+        {
+          "type": "table",
+          "title": "Impact of Cache Hit Ratio",
+          "headers": [
+            "Cache Hit Ratio",
+            "Cache Reads",
+            "Database Reads"
+          ],
+          "rows": [
+            ["0%", "0", "10,000"],
+            ["50%", "5,000", "5,000"],
+            ["80%", "8,000", "2,000"],
+            ["90%", "9,000", "1,000"],
+            ["99%", "9,900", "100"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Suitable Data for Caching",
+          "items": [
+            "Public user profiles",
+            "Product catalog information",
+            "Frequently accessed configuration",
+            "Popular posts",
+            "Expensive query results",
+            "Computed recommendations",
+            "Reusable feed metadata"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Important Cache Considerations",
+          "items": [
+            "Define acceptable data staleness",
+            "Use meaningful and consistent cache keys",
+            "Choose an appropriate TTL",
+            "Avoid exposing private data through shared cache keys",
+            "Measure cache hit ratio",
+            "Monitor memory consumption",
+            "Handle cache failures gracefully"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Performance Consideration",
+          "content": "The latency values are illustrative, not guaranteed benchmarks. Actual performance depends on network distance, hardware, serialization, database indexes, payload size and workload characteristics."
+        }
+      ]
+    },
+    {
+      "step": "Miss path",
+      "phase": "Example",
+      "title": "Understanding Cache Misses and Cache Population",
+      "explanation": "When requested data does not exist in the cache, the application retrieves the authoritative value from the database, optionally populates the cache and returns the result to the client. This approach is commonly called cache-aside or lazy loading.",
+      "keyIdea": "The database remains the source of truth in cache-aside architecture, while the cache stores reusable copies.",
+      "takeaways": [
+        "A cache miss occurs when a requested key is unavailable",
+        "Retrieve missing data from the authoritative database",
+        "Populate the cache for future requests",
+        "Use appropriate expiration policies",
+        "Prevent excessive concurrent cache fills",
+        "Handle stale data and cache failures"
+      ],
+      "flow": "Client > Application > Cache miss > Database > Cache fill",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What Causes a Cache Miss?",
+          "content": "A cache miss occurs when requested data is not available in the cache. This may happen when data is requested for the first time, a key expires, an entry is evicted or the cache has been cleared."
+        },
+        {
+          "type": "code",
+          "title": "Cache-Aside Request Flow",
+          "content": "Client\n  |\n  v\nApplication Server\n  |\n  v\nCheck Redis\n  |\n  +-- HIT --> Return cached data\n  |\n  +-- MISS\n        |\n        v\n      Query Database\n        |\n        v\n      Populate Cache\n        |\n        v\n      Return Response"
+        },
+        {
+          "type": "code",
+          "title": "Node.js Cache-Aside Implementation",
+          "content": "async function getUser(userId) {\n  const key = `user:${userId}`;\n\n  const cached = await redis.get(key);\n\n  if (cached !== null) {\n    return JSON.parse(cached);\n  }\n\n  const user = await db.users.findById(userId);\n\n  if (!user) {\n    return null;\n  }\n\n  await redis.set(key, JSON.stringify(user), {\n    EX: 300\n  });\n\n  return user;\n}"
+        },
+        {
+          "type": "text",
+          "title": "Time To Live (TTL)",
+          "content": "TTL defines how long a cache entry remains valid before expiration. Short TTLs generally reduce the potential duration of stale data but may increase database traffic. Long TTLs can improve cache reuse while increasing staleness risk."
+        },
+        {
+          "type": "table",
+          "title": "Example TTL Policies",
+          "headers": [
+            "Data",
+            "Illustrative TTL",
+            "Reason"
+          ],
+          "rows": [
+            ["User profile", "5 minutes", "Occasional updates"],
+            ["Product catalog", "10 minutes", "Frequently accessed data"],
+            ["Popular posts", "5 minutes", "High read traffic"],
+            ["Analytics dashboard", "1 minute", "Periodic refresh"],
+            ["Application configuration", "30 minutes", "Infrequent changes"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Cache Invalidation",
+          "content": "When authoritative data changes, cached copies may become outdated. Cache invalidation removes or refreshes affected entries to reduce the possibility of serving stale information."
+        },
+        {
+          "type": "code",
+          "title": "Invalidate Cache After Database Update",
+          "content": "async function updateUser(userId, changes) {\n  const user = await db.users.update(userId, changes);\n\n  await redis.del(`user:${userId}`);\n\n  return user;\n}"
+        },
+        {
+          "type": "table",
+          "title": "Cache Invalidation Strategies",
+          "headers": [
+            "Strategy",
+            "Description",
+            "Trade-off"
+          ],
+          "rows": [
+            ["TTL Expiration", "Expire entries after a fixed duration", "Temporary staleness"],
+            ["Delete on Write", "Remove cache after database update", "Additional cache miss"],
+            ["Update on Write", "Refresh cache with new data", "Coordination complexity"],
+            ["Event-Based Invalidation", "Invalidate using change events", "Event-delivery delays"],
+            ["Versioned Keys", "Include version in cache keys", "Additional key management"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Cache Problems",
+          "headers": [
+            "Problem",
+            "Cause",
+            "Solution"
+          ],
+          "rows": [
+            ["Cache Stampede", "Many requests miss the same key", "Request coalescing or locking"],
+            ["Cache Avalanche", "Many keys expire together", "TTL jitter and cache warming"],
+            ["Cache Penetration", "Repeated requests for nonexistent data", "Negative caching or Bloom filters"],
+            ["Stale Cache", "Cache contains outdated values", "Invalidation and TTL"],
+            ["Hot Key", "One key receives excessive traffic", "Local caching or replication"],
+            ["Memory Exhaustion", "Cache exceeds available memory", "Eviction policies and sizing"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "TTL Jitter Example",
+          "content": "const baseTTL = 300;\nconst jitter = Math.floor(Math.random() * 60);\n\nawait redis.set(key, value, {\n  EX: baseTTL + jitter\n});\n\n// Entries expire between 300 and 359 seconds."
+        },
+        {
+          "type": "list",
+          "title": "Handling Redis Failure",
+          "items": [
+            "Configure bounded cache operation timeouts",
+            "Fall back to the database when safe",
+            "Apply rate limiting to protect the database",
+            "Use request coalescing for repeated requests",
+            "Serve stale data where requirements permit",
+            "Monitor cache errors and database load",
+            "Use circuit breakers to avoid repeated failing calls"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Cache Hit vs Cache Miss",
+          "headers": [
+            "Feature",
+            "Cache Hit",
+            "Cache Miss"
+          ],
+          "rows": [
+            ["Data location", "Cache", "Authoritative database"],
+            ["Database query", "Usually unnecessary", "Required"],
+            ["Latency", "Typically lower", "Typically higher"],
+            ["Cache population", "Not necessary", "Usually required"],
+            ["Database load", "Reduced", "Increased"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Production Consideration",
+          "content": "The code examples demonstrate the basic cache-aside pattern. Production implementations must also handle Redis errors, concurrent reads and writes, invalidation failures and authorization. A database update followed by cache deletion does not by itself guarantee strict consistency."
+        }
+      ]
+    },
+    {
+      "step": "Write path",
+      "phase": "Example",
+      "title": "Write Requests and Asynchronous Processing",
+      "explanation": "The write path handles operations that create, modify or delete persistent data. After authentication, validation and authorization, the application executes business logic and persists the change. Background tasks can be processed asynchronously using queues or event streams.",
+      "keyIdea": "Persist critical business data reliably and move suitable background operations outside the synchronous request path.",
+      "takeaways": [
+        "Authenticate and authorize write operations",
+        "Validate incoming request data",
+        "Preserve business invariants",
+        "Persist critical data reliably",
+        "Use transactions when necessary",
+        "Publish events reliably",
+        "Process expensive background tasks asynchronously",
+        "Handle retries and duplicate events"
+      ],
+      "flow": "Client > Application > Database + Message queue > Background worker",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is a Write Path?",
+          "content": "A write path defines how data changes are processed and persisted. Examples include creating posts, updating profiles, placing orders, sending messages and reserving inventory."
+        },
+        {
+          "type": "code",
+          "title": "Basic Write Request Flow",
+          "content": "Client\n  |\n  v\nApplication Server\n  |\n  v\nAuthentication and Authorization\n  |\n  v\nInput Validation\n  |\n  v\nBusiness Logic\n  |\n  v\nDatabase Transaction\n  |\n  v\nCommit\n  |\n  v\nClient Response"
+        },
+        {
+          "type": "text",
+          "title": "Problem with Synchronous Processing",
+          "content": "If an API performs every related operation before returning a response, expensive tasks such as sending notifications, processing media or updating analytics can increase latency and introduce unnecessary dependencies."
+        },
+        {
+          "type": "code",
+          "title": "Fully Synchronous Processing",
+          "content": "Create Post\n    |\n    v\nSave Post             40 ms\n    |\n    v\nGenerate Feed        300 ms\n    |\n    v\nSend Notifications   200 ms\n    |\n    v\nUpdate Analytics     100 ms\n    |\n    v\nResponse\n\nIllustrative total = 640 ms"
+        },
+        {
+          "type": "code",
+          "title": "Asynchronous Processing",
+          "content": "Create Post\n    |\n    v\nCommit Post + Outbox Event\n    |\n    +--> Return Response\n    |\n    v\nOutbox Publisher\n    |\n    v\nMessage Broker\n    |\n    +--> Feed Worker\n    +--> Notification Worker\n    +--> Analytics Worker"
+        },
+        {
+          "type": "table",
+          "title": "Synchronous vs Asynchronous Communication",
+          "headers": [
+            "Feature",
+            "Synchronous",
+            "Asynchronous"
+          ],
+          "rows": [
+            ["Response", "Caller waits for operation", "Work may complete later"],
+            ["Coupling", "Direct runtime dependency", "Reduced temporal coupling"],
+            ["Latency", "Includes awaited work", "Can acknowledge earlier"],
+            ["Failure handling", "Immediate error handling", "Retries and eventual completion"],
+            ["Complexity", "Usually simpler", "Additional delivery and coordination concerns"],
+            ["Use cases", "Read API, immediate validation", "Emails, analytics, media processing"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Message Queues and Event Streams",
+          "content": "Message queues and event-streaming platforms decouple producers from consumers. They allow background work to be buffered and processed independently according to consumer capacity."
+        },
+        {
+          "type": "table",
+          "title": "Messaging Technology Selection",
+          "headers": [
+            "Technology",
+            "Common Use Case",
+            "Characteristics"
+          ],
+          "rows": [
+            ["Apache Kafka", "Event streaming and replay", "Partitioned durable event log"],
+            ["RabbitMQ", "Task queues and message routing", "Flexible routing and acknowledgments"],
+            ["Amazon SQS", "Managed asynchronous queues", "Managed queue infrastructure"],
+            ["Redis + BullMQ", "Background jobs", "Job scheduling, retries and processing"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "The Dual-Write Problem",
+          "content": "Updating a database and publishing an event are separate operations. If one operation succeeds and the other fails, downstream services may receive inconsistent information."
+        },
+        {
+          "type": "code",
+          "title": "Dual-Write Failure Example",
+          "content": "1. Insert post into database\n2. Database commit succeeds\n3. Publish PostCreated event\n4. Message broker is unavailable\n5. Event publication fails\n\nResult:\n- Post exists\n- Feed generation may not happen\n- Notification may not be sent"
+        },
+        {
+          "type": "text",
+          "title": "Transactional Outbox Pattern",
+          "content": "The transactional outbox pattern stores the business record and an event record within the same database transaction. A separate publisher forwards committed outbox records to the message broker."
+        },
+        {
+          "type": "code",
+          "title": "Transactional Outbox Example",
+          "content": "BEGIN;\n\nINSERT INTO posts (id, user_id, content)\nVALUES ('post_123', 'user_1', 'Hello World');\n\nINSERT INTO outbox (id, event_type, payload)\nVALUES (\n  'event_123',\n  'PostCreated',\n  '{\"postId\":\"post_123\",\"userId\":\"user_1\"}'\n);\n\nCOMMIT;"
+        },
+        {
+          "type": "code",
+          "title": "Example Event Contract",
+          "content": "{\n  \"eventId\": \"event_123\",\n  \"eventType\": \"PostCreated\",\n  \"version\": 1,\n  \"occurredAt\": \"2026-11-18T10:00:00Z\",\n  \"data\": {\n    \"postId\": \"post_123\",\n    \"userId\": \"user_1\"\n  }\n}"
+        },
+        {
+          "type": "list",
+          "title": "Reliable Consumer Design",
+          "items": [
+            "Use unique event identifiers",
+            "Design consumers to handle duplicate events",
+            "Acknowledge messages after successful processing",
+            "Configure bounded retries",
+            "Use exponential backoff with jitter",
+            "Move repeatedly failing messages to a dead-letter queue",
+            "Monitor consumer lag and queue backlog",
+            "Preserve ordering where business requirements demand it"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Event Processing Failures",
+          "headers": [
+            "Failure",
+            "Impact",
+            "Mitigation"
+          ],
+          "rows": [
+            ["Broker unavailable", "Delayed event publication", "Transactional outbox and retries"],
+            ["Worker crashes", "Incomplete background task", "Acknowledgments and redelivery"],
+            ["Duplicate message", "Repeated side effects", "Idempotent consumer"],
+            ["Invalid message", "Repeated processing failures", "Validation and dead-letter queue"],
+            ["Consumer overload", "Increasing backlog", "Backpressure and worker scaling"],
+            ["Out-of-order event", "Incorrect state transition", "Partitioning and sequence validation"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Consistency Consideration",
+          "content": "Asynchronous processing improves decoupling but introduces delayed completion. The transactional outbox provides atomic persistence of business data and the event record, not automatic exactly-once delivery. Consumers must still handle duplicate events safely."
+        }
+      ]
+    },
+    {
+      "step": "Media path",
+      "phase": "Optimization",
+      "title": "Media Upload, Processing and Content Delivery",
+      "explanation": "Large binary files such as images, videos and documents should generally be stored independently from application metadata. Object storage handles binary payloads, background workers perform processing and CDN edges deliver cacheable content efficiently.",
+      "keyIdea": "Separate binary storage, metadata management, background processing and content delivery to reduce application server workload.",
+      "takeaways": [
+        "Store large binary objects in object storage",
+        "Store searchable metadata in a database",
+        "Use pre-signed URLs for controlled direct uploads",
+        "Process media asynchronously",
+        "Validate uploaded files",
+        "Use a CDN for efficient content delivery",
+        "Protect access to private media"
+      ],
+      "flow": "Upload service > Object storage > Processing workers > CDN",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Problem with Traditional Media Uploads",
+          "content": "Routing large uploads through application servers consumes network bandwidth, memory, connection capacity and processing resources. As upload traffic grows, media handling can compete with normal API requests."
+        },
+        {
+          "type": "code",
+          "title": "Traditional Upload Architecture",
+          "content": "Client\n  |\n  | Upload large file\n  v\nApplication Server\n  |\n  | Forward file\n  v\nObject Storage\n\nApplication handles both API traffic and file transfer."
+        },
+        {
+          "type": "text",
+          "title": "Optimized Direct Upload Architecture",
+          "content": "The client requests a temporary upload URL from the application. After checking authentication and permissions, the application generates a pre-signed URL. The client uploads directly to object storage without transferring the complete binary payload through the application server."
+        },
+        {
+          "type": "code",
+          "title": "Pre-Signed URL Upload Flow",
+          "content": "1. Client requests upload URL\n2. Application authenticates user\n3. Application creates pending media record\n4. Application generates pre-signed URL\n5. Client uploads directly to object storage\n6. Upload completion is verified\n7. Storage event triggers background processing\n8. Worker validates and processes file\n9. Worker updates media status\n10. Client retrieves completed media"
+        },
+        {
+          "type": "code",
+          "title": "Request Upload URL API",
+          "content": "POST /api/v1/media/upload-url\nAuthorization: Bearer <access_token>\nContent-Type: application/json\n\n{\n  \"fileName\": \"photo.webp\",\n  \"contentType\": \"image/webp\",\n  \"size\": 524288\n}"
+        },
+        {
+          "type": "code",
+          "title": "Upload URL Response",
+          "content": "HTTP/1.1 201 Created\n\n{\n  \"mediaId\": \"media_123\",\n  \"uploadUrl\": \"https://storage.example.com/temporary-signed-url\",\n  \"objectKey\": \"uploads/user_1/media_123.webp\",\n  \"expiresIn\": 300,\n  \"status\": \"PENDING\"\n}"
+        },
+        {
+          "type": "code",
+          "title": "Direct Browser Upload",
+          "content": "const response = await fetch(uploadUrl, {\n  method: 'PUT',\n  headers: {\n    'Content-Type': file.type\n  },\n  body: file\n});\n\nif (!response.ok) {\n  throw new Error('Upload failed');\n}"
+        },
+        {
+          "type": "table",
+          "title": "Database vs Object Storage",
+          "headers": [
+            "Feature",
+            "Database",
+            "Object Storage"
+          ],
+          "rows": [
+            ["Primary purpose", "Structured or queryable data", "Binary objects"],
+            ["Examples", "User ID, title, ownership", "Images, videos, documents"],
+            ["Access", "Queries and indexes", "Object keys and HTTP operations"],
+            ["Relationships", "Supported depending on database", "Managed through external metadata"],
+            ["Large files", "Often less suitable at scale", "Designed for object storage workloads"],
+            ["Example", "PostgreSQL", "Amazon S3"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Media Metadata Example",
+          "content": "{\n  \"id\": \"media_123\",\n  \"ownerId\": \"user_1\",\n  \"objectKey\": \"uploads/user_1/media_123.webp\",\n  \"contentType\": \"image/webp\",\n  \"size\": 524288,\n  \"status\": \"READY\",\n  \"width\": 1080,\n  \"height\": 1080,\n  \"createdAt\": \"2026-11-18T10:00:00Z\"\n}"
+        },
+        {
+          "type": "text",
+          "title": "Media Processing Pipeline",
+          "content": "After a file is uploaded, background workers can perform validation, malware scanning, resizing, thumbnail generation, format conversion and video transcoding. Processed outputs are stored separately and the media record is updated."
+        },
+        {
+          "type": "code",
+          "title": "Media Processing Architecture",
+          "content": "Object Storage: Raw Uploads\n              |\n              v\n        Storage Event\n              |\n              v\n        Message Queue\n              |\n              v\n        Processing Workers\n              |\n              +--> File Validation\n              +--> Image Resize\n              +--> Thumbnail Generation\n              +--> Video Transcoding\n              |\n              v\nObject Storage: Processed Media\n              |\n              v\n             CDN\n              |\n              v\n             User"
+        },
+        {
+          "type": "table",
+          "title": "Media Processing States",
+          "headers": [
+            "State",
+            "Meaning"
+          ],
+          "rows": [
+            ["PENDING", "Upload URL generated"],
+            ["UPLOADED", "Object upload verified"],
+            ["PROCESSING", "Background processing in progress"],
+            ["READY", "Media is available for authorized delivery"],
+            ["FAILED", "Upload or processing failed"],
+            ["DELETED", "Media removed or marked for deletion"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Content Delivery Network",
+          "content": "Processed media can be delivered through a CDN. Edge locations cache eligible objects closer to users, reducing repeated origin requests and improving global delivery performance."
+        },
+        {
+          "type": "code",
+          "title": "CDN Delivery Flow",
+          "content": "User requests image\n        |\n        v\nCDN Edge Location\n        |\n        +-- HIT --> Return cached image\n        |\n        +-- MISS --> Object Storage Origin\n                           |\n                           v\n                    Cache eligible object\n                           |\n                           v\n                    Return image"
+        },
+        {
+          "type": "table",
+          "title": "Media Bandwidth Example",
+          "headers": [
+            "Metric",
+            "Assumption / Result"
+          ],
+          "rows": [
+            ["Uploads per day", "1 million"],
+            ["Average file size", "5 MB"],
+            ["Daily upload data", "5 TB"],
+            ["Average upload bandwidth", "57.87 MB/s"],
+            ["Average upload throughput", "462.96 Mbps"],
+            ["Application upload traffic with direct upload", "Metadata and control requests only"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Media Security Considerations",
+          "items": [
+            "Generate short-lived pre-signed URLs",
+            "Authorize uploads for specific users and object keys",
+            "Enforce upload-size restrictions where supported",
+            "Verify actual uploaded size and file type",
+            "Do not trust client-supplied MIME types",
+            "Scan uploaded files before public delivery",
+            "Keep unvalidated uploads private",
+            "Protect private media using signed access mechanisms",
+            "Restrict direct access to protected storage origins"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Media Storage Optimization",
+          "items": [
+            "Compress images where appropriate",
+            "Generate multiple image resolutions",
+            "Use efficient media formats",
+            "Use multipart uploads for large files",
+            "Configure object lifecycle policies",
+            "Remove abandoned uploads",
+            "Use CDN caching for reusable content",
+            "Monitor storage and data transfer costs"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Production Consideration",
+          "content": "A pre-signed URL grants temporary access to a specific storage operation. It does not automatically validate file content, enforce every application rule or guarantee single-use access. Verify uploaded objects before marking media as ready."
+        }
+      ]
+    },
+    {
+      "step": "Summary",
+      "phase": "Reference",
+      "title": "Complete High-Level System Architecture",
+      "explanation": "A complete High-Level Design connects the components required to satisfy system requirements. It defines ingress traffic, application responsibilities, persistent storage, caching, asynchronous processing, media delivery, security, observability and failure boundaries.",
+      "keyIdea": "Every architecture component should have a clear purpose supported by requirements, workload characteristics and capacity estimates.",
+      "takeaways": [
+        "Define the complete request lifecycle",
+        "Separate read and write responsibilities",
+        "Identify authoritative data stores",
+        "Design suitable caching strategies",
+        "Support asynchronous processing where appropriate",
+        "Eliminate critical single points of failure",
+        "Define scaling and recovery strategies",
+        "Monitor system health and performance",
+        "Document architectural trade-offs"
+      ],
+      "flow": "Client > Gateway / LB > Application > Cache + Database + Queue",
+      "sections": [
+        {
+          "type": "code",
+          "title": "Complete System Architecture",
+          "content": "                 USERS\n                    |\n                    v\n              CDN / WAF\n                    |\n                    v\n             Load Balancer\n                    |\n                    v\n            Application Services\n                    |\n       +------------+------------+\n       |            |            |\n       v            v            v\n     Redis       Database    Message Broker\n     Cache       Primary          |\n                    |             v\n                    v         Background Workers\n                Replicas          |\n                                  v\n                            Object Storage\n                                  |\n                                  v\n                                 CDN\n\nDNS resolves the relevant service endpoints.\nObservability covers all system components."
+        },
+        {
+          "type": "table",
+          "title": "Complete Component Responsibilities",
+          "headers": [
+            "Component",
+            "Responsibility",
+            "Example Technology"
+          ],
+          "rows": [
+            ["Frontend", "User interface and interaction", "React, Next.js"],
+            ["DNS", "Domain name resolution", "Route 53"],
+            ["CDN", "Distributed content delivery", "CloudFront"],
+            ["WAF", "Web request filtering", "AWS WAF"],
+            ["Load Balancer", "Traffic distribution", "AWS ALB"],
+            ["API Gateway", "API routing and policies", "AWS API Gateway"],
+            ["Application Service", "Business logic", "Node.js, Express.js"],
+            ["Relational Database", "Transactional data", "PostgreSQL, MySQL"],
+            ["Document Database", "Document-oriented data", "MongoDB"],
+            ["Key-Value Database", "Key-based access patterns", "DynamoDB"],
+            ["Cache", "Reusable fast-access data", "Redis"],
+            ["Event Broker", "Event distribution", "Apache Kafka"],
+            ["Message Queue", "Asynchronous task buffering", "RabbitMQ, SQS"],
+            ["Background Worker", "Asynchronous job execution", "Node.js, BullMQ"],
+            ["Object Storage", "Binary file storage", "Amazon S3"],
+            ["Container Runtime", "Application packaging", "Docker"],
+            ["Orchestration", "Container workload management", "Kubernetes, ECS"],
+            ["Infrastructure as Code", "Infrastructure provisioning", "Terraform"],
+            ["CI/CD", "Automated build and deployment", "Jenkins, GitHub Actions"],
+            ["Observability", "Logs, metrics, traces and alarms", "CloudWatch"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Complete Read Request Flow",
+          "content": "1. Client requests data\n2. DNS resolves endpoint when necessary\n3. CDN checks cache when applicable\n4. Request reaches load balancer\n5. Load balancer selects healthy application\n6. Application authenticates and authorizes\n7. Application checks Redis\n8. On cache miss, query database\n9. Populate cache when appropriate\n10. Return response to client"
+        },
+        {
+          "type": "code",
+          "title": "Complete Write Request Flow",
+          "content": "1. Client sends write request\n2. Request reaches application service\n3. Authenticate client\n4. Validate request payload\n5. Authorize operation\n6. Execute business logic\n7. Commit database transaction\n8. Persist outbox event when necessary\n9. Invalidate affected cache entries\n10. Return response\n11. Publish committed event\n12. Process downstream tasks"
+        },
+        {
+          "type": "table",
+          "title": "Communication Mechanisms",
+          "headers": [
+            "Mechanism",
+            "Communication",
+            "Use Case"
+          ],
+          "rows": [
+            ["REST", "Request-response", "Public and frontend APIs"],
+            ["gRPC", "RPC and streaming", "Internal service communication"],
+            ["WebSocket", "Bidirectional connection", "Chat and live updates"],
+            ["Server-Sent Events", "Server-to-client streaming", "Notifications and status updates"],
+            ["Message Queue", "Asynchronous messages", "Background task processing"],
+            ["Event Streaming", "Asynchronous event distribution", "Event-driven workflows and replay"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "When to Introduce Architecture Components",
+          "headers": [
+            "Problem",
+            "Possible Solution",
+            "Expected Benefit"
+          ],
+          "rows": [
+            ["Application instance overloaded", "Horizontal scaling and load balancing", "Higher application capacity"],
+            ["Repeated database queries", "Redis caching", "Reduced database load"],
+            ["Slow database queries", "Indexes and query optimization", "Lower query latency"],
+            ["Read-heavy database workload", "Read replicas or caching", "Improved read scalability"],
+            ["Database capacity exhausted", "Partitioning or sharding", "Distributed workload"],
+            ["Large binary files", "Object storage", "Independent media storage"],
+            ["High global content latency", "CDN", "Faster content delivery"],
+            ["Slow background operations", "Queues and workers", "Lower synchronous latency"],
+            ["Duplicate write requests", "Idempotency mechanism", "Correctness under retries"],
+            ["Excessive client requests", "Rate limiting", "Resource protection"],
+            ["Unreliable downstream dependency", "Timeouts and circuit breakers", "Failure isolation"],
+            ["Single availability-zone failure", "Multi-zone deployment", "Improved resilience"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Scalability",
+          "content": "Application services can often scale horizontally by adding instances. Databases, caches and message brokers require separate scaling strategies based on storage requirements, access patterns, throughput and consistency guarantees."
+        },
+        {
+          "type": "table",
+          "title": "Component Scaling Strategies",
+          "headers": [
+            "Component",
+            "Scaling Strategy",
+            "Important Metric"
+          ],
+          "rows": [
+            ["Application servers", "Add instances or increase resources", "RPS, CPU and latency"],
+            ["Database reads", "Read replicas and caching", "Read QPS and replication lag"],
+            ["Database writes", "Optimize writes, partition or shard", "Write throughput and lock contention"],
+            ["Redis", "Memory scaling and clustering", "Memory usage and hit ratio"],
+            ["Message broker", "Partitioning or broker scaling", "Event throughput and consumer lag"],
+            ["Workers", "Increase worker concurrency or instances", "Backlog and processing rate"],
+            ["CDN", "Distributed edge caching", "Cache hit ratio and origin traffic"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Availability and Failure Handling",
+          "content": "A resilient architecture limits the impact of individual component failures. It defines redundant resources, health checks, failover behavior, recovery objectives and acceptable degraded operating modes."
+        },
+        {
+          "type": "table",
+          "title": "Failure Scenarios",
+          "headers": [
+            "Failure",
+            "Impact",
+            "Mitigation"
+          ],
+          "rows": [
+            ["Application instance failure", "Reduced processing capacity", "Health checks and redundant instances"],
+            ["Redis failure", "Higher database read traffic", "Controlled fallback and load shedding"],
+            ["Database primary failure", "Write interruption", "Replication and controlled failover"],
+            ["Message broker failure", "Delayed event processing", "Durable publication and retries"],
+            ["Worker failure", "Growing queue backlog", "Redelivery and worker scaling"],
+            ["Storage service failure", "Media access interruption", "Retry and recovery strategies"],
+            ["Availability-zone failure", "Partial infrastructure outage", "Multi-zone redundancy"],
+            ["Regional failure", "Regional service interruption", "Disaster recovery or multi-region architecture"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Observability Requirements",
+          "headers": [
+            "Component",
+            "Metrics to Monitor"
+          ],
+          "rows": [
+            ["API Gateway", "Request count, latency, HTTP errors"],
+            ["Load Balancer", "Healthy targets, request count, target latency"],
+            ["Application", "CPU, memory, RPS, p95 latency, error rate"],
+            ["Database", "Query latency, connections, locks, replication lag"],
+            ["Redis", "Hit ratio, evictions, memory, operation latency"],
+            ["Message Broker", "Event throughput, backlog, consumer lag"],
+            ["Workers", "Job duration, failures, retries"],
+            ["Object Storage", "Storage growth, request errors, transfer volume"],
+            ["CDN", "Hit ratio, origin requests, delivery errors"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Architecture Trade-offs",
+          "headers": [
+            "Decision",
+            "Benefit",
+            "Trade-off"
+          ],
+          "rows": [
+            ["Caching", "Lower read latency", "Stale data and memory cost"],
+            ["Replication", "Redundancy and read scaling", "Replication lag and cost"],
+            ["Sharding", "Distributed storage and throughput", "Complex queries and rebalancing"],
+            ["Microservices", "Independent deployment and scaling", "Distributed-system complexity"],
+            ["Message Queues", "Decoupling and buffering", "Delayed completion and duplicate handling"],
+            ["CDN", "Lower origin traffic and global latency", "Invalidation and access-control complexity"],
+            ["Multi-zone deployment", "Zone-level resilience", "Additional infrastructure cost"],
+            ["Multi-region deployment", "Regional resilience", "Consistency, operational complexity and cost"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example AWS Deployment Architecture",
+          "content": "Route 53: DNS\n     |\nCloudFront + WAF\n     |\nApplication Load Balancer\n     |\nECS / EKS Application Services\n     |\n     +--> ElastiCache Redis\n     +--> RDS PostgreSQL\n     +--> Amazon SQS / Amazon MSK\n     |              |\n     |              v\n     |         Background Workers\n     |\n     +--> Amazon S3\n\nCloudWatch: Monitoring\nTerraform: Infrastructure provisioning\nJenkins / GitHub Actions: CI/CD"
+        },
+        {
+          "type": "list",
+          "title": "High-Level Design Deliverables",
+          "items": [
+            "Overall system architecture diagram",
+            "Component responsibilities",
+            "Architecture style and deployment model",
+            "Read and write request flows",
+            "Service communication contracts",
+            "Database selection and ownership",
+            "Caching strategy",
+            "Asynchronous processing strategy",
+            "Media storage and delivery strategy",
+            "Scalability strategy",
+            "Availability and disaster recovery strategy",
+            "Security boundaries",
+            "Observability requirements",
+            "Infrastructure and cost estimates",
+            "Architecture decisions and trade-offs"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Final Architecture Outcome",
+          "content": "A good High-Level Design is understandable, scalable, reliable, secure and maintainable. Begin with the simplest suitable architecture, validate it against requirements and capacity estimates, and evolve it when measured constraints justify additional complexity."
+        }
+      ]
+    }
+  ]
+}

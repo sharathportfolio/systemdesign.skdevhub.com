@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Fundamentals",
+  "title": "Availability",
+  "subtitle": "Fraction of time or eligible requests for which a service is usable.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Availability matters",
+      "A reachable endpoint may still return failed requests.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Fraction of time or eligible requests for which a service is usable.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Failed endpoint"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Availability works",
+      "Measure successful eligible requests over a specified window.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Router > Healthy endpoint + Failed endpoint"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Availability",
+      "The request-based availability SLI is 9990/10000 = 99.9% for the selected window.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The request-based availability SLI is 9990/10000 = 99.9% for the selected window.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "10000 requests > 9990 successes + 10 failures"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Remove shared failure points and reserve capacity for failures. Measure availability at the user-facing boundary.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Remove shared failure points and reserve capacity for failures. Measure availability at the user-facing boundary.",
+        "Measure the effect with a representative workload."
+      ],
+      "Client > Redundant router > Healthy replicas"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Redundancy helps only if the remaining path has capacity and failover works.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Redundancy helps only if the remaining path has capacity and failover works.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Client > Monitor > Availability SLI"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Availability — technical summary",
+      "Measure successful eligible requests over a specified window. Remove shared failure points and reserve capacity for failures. Measure availability at the user-facing boundary.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A reachable endpoint may still return failed requests.",
+        "Measure successful eligible requests over a specified window.",
+        "Redundancy helps only if the remaining path has capacity and failover works."
+      ],
+      "Client > Router > Healthy endpoint + Failed endpoint"
+    ]
+  ],
+  "routeId": "concept-5"
+}

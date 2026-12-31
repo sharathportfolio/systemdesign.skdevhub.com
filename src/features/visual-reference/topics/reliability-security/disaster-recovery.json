@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Disaster recovery",
+  "subtitle": "Use tested backups and recovery procedures aligned with RPO and RTO.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Disaster recovery matters",
+      "Replication can reproduce corruption and does not replace tested backups.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Use tested backups and recovery procedures aligned with RPO and RTO.",
+        "Compare the starting state with the next scene."
+      ],
+      "Failure > Lost primary"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Disaster recovery works",
+      "Disaster recovery restores service and data within defined RTO and RPO targets.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Primary > Backup > Recovery environment"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Disaster recovery",
+      "Backups plus restore procedures support recovery from loss or corruption within defined RPO and RTO targets.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Backups plus restore procedures support recovery from loss or corruption within defined RPO and RTO targets.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Primary > Point-in-time backup > Isolated recovery"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Exercise recovery regularly, measure actual data loss and recovery time, and keep independent backups.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Exercise recovery regularly, measure actual data loss and recovery time, and keep independent backups.",
+        "Measure the effect with a representative workload."
+      ],
+      "Disaster > Restore verified backup > Resume traffic"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Test restores and recovery procedures; replication alone is not a backup.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Test restores and recovery procedures; replication alone is not a backup.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Restore > Verify data > Resume traffic"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Disaster recovery — technical summary",
+      "Disaster recovery restores service and data within defined RTO and RPO targets. Exercise recovery regularly, measure actual data loss and recovery time, and keep independent backups.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Replication can reproduce corruption and does not replace tested backups.",
+        "Disaster recovery restores service and data within defined RTO and RPO targets.",
+        "Test restores and recovery procedures; replication alone is not a backup."
+      ],
+      "Primary > Backup > Recovery environment"
+    ]
+  ],
+  "routeId": "concept-84"
+}

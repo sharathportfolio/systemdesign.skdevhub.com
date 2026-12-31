@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Media processing",
+  "subtitle": "Generate validated, compressed and transcoded derivatives of uploads.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Media processing matters",
+      "Large raw media files are costly to serve and may contain invalid input.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Generate validated, compressed and transcoded derivatives of uploads.",
+        "Compare the starting state with the next scene."
+      ],
+      "Upload > Raw media"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Media processing works",
+      "Media processing produces validated and optimized derivatives asynchronously.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Upload > Queue > Transcode worker > Derivatives"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Media processing",
+      "Asynchronous workers validate and transform media into suitable derivatives.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Asynchronous workers validate and transform media into suitable derivatives.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Upload > Validate > Transcode queue > Renditions"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Limit resource usage, track processing status and publish only validated outputs.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Limit resource usage, track processing status and publish only validated outputs.",
+        "Measure the effect with a representative workload."
+      ],
+      "Worker failure > Bounded retry > Publish verified output"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Bound file sizes and processing resources; publish only successful outputs.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Bound file sizes and processing resources; publish only successful outputs.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Invalid input > Validation > Rejected file"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Media processing — technical summary",
+      "Media processing produces validated and optimized derivatives asynchronously. Limit resource usage, track processing status and publish only validated outputs.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Large raw media files are costly to serve and may contain invalid input.",
+        "Media processing produces validated and optimized derivatives asynchronously.",
+        "Bound file sizes and processing resources; publish only successful outputs."
+      ],
+      "Upload > Queue > Transcode worker > Derivatives"
+    ]
+  ],
+  "routeId": "concept-70"
+}

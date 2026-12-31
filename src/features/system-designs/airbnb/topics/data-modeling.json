@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-18",
+  "title": "Data modeling",
+  "group": "Deep Dive",
+  "subtitle": "Airbnb System Design · Deep Dive",
+  "scenes": [
+    {
+      "step": "Listing schema",
+      "phase": "Deep Dive",
+      "title": "Listing schema",
+      "explanation": "Property ID is the primary key; index fields used for property queries.",
+      "keyIdea": "Store money in integer minor units; dates use check-in inclusive and check-out exclusive.",
+      "takeaways": [
+        "Property ID is the primary key; index fields used for property queries.",
+        "Store money in integer minor units; dates use check-in inclusive and check-out exclusive."
+      ],
+      "flow": "Property owner > Properties > Availability + Media",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Index guest and owner history; enforce non-overlap of blocking reservations per property."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 31–32."
+        }
+      ]
+    },
+    {
+      "step": "Booking schema",
+      "phase": "Deep Dive",
+      "title": "Booking schema",
+      "explanation": "Index guest and owner history; enforce non-overlap of blocking reservations per property.",
+      "keyIdea": "Store money in integer minor units; dates use check-in inclusive and check-out exclusive.",
+      "takeaways": [
+        "Index guest and owner history; enforce non-overlap of blocking reservations per property.",
+        "Store money in integer minor units; dates use check-in inclusive and check-out exclusive."
+      ],
+      "flow": "Guest + Owner > Bookings > Inventory dates",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Property ID is the primary key; index fields used for property queries."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 31–32."
+        }
+      ]
+    }
+  ]
+}

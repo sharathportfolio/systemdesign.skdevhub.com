@@ -1,0 +1,66 @@
+{
+  "id": "generic",
+  "routeId": "ntf-19",
+  "group": "Deep Dive",
+  "title": "20. Data modeling",
+  "subtitle": "Design the main storage records and access keys.",
+  "scenes": [
+    {
+      "step": "User records",
+      "phase": "Concept",
+      "title": "User records",
+      "explanation": "Lookup by userId.",
+      "keyIdea": "Design the main storage records and access keys.",
+      "takeaways": [
+        "users(user_id PK, email, phone); devices(device_id PK, user_id, platform, token); preferences(user_id PK, categories, channels, version); notifications(notification_id PK, client_id, idempotency_key, user_id, channel, status, expires_at); attempts(attempt_id PK, notification_id, provider, status); outbox(event_id PK, notification_id, payload).",
+        "Unique client_id + idempotency_key; user_id lookup; status + next_attempt_at for scheduled work. Protect contact data and device tokens."
+      ],
+      "flow": "Validation > UsersInfo table > User contact data",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 34–35"
+        }
+      ]
+    },
+    {
+      "step": "Preference records",
+      "phase": "Concept",
+      "title": "Preference records",
+      "explanation": "Lookup by userId.",
+      "keyIdea": "Design the main storage records and access keys.",
+      "takeaways": [
+        "users(user_id PK, email, phone); devices(device_id PK, user_id, platform, token); preferences(user_id PK, categories, channels, version); notifications(notification_id PK, client_id, idempotency_key, user_id, channel, status, expires_at); attempts(attempt_id PK, notification_id, provider, status); outbox(event_id PK, notification_id, payload).",
+        "Unique client_id + idempotency_key; user_id lookup; status + next_attempt_at for scheduled work. Protect contact data and device tokens."
+      ],
+      "flow": "Preferences service > UserPreference document > Channel policy",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 34–35"
+        }
+      ]
+    },
+    {
+      "step": "Notification records",
+      "phase": "Concept",
+      "title": "Notification records",
+      "explanation": "Extension: track delivery and idempotency.",
+      "keyIdea": "Design the main storage records and access keys.",
+      "takeaways": [
+        "users(user_id PK, email, phone); devices(device_id PK, user_id, platform, token); preferences(user_id PK, categories, channels, version); notifications(notification_id PK, client_id, idempotency_key, user_id, channel, status, expires_at); attempts(attempt_id PK, notification_id, provider, status); outbox(event_id PK, notification_id, payload).",
+        "Unique client_id + idempotency_key; user_id lookup; status + next_attempt_at for scheduled work. Protect contact data and device tokens."
+      ],
+      "flow": "Notification request > Notification record > Delivery attempts",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 34–35"
+        }
+      ]
+    }
+  ]
+}

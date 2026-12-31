@@ -1,0 +1,74 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "7. Step 3 — API Design",
+  "subtitle": "Instagram Newsfeed · Chapter 7 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Contract",
+      "Concept",
+      "REST API boundaries",
+      "Define method, endpoint, request, response and authentication for each feature. The source uses REST APIs routed through a gateway.",
+      "Verify caller identity rather than trusting arbitrary userId values.",
+      [
+        "Verify caller identity rather than trusting arbitrary userId values."
+      ],
+      "Client > API gateway > Feature services",
+      null,
+      null
+    ],
+    [
+      "Posts",
+      "Example",
+      "Create text or media posts",
+      "POST /v1/posts accepts text and hashtags or a reference to separately uploaded media.",
+      "Store a media reference, not the entire file in the post request.",
+      [
+        "Store a media reference, not the entire file in the post request."
+      ],
+      "Client > POST /v1/posts > Post writer > Posts DB",
+      null,
+      null
+    ],
+    [
+      "Engagement",
+      "Example",
+      "Comment and like endpoints",
+      "POST /v1/comments includes postId and comment. POST /v1/likes includes postId; both identify the acting user through the authenticated context.",
+      "Comment and like effects lead to notifications.",
+      [
+        "Comment and like effects lead to notifications."
+      ],
+      "Client > API gateway > Comment service + Like service",
+      null,
+      null
+    ],
+    [
+      "Follow",
+      "Example",
+      "Record a relationship",
+      "POST /v1/follow includes followerId and followeeId in the source example.",
+      "Authorize the actor and store the directed relationship.",
+      [
+        "Authorize the actor and store the directed relationship."
+      ],
+      "Client > POST /v1/follow > Follow service > Follow DB",
+      null,
+      null
+    ],
+    [
+      "Read",
+      "Optimization",
+      "Paginate the feed API",
+      "GET /v1/feeds/{userId} retrieves the feed. Example: GET /v1/feeds/user_123?limit=20&cursor=abc.",
+      "Cursor pagination bounds each response.",
+      [
+        "Cursor pagination bounds each response."
+      ],
+      "Client > GET /v1/feeds > Feed reader > Page of posts",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-6"
+}

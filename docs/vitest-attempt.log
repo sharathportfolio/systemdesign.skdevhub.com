@@ -1,0 +1,5 @@
+
+> systemcraft-v7-modular@7.1.0 test
+> vitest run
+
+sh: 1: vitest: not found

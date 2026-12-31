@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-6",
+  "title": "Network & bandwidth",
+  "group": "Capacity Estimation",
+  "subtitle": "Airbnb System Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Ingress",
+      "phase": "Capacity Estimation",
+      "title": "Ingress",
+      "explanation": "Full-payload write assumption gives ~14.61 GB/day, ~0.17 MB/s average.",
+      "keyIdea": "Return thumbnails and bounded pages; estimate origin and CDN traffic separately.",
+      "takeaways": [
+        "Full-payload write assumption gives ~14.61 GB/day, ~0.17 MB/s average.",
+        "Return thumbnails and bounded pages; estimate origin and CDN traffic separately."
+      ],
+      "flow": "Owner + Guest > API > Stored payload",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "10 × 500 KB per search and 500 KB per view yields 17.64 TB/day or ~204.17 MB/s average before CDN effects."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 7–8."
+        }
+      ]
+    },
+    {
+      "step": "Egress",
+      "phase": "Capacity Estimation",
+      "title": "Egress",
+      "explanation": "10 × 500 KB per search and 500 KB per view yields 17.64 TB/day or ~204.17 MB/s average before CDN effects.",
+      "keyIdea": "Return thumbnails and bounded pages; estimate origin and CDN traffic separately.",
+      "takeaways": [
+        "10 × 500 KB per search and 500 KB per view yields 17.64 TB/day or ~204.17 MB/s average before CDN effects.",
+        "Return thumbnails and bounded pages; estimate origin and CDN traffic separately."
+      ],
+      "flow": "Search + Property views > CDN + API > Guest",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Full-payload write assumption gives ~14.61 GB/day, ~0.17 MB/s average."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 7–8."
+        }
+      ]
+    }
+  ]
+}

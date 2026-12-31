@@ -1,0 +1,47 @@
+{
+  "id": "generic",
+  "routeId": "ntf-11",
+  "group": "High-Level Design",
+  "title": "12. Problems with basic design",
+  "subtitle": "Identify single-server failure and workload contention.",
+  "scenes": [
+    {
+      "step": "Single server",
+      "phase": "Problem",
+      "title": "Single server",
+      "explanation": "A single instance concentrates work and failure.",
+      "keyIdea": "Identify single-server failure and workload contention.",
+      "takeaways": [
+        "Single point of failure, volatile local data, shared processing bottlenecks.",
+        "Load balancing, durable database and specialized responsibilities. Modules may initially remain in a monolith."
+      ],
+      "flow": "Clients > Single notification server > Delivery providers",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 16–18"
+        }
+      ]
+    },
+    {
+      "step": "Improved",
+      "phase": "Optimization",
+      "title": "Improved",
+      "explanation": "Replicate the service and persist data.",
+      "keyIdea": "Identify single-server failure and workload contention.",
+      "takeaways": [
+        "Single point of failure, volatile local data, shared processing bottlenecks.",
+        "Load balancing, durable database and specialized responsibilities. Modules may initially remain in a monolith."
+      ],
+      "flow": "Clients > Load balancer > Notification A + Notification B > Database",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 16–18"
+        }
+      ]
+    }
+  ]
+}

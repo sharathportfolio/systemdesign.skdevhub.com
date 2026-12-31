@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-13",
+  "title": "HLD · Offline client",
+  "group": "High-Level Design",
+  "subtitle": "WhatsApp System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Store pending",
+      "phase": "High-Level Design",
+      "title": "Store pending",
+      "explanation": "Persist accepted messages while the recipient is offline.",
+      "keyIdea": "Deduplicate reconnect replay and enforce retention.",
+      "takeaways": [
+        "Persist accepted messages while the recipient is offline.",
+        "Deduplicate reconnect replay and enforce retention."
+      ],
+      "flow": "Sender > Message service > Pending message DB",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use a cursor or sequence to recover unacknowledged messages and acknowledge after receipt."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 22–24."
+        }
+      ]
+    },
+    {
+      "step": "Reconnect & sync",
+      "phase": "High-Level Design",
+      "title": "Reconnect & sync",
+      "explanation": "Use a cursor or sequence to recover unacknowledged messages and acknowledge after receipt.",
+      "keyIdea": "Deduplicate reconnect replay and enforce retention.",
+      "takeaways": [
+        "Use a cursor or sequence to recover unacknowledged messages and acknowledge after receipt.",
+        "Deduplicate reconnect replay and enforce retention."
+      ],
+      "flow": "Recipient > WebSocket handler > Pending message DB > Recipient",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Persist accepted messages while the recipient is offline."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 22–24."
+        }
+      ]
+    }
+  ]
+}

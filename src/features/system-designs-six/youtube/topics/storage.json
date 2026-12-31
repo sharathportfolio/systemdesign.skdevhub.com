@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-youtube-4",
+  "title": "Storage",
+  "group": "YouTube System Design",
+  "subtitle": "Upload, process and stream video through a distributed delivery system.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Storage",
+      "explanation": "400K uploads at 600 MB produce 240 TB/day of originals. Ten years at constant rate gives 876 PB before variants and replicas.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "400K uploads at 600 MB produce 240 TB/day of originals. Ten years at constant rate gives 876 PB before variants and replicas.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Uploads > Original video > Encoded renditions > Object storage"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Storage",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Uploads > Original video > Encoded renditions > Object storage"
+    }
+  ]
+}

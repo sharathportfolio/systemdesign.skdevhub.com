@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Backpressure & load shedding",
+  "subtitle": "Limit work or reject lower-priority requests when resources are saturated.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Backpressure & load shedding matters",
+      "Unlimited queues hide overload until memory or latency becomes unacceptable.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Limit work or reject lower-priority requests when resources are saturated.",
+        "Compare the starting state with the next scene."
+      ],
+      "Producer > Overloaded consumer"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Backpressure & load shedding works",
+      "Backpressure slows upstream production; load shedding rejects excess work.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Producer > Bounded buffer > Consumer"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Backpressure & load shedding",
+      "A full bounded queue signals that upstream demand must slow or some work must be rejected.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A full bounded queue signals that upstream demand must slow or some work must be rejected.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Fast producer > Bounded queue > Slow consumer"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Apply backpressure where callers can slow down and shed lower-priority work when necessary.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Apply backpressure where callers can slow down and shed lower-priority work when necessary.",
+        "Measure the effect with a representative workload."
+      ],
+      "Overload > Admission control > Critical work only"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Bound queues and preserve critical operations; communicate retry behavior.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Bound queues and preserve critical operations; communicate retry behavior.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Saturated service > Shed low-priority requests"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Backpressure & load shedding — technical summary",
+      "Backpressure slows upstream production; load shedding rejects excess work. Apply backpressure where callers can slow down and shed lower-priority work when necessary.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Unlimited queues hide overload until memory or latency becomes unacceptable.",
+        "Backpressure slows upstream production; load shedding rejects excess work.",
+        "Bound queues and preserve critical operations; communicate retry behavior."
+      ],
+      "Producer > Bounded buffer > Consumer"
+    ]
+  ],
+  "routeId": "concept-82"
+}

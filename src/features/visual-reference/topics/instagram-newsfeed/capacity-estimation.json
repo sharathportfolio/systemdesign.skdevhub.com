@@ -1,0 +1,74 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "3. Step 2 — Capacity Estimation",
+  "subtitle": "Instagram Newsfeed · Chapter 3 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Estimate before choosing infrastructure",
+      "Unknown workloads make server counts, databases, storage, cache and bandwidth difficult to size. Begin with the design assumptions: 500 million daily active users and 2 billion monthly active users.",
+      "DAU and MAU are different measures; use DAU for the daily workload here.",
+      [
+        "DAU and MAU are different measures; use DAU for the daily workload here."
+      ],
+      "User estimates > Workload > Capacity plan",
+      null,
+      null
+    ],
+    [
+      "Writes",
+      "Example",
+      "Post creation throughput",
+      "Assume 10% of DAU create one post per day: 500M × 10% = 50M posts/day; divide by 86,400 to get approximately 579 post creation requests per second.",
+      "Likes, comments, follows and internal feed writes are excluded.",
+      [
+        "Likes, comments, follows and internal feed writes are excluded."
+      ],
+      "500M DAU > 10% creators > 50M posts/day > 579 RPS",
+      null,
+      "write"
+    ],
+    [
+      "Reads",
+      "Example",
+      "Post views per second",
+      "Assume each active user views 100 posts per day. 500M × 100 = 50B post views/day; 50B ÷ 86,400 ≈ 578,704 views/second.",
+      "A view is a logical operation, not necessarily an HTTP request.",
+      [
+        "A view is a logical operation, not necessarily an HTTP request."
+      ],
+      "500M DAU > 100 views each > 50B views/day > 579K views/s",
+      null,
+      "read"
+    ],
+    [
+      "API batching",
+      "Optimization",
+      "Convert views into feed API requests",
+      "If each feed response returns 20 posts and all are viewed, 50B ÷ 20 = 2.5B requests/day, or about 28,935 RPS.",
+      "Real traffic depends on scrolling, caching, pagination and repeated views.",
+      [
+        "Real traffic depends on scrolling, caching, pagination and repeated views."
+      ],
+      "50B views > 20 posts/request > 2.5B API/day > 28,935 RPS",
+      null,
+      "api"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Use the right workload for sizing",
+      "Separate post creation, post views and feed API requests. Other write activities and internal fan-out must be estimated separately; these averages are not peaks.",
+      "50M creates/day, 50B views/day and 2.5B feed API requests/day are distinct.",
+      [
+        "50M creates/day, 50B views/day and 2.5B feed API requests/day are distinct."
+      ],
+      "Writes + Views + API requests > Capacity estimates",
+      null,
+      "api"
+    ]
+  ],
+  "routeId": "ig-2"
+}

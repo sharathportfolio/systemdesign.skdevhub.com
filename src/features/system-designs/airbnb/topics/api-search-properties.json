@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-9",
+  "title": "API · Search properties",
+  "group": "API Design",
+  "subtitle": "Airbnb System Design · API Design",
+  "scenes": [
+    {
+      "step": "Search request",
+      "phase": "API Design",
+      "title": "Search request",
+      "explanation": "Accept city, check-in/out, price range, capacity and a cursor.",
+      "keyIdea": "Search availability is a hint; booking service revalidates inventory.",
+      "takeaways": [
+        "Accept city, check-in/out, price range, capacity and a cursor.",
+        "Search availability is a hint; booking service revalidates inventory."
+      ],
+      "flow": "Guest > GET /v1/properties/search > Search service",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Return bounded result summaries, not every image at full resolution."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 12–13."
+        }
+      ]
+    },
+    {
+      "step": "Search results",
+      "phase": "API Design",
+      "title": "Search results",
+      "explanation": "Return bounded result summaries, not every image at full resolution.",
+      "keyIdea": "Search availability is a hint; booking service revalidates inventory.",
+      "takeaways": [
+        "Return bounded result summaries, not every image at full resolution.",
+        "Search availability is a hint; booking service revalidates inventory."
+      ],
+      "flow": "Search index > Candidate properties > Guest",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Accept city, check-in/out, price range, capacity and a cursor."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 12–13."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "generic",
+  "routeId": "ntf-8",
+  "group": "Capacity Estimation",
+  "title": "09. Network & bandwidth",
+  "subtitle": "Estimate ingress and egress payload rates.",
+  "scenes": [
+    {
+      "step": "Ingress",
+      "phase": "Example",
+      "title": "Ingress",
+      "explanation": "Estimate inbound payload volume.",
+      "keyIdea": "Estimate ingress and egress payload rates.",
+      "takeaways": [
+        "122.5 GB/day ingress ≈ 1.418 MB/s; 104.125 GB/day egress ≈ 1.205 MB/s.",
+        "Distinguish byte rate from notification count. Equal average size of filtered and delivered items is assumed; retries, headers and internal traffic excluded."
+      ],
+      "flow": "Clients > Notification API > Persistent data",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF p. 9"
+        }
+      ]
+    },
+    {
+      "step": "Egress",
+      "phase": "Example",
+      "title": "Egress",
+      "explanation": "Assume 15% filtering in the source model.",
+      "keyIdea": "Estimate ingress and egress payload rates.",
+      "takeaways": [
+        "122.5 GB/day ingress ≈ 1.418 MB/s; 104.125 GB/day egress ≈ 1.205 MB/s.",
+        "Distinguish byte rate from notification count. Equal average size of filtered and delivered items is assumed; retries, headers and internal traffic excluded."
+      ],
+      "flow": "Eligible notifications > Providers > Recipients",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF p. 9"
+        }
+      ]
+    }
+  ]
+}

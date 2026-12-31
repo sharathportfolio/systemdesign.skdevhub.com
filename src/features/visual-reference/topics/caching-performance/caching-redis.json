@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "Caching & Redis",
+  "subtitle": "Reuse hot data to reduce database work and latency. Redis is an in-memory data store often used as a cache.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Caching & Redis matters",
+      "Repeated reads of unchanged values waste database work.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Reuse hot data to reduce database work and latency. Redis is an in-memory data store often used as a cache.",
+        "Compare the starting state with the next scene."
+      ],
+      "Reads > Database"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Caching & Redis works",
+      "Redis can hold frequently read values in memory, reducing repeated origin work.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Application > Redis + Database"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Caching & Redis",
+      "Look up a key and return the cached value if the freshness policy permits it.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Look up a key and return the cached value if the freshness policy permits it.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Application > Redis cache"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Cache frequently accessed data with memory limits, expiration and invalidation policies.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Cache frequently accessed data with memory limits, expiration and invalidation policies.",
+        "Measure the effect with a representative workload."
+      ],
+      "Miss > Database read > Cache with TTL"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Account for eviction, freshness and cache-outage traffic.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Account for eviction, freshness and cache-outage traffic.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Cache outage > Bounded database fallback"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Caching & Redis — technical summary",
+      "Redis can hold frequently read values in memory, reducing repeated origin work. Cache frequently accessed data with memory limits, expiration and invalidation policies.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Repeated reads of unchanged values waste database work.",
+        "Redis can hold frequently read values in memory, reducing repeated origin work.",
+        "Account for eviction, freshness and cache-outage traffic."
+      ],
+      "Client > Application > Redis + Database"
+    ]
+  ],
+  "routeId": "concept-41"
+}

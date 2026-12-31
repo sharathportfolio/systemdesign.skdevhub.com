@@ -1,0 +1,8 @@
+[
+  "Copies increase storage requirements",
+  "Multiply logical bytes by total copies, then apply overhead.",
+  "Compare logical bytes with provisioned storage to understand extra capacity.",
+  "Replication improves durability or availability only under an appropriate failure model; backups are separate.",
+  "Logical data|Replication|Allocated storage",
+  "Storage overhead"
+]

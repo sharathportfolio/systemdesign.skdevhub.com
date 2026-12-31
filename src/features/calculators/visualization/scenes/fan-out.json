@@ -1,0 +1,8 @@
+[
+  "One event can trigger many deliveries",
+  "Multiply source events by the eager fraction and recipients per eager event.",
+  "Compare eager deliveries with all-eager materialization; deferred delivery moves work to a later path.",
+  "Use measured recipient distributions and avoid extreme amplification for hot keys.",
+  "Source events|Delivery workers|Recipients",
+  "Daily materialization"
+]

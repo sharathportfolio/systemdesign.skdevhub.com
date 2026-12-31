@@ -1,0 +1,156 @@
+Notification system
+client -> notification system -> ios, android, sms , email
+
+use machine learning to send notification (to predict the best time to send notifications)
+
+
+why do we need notification system?
+1. Timely alert
+2. Engagement
+3. User experience
+
+Functional requirements
+client, User
+1. send notifications
+-> app notifications
+-> email
+-> sms
+2. Rate limiting (spam, server overload)
+3. Prioritization and validation
+OTP > SALES NOTIFICATIONS
+4. User preferences (user control notifications)
+
+
+non functional requirements
+1. Availability
+2. Low latency
+3. Scalability
+4. Reliability
+5. Flexibility 
+
+
+Capacity estimation
+DAU -> 50 milion users
+MAU -> 400 million users
+
+Throughput
+write
+= 1000 * 50,000 notifications
+= 50 million notifications/day
+= 50 million / (24 * 60 * 60)
+= 578 write requests/second
+
+read
+no traditional read requests
+
+storage
+-> notification storage
+-> user info data
+-> user preferences data
+
+notification data
+- sms (30%) 500bytes
+50 m * 0.3 * 500b = 7.5 GB/ day
+
+- email (40%) 5 kilo bytes
+50 m * 0.4 * 5 kb = 100GB/day
+
+- push notifications (30%) 1 kilo byte
+50 m * 0.3 * 1kb = 15GB/day
+
+total storage = 122.5 GB/day
+= 122.5GB / day * 365 days
+
+
+User Info data
+tota user info sorage ios
+400million users * 200 bytes/user = 80 Giga bytes
+assuming that scale of user remain the same 
+
+
+User Preferences data
+total user preferences storage is 
+400 milion users * 500 bytes / user
+= 200 giga bytes
+one time storage
+
+447 TB + 80GB + 200GB = 
+in 10 year is  = 447.28 terabytes
+
+Memory 
+how to calculate cache memory is 1 % of databases
+
+= 1% * 122.5GB /day
+= 1.22 GB /day
+
+
+network bandwidth
+ingress
+= (122.5 GB /day ) / (24 * 60 * 60)
+=  1.42 MegaBytes / second
+
+egress
+notifications
+- filtered out (15%)
+- delivered (85%)
+total delivered notifications
+= 85 % * 122.5GB /day
+= 104.125 GB /day
+
+total outgoing data in a second would be  
+= 104.125 GB / (24 * 60 * 60)
+= 1.21 megaBytes / second
+
+
+
+API Design
+
+send notification
+HTTP Method: POST
+Endpoint: v1/notifications
+HTTP Body: {
+  "userId":"User1",
+  "from":"client1",
+  "message":"Otp for ...",
+  "type":"email",
+  "priority":"high",
+  "time":"11:20 AM IST"
+
+}
+
+High level Design
+basic high level flow
+
+cient -> notification system -> user(IOS push notification, android push notification, sms, email)
+
+ios & android push notification 
+1. validate the notification requests
+2. process the notifications
+3. create a notification record in the system
+4. connect to apple servers or android servers
+5. send the notification through the apple APIS or android apis
+6. receive delivery confirmation
+
+notification system
+- notification handler service
+- delivery services
+  - ios delivery service
+  - android delivery service
+  - sms delivery service
+  - Email delivery service
+
+
+
+own delivery service challenges
+- Complex integrations
+- managing security & compliance
+- Increased costs 
+
+cient -> notification system -> 3p services APNs(IOS push notification),FCM(android push notification), Twilio(sms), Mailchimp(email)
+
+
+task of notification system
+- Prioritization & validation
+- rate limit notifications to avoid spam
+- filter notifications based on their preferences
+- delivery

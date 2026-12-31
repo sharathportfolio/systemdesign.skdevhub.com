@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-rate-limiter-16",
+  "title": "Race conditions",
+  "group": "Rate Limiter System Design",
+  "subtitle": "Protect shared services with bounded request rates.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Race conditions",
+      "explanation": "Use an atomic operation or transaction for check-and-update. Specify fail-open or fail-closed behavior by endpoint.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Use an atomic operation or transaction for check-and-update. Specify fail-open or fail-closed behavior by endpoint.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Concurrent requests > Atomic state update > Single decision"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Race conditions",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Concurrent requests > Atomic state update > Single decision"
+    }
+  ]
+}

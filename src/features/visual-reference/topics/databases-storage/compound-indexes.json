@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "Compound indexes",
+  "subtitle": "Indexes multiple fields in an order suited to query filters and sorting.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Compound indexes matters",
+      "A single-column index may not cover a common multi-column filter and sort.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Indexes multiple fields in an order suited to query filters and sorting.",
+        "Compare the starting state with the next scene."
+      ],
+      "Query > Single field index"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Compound indexes works",
+      "Composite index order determines which filters and sorts can be efficient.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Query > Composite index > Matching rows"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Compound indexes",
+      "A composite index ordered by tenant and date can support a matching range query and sort.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A composite index ordered by tenant and date can support a matching range query and sort.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "WHERE tenant + date > Index tenant,date > Ordered rows"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Choose index order from actual predicates and sort needs; leading columns and selectivity matter.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Choose index order from actual predicates and sort needs; leading columns and selectivity matter.",
+        "Measure the effect with a representative workload."
+      ],
+      "Query patterns > Column order > Measured query plan"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Check leading columns, query shape and actual execution plan.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Check leading columns, query shape and actual execution plan.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Different filter > Index prefix"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Compound indexes — technical summary",
+      "Composite index order determines which filters and sorts can be efficient. Choose index order from actual predicates and sort needs; leading columns and selectivity matter.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A single-column index may not cover a common multi-column filter and sort.",
+        "Composite index order determines which filters and sorts can be efficient.",
+        "Check leading columns, query shape and actual execution plan."
+      ],
+      "Query > Composite index > Matching rows"
+    ]
+  ],
+  "routeId": "concept-30"
+}

@@ -1,0 +1,1633 @@
+
+{
+  "id": "generic",
+  "routeId": "step-4",
+  "title": "Deep Dive & Low-Level Design",
+  "group": "Design Framework",
+  "subtitle": "Explore database design, indexing, Redis persistence, caching strategies, distributed systems, asynchronous processing, scalability, reliability and component-level architecture.",
+  "scenes": [
+    {
+      "step": "Deep dive",
+      "phase": "Concept",
+      "title": "Understanding Deep Dive and Low-Level Design",
+      "explanation": "After completing the High-Level Design, the next step is to design the internal behavior of individual system components. Low-Level Design focuses on data models, interfaces, algorithms, business logic, communication mechanisms, failure handling and implementation details.",
+      "keyIdea": "Focus on the components that have the greatest impact on system correctness, performance, scalability and reliability.",
+      "takeaways": [
+        "Identify critical system components",
+        "Design database schemas and access patterns",
+        "Define component responsibilities",
+        "Choose suitable caching strategies",
+        "Design asynchronous workflows",
+        "Handle concurrency and distributed transactions",
+        "Identify failure scenarios",
+        "Define monitoring and recovery mechanisms"
+      ],
+      "flow": "High-level design > Data model + Cache + Events > Detailed design",
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Low-Level Design?",
+          "content": "Low-Level Design describes how individual components of a system are implemented. While High-Level Design explains which components exist and how they communicate, Low-Level Design explains how those components operate internally."
+        },
+        {
+          "type": "table",
+          "title": "High-Level Design vs Low-Level Design",
+          "headers": ["Aspect", "HLD", "LLD"],
+          "rows": [
+            ["Focus", "Overall architecture", "Component implementation"],
+            ["Database", "Database selection", "Schema, indexes and queries"],
+            ["API", "Communication contracts", "Controllers, validation and business logic"],
+            ["Caching", "Introduce cache layer", "Cache keys, TTL and invalidation"],
+            ["Messaging", "Introduce message broker", "Event schemas, retries and acknowledgments"],
+            ["Security", "Security boundaries", "Authentication and authorization logic"],
+            ["Reliability", "Redundancy strategy", "Timeouts, retries and recovery mechanisms"],
+            ["Diagrams", "Architecture diagram", "Sequence, class and state diagrams"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Important Deep-Dive Areas",
+          "headers": ["Area", "Topics"],
+          "rows": [
+            ["Database Design", "Schema, normalization, indexing and transactions"],
+            ["Caching", "Cache-aside, write-through, TTL and invalidation"],
+            ["Distributed Systems", "Consistency, replication, coordination and sharding"],
+            ["Communication", "REST, gRPC, events and queues"],
+            ["Performance", "Connection pooling, batching and query optimization"],
+            ["Reliability", "Timeouts, retries, circuit breakers and failover"],
+            ["Security", "Authentication, authorization and encryption"],
+            ["Observability", "Logs, metrics, tracing and alerts"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Deep Dive Based on System Type",
+          "headers": ["System", "Critical Components"],
+          "rows": [
+            ["Instagram", "Newsfeed generation, fan-out and media processing"],
+            ["YouTube", "Video transcoding, object storage and CDN"],
+            ["WhatsApp", "Message ordering, WebSocket and offline delivery"],
+            ["Uber", "Geospatial indexing, driver matching and location updates"],
+            ["E-commerce", "Inventory reservation, orders and payments"],
+            ["URL Shortener", "Unique ID generation, redirects and caching"],
+            ["Ticket Booking", "Concurrency control, reservations and payment consistency"],
+            ["Notification System", "Message delivery, retries and user preferences"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example Backend Component Structure",
+          "content": "src/\n  modules/\n    posts/\n      controllers/\n      services/\n      repositories/\n      validators/\n      models/\n      events/\n      tests/\n  infrastructure/\n    database/\n    cache/\n    messaging/\n  shared/\n    middleware/\n    errors/\n    utilities/"
+        },
+        {
+          "type": "code",
+          "title": "Internal Request Flow",
+          "content": "HTTP Request\n      |\n      v\nRouter\n      |\n      v\nAuthentication Middleware\n      |\n      v\nRequest Validation\n      |\n      v\nController\n      |\n      v\nBusiness Service\n      |\n      v\nRepository\n      |\n      v\nDatabase / Cache\n      |\n      v\nResponse"
+        },
+        {
+          "type": "list",
+          "title": "Low-Level Design Deliverables",
+          "items": [
+            "Entity relationship diagrams",
+            "Database schemas and indexes",
+            "Sequence diagrams",
+            "Component and module interfaces",
+            "State transition diagrams",
+            "API request and response schemas",
+            "Event schemas",
+            "Concurrency and transaction strategies",
+            "Failure handling specifications",
+            "Testing strategy"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Design Consideration",
+          "content": "Do not spend equal effort on every component. Prioritize the parts of the system that introduce significant technical complexity, business risk or performance constraints."
+        }
+      ]
+    },
+    {
+      "step": "Database choice",
+      "phase": "Concept",
+      "title": "Choosing the Right Database",
+      "explanation": "Database selection depends on data relationships, query patterns, transaction requirements, consistency guarantees, throughput, storage capacity and operational complexity. Different parts of a system may require different database technologies.",
+      "keyIdea": "Choose databases according to application requirements and access patterns rather than popularity or the SQL versus NoSQL distinction alone.",
+      "takeaways": [
+        "Understand the structure of stored data",
+        "Identify read and write access patterns",
+        "Determine transaction requirements",
+        "Evaluate consistency and durability requirements",
+        "Estimate data growth",
+        "Identify indexing requirements",
+        "Evaluate operational complexity",
+        "Validate decisions with representative workloads"
+      ],
+      "flow": "Access patterns + Transactions + Scale > Database decision > SQL + NoSQL",
+      "sections": [
+        {
+          "type": "text",
+          "title": "SQL Databases",
+          "content": "Relational databases organize data into tables with defined relationships. They commonly provide SQL queries, constraints, joins, indexes and ACID transactions."
+        },
+        {
+          "type": "list",
+          "title": "SQL Database Examples",
+          "items": [
+            "PostgreSQL",
+            "MySQL",
+            "Microsoft SQL Server",
+            "Oracle Database"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "When to Use SQL",
+          "items": [
+            "Financial transactions",
+            "Order management",
+            "Inventory management",
+            "Ticket reservations",
+            "Applications with relational data",
+            "Complex reporting and joins",
+            "Business operations requiring transactional correctness"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "NoSQL Databases",
+          "content": "NoSQL describes multiple non-relational database models. Each model is designed around particular data structures and access patterns. Their consistency, transaction and scaling guarantees differ between implementations."
+        },
+        {
+          "type": "table",
+          "title": "Types of NoSQL Databases",
+          "headers": ["Type", "Example", "Suitable Workload"],
+          "rows": [
+            ["Document", "MongoDB", "Flexible document-oriented data"],
+            ["Key-value", "Redis", "Fast key-based access"],
+            ["Distributed key-value", "DynamoDB", "Predictable key-based access at scale"],
+            ["Wide-column", "Wide-column database", "Partition-oriented, high-volume workloads"],
+            ["Graph", "Graph database", "Relationship traversal and graph queries"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "SQL vs NoSQL",
+          "headers": ["Feature", "SQL", "NoSQL"],
+          "rows": [
+            ["Data model", "Relational tables", "Depends on database type"],
+            ["Schema", "Generally defined schema", "Often flexible or access-pattern driven"],
+            ["Relationships", "Joins and foreign keys", "Embedding or application-managed relationships in many models"],
+            ["Transactions", "Common multi-row ACID support", "Varies by database"],
+            ["Scaling", "Vertical and horizontal approaches", "Often designed for distributed workloads"],
+            ["Queries", "SQL and relational operations", "Database-specific query mechanisms"],
+            ["Consistency", "Configurable transaction guarantees", "Varies by implementation"],
+            ["Best fit", "Relational and transactional workloads", "Specialized access patterns"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Database Selection Examples",
+          "headers": ["Requirement", "Possible Technology", "Reason"],
+          "rows": [
+            ["Banking transactions", "PostgreSQL", "Transactions and data integrity"],
+            ["E-commerce orders", "PostgreSQL or MySQL", "Relational business data"],
+            ["Flexible product documents", "MongoDB", "Document-oriented model"],
+            ["Session storage", "Redis", "Fast key-based retrieval and expiration"],
+            ["URL mappings", "PostgreSQL or DynamoDB", "Efficient identifier lookups"],
+            ["Full-text search", "Elasticsearch or OpenSearch", "Search-oriented indexing"],
+            ["Media files", "Amazon S3", "Object storage for binary files"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Polyglot Persistence",
+          "content": "Polyglot persistence means using different storage technologies within a system according to their specific responsibilities. It can improve workload suitability but increases operational and consistency complexity."
+        },
+        {
+          "type": "code",
+          "title": "Example Social Media Storage Architecture",
+          "content": "Application Services\n       |\n       +--> PostgreSQL: Users, accounts and relationships\n       |\n       +--> MongoDB: Flexible content documents\n       |\n       +--> Redis: Cached profiles and feed metadata\n       |\n       +--> Elasticsearch: Search index\n       |\n       +--> Amazon S3: Images and videos\n\nEach store has a defined responsibility.\nSearch indexes and caches are derived data."
+        },
+        {
+          "type": "list",
+          "title": "Database Selection Questions",
+          "items": [
+            "What entities and relationships exist?",
+            "Which queries are most frequent?",
+            "Are joins required?",
+            "Are multi-record transactions required?",
+            "What consistency guarantees are necessary?",
+            "Is the workload read-heavy or write-heavy?",
+            "How quickly will data grow?",
+            "What are the backup and recovery requirements?",
+            "Can the team operate the selected database reliably?"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Important Database Selection Consideration",
+          "content": "SQL databases can scale horizontally, and some NoSQL databases support ACID transactions. Neither category is universally faster. A read-heavy workload does not automatically require SQL, and a write-heavy workload does not automatically require NoSQL."
+        }
+      ]
+    },
+    {
+      "step": "Data model",
+      "phase": "Example",
+      "title": "Database Schema, Indexing and Transactions",
+      "explanation": "Data modeling defines how application information is organized, related, accessed and maintained. Effective database design considers entities, constraints, relationships, indexes, query patterns and transaction boundaries.",
+      "keyIdea": "Design schemas and indexes around actual application queries and business invariants.",
+      "takeaways": [
+        "Identify entities and relationships",
+        "Define primary and foreign keys",
+        "Enforce business constraints",
+        "Choose appropriate data types",
+        "Understand normalization and denormalization",
+        "Create indexes for important access patterns",
+        "Use transactions for atomic business operations",
+        "Measure query execution plans"
+      ],
+      "flow": "Query > Index / query plan > Users table + Orders table",
+      "sections": [
+        {
+          "type": "table",
+          "title": "Common Database Constraints",
+          "headers": ["Constraint", "Purpose"],
+          "rows": [
+            ["PRIMARY KEY", "Uniquely identifies a row"],
+            ["FOREIGN KEY", "Maintains references between tables"],
+            ["UNIQUE", "Prevents duplicate constrained values"],
+            ["NOT NULL", "Requires a value"],
+            ["CHECK", "Enforces a condition on stored data"],
+            ["DEFAULT", "Provides a value when omitted"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Users Table",
+          "content": "CREATE TABLE users (\n  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name VARCHAR(100) NOT NULL,\n  email VARCHAR(255) UNIQUE NOT NULL,\n  created_at TIMESTAMPTZ DEFAULT NOW()\n);"
+        },
+        {
+          "type": "code",
+          "title": "Orders Table",
+          "content": "CREATE TABLE orders (\n  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  user_id BIGINT NOT NULL REFERENCES users(id),\n  total NUMERIC(12, 2) NOT NULL CHECK (total >= 0),\n  status VARCHAR(20) NOT NULL,\n  created_at TIMESTAMPTZ DEFAULT NOW()\n);"
+        },
+        {
+          "type": "code",
+          "title": "Entity Relationship",
+          "content": "Users\n----------------\nid (PK)\nname\nemail\ncreated_at\n       |\n       | One-to-Many\n       v\nOrders\n----------------\nid (PK)\nuser_id (FK)\ntotal\nstatus\ncreated_at"
+        },
+        {
+          "type": "table",
+          "title": "Database Relationships",
+          "headers": ["Relationship", "Example", "Implementation"],
+          "rows": [
+            ["One-to-One", "User and profile", "Unique foreign key"],
+            ["One-to-Many", "User and orders", "Foreign key on orders"],
+            ["Many-to-Many", "Users and roles", "Junction table"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Normalization",
+          "content": "Normalization organizes relational data to reduce unnecessary duplication and update anomalies. Related information is stored separately and connected through relationships."
+        },
+        {
+          "type": "table",
+          "title": "Normal Forms",
+          "headers": ["Form", "Purpose"],
+          "rows": [
+            ["1NF", "Avoid repeating groups and use atomic attribute values"],
+            ["2NF", "Remove partial dependencies on candidate keys"],
+            ["3NF", "Remove inappropriate transitive dependencies"],
+            ["BCNF", "Require determinants to be superkeys"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Denormalization",
+          "content": "Denormalization deliberately duplicates or precomputes information to improve selected access patterns. It may reduce joins or expensive calculations but introduces additional storage and synchronization responsibilities."
+        },
+        {
+          "type": "table",
+          "title": "Normalization vs Denormalization",
+          "headers": ["Feature", "Normalization", "Denormalization"],
+          "rows": [
+            ["Data duplication", "Reduced", "Intentional duplication"],
+            ["Read operations", "May require joins", "May require fewer joins"],
+            ["Write operations", "Fewer duplicated values to maintain", "Additional synchronization"],
+            ["Storage", "Often lower", "Often higher"],
+            ["Data integrity", "Easier to maintain centrally", "Requires consistency mechanisms"],
+            ["Use case", "Transactional data", "Read models and precomputed views"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Why Database Indexes?",
+          "content": "An index provides an additional access structure that helps a database locate matching records without necessarily scanning the entire table. Indexes can improve filtering, ordering and join performance."
+        },
+        {
+          "type": "code",
+          "title": "Single-Column Index",
+          "content": "CREATE INDEX idx_orders_user_id\nON orders(user_id);\n\nSELECT *\nFROM orders\nWHERE user_id = 123;"
+        },
+        {
+          "type": "code",
+          "title": "Composite Index",
+          "content": "CREATE INDEX idx_orders_user_created\nON orders(user_id, created_at DESC);\n\nSELECT *\nFROM orders\nWHERE user_id = 123\nORDER BY created_at DESC\nLIMIT 20;"
+        },
+        {
+          "type": "code",
+          "title": "SQL Join Example",
+          "content": "SELECT users.name, orders.total\nFROM users\nJOIN orders\n  ON users.id = orders.user_id\nWHERE orders.total > 1000;"
+        },
+        {
+          "type": "table",
+          "title": "Common Index Types",
+          "headers": ["Index", "Purpose"],
+          "rows": [
+            ["B-tree", "Equality, range and ordered queries"],
+            ["Hash", "Equality-based access where supported"],
+            ["Composite", "Queries involving multiple columns"],
+            ["Unique", "Enforce uniqueness and support lookups"],
+            ["Partial", "Index rows matching a condition"],
+            ["GIN", "Arrays, JSON and full-text access in PostgreSQL"],
+            ["GiST", "Specialized access such as geometric queries"],
+            ["BRIN", "Large tables with physically correlated values"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Analyze Query Performance",
+          "content": "EXPLAIN ANALYZE\nSELECT *\nFROM orders\nWHERE user_id = 123\nORDER BY created_at DESC\nLIMIT 20;\n\nInspect:\n- Scan type\n- Estimated and actual rows\n- Execution time\n- Sort operations\n- Index usage"
+        },
+        {
+          "type": "table",
+          "title": "ACID Transactions",
+          "headers": ["Property", "Meaning"],
+          "rows": [
+            ["Atomicity", "All transaction operations succeed together or are rolled back"],
+            ["Consistency", "Transactions preserve applicable data constraints and invariants"],
+            ["Isolation", "Controls interference between concurrent transactions"],
+            ["Durability", "Committed changes survive failures within the configured guarantees"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Transaction Example",
+          "content": "BEGIN;\n\nUPDATE inventory\nSET available = available - 1\nWHERE product_id = 123\nAND available >= 1\nRETURNING product_id;\n\n-- Application verifies one row was updated.\n-- If no row was updated, execute ROLLBACK.\n-- Otherwise, insert the order in this transaction.\n\nINSERT INTO orders (user_id, total, status)\nVALUES (1, 1000, 'CONFIRMED');\n\nCOMMIT;"
+        },
+        {
+          "type": "table",
+          "title": "Concurrency Control Strategies",
+          "headers": ["Strategy", "Description", "Use Case"],
+          "rows": [
+            ["Optimistic locking", "Detect conflicts using a version or condition", "Infrequent write conflicts"],
+            ["Pessimistic locking", "Lock data during critical operations", "Highly contested resources"],
+            ["Atomic conditional update", "Apply changes only when a condition holds", "Inventory decrement"],
+            ["Serializable isolation", "Enforce serializable transaction behavior", "Complex transactional invariants"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Indexing and Transaction Consideration",
+          "content": "Indexes consume storage and add maintenance overhead to writes. Transactions also require appropriate isolation and conflict handling. Use realistic queries, execution plans and load testing before selecting optimization strategies."
+        }
+      ]
+    },
+    {
+      "step": "Cache purpose",
+      "phase": "Concept",
+      "title": "Why Cache Memory and Redis?",
+      "explanation": "Repeated database queries consume database resources and may increase response latency. Caching stores reusable or expensive-to-compute data in a faster access layer. Redis is commonly used because its active dataset is primarily served from memory.",
+      "keyIdea": "Cache frequently accessed data to reduce repeated work while preserving the correctness of the authoritative data store.",
+      "takeaways": [
+        "Reduce repeated database queries",
+        "Improve response latency",
+        "Increase read throughput",
+        "Avoid repeated expensive computation",
+        "Understand cache hit ratio",
+        "Estimate working-set memory",
+        "Define expiration and invalidation behavior"
+      ],
+      "flow": "Client > Application > Redis cache > Database",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Why Direct Database Access Can Be Expensive",
+          "content": "Database operations can require network communication, index traversal, query execution, disk access, transaction coordination and serialization. Frequently repeating the same work can create avoidable database load."
+        },
+        {
+          "type": "table",
+          "title": "Types of Caching",
+          "headers": ["Cache Type", "Location", "Example"],
+          "rows": [
+            ["Browser cache", "Client browser", "HTTP cache"],
+            ["CDN cache", "Edge locations", "CloudFront"],
+            ["Application cache", "Application process", "JavaScript Map or LRU cache"],
+            ["Distributed cache", "Shared network-accessible store", "Redis"],
+            ["Database cache", "Database internals", "Buffer pool"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Local Cache vs Distributed Cache",
+          "headers": ["Feature", "Local Cache", "Distributed Cache"],
+          "rows": [
+            ["Location", "Application memory", "Separate cache service"],
+            ["Network call", "Not required", "Usually required"],
+            ["Shared between servers", "No", "Yes"],
+            ["Consistency", "Independent copies", "Shared store with its own guarantees"],
+            ["Capacity", "Limited to process memory", "Can scale independently"],
+            ["Example", "In-memory LRU", "Redis"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Redis Data Structures",
+          "headers": ["Structure", "Use Case", "Command"],
+          "rows": [
+            ["String", "Cached JSON and counters", "GET / SET"],
+            ["Hash", "Object fields", "HGET / HSET"],
+            ["List", "Ordered collections", "LPUSH / RPUSH"],
+            ["Set", "Unique membership", "SADD / SISMEMBER"],
+            ["Sorted Set", "Leaderboards and rankings", "ZADD / ZRANGE"],
+            ["Stream", "Event processing", "XADD / XREAD"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Redis Command Examples",
+          "content": "SET user:123 '{\"name\":\"John\"}' EX 300\nGET user:123\n\nHSET profile:123 name John age 25\nHGETALL profile:123\n\nINCR post:123:views\n\nSADD post:123:likes user:1\nSISMEMBER post:123:likes user:1\n\nZADD leaderboard 100 user:1\nZADD leaderboard 250 user:2\nZREVRANGE leaderboard 0 9 WITHSCORES"
+        },
+        {
+          "type": "code",
+          "title": "Node.js Redis Connection",
+          "content": "import { createClient } from 'redis';\n\nconst redis = createClient({\n  url: process.env.REDIS_URL\n});\n\nredis.on('error', error => {\n  console.error('Redis connection error', error);\n});\n\nawait redis.connect();\n\nawait redis.set('user:123', 'John', { EX: 300 });\n\nconst user = await redis.get('user:123');"
+        },
+        {
+          "type": "text",
+          "title": "Cache Memory Estimation",
+          "content": "Cache capacity should be based on the distinct working set and measured object sizes rather than the percentage of total requests alone."
+        },
+        {
+          "type": "code",
+          "title": "Cache Memory Example",
+          "content": "Frequently accessed objects = 2,000,000\nAverage object payload = 5 KB\n\nLogical cache payload = 2,000,000 x 5 KB\n                      = 10 GB\n\nAssumed overhead = 20%\nEstimated used memory = 10 x 1.20\n                      = 12 GB\n\nTarget utilization = 75%\nProvisioned memory = 12 / 0.75\n                   = 16 GB\n\nDecimal units assumed."
+        },
+        {
+          "type": "table",
+          "title": "Redis Use Cases",
+          "headers": ["Use Case", "Possible Implementation"],
+          "rows": [
+            ["API response caching", "Strings with TTL"],
+            ["Session storage", "Expiring session records"],
+            ["Rate limiting", "Atomic counters or token buckets"],
+            ["Leaderboards", "Sorted sets"],
+            ["Counters", "Atomic increment operations"],
+            ["Background jobs", "Redis-backed job queues"],
+            ["Temporary coordination", "Carefully designed atomic operations"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Limitations of Redis",
+          "items": [
+            "RAM is relatively expensive",
+            "Memory capacity is finite",
+            "Network calls introduce latency",
+            "Cached information can become stale",
+            "Hot keys can create bottlenecks",
+            "Persistence settings affect durability",
+            "Failures require fallback or recovery strategies"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Cache Sizing Consideration",
+          "content": "The 20% overhead in this example is an assumption, not a Redis guarantee. Measure key sizes, object structures, allocator fragmentation, replication and persistence-related memory before provisioning production capacity."
+        }
+      ]
+    },
+    {
+      "step": "RDB",
+      "phase": "Example",
+      "title": "Redis RDB Snapshot Persistence",
+      "explanation": "RDB persistence creates point-in-time snapshots of the Redis dataset. A completed snapshot can be stored on disk and loaded when Redis restarts.",
+      "keyIdea": "RDB provides compact point-in-time recovery, but writes after the latest valid snapshot may be lost during a failure.",
+      "takeaways": [
+        "RDB stores snapshots of the dataset",
+        "Snapshots represent a point-in-time state",
+        "Redis can reload a snapshot during startup",
+        "Snapshot frequency affects possible data loss",
+        "Snapshot creation consumes system resources",
+        "External backups are still necessary for important data"
+      ],
+      "flow": "Redis RAM > Snapshot > RDB disk file > Restart / reload",
+      "sections": [
+        {
+          "type": "text",
+          "title": "How RDB Works",
+          "content": "Redis can create a snapshot of its active dataset and save it in a binary RDB file. Background snapshot creation typically uses a child process and copy-on-write behavior."
+        },
+        {
+          "type": "code",
+          "title": "RDB Architecture",
+          "content": "Redis Active Dataset\n         |\n         v\nBackground Snapshot\n         |\n         v\nTemporary RDB File\n         |\n         v\nCompleted Snapshot File\n         |\n         v\nDisk Storage\n\nOn restart:\nRDB File --> Load Dataset --> Redis Memory"
+        },
+        {
+          "type": "code",
+          "title": "Illustrative Snapshot Configuration",
+          "content": "# redis.conf\n\nsave 900 1\nsave 300 10\nsave 60 10000\n\n# Snapshot file name\ndbfilename dump.rdb\n\n# Persistence directory\ndir /data"
+        },
+        {
+          "type": "table",
+          "title": "Snapshot Configuration Meaning",
+          "headers": ["Configuration", "Condition"],
+          "rows": [
+            ["save 900 1", "900 seconds elapsed and at least 1 change"],
+            ["save 300 10", "300 seconds elapsed and at least 10 changes"],
+            ["save 60 10000", "60 seconds elapsed and at least 10,000 changes"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "RDB Failure Timeline",
+          "content": "10:00 - Snapshot completed\n10:05 - Snapshot completed\n10:10 - Snapshot completed\n10:11 - New writes received\n10:12 - Redis crashes\n10:13 - Redis restarts\n\nLatest valid snapshot: 10:10\nPotential data loss: Changes after 10:10"
+        },
+        {
+          "type": "code",
+          "title": "Redis Snapshot Commands",
+          "content": "# Start background snapshot creation\nBGSAVE\n\n# Check last successful save timestamp\nLASTSAVE\n\n# Inspect persistence status\nINFO persistence\n\n# Blocking foreground snapshot\nSAVE"
+        },
+        {
+          "type": "list",
+          "title": "Advantages",
+          "items": [
+            "Compact snapshot files",
+            "Convenient point-in-time backups",
+            "Useful for disaster recovery",
+            "Lower ongoing logging overhead than continuous write logging",
+            "Often efficient dataset restoration"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Disadvantages",
+          "items": [
+            "Potential loss of writes since the last valid snapshot",
+            "Background snapshot creation consumes CPU and disk resources",
+            "Copy-on-write can increase memory usage",
+            "Large datasets may increase snapshot overhead",
+            "Local snapshots do not protect against every storage failure"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Recovery Point Objective",
+          "content": "A configured snapshot interval is not a guaranteed maximum data-loss window. Failed or slow snapshots can increase the actual recovery-point gap. Monitor successful saves and verify restoration from independently stored backups."
+        }
+      ]
+    },
+    {
+      "step": "AOF",
+      "phase": "Example",
+      "title": "Redis AOF Persistence and Recovery",
+      "explanation": "Append Only File persistence records operations that modify the Redis dataset. During recovery, Redis can reconstruct the persisted state by replaying recorded operations or loading rewritten persistence data.",
+      "keyIdea": "AOF allows finer-grained persistence than periodic snapshots, with durability and performance depending on synchronization policy.",
+      "takeaways": [
+        "AOF records data-modifying operations",
+        "Redis reconstructs persisted state during recovery",
+        "Synchronization policy affects durability",
+        "AOF rewriting controls persistence growth",
+        "RDB and AOF can be used together",
+        "Persistence does not replace replication and backups"
+      ],
+      "flow": "Write operations > AOF log > Replay > Recovered RAM",
+      "sections": [
+        {
+          "type": "code",
+          "title": "Example Redis Write Operations",
+          "content": "SET user:1 \"John\"\nSET user:2 \"Alex\"\nINCR post:views:100\nINCR post:views:100\nDEL user:2\n\nPersisted operations can reconstruct:\nuser:1 = John\npost:views:100 = 2\nuser:2 = absent"
+        },
+        {
+          "type": "code",
+          "title": "AOF Write Flow",
+          "content": "Client Write\n      |\n      v\nRedis Memory Update\n      |\n      v\nAppend Operation to AOF\n      |\n      v\nSynchronize According to Policy\n      |\n      v\nPersistent Storage"
+        },
+        {
+          "type": "code",
+          "title": "Illustrative AOF Configuration",
+          "content": "# redis.conf\n\nappendonly yes\nappendfsync everysec\n\n# AOF rewrite settings\nauto-aof-rewrite-percentage 100\nauto-aof-rewrite-min-size 64mb"
+        },
+        {
+          "type": "table",
+          "title": "AOF Synchronization Policies",
+          "headers": ["Policy", "Behavior", "Trade-off"],
+          "rows": [
+            ["always", "Synchronize writes to disk frequently as part of write processing", "Stronger local durability with greater overhead"],
+            ["everysec", "Synchronize approximately once per second", "Balance between performance and durability"],
+            ["no", "Allow the operating system to determine synchronization timing", "Potentially larger data-loss window"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Why AOF Rewrite?",
+          "content": "As write operations accumulate, persistence files can become large. AOF rewriting produces a more compact representation of the current dataset rather than retaining every historical modification indefinitely."
+        },
+        {
+          "type": "code",
+          "title": "Conceptual AOF Rewrite Example",
+          "content": "Original operations:\nSET counter 1\nINCR counter\nINCR counter\nINCR counter\n\nEquivalent final state:\nSET counter 4\n\nThe rewritten representation preserves the resulting dataset."
+        },
+        {
+          "type": "code",
+          "title": "AOF Management Commands",
+          "content": "# Start background AOF rewrite\nBGREWRITEAOF\n\n# Inspect persistence information\nINFO persistence\n\n# Inspect synchronization configuration\nCONFIG GET appendfsync"
+        },
+        {
+          "type": "table",
+          "title": "RDB vs AOF",
+          "headers": ["Feature", "RDB", "AOF"],
+          "rows": [
+            ["Mechanism", "Periodic snapshots", "Persistent write representation"],
+            ["Recovery", "Load snapshot", "Load and replay persisted state"],
+            ["Data-loss window", "Since latest valid snapshot", "Depends on synchronization and failure conditions"],
+            ["Storage size", "Often compact", "May be larger depending on rewrite behavior"],
+            ["Write overhead", "Periodic snapshot work", "Continuous persistence work"],
+            ["Recovery speed", "Often fast", "Depends on dataset and persistence representation"],
+            ["Backup use", "Point-in-time snapshot", "Persistent recovery data"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Combined Persistence Configuration",
+          "content": "# Enable periodic snapshots\nsave 300 10\n\n# Enable AOF persistence\nappendonly yes\nappendfsync everysec"
+        },
+        {
+          "type": "table",
+          "title": "Choosing a Persistence Strategy",
+          "headers": ["Workload", "Possible Strategy"],
+          "rows": [
+            ["Disposable API cache", "Persistence may be unnecessary"],
+            ["Reconstructable cached data", "Optional snapshots"],
+            ["Important session data", "AOF or combined persistence depending on requirements"],
+            ["Background job state", "Persistence and replication with tested recovery"],
+            ["Critical business records", "Authoritative durable database and appropriate recovery strategy"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Durability Consideration",
+          "content": "The everysec policy commonly limits recent write loss to approximately one second under typical failure conditions, but this is not an unconditional guarantee. Disk stalls, storage failures and other failure modes can increase loss. Use backups, replication and tested recovery procedures."
+        }
+      ]
+    },
+    {
+      "step": "Cache-aside",
+      "phase": "Example",
+      "title": "Cache-Aside and Lazy Loading Strategy",
+      "explanation": "Cache-aside is an application-managed caching strategy. The application checks the cache before accessing the authoritative database. When data is missing, the application retrieves it from the database and populates the cache for subsequent requests.",
+      "keyIdea": "Load frequently requested data into the cache on demand while keeping the database authoritative.",
+      "takeaways": [
+        "Application manages cache reads and writes",
+        "Cache hits avoid database queries",
+        "Cache misses retrieve authoritative data",
+        "Cache population happens on demand",
+        "TTL controls expiration",
+        "Writes require appropriate invalidation",
+        "Concurrent misses require protection"
+      ],
+      "flow": "Request > Cache lookup > Hit response + Miss database",
+      "sections": [
+        {
+          "type": "code",
+          "title": "Cache-Aside Read Flow",
+          "content": "Client Request\n      |\n      v\nApplication\n      |\n      v\nRedis Cache Lookup\n      |\n      +-- HIT --> Return cached data\n      |\n      +-- MISS\n            |\n            v\n         Database\n            |\n            v\n         Populate Cache\n            |\n            v\n         Return Response"
+        },
+        {
+          "type": "code",
+          "title": "Cache-Aside Implementation in Node.js",
+          "content": "async function getUser(userId) {\n  const key = `user:${userId}`;\n\n  const cached = await redis.get(key);\n\n  if (cached !== null) {\n    return JSON.parse(cached);\n  }\n\n  const user = await userRepository.findById(userId);\n\n  if (!user) {\n    return null;\n  }\n\n  await redis.set(key, JSON.stringify(user), {\n    EX: 300\n  });\n\n  return user;\n}"
+        },
+        {
+          "type": "code",
+          "title": "Write Operation and Cache Invalidation",
+          "content": "async function updateUser(userId, changes) {\n  const user = await userRepository.update(\n    userId,\n    changes\n  );\n\n  await redis.del(`user:${userId}`);\n\n  return user;\n}"
+        },
+        {
+          "type": "text",
+          "title": "Cache Key Design",
+          "content": "Cache keys should uniquely identify the resource, relevant request parameters, tenant boundary and representation version where applicable. Avoid collisions and accidental sharing of private responses."
+        },
+        {
+          "type": "code",
+          "title": "Cache Key Examples",
+          "content": "user:123\npost:456\nproduct:789\nfeed:user:123:page:1\nproduct:category:electronics:page:2\ntenant:abc:user:123\nv2:user:123"
+        },
+        {
+          "type": "code",
+          "title": "Cache Hit Ratio Calculation",
+          "content": "Read requests = 20,000 RPS\nCache hit ratio = 90%\n\nCache hits = 20,000 x 0.90\n           = 18,000 RPS\n\nCache misses = 20,000 x 0.10\n             = 2,000 RPS\n\nDatabase reads avoided = 18,000 RPS\n\nAssumption: One cache lookup per request and one database read per miss."
+        },
+        {
+          "type": "list",
+          "title": "Advantages",
+          "items": [
+            "Simple caching strategy",
+            "Only requested data is cached",
+            "Cache capacity focuses on active data",
+            "Suitable for read-heavy workloads",
+            "Database remains authoritative",
+            "Cache can be rebuilt after failure"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Disadvantages",
+          "items": [
+            "Initial requests experience cache-miss latency",
+            "Cached values can become stale",
+            "Concurrent misses can overload the database",
+            "Application must manage invalidation",
+            "Additional network dependency",
+            "Cache population can fail independently"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Suitable Use Cases",
+          "items": [
+            "User profiles",
+            "Product catalogs",
+            "Public posts",
+            "Frequently accessed settings",
+            "Expensive database queries",
+            "Computed read models"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Production Consideration",
+          "content": "The example demonstrates basic cache-aside behavior. It does not handle Redis outages, concurrent fills or invalidation failures. Production implementations should use bounded cache timeouts, controlled fallback, authorization and appropriate consistency mechanisms."
+        }
+      ]
+    },
+    {
+      "step": "Write strategies",
+      "phase": "Concept",
+      "title": "Cache Write Strategies and Consistency",
+      "explanation": "Different caching strategies determine how reads and writes interact with the cache and backing database. The choice affects acknowledgment latency, data consistency, recovery behavior and operational complexity.",
+      "keyIdea": "Select a caching strategy according to the required write durability, freshness and access patterns.",
+      "takeaways": [
+        "Cache-aside is managed by the application",
+        "Read-through loads missing data through the caching abstraction",
+        "Write-through persists required backing data before success",
+        "Write-behind persists data asynchronously",
+        "Write-around bypasses the cache for writes",
+        "No caching strategy automatically guarantees strict consistency"
+      ],
+      "flow": "Application > Caching layer > Database + Async buffer",
+      "sections": [
+        {
+          "type": "text",
+          "title": "1. Read-Through Cache",
+          "content": "The application requests data from a caching abstraction. If the data is missing, the abstraction loads it from the backing store. This hides cache-loading logic from application consumers."
+        },
+        {
+          "type": "code",
+          "title": "Read-Through Flow",
+          "content": "Application\n     |\n     v\nCaching Abstraction\n     |\n     +-- HIT --> Return data\n     |\n     +-- MISS --> Database\n                       |\n                       v\n                  Populate Cache\n                       |\n                       v\n                  Return data"
+        },
+        {
+          "type": "text",
+          "title": "2. Write-Through Cache",
+          "content": "Write-through sends updates through a caching layer to the backing store. Required persistence operations must succeed before the application receives a successful acknowledgment."
+        },
+        {
+          "type": "code",
+          "title": "Write-Through Flow",
+          "content": "Application Write\n       |\n       v\nCaching Layer\n       |\n       v\nBacking Database\n       |\n       v\nRequired Persistence Succeeds\n       |\n       v\nCache reflects committed value\n       |\n       v\nSuccess Response"
+        },
+        {
+          "type": "list",
+          "title": "Write-Through Advantages",
+          "items": [
+            "Backing data is persisted before successful acknowledgment",
+            "Updated data can be immediately available in cache",
+            "Useful when recently written data is frequently read"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Write-Through Disadvantages",
+          "items": [
+            "Higher synchronous write latency",
+            "May cache rarely accessed values",
+            "Requires coordination between cache and database",
+            "Partial failures still require recovery"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "3. Write-Behind Cache",
+          "content": "Write-behind accepts updates in a cache or write-buffer layer and persists them to the backing database asynchronously. This can reduce immediate write latency and enable batching."
+        },
+        {
+          "type": "code",
+          "title": "Write-Behind Flow",
+          "content": "Application Write\n       |\n       v\nCache / Write Buffer\n       |\n       +--> Acknowledge according to durability policy\n       |\n       v\nAsynchronous Worker\n       |\n       v\nBatch Database Writes"
+        },
+        {
+          "type": "list",
+          "title": "Write-Behind Advantages",
+          "items": [
+            "Lower immediate write latency",
+            "Supports write batching",
+            "Can absorb short traffic spikes",
+            "Can reduce repeated backing-store updates"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Write-Behind Disadvantages",
+          "items": [
+            "Risk of losing acknowledged writes",
+            "Database may temporarily contain older values",
+            "Requires durable buffering for important data",
+            "Ordering, retries and recovery are more complex"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "4. Write-Around Cache",
+          "content": "Write-around sends new writes directly to the backing database rather than populating the cache immediately. Existing affected cache entries must be invalidated or refreshed according to the consistency policy."
+        },
+        {
+          "type": "code",
+          "title": "Write-Around Flow",
+          "content": "Application Write\n       |\n       v\nDatabase\n       |\n       v\nInvalidate Affected Cache Entry\n\nSubsequent Read\n       |\n       v\nCache Miss\n       |\n       v\nDatabase --> Populate Cache"
+        },
+        {
+          "type": "table",
+          "title": "Caching Strategies Comparison",
+          "headers": ["Strategy", "Behavior", "Suitable Workload"],
+          "rows": [
+            ["Cache-aside", "Application loads data on miss", "General read-heavy workloads"],
+            ["Read-through", "Caching abstraction loads data on miss", "Shared caching infrastructure"],
+            ["Write-through", "Persist backing data before acknowledgment", "Frequently updated and reread data"],
+            ["Write-behind", "Persist updates asynchronously", "Batchable writes with suitable durability design"],
+            ["Write-around", "Write directly to database", "Write-heavy data that is rarely reread"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Write Strategy Trade-offs",
+          "headers": ["Strategy", "Write Latency", "Consistency Concern"],
+          "rows": [
+            ["Cache-aside", "Database write plus invalidation", "Stale reads and invalidation races"],
+            ["Write-through", "Includes backing-store persistence", "Partial failures between stores"],
+            ["Write-behind", "Potentially lower", "Delayed persistence and data loss"],
+            ["Write-around", "Database persistence", "Stale existing cache entries"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Critical Data",
+          "content": "Avoid acknowledging financial transactions, inventory reservations or other critical business operations solely because data has reached a volatile cache. The acknowledgment must satisfy the operation's required durability and correctness guarantees."
+        }
+      ]
+    },
+    {
+      "step": "Eviction",
+      "phase": "Optimization",
+      "title": "Cache Eviction Policies, TTL and Memory Management",
+      "explanation": "Cache memory is limited. Expiration determines when entries become invalid, while eviction determines which entries are removed when memory must be reclaimed. Choosing the correct policies helps maintain useful cached data and control memory consumption.",
+      "keyIdea": "Choose cache expiration and eviction policies based on access patterns, freshness requirements and available memory.",
+      "takeaways": [
+        "LRU prioritizes recently accessed data",
+        "LFU prioritizes frequently accessed data",
+        "FIFO removes older inserted entries",
+        "TTL determines expiration time",
+        "Eviction manages memory pressure",
+        "Expiration and eviction are different mechanisms",
+        "Monitor hit ratio and evictions"
+      ],
+      "flow": "Cache entries > LRU + LFU + TTL > Retained entries",
+      "sections": [
+        {
+          "type": "text",
+          "title": "LRU — Least Recently Used",
+          "content": "LRU removes the entry that has not been accessed for the longest time. It is useful when recently accessed data is likely to be accessed again."
+        },
+        {
+          "type": "code",
+          "title": "LRU Example",
+          "content": "Cache capacity = 3\n\nInsert A, B, C\nCache: [A, B, C]\n\nAccess A\nCache: [B, C, A]\n\nInsert D\nEvict B (least recently used)\n\nFinal cache: [C, A, D]\n\nOrder: least recent --> most recent"
+        },
+        {
+          "type": "text",
+          "title": "LFU — Least Frequently Used",
+          "content": "LFU prioritizes entries that are accessed more frequently. It can be useful when a relatively stable set of popular keys receives most of the traffic."
+        },
+        {
+          "type": "code",
+          "title": "LFU Example",
+          "content": "Cache capacity = 3\n\nA: 10 accesses\nB: 2 accesses\nC: 5 accesses\n\nInsert D\nEvict B (lowest access frequency)\n\nRemaining cache: A, C, D"
+        },
+        {
+          "type": "text",
+          "title": "FIFO — First In First Out",
+          "content": "FIFO removes the oldest inserted entry regardless of how recently or frequently it was accessed. FIFO is a general cache strategy, not a named Redis maxmemory eviction policy."
+        },
+        {
+          "type": "text",
+          "title": "TTL — Time To Live",
+          "content": "TTL defines the lifetime of a cached entry. Once expired, the entry is no longer available as a valid cached value. Expiration limits freshness duration but does not guarantee that the value remains current before expiration."
+        },
+        {
+          "type": "code",
+          "title": "Redis Expiration Commands",
+          "content": "SET user:123 John EX 300\n\nTTL user:123\n\nEXPIRE user:123 600\n\nPERSIST user:123\n\nDEL user:123"
+        },
+        {
+          "type": "table",
+          "title": "Eviction and Expiration Comparison",
+          "headers": ["Mechanism", "Selection Criteria", "Common Use"],
+          "rows": [
+            ["LRU", "Least recent access", "Changing active working sets"],
+            ["LFU", "Lowest access frequency", "Stable popular keys"],
+            ["FIFO", "Oldest insertion", "Simple insertion-order eviction"],
+            ["Random", "Random selection", "Low-complexity eviction"],
+            ["TTL", "Expiration deadline", "Time-sensitive cached values"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Redis Maxmemory Policies",
+          "headers": ["Policy", "Behavior"],
+          "rows": [
+            ["noeviction", "Reject memory-increasing writes when the limit is reached"],
+            ["allkeys-lru", "Evict approximately least recently used keys"],
+            ["allkeys-lfu", "Evict approximately least frequently used keys"],
+            ["allkeys-random", "Evict random keys"],
+            ["volatile-lru", "Apply approximate LRU to keys with expiration"],
+            ["volatile-lfu", "Apply approximate LFU to keys with expiration"],
+            ["volatile-random", "Evict random keys with expiration"],
+            ["volatile-ttl", "Prefer expiring keys with shorter remaining TTL"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Redis Memory Configuration",
+          "content": "# redis.conf\n\nmaxmemory 2gb\nmaxmemory-policy allkeys-lru\n\n# Inspect memory statistics\nINFO memory\n\n# Inspect cache statistics\nINFO stats\n\n# Inspect a key's approximate memory usage\nMEMORY USAGE user:123"
+        },
+        {
+          "type": "table",
+          "title": "Important Cache Metrics",
+          "headers": ["Metric", "Meaning"],
+          "rows": [
+            ["used_memory", "Memory allocated by Redis"],
+            ["keyspace_hits", "Successful key lookups"],
+            ["keyspace_misses", "Unsuccessful key lookups"],
+            ["evicted_keys", "Keys removed under memory pressure"],
+            ["expired_keys", "Keys removed due to expiration"],
+            ["memory_fragmentation_ratio", "Indicator of memory allocation overhead"],
+            ["maxmemory", "Configured memory limit"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Cache Hit Ratio",
+          "content": "Hit Ratio = Hits / (Hits + Misses) x 100\n\nHits = 900,000\nMisses = 100,000\n\nHit Ratio = 900,000 / 1,000,000 x 100\n          = 90%"
+        },
+        {
+          "type": "callout",
+          "title": "Redis Memory Consideration",
+          "content": "Redis LRU and LFU policies use approximate selection mechanisms rather than necessarily maintaining exact global access rankings. Reserve additional memory for operational overhead and avoid mixing disposable cache data with critical state unless their policies are compatible."
+        }
+      ]
+    },
+    {
+      "step": "Cache failures",
+      "phase": "Limitations",
+      "title": "Common Cache Problems and Failure Handling",
+      "explanation": "Caching introduces additional performance and consistency challenges. Cache stampedes, penetration, synchronized expirations, hot keys, stale values and cache outages can significantly increase backend load.",
+      "keyIdea": "Protect the authoritative database when the cache cannot serve requests, and define acceptable freshness behavior.",
+      "takeaways": [
+        "Prevent simultaneous regeneration of popular keys",
+        "Handle requests for nonexistent data",
+        "Avoid synchronized expiration",
+        "Manage hot keys",
+        "Invalidate outdated cache entries",
+        "Protect the database during cache failures",
+        "Monitor cache health and fallback traffic"
+      ],
+      "flow": "Concurrent misses > Coalescing + TTL jitter > Database protection",
+      "sections": [
+        {
+          "type": "text",
+          "title": "1. Cache Stampede",
+          "content": "A cache stampede occurs when many concurrent requests encounter the same missing or expired popular key and independently attempt to regenerate it."
+        },
+        {
+          "type": "code",
+          "title": "Cache Stampede Example",
+          "content": "Popular cache key expires\n           |\n           v\n1,000 simultaneous requests\n           |\n           v\n1,000 cache misses\n           |\n           v\nPotentially 1,000 database queries\n           |\n           v\nDatabase load increases"
+        },
+        {
+          "type": "list",
+          "title": "Cache Stampede Solutions",
+          "items": [
+            "Request coalescing or single-flight",
+            "Controlled distributed locking",
+            "Refresh popular entries before expiration",
+            "Stale-while-revalidate where appropriate",
+            "Limit concurrent database requests"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Single-Flight Example in Node.js",
+          "content": "const pending = new Map();\n\nasync function singleFlight(key, loader) {\n  if (pending.has(key)) {\n    return pending.get(key);\n  }\n\n  const promise = Promise.resolve()\n    .then(loader)\n    .finally(() => pending.delete(key));\n\n  pending.set(key, promise);\n  return promise;\n}\n\n// Concurrent callers for the same key share one load.\n// This example only coordinates within one process."
+        },
+        {
+          "type": "text",
+          "title": "2. Cache Penetration",
+          "content": "Cache penetration occurs when requests repeatedly ask for resources that do not exist. If missing results are never cached, every request may reach the database."
+        },
+        {
+          "type": "code",
+          "title": "Cache Penetration Flow",
+          "content": "Request nonexistent user\n          |\n          v\nCache miss\n          |\n          v\nDatabase returns no record\n          |\n          v\nNo result cached\n          |\n          v\nRepeated requests query database again"
+        },
+        {
+          "type": "list",
+          "title": "Cache Penetration Solutions",
+          "items": [
+            "Validate identifiers before querying",
+            "Cache not-found results using a short TTL",
+            "Apply client rate limiting",
+            "Use Bloom filters where suitable",
+            "Invalidate negative cache entries when resources are created"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Negative Caching Example",
+          "content": "const key = `user:${userId}`;\nconst cached = await redis.get(key);\n\nif (cached === '__NOT_FOUND__') {\n  return null;\n}\n\nif (cached !== null) {\n  return JSON.parse(cached);\n}\n\nconst user = await userRepository.findById(userId);\n\nawait redis.set(\n  key,\n  user ? JSON.stringify(user) : '__NOT_FOUND__',\n  { EX: user ? 300 : 30 }\n);\n\nreturn user;"
+        },
+        {
+          "type": "text",
+          "title": "3. Cache Avalanche",
+          "content": "A cache avalanche occurs when many cache entries expire around the same time, or when a cache outage causes a large portion of traffic to fall back to the database."
+        },
+        {
+          "type": "code",
+          "title": "TTL Jitter Example",
+          "content": "const baseTTL = 300;\nconst jitter = Math.floor(Math.random() * 60);\n\nawait redis.set(key, value, {\n  EX: baseTTL + jitter\n});\n\n// Expiration varies between 300 and 359 seconds."
+        },
+        {
+          "type": "list",
+          "title": "Cache Avalanche Solutions",
+          "items": [
+            "Randomize expiration times",
+            "Stagger cache warming",
+            "Use redundant cache infrastructure",
+            "Apply load shedding",
+            "Limit database fallback concurrency",
+            "Serve acceptable stale data where possible"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "4. Hot Key Problem",
+          "content": "A hot key receives a disproportionate amount of cache traffic. Even a distributed cache can experience a bottleneck when one popular key is served primarily by a single partition."
+        },
+        {
+          "type": "list",
+          "title": "Hot Key Solutions",
+          "items": [
+            "Use short-lived local application caching",
+            "Use CDN caching for public content",
+            "Distribute eligible read traffic across replicas",
+            "Split counters into shards where appropriate",
+            "Coalesce repeated requests"
+          ]
+        },
+        {
+          "type": "text",
+          "title": "5. Stale Cache",
+          "content": "A cache becomes stale when the authoritative value changes while the cached copy remains unchanged. TTL limits how long an entry can remain cached, but additional invalidation may be required."
+        },
+        {
+          "type": "list",
+          "title": "Stale Cache Solutions",
+          "items": [
+            "Invalidate affected keys after committed writes",
+            "Use versioned cache entries",
+            "Publish cache invalidation events",
+            "Use suitable expiration policies",
+            "Bypass cache for operations requiring authoritative reads"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Cache Problems Comparison",
+          "headers": ["Problem", "Cause", "Possible Solution"],
+          "rows": [
+            ["Stampede", "Concurrent misses for the same key", "Request coalescing"],
+            ["Penetration", "Repeated nonexistent records", "Negative caching"],
+            ["Avalanche", "Mass expiration or cache outage", "TTL jitter and load shedding"],
+            ["Hot key", "Unevenly distributed key traffic", "Local cache or replica reads"],
+            ["Stale cache", "Database and cache diverge", "Invalidation and versioning"],
+            ["Memory pressure", "Dataset exceeds capacity", "Eviction and memory sizing"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Impact of Cache Failure",
+          "content": "Total read traffic = 50,000 RPS\nNormal cache hit ratio = 95%\n\nNormal database reads:\n50,000 x 0.05 = 2,500 RPS\n\nDuring complete cache outage:\nPotential database reads = 50,000 RPS\n\nDatabase load increase = 50,000 / 2,500\n                       = 20 times\n\nAssumption: One database read per miss."
+        },
+        {
+          "type": "callout",
+          "title": "Database Protection",
+          "content": "A cache outage should not automatically send unlimited traffic to the database. Use bounded concurrency, circuit breakers, rate limiting and degraded responses when necessary to prevent cascading failures."
+        }
+      ]
+    },
+    {
+      "step": "Replication & sharding",
+      "phase": "Optimization",
+      "title": "Database Replication, Partitioning and Sharding",
+      "explanation": "Replication creates copies of data across database nodes, while partitioning divides data into smaller logical segments. Sharding distributes partitions across independent storage nodes to increase aggregate storage or workload capacity.",
+      "keyIdea": "Use replication for redundancy and suitable read scaling; use partitioning and sharding to distribute data and workload.",
+      "takeaways": [
+        "Replication maintains redundant data copies",
+        "Read replicas can distribute eligible read traffic",
+        "Asynchronous replicas may lag behind the primary",
+        "Partitioning divides large datasets",
+        "Sharding distributes data across nodes",
+        "Shard-key selection affects workload distribution",
+        "Rebalancing and cross-shard operations add complexity"
+      ],
+      "flow": "Application > Router > Shard 1 + Shard 2 + Shard 3",
+      "sections": [
+        {
+          "type": "text",
+          "title": "1. Database Replication",
+          "content": "Replication maintains copies of database changes on additional nodes. Depending on the replication model, these nodes may serve reads, support failover or provide redundancy."
+        },
+        {
+          "type": "code",
+          "title": "Primary-Replica Architecture",
+          "content": "Application\n     |\n     +-- Writes --> Primary Database\n     |                     |\n     |              Replicate changes\n     |                     |\n     |             +-------+-------+\n     |             |               |\n     +-- Reads --> Replica 1       Replica 2"
+        },
+        {
+          "type": "table",
+          "title": "Replication Models",
+          "headers": ["Model", "Description", "Challenge"],
+          "rows": [
+            ["Single-leader", "Writes normally handled by one leader", "Leader failover and replica lag"],
+            ["Multi-leader", "Multiple nodes accept writes", "Concurrent write conflicts"],
+            ["Leaderless", "Clients or coordinators communicate with multiple replicas", "Version reconciliation and quorum design"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Synchronous vs Asynchronous Replication",
+          "headers": ["Feature", "Synchronous", "Asynchronous"],
+          "rows": [
+            ["Acknowledgment", "Waits for required replica acknowledgment", "May acknowledge before replica receives change"],
+            ["Write latency", "Potentially higher", "Potentially lower"],
+            ["Replica lag", "Reduced according to acknowledgment semantics", "Possible"],
+            ["Failover data loss", "Reduced under configured failure model", "Recent acknowledged writes may be lost"],
+            ["Availability", "Can depend on replica availability", "Primary can often continue during replica interruption"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Replication Lag",
+          "content": "A replica may not immediately reflect a committed write. Applications that require read-your-writes behavior must account for replica lag, such as by temporarily routing reads to the primary."
+        },
+        {
+          "type": "code",
+          "title": "Read-After-Write Example",
+          "content": "1. User updates profile on primary\n2. Primary commits update\n3. Replica has not replayed update\n4. User reads profile from replica\n5. Old profile is returned\n\nPossible solution:\nRoute the user's critical read to the primary\nor wait for the required replication position."
+        },
+        {
+          "type": "text",
+          "title": "2. Database Partitioning",
+          "content": "Partitioning divides a table or dataset into smaller logical pieces. Partitions may remain within one database system or be distributed across separate nodes."
+        },
+        {
+          "type": "code",
+          "title": "PostgreSQL Range Partitioning Example",
+          "content": "CREATE TABLE events (\n  id BIGINT GENERATED ALWAYS AS IDENTITY,\n  created_at TIMESTAMPTZ NOT NULL,\n  payload JSONB NOT NULL,\n  PRIMARY KEY (id, created_at)\n) PARTITION BY RANGE (created_at);\n\nCREATE TABLE events_2026_01\nPARTITION OF events\nFOR VALUES FROM ('2026-01-01 00:00:00+00')\nTO ('2026-02-01 00:00:00+00');\n\nCREATE TABLE events_2026_02\nPARTITION OF events\nFOR VALUES FROM ('2026-02-01 00:00:00+00')\nTO ('2026-03-01 00:00:00+00');"
+        },
+        {
+          "type": "table",
+          "title": "Partitioning Strategies",
+          "headers": ["Strategy", "Description", "Example"],
+          "rows": [
+            ["Range", "Divide by value ranges", "Events by month"],
+            ["Hash", "Distribute using hash of a key", "Users by user ID"],
+            ["List", "Divide by known values", "Orders by region"],
+            ["Composite", "Combine partitioning strategies", "Region and time"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "3. Database Sharding",
+          "content": "Sharding distributes subsets of a dataset across separate database nodes. Each shard owns a portion of the overall data and can have its own replication strategy."
+        },
+        {
+          "type": "code",
+          "title": "Sharding Architecture",
+          "content": "Application\n      |\n      v\nShard Router\n      |\n      +--> Shard 0: Subset of users\n      +--> Shard 1: Subset of users\n      +--> Shard 2: Subset of users\n\nEach shard can maintain independent replicas."
+        },
+        {
+          "type": "code",
+          "title": "Simple Hash-Based Shard Routing",
+          "content": "import { createHash } from 'node:crypto';\n\nfunction getShard(userId, shardCount) {\n  if (!Number.isInteger(shardCount) || shardCount <= 0) {\n    throw new Error('Invalid shard count');\n  }\n\n  const hash = createHash('sha256')\n    .update(String(userId))\n    .digest()\n    .readUInt32BE(0);\n\n  return hash % shardCount;\n}\n\nconst shard = getShard('user_123', 4);"
+        },
+        {
+          "type": "table",
+          "title": "Sharding Strategies",
+          "headers": ["Strategy", "Benefit", "Trade-off"],
+          "rows": [
+            ["Range-based", "Supports range queries", "Possible uneven traffic"],
+            ["Hash-based", "Often distributes keys evenly", "Range queries may span shards"],
+            ["Directory-based", "Flexible shard placement", "Routing metadata dependency"],
+            ["Geographic", "Data placement by region", "Uneven regional workloads"],
+            ["Consistent hashing", "Can reduce movement during membership changes", "Routing and rebalancing complexity"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Good Shard Key Characteristics",
+          "items": [
+            "High cardinality",
+            "Balanced storage distribution",
+            "Balanced request distribution",
+            "Stable key values",
+            "Supports important access patterns",
+            "Avoids unnecessary cross-shard operations"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Replication vs Partitioning vs Sharding",
+          "headers": ["Feature", "Replication", "Partitioning", "Sharding"],
+          "rows": [
+            ["Data placement", "Multiple copies", "Logical subsets", "Subsets on separate nodes"],
+            ["Primary goal", "Redundancy", "Data organization", "Distributed capacity"],
+            ["Read scaling", "Often supported", "Query-dependent", "Workload-dependent"],
+            ["Write scaling", "Not necessarily increased", "Implementation-dependent", "Can distribute independent writes"],
+            ["Storage capacity", "Copies increase storage usage", "Organizes existing data", "Can increase aggregate capacity"],
+            ["Complexity", "Failover and lag", "Partition management", "Routing and distributed operations"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Sharding Capacity Example",
+          "content": "Total logical data = 12 TB\nTarget maximum data per shard = 3 TB\n\nMinimum shards = ceil(12 / 3)\n               = 4 shards\n\nReplication factor = 3\n\nTotal logical copies = 4 x 3\n                     = 12 shard copies\n\nTotal replicated data = 12 TB x 3\n                      = 36 TB\n\nExcludes indexes, backups, overhead and growth headroom."
+        },
+        {
+          "type": "callout",
+          "title": "Sharding Consideration",
+          "content": "Changing the shard count in a simple hash-modulo scheme can move many existing keys. Production architectures need stable routing, migration mechanisms, monitoring, failure handling and a strategy for cross-shard queries."
+        }
+      ]
+    },
+    {
+      "step": "Events & reliability",
+      "phase": "Optimization",
+      "title": "Event-Driven Systems and Reliability Patterns",
+      "explanation": "Event-driven architectures use messages and events to decouple components and process work asynchronously. Reliable distributed systems also require appropriate transaction boundaries, failure isolation, retries, idempotency, backpressure and observability.",
+      "keyIdea": "Distributed components can fail independently. Design communication and recovery mechanisms that preserve business correctness during partial failures.",
+      "takeaways": [
+        "Decouple producers and consumers",
+        "Define event contracts",
+        "Publish important events reliably",
+        "Handle duplicate delivery",
+        "Preserve ordering where required",
+        "Manage queue backlog",
+        "Use bounded retries and timeouts",
+        "Handle distributed transactions",
+        "Monitor and test failure scenarios"
+      ],
+      "flow": "Producer > Queue > Workers > Durable result",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Message Queues and Event Streaming",
+          "content": "Messaging infrastructure allows producers to publish work or events without waiting for every downstream component to finish processing. Consumers process messages according to available capacity and required delivery semantics."
+        },
+        {
+          "type": "table",
+          "title": "Messaging Technologies",
+          "headers": ["Technology", "Common Use", "Characteristics"],
+          "rows": [
+            ["Apache Kafka", "Event streaming", "Partitioned event log and replay"],
+            ["RabbitMQ", "Message routing and task queues", "Exchanges, queues and acknowledgments"],
+            ["Amazon SQS", "Managed message queues", "Managed asynchronous message delivery"],
+            ["BullMQ", "Background jobs", "Redis-backed jobs, scheduling and retries"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example Order Event",
+          "content": "{\n  \"eventId\": \"evt_123\",\n  \"eventType\": \"OrderCreated\",\n  \"version\": 1,\n  \"occurredAt\": \"2026-11-18T10:00:00Z\",\n  \"data\": {\n    \"orderId\": \"order_456\",\n    \"userId\": \"user_789\",\n    \"amount\": 2500,\n    \"currency\": \"INR\"\n  }\n}"
+        },
+        {
+          "type": "table",
+          "title": "Message Delivery Semantics",
+          "headers": ["Guarantee", "Description", "Concern"],
+          "rows": [
+            ["At-most-once", "Messages may be delivered zero or one time", "Possible message loss"],
+            ["At-least-once", "Messages may be delivered multiple times", "Duplicate processing"],
+            ["Exactly-once", "An effect is applied once within defined system boundaries", "Requires specific coordination and guarantees"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Idempotent Consumers",
+          "content": "An idempotent consumer can process repeated deliveries of the same logical event without creating duplicate business effects. Event identifiers and transactional deduplication are common approaches."
+        },
+        {
+          "type": "code",
+          "title": "Transactional Event Deduplication",
+          "content": "CREATE TABLE processed_events (\n  event_id VARCHAR(100) PRIMARY KEY,\n  processed_at TIMESTAMPTZ DEFAULT NOW()\n);\n\nBEGIN;\n\nINSERT INTO processed_events (event_id)\nVALUES ('evt_123')\nON CONFLICT DO NOTHING\nRETURNING event_id;\n\n-- If no row is returned, skip duplicate processing.\n-- Otherwise apply the business update in this transaction.\n-- Roll back both operations if processing fails.\n\nCOMMIT;"
+        },
+        {
+          "type": "text",
+          "title": "Transactional Outbox",
+          "content": "When a database change must produce an event, storing the event in an outbox table within the same local transaction avoids the gap between independently committing business data and publishing a message."
+        },
+        {
+          "type": "code",
+          "title": "Transactional Outbox Flow",
+          "content": "Application\n      |\n      v\nLocal Database Transaction\n      |\n      +--> Save business record\n      +--> Save outbox event\n      |\n      v\nCommit\n      |\n      +--> Return response\n      |\n      v\nOutbox Publisher\n      |\n      v\nMessage Broker\n      |\n      v\nIdempotent Consumers"
+        },
+        {
+          "type": "text",
+          "title": "Distributed Transactions and Saga",
+          "content": "A saga coordinates a sequence of local transactions across services. If a later business step fails, compensation operations can reverse or mitigate earlier completed actions."
+        },
+        {
+          "type": "code",
+          "title": "Order Saga Example",
+          "content": "Create Pending Order\n        |\n        v\nReserve Inventory\n        |\n        v\nProcess Payment\n        |\n        v\nConfirm Order\n\nIf payment fails:\n        |\n        v\nRelease Inventory\n        |\n        v\nCancel Order\n\nCompensation operations must also be retryable and idempotent."
+        },
+        {
+          "type": "table",
+          "title": "Saga Choreography vs Orchestration",
+          "headers": ["Feature", "Choreography", "Orchestration"],
+          "rows": [
+            ["Coordination", "Services react to events", "Central workflow coordinates steps"],
+            ["Coupling", "Event-based dependencies", "Workflow contract dependencies"],
+            ["Workflow visibility", "Distributed across services", "Centralized workflow state"],
+            ["Failure handling", "Distributed compensation logic", "Explicit compensation transitions"],
+            ["Use case", "Simple event-driven workflows", "Complex multi-step business processes"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Distributed Reliability Patterns",
+          "headers": ["Pattern", "Purpose"],
+          "rows": [
+            ["Timeout", "Bound waiting time for dependencies"],
+            ["Retry", "Recover from suitable transient failures"],
+            ["Exponential backoff", "Increase delay between repeated attempts"],
+            ["Jitter", "Avoid synchronized retry bursts"],
+            ["Circuit breaker", "Stop repeatedly calling an unhealthy dependency"],
+            ["Bulkhead", "Isolate resources between workloads"],
+            ["Rate limiter", "Control admitted request volume"],
+            ["Load shedding", "Reject excess work to preserve service health"],
+            ["Dead-letter queue", "Isolate repeatedly failing messages"],
+            ["Idempotency", "Prevent duplicate business effects"],
+            ["Backpressure", "Reduce incoming work when processing capacity is limited"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Bounded Retry Example in JavaScript",
+          "content": "async function retry(operation, isRetryable, maxAttempts = 3) {\n  for (let attempt = 0; attempt < maxAttempts; attempt++) {\n    try {\n      return await operation();\n    } catch (error) {\n      if (!isRetryable(error) || attempt === maxAttempts - 1) {\n        throw error;\n      }\n\n      const backoff = Math.min(1000 * 2 ** attempt, 10000);\n      const delay = Math.random() * backoff;\n\n      await new Promise(resolve => setTimeout(resolve, delay));\n    }\n  }\n}\n\n// Use bounded operation timeouts and an overall deadline.\n// Retry writes only when duplicate effects are safely handled."
+        },
+        {
+          "type": "text",
+          "title": "Circuit Breaker States",
+          "content": "A circuit breaker monitors dependency failures. When a failure threshold is reached, it temporarily blocks calls to reduce repeated failures. After a waiting period, limited trial requests determine whether normal traffic can resume."
+        },
+        {
+          "type": "code",
+          "title": "Circuit Breaker State Machine",
+          "content": "CLOSED\nNormal requests allowed\n      |\n      | Failure threshold reached\n      v\nOPEN\nCalls rejected or fallback used\n      |\n      | Recovery timeout elapsed\n      v\nHALF-OPEN\nLimited trial requests\n      |\n      +-- Success --> CLOSED\n      |\n      +-- Failure --> OPEN"
+        },
+        {
+          "type": "code",
+          "title": "Queue Capacity Example",
+          "content": "Producer rate = 10,000 messages/sec\nConsumer capacity = 8,000 messages/sec\n\nBacklog growth = 10,000 - 8,000\n               = 2,000 messages/sec\n\nBacklog after 60 seconds:\n2,000 x 60 = 120,000 messages\n\nIf consumer capacity increases to 12,000/sec:\nNet drain rate = 12,000 - 10,000\n               = 2,000 messages/sec\n\nEstimated drain time = 120,000 / 2,000\n                     = 60 seconds\n\nAssumes constant rates and no initial backlog."
+        },
+        {
+          "type": "text",
+          "title": "Leader Election and Coordination",
+          "content": "Leader election allows distributed nodes to select a coordinator for responsibilities such as accepting writes or managing shared state. Safe implementations must prevent multiple leaders from performing conflicting operations."
+        },
+        {
+          "type": "table",
+          "title": "Distributed System Concepts",
+          "headers": ["Concept", "Purpose"],
+          "rows": [
+            ["Consensus", "Reach agreement among participating nodes"],
+            ["Leader election", "Select a coordinator"],
+            ["Quorum", "Require a sufficient set of participants for an operation"],
+            ["Fencing token", "Prevent outdated lock holders from modifying protected resources"],
+            ["Heartbeat", "Communicate liveness information"],
+            ["Failover", "Transfer responsibility after a failure"],
+            ["Replication", "Maintain redundant data copies"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Observability",
+          "headers": ["Signal", "Purpose", "Example"],
+          "rows": [
+            ["Logs", "Record application events", "Request error details"],
+            ["Metrics", "Measure system behavior", "RPS, latency and error rate"],
+            ["Traces", "Follow distributed requests", "Gateway to service to database"],
+            ["Alerts", "Notify operators of abnormal conditions", "Growing queue backlog"],
+            ["Health checks", "Evaluate component readiness or liveness", "Application readiness endpoint"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Distributed Reliability Consideration",
+          "content": "A successful database transaction does not automatically guarantee successful downstream processing. Define durable event publication, idempotent consumers, retry limits, compensation behavior and recovery procedures according to business requirements."
+        }
+      ]
+    },
+    {
+      "step": "Summary",
+      "phase": "Reference",
+      "title": "Complete Deep Dive and Low-Level Design Reference",
+      "explanation": "A complete detailed design documents component internals, data models, query patterns, transactions, caching, communication, failure handling, consistency requirements, security and observability. These decisions should be validated through representative tests and production measurements.",
+      "keyIdea": "The final detailed design should be implementable, testable and aligned with the original system requirements.",
+      "takeaways": [
+        "Document component responsibilities",
+        "Define schemas and indexes",
+        "Define transaction boundaries",
+        "Choose caching and invalidation strategies",
+        "Define event contracts",
+        "Plan replication and partitioning",
+        "Handle concurrency and duplicate requests",
+        "Define reliability and recovery mechanisms",
+        "Document security requirements",
+        "Validate performance and scalability"
+      ],
+      "flow": "Data design + Cache design + Event design > Detailed specification",
+      "sections": [
+        {
+          "type": "table",
+          "title": "Complete Detailed Design Areas",
+          "headers": ["Category", "Important Topics"],
+          "rows": [
+            ["Database", "Schema, indexes, constraints and transactions"],
+            ["Query optimization", "Execution plans, pagination and access patterns"],
+            ["Caching", "Cache keys, TTL, invalidation and eviction"],
+            ["Persistence", "RDB, AOF and backups"],
+            ["Replication", "Replica lag, consistency and failover"],
+            ["Sharding", "Shard keys, routing and rebalancing"],
+            ["Messaging", "Event contracts, delivery and ordering"],
+            ["Concurrency", "Locks, atomic operations and versioning"],
+            ["Distributed transactions", "Saga, outbox and compensation"],
+            ["Reliability", "Timeouts, retries and circuit breakers"],
+            ["Security", "Authentication, authorization and data protection"],
+            ["Observability", "Logs, metrics, traces and alerts"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Problems and Technical Solutions",
+          "headers": ["Problem", "Possible Solution"],
+          "rows": [
+            ["Slow database query", "Query optimization and indexes"],
+            ["Repeated reads", "Caching"],
+            ["Large response payload", "Pagination and compression"],
+            ["Database connection exhaustion", "Bounded connection pooling"],
+            ["High database read traffic", "Caching and read replicas"],
+            ["Database storage growth", "Partitioning or sharding"],
+            ["Duplicate API requests", "Idempotency keys"],
+            ["Concurrent inventory updates", "Atomic updates or transaction isolation"],
+            ["Slow background tasks", "Message queues and workers"],
+            ["Database and event inconsistency", "Transactional outbox"],
+            ["Multi-service transaction failure", "Saga compensation"],
+            ["Repeated dependency failures", "Circuit breaker"],
+            ["Consumer overload", "Backpressure and worker scaling"],
+            ["Cache stampede", "Request coalescing"],
+            ["Stale cached data", "Invalidation and versioning"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Consistency Requirements by Use Case",
+          "headers": ["Use Case", "Possible Requirement"],
+          "rows": [
+            ["Account balances", "Transactional correctness"],
+            ["Inventory reservation", "Atomic conditional updates"],
+            ["Ticket booking", "Exclusive reservation and conflict prevention"],
+            ["User profile updates", "Read-your-writes where required"],
+            ["Social media newsfeed", "Eventual consistency with freshness target"],
+            ["Post like counters", "Eventual consistency may be acceptable"],
+            ["Search indexing", "Eventual consistency"],
+            ["Analytics dashboards", "Defined data freshness and accuracy targets"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Important Performance Optimization Techniques",
+          "headers": ["Technique", "Benefit", "Trade-off"],
+          "rows": [
+            ["Indexing", "Faster selected queries", "Storage and write overhead"],
+            ["Connection pooling", "Reuse database connections", "Pool sizing complexity"],
+            ["Batch processing", "Reduce per-operation overhead", "Potential processing delay"],
+            ["Caching", "Reduce repeated reads", "Staleness and memory cost"],
+            ["Compression", "Reduce transferred bytes", "CPU overhead"],
+            ["Pagination", "Bound response size", "Additional client requests"],
+            ["Asynchronous processing", "Reduce synchronous work", "Delayed completion"],
+            ["Read replicas", "Distribute eligible reads", "Replication lag"],
+            ["Sharding", "Distribute storage and workload", "Operational complexity"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example Connection Pool Calculation",
+          "content": "Database requests = 1,000 queries/sec\nAverage connection hold time = 40 ms\n                             = 0.04 seconds\n\nAverage busy connections = 1,000 x 0.04\n                         = 40\n\nTarget pool utilization = 70%\n\nEstimated pool capacity = ceil(40 / 0.70)\n                        = 58 connections\n\nThis is an aggregate steady-state estimate.\nValidate against peak demand, query latency and database limits."
+        },
+        {
+          "type": "table",
+          "title": "Testing Strategy",
+          "headers": ["Test Type", "Purpose"],
+          "rows": [
+            ["Unit testing", "Validate individual functions and business logic"],
+            ["Integration testing", "Validate database, cache and broker interactions"],
+            ["Contract testing", "Verify API and event compatibility"],
+            ["Concurrency testing", "Detect race conditions and conflicting updates"],
+            ["Load testing", "Validate performance under expected traffic"],
+            ["Stress testing", "Identify behavior beyond expected capacity"],
+            ["Soak testing", "Detect resource leaks during sustained traffic"],
+            ["Failure testing", "Validate partial failure and fallback behavior"],
+            ["Recovery testing", "Verify backups, restoration and failover"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Production Metrics",
+          "headers": ["Component", "Metrics"],
+          "rows": [
+            ["API", "Request rate, p95 latency, p99 latency, error rate"],
+            ["Application", "CPU, memory, event-loop lag and active requests"],
+            ["Database", "Query latency, locks, connections and replication lag"],
+            ["Redis", "Hit ratio, memory usage, evictions and command latency"],
+            ["Message broker", "Publish rate, queue depth and consumer lag"],
+            ["Workers", "Processing rate, retries and failed jobs"],
+            ["Storage", "Capacity growth, request errors and transfer volume"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Detailed Design Deliverables",
+          "items": [
+            "Component-level architecture diagrams",
+            "Database entity relationship diagrams",
+            "Database schemas and constraints",
+            "Index definitions and query access patterns",
+            "Transaction and concurrency-control specifications",
+            "Cache key definitions and expiration policies",
+            "Cache invalidation and fallback behavior",
+            "Message and event schemas",
+            "Retry and idempotency mechanisms",
+            "Replication and failover strategy",
+            "Partitioning and sharding strategy",
+            "Distributed workflow and compensation logic",
+            "Security and authorization requirements",
+            "Monitoring and alerting requirements",
+            "Performance benchmark results",
+            "Backup and disaster recovery procedures"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Detailed Design Workflow",
+          "content": "High-Level Design\n        |\n        v\nIdentify Critical Components\n        |\n        v\nDatabase Schema and Queries\n        |\n        v\nCaching and Persistence\n        |\n        v\nCommunication and Event Contracts\n        |\n        v\nConcurrency and Consistency\n        |\n        v\nScalability and Reliability\n        |\n        v\nSecurity and Observability\n        |\n        v\nTesting and Validation\n        |\n        v\nImplementation Specification"
+        },
+        {
+          "type": "callout",
+          "title": "Final Design Outcome",
+          "content": "A successful detailed design translates architectural decisions into concrete implementation specifications. Validate the design through realistic workloads, concurrency tests, failure simulations and recovery tests before treating it as production-ready."
+        }
+      ]
+    }
+  ]
+}

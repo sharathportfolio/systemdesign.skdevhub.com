@@ -1,0 +1,8 @@
+[
+  "Requests remain in flight",
+  "Multiply the average arrival rate by average time in the system.",
+  "Reduce latency or arrival rate to reduce average concurrency.",
+  "Little’s Law requires a stable system with consistent averaging.",
+  "Arrivals|In-flight requests|Completions",
+  "In-flight demand"
+]

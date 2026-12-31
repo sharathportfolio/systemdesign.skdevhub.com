@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "Pagination",
+  "subtitle": "Return bounded pages; cursor pagination is useful for changing feeds.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Pagination matters",
+      "Large OFFSET queries can scan and discard many rows.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Return bounded pages; cursor pagination is useful for changing feeds.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > All rows"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Pagination works",
+      "Pagination bounds response size; cursor pagination uses a stable order and cursor.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Cursor query > Bounded page"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Pagination",
+      "OFFSET pagination may do increasing work at large offsets and can shift under concurrent updates.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "OFFSET pagination may do increasing work at large offsets and can shift under concurrent updates.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Page 1000 > OFFSET scan > Page results"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use a stable ordered cursor and unique tie-breaker; keyset pagination trades off arbitrary page jumps.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use a stable ordered cursor and unique tie-breaker; keyset pagination trades off arbitrary page jumps.",
+        "Measure the effect with a representative workload."
+      ],
+      "Last seen ID > Indexed cursor > Next page"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use a unique tie-breaker and define behavior when rows change.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use a unique tie-breaker and define behavior when rows change.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Next cursor > Ordered index > Next page"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Pagination — technical summary",
+      "Pagination bounds response size; cursor pagination uses a stable order and cursor. Use a stable ordered cursor and unique tie-breaker; keyset pagination trades off arbitrary page jumps.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Large OFFSET queries can scan and discard many rows.",
+        "Pagination bounds response size; cursor pagination uses a stable order and cursor.",
+        "Use a unique tie-breaker and define behavior when rows change."
+      ],
+      "Client > Cursor query > Bounded page"
+    ]
+  ],
+  "routeId": "concept-52"
+}

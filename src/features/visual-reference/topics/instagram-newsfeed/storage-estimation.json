@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "4. Storage Estimation",
+  "subtitle": "Instagram Newsfeed · Chapter 4 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Mix",
+      "Concept",
+      "Split the daily uploads by type",
+      "50M new posts/day; 20% text at 100 KB, 60% images at 0.5 MB and 20% video at 20 MB. These are design assumptions.",
+      "The weighted average is 4.32 MB per post.",
+      [
+        "The weighted average is 4.32 MB per post."
+      ],
+      "50M posts > Text 20% + Image 60% + Video 20%",
+      null,
+      "storage"
+    ],
+    [
+      "Daily storage",
+      "Example",
+      "Calculate each media contribution",
+      "Text: 10M × 100 KB = 1 TB. Images: 30M × 0.5 MB = 15 TB. Video: 10M × 20 MB = 200 TB. Total = 216 TB/day.",
+      "Video dominates this illustrative workload.",
+      [
+        "Video dominates this illustrative workload."
+      ],
+      "Text 1 TB + Images 15 TB + Video 200 TB > 216 TB/day",
+      null,
+      "storage"
+    ],
+    [
+      "Retention",
+      "Example",
+      "Project ten years of storage",
+      "216 TB × 365 × 10 = 788,400 TB = 788.4 PB using decimal units and constant ingestion.",
+      "This is logical storage before replication, backups, renditions and indexes.",
+      [
+        "This is logical storage before replication, backups, renditions and indexes."
+      ],
+      "216 TB/day > 365 days > 10 years > 788.4 PB",
+      null,
+      "storage"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "Logical versus physical capacity",
+      "The source excludes replication, backup, transcoding, multiple image resolutions and index overhead. Size these separately before provisioning.",
+      "Do not treat logical media bytes as physical storage requirements.",
+      [
+        "Do not treat logical media bytes as physical storage requirements."
+      ],
+      "Logical storage > Copies + Backups + Renditions",
+      null,
+      "storage"
+    ]
+  ],
+  "routeId": "ig-3"
+}

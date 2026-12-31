@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "Consistent hashing",
+  "subtitle": "Reduces key remapping when nodes join or leave a distributed hash space.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Consistent hashing matters",
+      "Modulo hashing remaps many keys when the node count changes.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Reduces key remapping when nodes join or leave a distributed hash space.",
+        "Compare the starting state with the next scene."
+      ],
+      "Key hash > Fixed modulo"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Consistent hashing works",
+      "Consistent hashing maps keys onto a ring or similar structure with limited remapping on membership change.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Key hash > Ring > Node A + Node B + Node C"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Consistent hashing",
+      "Place keys and nodes in a hash space and map each key to the appropriate successor.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Place keys and nodes in a hash space and map each key to the appropriate successor.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Key hash > Ring positions > Node B"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Virtual nodes distribute ownership more evenly; monitor actual load and define replica placement independently.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Virtual nodes distribute ownership more evenly; monitor actual load and define replica placement independently.",
+        "Measure the effect with a representative workload."
+      ],
+      "New node > Move affected range > Remaining keys unchanged"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Virtual nodes and weighting help balance load; replication is a separate concern.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Virtual nodes and weighting help balance load; replication is a separate concern.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "New node > Ring reassignment"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Consistent hashing — technical summary",
+      "Consistent hashing maps keys onto a ring or similar structure with limited remapping on membership change. Virtual nodes distribute ownership more evenly; monitor actual load and define replica placement independently.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Modulo hashing remaps many keys when the node count changes.",
+        "Consistent hashing maps keys onto a ring or similar structure with limited remapping on membership change.",
+        "Virtual nodes and weighting help balance load; replication is a separate concern."
+      ],
+      "Key hash > Ring > Node A + Node B + Node C"
+    ]
+  ],
+  "routeId": "concept-33"
+}

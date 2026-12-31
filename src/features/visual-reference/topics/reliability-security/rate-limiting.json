@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Rate limiting",
+  "subtitle": "Restrict request volume per identity or scope using explicit quotas.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Rate limiting matters",
+      "Unbounded requests can overwhelm a service or let one client monopolize capacity.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Restrict request volume per identity or scope using explicit quotas.",
+        "Compare the starting state with the next scene."
+      ],
+      "Requests > Unlimited service"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Rate limiting works",
+      "Rate limiting bounds work per identity or scope over time.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Requests > Rate limiter > Allowed service"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Rate limiting",
+      "A limiter checks a scoped rate policy; rejected requests can return HTTP 429 with retry guidance when applicable.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A limiter checks a scoped rate policy; rejected requests can return HTTP 429 with retry guidance when applicable.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Per-client limiter > Allowed + Rejected"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Choose burst allowances and scope; account for distributed counter accuracy and failure behavior.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Choose burst allowances and scope; account for distributed counter accuracy and failure behavior.",
+        "Measure the effect with a representative workload."
+      ],
+      "Shared counter > Atomic limit check > Fair admission"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Choose fairness, burst allowance and distributed counter semantics.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Choose fairness, burst allowance and distributed counter semantics.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Excess requests > Reject / retry later"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Rate limiting — technical summary",
+      "Rate limiting bounds work per identity or scope over time. Choose burst allowances and scope; account for distributed counter accuracy and failure behavior.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Unbounded requests can overwhelm a service or let one client monopolize capacity.",
+        "Rate limiting bounds work per identity or scope over time.",
+        "Choose fairness, burst allowance and distributed counter semantics."
+      ],
+      "Requests > Rate limiter > Allowed service"
+    ]
+  ],
+  "routeId": "concept-72"
+}

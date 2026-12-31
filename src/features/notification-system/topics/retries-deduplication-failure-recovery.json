@@ -1,0 +1,109 @@
+{
+  "id": "generic",
+  "routeId": "ntf-21",
+  "group": "Reliability & Optimization",
+  "title": "22. Retries, deduplication & failure recovery",
+  "subtitle": "Proposed production reliability extension.",
+  "scenes": [
+    {
+      "step": "Durable acceptance",
+      "phase": "Reference",
+      "title": "Durable acceptance",
+      "explanation": "Store the request and event atomically.",
+      "keyIdea": "Proposed production reliability extension.",
+      "takeaways": [
+        "At-least-once internal processing; duplicate mitigation, not an absolute exactly-once guarantee across external providers.",
+        "Queue age, attempt latency, retry rate, DLQ depth, provider acceptance, verified delivery where available, per-channel quotas.",
+        "Authenticate callbacks, keep secrets outside payloads, redact OTP and personal information, enforce TTL and consent."
+      ],
+      "flow": "API > Transactional record and outbox > Broker > Worker",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Proposed extension (not in PDF)"
+        }
+      ]
+    },
+    {
+      "step": "Retry",
+      "phase": "Reference",
+      "title": "Retry",
+      "explanation": "Bound retries by expiry and deadline.",
+      "keyIdea": "Proposed production reliability extension.",
+      "takeaways": [
+        "At-least-once internal processing; duplicate mitigation, not an absolute exactly-once guarantee across external providers.",
+        "Queue age, attempt latency, retry rate, DLQ depth, provider acceptance, verified delivery where available, per-channel quotas.",
+        "Authenticate callbacks, keep secrets outside payloads, redact OTP and personal information, enforce TTL and consent."
+      ],
+      "flow": "Provider transient failure > Backoff and jitter > Retry queue > Worker",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Proposed extension (not in PDF)"
+        }
+      ]
+    },
+    {
+      "step": "Dead letter",
+      "phase": "Reference",
+      "title": "Dead letter",
+      "explanation": "Record failures and investigate.",
+      "keyIdea": "Proposed production reliability extension.",
+      "takeaways": [
+        "At-least-once internal processing; duplicate mitigation, not an absolute exactly-once guarantee across external providers.",
+        "Queue age, attempt latency, retry rate, DLQ depth, provider acceptance, verified delivery where available, per-channel quotas.",
+        "Authenticate callbacks, keep secrets outside payloads, redact OTP and personal information, enforce TTL and consent."
+      ],
+      "flow": "Permanent failure or exhausted retries > DLQ > Review or safe redrive",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Proposed extension (not in PDF)"
+        }
+      ]
+    },
+    {
+      "step": "Deduplication",
+      "phase": "Reference",
+      "title": "Deduplication",
+      "explanation": "Use stable keys and provider idempotency where supported.",
+      "keyIdea": "Proposed production reliability extension.",
+      "takeaways": [
+        "At-least-once internal processing; duplicate mitigation, not an absolute exactly-once guarantee across external providers.",
+        "Queue age, attempt latency, retry rate, DLQ depth, provider acceptance, verified delivery where available, per-channel quotas.",
+        "Authenticate callbacks, keep secrets outside payloads, redact OTP and personal information, enforce TTL and consent."
+      ],
+      "flow": "Repeated delivery attempt > Idempotency check > Send or suppress duplicate",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Proposed extension (not in PDF)"
+        }
+      ]
+    },
+    {
+      "step": "Status",
+      "phase": "Reference",
+      "title": "Status",
+      "explanation": "Track acceptance, reported delivery and failure distinctly.",
+      "keyIdea": "Proposed production reliability extension.",
+      "takeaways": [
+        "At-least-once internal processing; duplicate mitigation, not an absolute exactly-once guarantee across external providers.",
+        "Queue age, attempt latency, retry rate, DLQ depth, provider acceptance, verified delivery where available, per-channel quotas.",
+        "Authenticate callbacks, keep secrets outside payloads, redact OTP and personal information, enforce TTL and consent."
+      ],
+      "flow": "Provider callback > Authenticate callback > Update delivery record",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Proposed extension (not in PDF)"
+        }
+      ]
+    }
+  ]
+}

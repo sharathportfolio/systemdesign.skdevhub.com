@@ -1,0 +1,3 @@
+import { field, num, short, bytes, dur, rows, adv, type CalculatorDefinition } from '../shared/formula-utils.ts';
+const definition: CalculatorDefinition = adv('Rate limiter', 'Model token bucket refill and burst.', [field('burst', 'Bucket capacity', 100), field('rate', 'Refill tokens/s', 20), field('seconds', 'Window seconds', 60), field('cost', 'Tokens per request', 1, 1)], v => [['Initial burst requests', num(Math.floor(v.burst / v.cost))], ['Sustained requests/s', num(v.rate / v.cost)], ['Window upper bound', num(Math.floor((v.burst + v.rate * v.seconds) / v.cost))]], 'Upper bound = floor((capacity + refill × duration) / cost)', 'Assumes bucket starts full; requests may be rejected due to timing.');
+export default definition;

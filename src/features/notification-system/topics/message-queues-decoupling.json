@@ -1,0 +1,66 @@
+{
+  "id": "generic",
+  "routeId": "ntf-17",
+  "group": "High-Level Design",
+  "title": "18. Message queues & decoupling",
+  "subtitle": "Separate accepted work from provider delivery.",
+  "scenes": [
+    {
+      "step": "Coupled",
+      "phase": "Problem",
+      "title": "Coupled",
+      "explanation": "A synchronous dependency can delay upstream work.",
+      "keyIdea": "Separate accepted work from provider delivery.",
+      "takeaways": [
+        "Queues between prioritization and notification senders enable independent consumption and recovery.",
+        "Per-channel and priority queues, durable outbox, backoff, expiry, dead-letter queue and idempotency. Queue persistence alone does not guarantee no loss."
+      ],
+      "flow": "Prioritization > Sender > Slow provider",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 30–33"
+        }
+      ]
+    },
+    {
+      "step": "Decoupled",
+      "phase": "Optimization",
+      "title": "Decoupled",
+      "explanation": "A durable queue buffers work while senders scale.",
+      "keyIdea": "Separate accepted work from provider delivery.",
+      "takeaways": [
+        "Queues between prioritization and notification senders enable independent consumption and recovery.",
+        "Per-channel and priority queues, durable outbox, backoff, expiry, dead-letter queue and idempotency. Queue persistence alone does not guarantee no loss."
+      ],
+      "flow": "Prioritization > Durable channel queue > Sender worker > Provider",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 30–33"
+        }
+      ]
+    },
+    {
+      "step": "Complete architecture",
+      "phase": "Optimization",
+      "title": "Complete architecture",
+      "explanation": "Independent queues and workers isolate channel workload. Durable acceptance, acknowledgement and retry policies are required.",
+      "keyIdea": "Separate accepted work from provider delivery.",
+      "takeaways": [
+        "Queues between prioritization and notification senders enable independent consumption and recovery.",
+        "Per-channel and priority queues, durable outbox, backoff, expiry, dead-letter queue and idempotency. Queue persistence alone does not guarantee no loss."
+      ],
+      "flow": "Clients > API gateway > Rate limiter > Validation > Preferences > Priority router > SMS queue + Email queue + iOS queue + Android queue > Channel workers > Providers > Recipients",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 30–33"
+        }
+      ]
+    }
+  ]
+}

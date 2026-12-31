@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-14",
+  "title": "HLD · Final one-to-one design",
+  "group": "High-Level Design",
+  "subtitle": "WhatsApp System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Durable send",
+      "phase": "High-Level Design",
+      "title": "Durable send",
+      "explanation": "Store once, publish reliably, and retry delivery independently.",
+      "keyIdea": "Avoid all-to-all gateway meshes when a partitioned routing layer is sufficient.",
+      "takeaways": [
+        "Store once, publish reliably, and retry delivery independently.",
+        "Avoid all-to-all gateway meshes when a partitioned routing layer is sufficient."
+      ],
+      "flow": "Sender > Gateway A > Message service > Message DB > Outbox > Delivery worker",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Resolve current device routes, deliver online or leave pending for later sync."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 24–26."
+        }
+      ]
+    },
+    {
+      "step": "Route to recipient",
+      "phase": "High-Level Design",
+      "title": "Route to recipient",
+      "explanation": "Resolve current device routes, deliver online or leave pending for later sync.",
+      "keyIdea": "Avoid all-to-all gateway meshes when a partitioned routing layer is sufficient.",
+      "takeaways": [
+        "Resolve current device routes, deliver online or leave pending for later sync.",
+        "Avoid all-to-all gateway meshes when a partitioned routing layer is sufficient."
+      ],
+      "flow": "Delivery worker > Connection directory > Gateway B > Recipient",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Store once, publish reliably, and retry delivery independently."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 24–26."
+        }
+      ]
+    }
+  ]
+}

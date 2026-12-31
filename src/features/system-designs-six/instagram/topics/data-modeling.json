@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-19",
+  "title": "Data modeling",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Data modeling",
+      "explanation": "Index author and creation time, conversation or post interactions, and both directions of follow edges.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Index author and creation time, conversation or post interactions, and both directions of follow edges.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "User > Follow edges; Post > Comments + Likes + Media"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Data modeling",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "User > Follow edges; Post > Comments + Likes + Media"
+    }
+  ]
+}

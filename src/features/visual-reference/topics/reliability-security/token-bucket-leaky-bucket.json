@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Token bucket & leaky bucket",
+  "subtitle": "Token bucket allows bounded bursts; leaky bucket smooths output under a configured model.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Token bucket & leaky bucket matters",
+      "Steady limits and burst handling require different traffic policies.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Token bucket allows bounded bursts; leaky bucket smooths output under a configured model.",
+        "Compare the starting state with the next scene."
+      ],
+      "Burst > Unbounded service"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Token bucket & leaky bucket works",
+      "Token buckets allow bounded bursts; leaky bucket shaping smooths departures.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Requests > Token bucket > Allowed burst"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Token bucket & leaky bucket",
+      "Tokens accumulate to a maximum; a request consumes a token if available.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Tokens accumulate to a maximum; a request consumes a token if available.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Burst > Token bucket > Allowed burst"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use token buckets for controlled bursts and leaky bucket shaping for smoother departures; bound the queue.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use token buckets for controlled bursts and leaky bucket shaping for smoother departures; bound the queue.",
+        "Measure the effect with a representative workload."
+      ],
+      "Burst > Leaky bucket queue > Steady output"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Define overflow behavior and distinguish shaping from rejecting requests.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Define overflow behavior and distinguish shaping from rejecting requests.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Requests > Leaky bucket > Steady output"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Token bucket & leaky bucket — technical summary",
+      "Token buckets allow bounded bursts; leaky bucket shaping smooths departures. Use token buckets for controlled bursts and leaky bucket shaping for smoother departures; bound the queue.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Steady limits and burst handling require different traffic policies.",
+        "Token buckets allow bounded bursts; leaky bucket shaping smooths departures.",
+        "Define overflow behavior and distinguish shaping from rejecting requests."
+      ],
+      "Requests > Token bucket > Allowed burst"
+    ]
+  ],
+  "routeId": "concept-73"
+}

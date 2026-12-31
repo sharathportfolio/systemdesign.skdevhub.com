@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Health checks",
+  "subtitle": "Determine whether an instance is healthy or ready to receive traffic.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Health checks matters",
+      "Routing to an unready instance causes avoidable errors during startup or failure.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Determine whether an instance is healthy or ready to receive traffic.",
+        "Compare the starting state with the next scene."
+      ],
+      "Router > All servers"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Health checks works",
+      "Health checks help determine whether instances should receive traffic.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Health probe > Instance readiness"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Health checks",
+      "Readiness determines whether a service should receive traffic; liveness has a different restart-oriented purpose.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Readiness determines whether a service should receive traffic; liveness has a different restart-oriented purpose.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Probe > Readiness check > Eligible backend"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Set probe intervals and thresholds to avoid flapping; don't overload downstream services with probes.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Set probe intervals and thresholds to avoid flapping; don't overload downstream services with probes.",
+        "Measure the effect with a representative workload."
+      ],
+      "Failed readiness > Remove from pool > Recheck"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Separate liveness from readiness and avoid checks that cause overload.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Separate liveness from readiness and avoid checks that cause overload.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Router > Healthy pool"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Health checks — technical summary",
+      "Health checks help determine whether instances should receive traffic. Set probe intervals and thresholds to avoid flapping; don't overload downstream services with probes.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Routing to an unready instance causes avoidable errors during startup or failure.",
+        "Health checks help determine whether instances should receive traffic.",
+        "Separate liveness from readiness and avoid checks that cause overload."
+      ],
+      "Health probe > Instance readiness"
+    ]
+  ],
+  "routeId": "concept-81"
+}

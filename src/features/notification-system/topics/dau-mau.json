@@ -1,0 +1,28 @@
+{
+  "id": "generic",
+  "routeId": "ntf-4",
+  "group": "Capacity Estimation",
+  "title": "05. DAU & MAU",
+  "subtitle": "Define baseline workload assumptions.",
+  "scenes": [
+    {
+      "step": "Users",
+      "phase": "Example",
+      "title": "Users",
+      "explanation": "The source assumes 1,000 client applications and 50 million daily recipients.",
+      "keyIdea": "Define baseline workload assumptions.",
+      "takeaways": [
+        "1,000 clients; 50M DAU; 400M MAU; 50,000 notifications per client per day.",
+        "50M notifications/day baseline; 100M/day upper design workload. These are separate scenarios. MAU is not the total registered population."
+      ],
+      "flow": "1000 clients > Notification platform > 50M DAU + 400M MAU",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF p. 6"
+        }
+      ]
+    }
+  ]
+}

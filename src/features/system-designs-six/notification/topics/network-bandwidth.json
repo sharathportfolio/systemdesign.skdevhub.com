@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-8",
+  "title": "Network bandwidth",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Network bandwidth",
+      "explanation": "122.5 GB/day is about 1.42 MB/s; a 15% suppression assumption gives about 1.21 MB/s outbound payload.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "122.5 GB/day is about 1.42 MB/s; a 15% suppression assumption gives about 1.21 MB/s outbound payload.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Ingress payload > Processing > Eligible delivery payload"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Network bandwidth",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Ingress payload > Processing > Eligible delivery payload"
+    }
+  ]
+}

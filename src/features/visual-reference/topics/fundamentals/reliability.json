@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Fundamentals",
+  "title": "Reliability",
+  "subtitle": "Ability to deliver correct service over time despite failures.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Reliability matters",
+      "Returning an incorrect result is a reliability failure even with HTTP 200.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Ability to deliver correct service over time despite failures.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Incorrect response"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Reliability works",
+      "Reliability includes correct results, not just reachable servers.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Validated service > Correct result"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Reliability",
+      "Validate business invariants and record durable results, including the outcome of a retry.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Validate business invariants and record durable results, including the outcome of a retry.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Order request > Validate invariants > Commit once"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Combine bounded retries, integrity checks and recovery tests to prevent duplicate or corrupt effects.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Combine bounded retries, integrity checks and recovery tests to prevent duplicate or corrupt effects.",
+        "Measure the effect with a representative workload."
+      ],
+      "Retry > Idempotency key > Existing result"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Test errors, retries, corruption and recovery as well as uptime.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Test errors, retries, corruption and recovery as well as uptime.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Client > Retry > Idempotent service"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Reliability — technical summary",
+      "Reliability includes correct results, not just reachable servers. Combine bounded retries, integrity checks and recovery tests to prevent duplicate or corrupt effects.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Returning an incorrect result is a reliability failure even with HTTP 200.",
+        "Reliability includes correct results, not just reachable servers.",
+        "Test errors, retries, corruption and recovery as well as uptime."
+      ],
+      "Client > Validated service > Correct result"
+    ]
+  ],
+  "routeId": "concept-6"
+}

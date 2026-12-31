@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "Graph database",
+  "subtitle": "Models entities as nodes and relationships as edges; useful for traversal.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Graph database matters",
+      "Relationship queries may require many joins or repeated lookups.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Models entities as nodes and relationships as edges; useful for traversal.",
+        "Compare the starting state with the next scene."
+      ],
+      "Query > Repeated joins"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Graph database works",
+      "Graph stores represent relationships directly and support graph traversal queries.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Person > Relationship > Organization"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Graph database",
+      "A graph traversal follows edges across vertices with defined labels and properties.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A graph traversal follows edges across vertices with defined labels and properties.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Person A > KNOWS > Person B > WORKS AT"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Index starting nodes, restrict depth and filter high-degree relationships to control work.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Index starting nodes, restrict depth and filter high-degree relationships to control work.",
+        "Measure the effect with a representative workload."
+      ],
+      "Indexed start node > Bounded traversal > Matching graph"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Choose indexes and bound traversal depth; graph storage is not needed for every relationship.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Choose indexes and bound traversal depth; graph storage is not needed for every relationship.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Traversal > Neighbor nodes"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Graph database — technical summary",
+      "Graph stores represent relationships directly and support graph traversal queries. Index starting nodes, restrict depth and filter high-degree relationships to control work.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Relationship queries may require many joins or repeated lookups.",
+        "Graph stores represent relationships directly and support graph traversal queries.",
+        "Choose indexes and bound traversal depth; graph storage is not needed for every relationship."
+      ],
+      "Person > Relationship > Organization"
+    ]
+  ],
+  "routeId": "concept-35"
+}

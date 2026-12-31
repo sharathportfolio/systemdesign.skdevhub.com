@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "14. High-Level Design — Read Newsfeed",
+  "subtitle": "Instagram Newsfeed · Chapter 14 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Request",
+      "Example",
+      "Open the newsfeed",
+      "The client requests the newsfeed through API Gateway, then Newsfeed Reader checks Feed Cache.",
+      "Precomputed feed entries simplify the read path.",
+      [
+        "Precomputed feed entries simplify the read path."
+      ],
+      "Client > API gateway > Feed reader > Feed cache",
+      null,
+      null
+    ],
+    [
+      "Hit",
+      "Concept",
+      "Return cached metadata",
+      "When feed data exists in Redis, return the prepared metadata to the client.",
+      "Avoid unnecessary database reads.",
+      [
+        "Avoid unnecessary database reads."
+      ],
+      "Client > Feed reader > Cache hit > Metadata",
+      null,
+      null
+    ],
+    [
+      "Miss",
+      "Example",
+      "Read prepared entries from Feeds DB",
+      "When the cache misses, Newsfeed Reader retrieves prepared feed entries from Feeds DB and returns them.",
+      "Cache miss is not the same as regenerating the whole feed from followed accounts.",
+      [
+        "Cache miss is not the same as regenerating the whole feed from followed accounts."
+      ],
+      "Client > Feed reader > Cache miss > Feeds DB > Metadata",
+      null,
+      null
+    ],
+    [
+      "Media",
+      "Optimization",
+      "Fetch media separately",
+      "The response includes postId, userId, caption and mediaUrl. The client downloads media separately via CDN.",
+      "Keep feed responses small and paginate them.",
+      [
+        "Keep feed responses small and paginate them."
+      ],
+      "Feed metadata > Client > CDN > Media",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-13"
+}

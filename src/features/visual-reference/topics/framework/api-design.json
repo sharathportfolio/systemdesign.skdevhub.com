@@ -1,0 +1,712 @@
+
+{
+  "id": "generic",
+  "routeId": "step-2",
+  "title": "API Design",
+  "group": "Design Framework",
+  "subtitle": "API design defines how clients communicate with application services through well-defined communication contracts.",
+  "scenes": [
+    {
+      "step": "Contract",
+      "phase": "Concept",
+      "title": "Why API Design?",
+      "explanation": "A well-designed API establishes a clear communication contract between frontend applications, backend services and external systems. Teams can develop independently while following the same contract.",
+      "keyIdea": "Design APIs around user operations and resource boundaries before implementing backend services.",
+
+      "flow": "Client > API contract > Application service",
+      "sections": [
+        {
+          "type": "table",
+          "title": "Components of an API Contract",
+          "headers": [
+            "Component",
+            "Purpose",
+            "Example"
+          ],
+          "rows": [
+            [
+              "HTTP Method",
+              "Defines the operation",
+              "GET"
+            ],
+            [
+              "Endpoint",
+              "Identifies the resource",
+              "/api/v1/users"
+            ],
+            [
+              "Path Parameter",
+              "Identifies a specific resource",
+              "/users/123"
+            ],
+            [
+              "Query Parameter",
+              "Filters or modifies results",
+              "?limit=20"
+            ],
+            [
+              "Request Body",
+              "Data sent by the client",
+              "JSON payload"
+            ],
+            [
+              "Response Body",
+              "Data returned by the server",
+              "JSON response"
+            ],
+            [
+              "Status Code",
+              "Indicates the outcome",
+              "200 OK"
+            ],
+            [
+              "Authentication",
+              "Verifies client identity",
+              "Bearer token"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Example HTTP Request",
+          "content": "GET /api/v1/users/123 HTTP/1.1\nHost: api.example.com\nAuthorization: Bearer <access_token>\nAccept: application/json"
+        },
+        {
+          "type": "code",
+          "title": "Example HTTP Response",
+          "content": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\n  \"id\": 123,\n  \"name\": \"John\",\n  \"email\": \"john@example.com\"\n}"
+        },
+        {
+          "type": "list",
+          "title": "Benefits of API Contracts",
+          "items": [
+            "Clear communication between frontend and backend teams",
+            "Independent development",
+            "Consistent request and response formats",
+            "Easier integration and testing",
+            "Improved maintainability",
+            "Predictable error handling"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Methods",
+      "phase": "Concept",
+      "title": "Understanding HTTP Methods",
+      "explanation": "HTTP methods define the intended operation on a resource. Choosing the correct method makes APIs predictable, consistent and easier to integrate.",
+      "flow": "Client > GET + POST + PUT + PATCH + DELETE > Resource",
+      "sections": [
+        {
+          "type": "table",
+          "title": "HTTP Methods Comparison",
+          "headers": [
+            "Method",
+            "Operation"
+           
+          ],
+          "rows": [
+            [
+              "GET",
+              "Retrieve"
+            
+            ],
+            [
+              "POST",
+              "Create or submit"
+            ],
+            [
+              "PUT",
+              "Replace"
+            ],
+            [
+              "PATCH",
+              "Partial update"
+            ],
+            [
+              "DELETE",
+              "Remove"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "GET — Retrieve Users",
+          "content": "GET /api/v1/users\n\n200 OK\n[\n  {\n    \"id\": 1,\n    \"name\": \"John\"\n  }\n]"
+        },
+        {
+          "type": "code",
+          "title": "POST — Create User",
+          "content": "POST /api/v1/users\nContent-Type: application/json\n\n{\n  \"name\": \"John\",\n  \"email\": \"john@example.com\"\n}\n\n201 Created\n{\n  \"id\": 1,\n  \"name\": \"John\",\n  \"email\": \"john@example.com\"\n}"
+        },
+        {
+          "type": "code",
+          "title": "PUT — Replace User",
+          "content": "PUT /api/v1/users/1\nContent-Type: application/json\n\n{\n  \"name\": \"John Smith\",\n  \"email\": \"johnsmith@example.com\"\n}\n\n200 OK"
+        },
+        {
+          "type": "code",
+          "title": "PATCH — Partially Update User",
+          "content": "PATCH /api/v1/users/1\nContent-Type: application/merge-patch+json\n\n{\n  \"name\": \"John Smith\"\n}\n\n200 OK"
+        },
+        {
+          "type": "code",
+          "title": "DELETE — Remove User",
+          "content": "DELETE /api/v1/users/1\n\n204 No Content"
+        },
+        {
+          "type": "table",
+          "title": "Good vs Poor Endpoint Design",
+          "headers": [
+            "Poor Design",
+            "Better Design"
+          ],
+          "rows": [
+            [
+              "GET /getUsers",
+              "GET /users"
+            ],
+            [
+              "POST /createUser",
+              "POST /users"
+            ],
+            [
+              "POST /updateUser/1",
+              "PATCH /users/1"
+            ],
+            [
+              "GET /deleteUser/1",
+              "DELETE /users/1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Pagination",
+      "phase": "Concept",
+      "title": "Designing Scalable Pagination",
+      "explanation": "Pagination divides large collections into smaller responses. Instead of returning thousands of records in one request, the server returns a bounded number of records and information required to retrieve the next page.",
+      "takeaways": [
+        "Avoid returning unlimited records",
+        "Use appropriate page-size limits",
+        "Choose offset or cursor pagination based on access patterns",
+        "Maintain deterministic ordering",
+        "Return pagination metadata"
+      ],
+      "flow": "Client > Feed endpoint > Bounded query > Database > Page + Next cursor",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Why Pagination?",
+          "content": "Returning a large dataset in one API response increases database workload, memory consumption, bandwidth usage and client rendering time. Pagination helps control these resource requirements."
+        },
+        {
+          "type": "code",
+          "title": "Offset-Based Pagination",
+          "content": "GET /api/v1/posts?limit=20&offset=0\nGET /api/v1/posts?limit=20&offset=20\nGET /api/v1/posts?limit=20&offset=40"
+        },
+        {
+          "type": "code",
+          "title": "Offset-Based SQL Query",
+          "content": "SELECT *\nFROM posts\nORDER BY created_at DESC, id DESC\nLIMIT 20\nOFFSET 40;"
+        },
+        {
+          "type": "list",
+          "title": "Offset Pagination — Advantages",
+          "items": [
+            "Simple to implement",
+            "Supports numbered pages",
+            "Allows users to jump to a specific page",
+            "Suitable for many administrative dashboards"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Offset Pagination — Disadvantages",
+          "items": [
+            "Large offsets can become expensive",
+            "Records may shift when new data is inserted",
+            "Duplicate or skipped records may occur when data changes"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Cursor-Based Pagination",
+          "content": "GET /api/v1/feed?limit=20\n\nGET /api/v1/feed?limit=20&cursor=cursor_abc"
+        },
+        {
+          "type": "code",
+          "title": "Cursor-Based Response",
+          "content": "{\n  \"posts\": [\n    {\n      \"id\": \"post_123\",\n      \"content\": \"Hello World!\",\n      \"authorId\": \"user_1\"\n    }\n  ],\n  \"pagination\": {\n    \"limit\": 20,\n    \"nextCursor\": \"cursor_abc\",\n    \"hasMore\": true\n  }\n}"
+        },
+        {
+          "type": "code",
+          "title": "Cursor-Based SQL Query",
+          "content": "SELECT *\nFROM posts\nWHERE (created_at, id) < (:cursor_time, :cursor_id)\nORDER BY created_at DESC, id DESC\nLIMIT 20;"
+        },
+        {
+          "type": "list",
+          "title": "Cursor Pagination — Advantages",
+          "items": [
+            "Suitable for infinite scrolling",
+            "Efficient traversal with appropriate indexes",
+            "Avoids increasingly large offsets",
+            "Useful for frequently changing datasets"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Cursor Pagination — Disadvantages",
+          "items": [
+            "More complex implementation",
+            "Direct navigation to an arbitrary page is difficult",
+            "Requires stable ordering and careful cursor validation",
+            "Does not automatically guarantee snapshot consistency"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Offset vs Cursor Pagination",
+          "headers": [
+            "Feature",
+            "Offset",
+            "Cursor"
+          ],
+          "rows": [
+            [
+              "Implementation",
+              "Simple",
+              "More complex"
+            ],
+            [
+              "Large datasets",
+              "Can become expensive",
+              "Efficient with suitable indexes"
+            ],
+            [
+              "Page jumping",
+              "Supported",
+              "Limited"
+            ],
+            [
+              "Infinite scrolling",
+              "Supported",
+              "Well suited"
+            ],
+            [
+              "Changing datasets",
+              "Records may shift",
+              "More stable with suitable ordering"
+            ],
+            [
+              "Example",
+              "Admin dashboard",
+              "Social media feed"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Database Indexing",
+          "content": "Cursor pagination is most effective when the database has an index that supports the filtering and ordering fields. For example, a feed ordered by created_at and id can benefit from a corresponding composite index."
+        }
+      ]
+    },
+    {
+      "step": "Errors",
+      "phase": "Concept",
+      "title": "HTTP Status Codes and Error Handling",
+      "explanation": "HTTP status codes communicate the outcome of API requests. A consistent error response helps clients understand failures, display useful messages and determine whether another request should be attempted.",
+      "flow": "Client > API gateway > Application service > Success + Client error + Server error",
+      "sections": [
+        {
+          "type": "table",
+          "title": "HTTP Status Code Categories",
+          "headers": [
+            "Range",
+            "Category",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "1xx",
+              "Informational",
+              "Request processing information"
+            ],
+            [
+              "2xx",
+              "Success",
+              "Request successfully handled"
+            ],
+            [
+              "3xx",
+              "Redirection",
+              "Further response handling"
+            ],
+            [
+              "4xx",
+              "Client Error",
+              "Request cannot be fulfilled as submitted"
+            ],
+            [
+              "5xx",
+              "Server Error",
+              "Server failed to fulfill the request"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Success Status Codes",
+          "headers": [
+            "Code",
+            "Meaning",
+            "Use Case"
+          ],
+          "rows": [
+            [
+              "200",
+              "OK",
+              "Successful retrieval or update"
+            ],
+            [
+              "201",
+              "Created",
+              "Resource created"
+            ],
+            [
+              "202",
+              "Accepted",
+              "Request accepted for asynchronous processing"
+            ],
+            [
+              "204",
+              "No Content",
+              "Success without a response body"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Client Errors",
+          "headers": [
+            "Code",
+            "Meaning",
+            "Use Case"
+          ],
+          "rows": [
+            [
+              "400",
+              "Bad Request",
+              "Invalid request"
+            ],
+            [
+              "401",
+              "Unauthorized",
+              "Missing or invalid authentication"
+            ],
+            [
+              "403",
+              "Forbidden",
+              "Insufficient permissions"
+            ],
+            [
+              "404",
+              "Not Found",
+              "Resource does not exist or is not disclosed"
+            ],
+            [
+              "405",
+              "Method Not Allowed",
+              "Unsupported HTTP method for the resource"
+            ],
+            [
+              "409",
+              "Conflict",
+              "Resource state conflict"
+            ],
+            [
+              "422",
+              "Unprocessable Content",
+              "Valid syntax but invalid instructions or data"
+            ],
+            [
+              "429",
+              "Too Many Requests",
+              "Rate limit exceeded"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Server Errors",
+          "headers": [
+            "Code",
+            "Meaning",
+            "Use Case"
+          ],
+          "rows": [
+            [
+              "500",
+              "Internal Server Error",
+              "Unexpected application failure"
+            ],
+            [
+              "502",
+              "Bad Gateway",
+              "Invalid upstream response"
+            ],
+            [
+              "503",
+              "Service Unavailable",
+              "Temporary service unavailability"
+            ],
+            [
+              "504",
+              "Gateway Timeout",
+              "Upstream response timed out"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Standard Error Response",
+          "content": "{\n  \"error\": {\n    \"code\": \"RESOURCE_NOT_FOUND\",\n    \"message\": \"The requested resource was not found\",\n    \"requestId\": \"req_12345\"\n  }\n}"
+        },
+        {
+          "type": "code",
+          "title": "Rate Limit Response",
+          "content": "HTTP/1.1 429 Too Many Requests\nRetry-After: 60\nContent-Type: application/json\n\n{\n  \"error\": {\n    \"code\": \"RATE_LIMIT_EXCEEDED\",\n    \"message\": \"Please try again later\"\n  }\n}"
+        },
+        {
+          "type": "table",
+          "title": "Retry Strategy",
+          "headers": [
+            "Status",
+            "Retry?",
+            "Action"
+          ],
+          "rows": [
+            [
+              "400",
+              "No",
+              "Correct request data"
+            ],
+            [
+              "401",
+              "Conditional",
+              "Refresh or replace credentials"
+            ],
+            [
+              "403",
+              "No",
+              "Check permissions"
+            ],
+            [
+              "404",
+              "Usually no",
+              "Verify resource identifier"
+            ],
+            [
+              "409",
+              "Conditional",
+              "Resolve the conflict"
+            ],
+            [
+              "429",
+              "Conditional",
+              "Respect Retry-After and backoff"
+            ],
+            [
+              "500",
+              "Conditional",
+              "Retry only when safe"
+            ],
+            [
+              "502 / 503 / 504",
+              "Conditional",
+              "Use bounded exponential backoff with jitter"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Error Handling Best Practices",
+          "items": [
+            "Use meaningful resource names",
+            "Use meaningful HTTP status codes",
+            "Return consistent error formats",
+            "Include request identifiers for debugging",
+            "Log internal errors securely",
+            "Do not expose database credentials or stack traces",
+            "Use bounded retries and exponential backoff",
+            "Retry write operations only when duplication is safely handled",
+            "Use consistent response formats",
+            "Support pagination",
+            "Validate input",
+            "Implement authentication",
+            "Apply rate limiting",
+            "Handle errors consistently",
+            "Consider idempotency",
+            "Version APIs when necessary"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Summary",
+      "phase": "Reference",
+      "title": "Complete API Design Reference",
+      "explanation": "A production-oriented API design defines resource endpoints, request and response schemas, authentication, authorization, validation, pagination, rate limiting, idempotency, versioning and error handling.",
+      "flow": "Requirements > API endpoints > Contract + Security + Validation > Client integration",
+      "sections": [
+        {
+          "type": "table",
+          "title": "Example: Social Media API Endpoints",
+          "headers": [
+            "Method",
+            "Endpoint",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "POST",
+              "/api/v1/users",
+              "Register user"
+            ],
+            [
+              "POST",
+              "/api/v1/auth/login",
+              "Authenticate user"
+            ],
+            [
+              "GET",
+              "/api/v1/users/{userId}",
+              "Retrieve user profile"
+            ],
+            [
+              "PATCH",
+              "/api/v1/users/{userId}",
+              "Update profile"
+            ],
+            [
+              "POST",
+              "/api/v1/posts",
+              "Create post"
+            ],
+            [
+              "GET",
+              "/api/v1/posts/{postId}",
+              "Retrieve post"
+            ],
+            [
+              "PATCH",
+              "/api/v1/posts/{postId}",
+              "Update post"
+            ],
+            [
+              "DELETE",
+              "/api/v1/posts/{postId}",
+              "Delete post"
+            ],
+            [
+              "GET",
+              "/api/v1/feed",
+              "Retrieve newsfeed"
+            ],
+            [
+              "POST",
+              "/api/v1/posts/{postId}/likes",
+              "Like post"
+            ],
+            [
+              "DELETE",
+              "/api/v1/posts/{postId}/likes",
+              "Remove like"
+            ],
+            [
+              "POST",
+              "/api/v1/posts/{postId}/comments",
+              "Create comment"
+            ],
+            [
+              "GET",
+              "/api/v1/posts/{postId}/comments",
+              "Retrieve comments"
+            ],
+            [
+              "POST",
+              "/api/v1/users/{userId}/followers",
+              "Follow user"
+            ],
+            [
+              "DELETE",
+              "/api/v1/users/{userId}/followers/me",
+              "Unfollow user"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Authentication and Authorization",
+          "content": "Authentication verifies the identity of a client or user. Authorization determines whether that identity has permission to perform a particular operation on a resource."
+        },
+        {
+          "type": "code",
+          "title": "Authentication Header",
+          "content": "Authorization: Bearer <access_token>"
+        },
+        {
+          "type": "text",
+          "title": "API Versioning",
+          "content": "API versioning allows contracts to evolve while maintaining compatibility for existing clients. URL-based versioning is one common approach, although not every backward-compatible change requires a new version."
+        },
+        {
+          "type": "code",
+          "title": "URL-Based Versioning",
+          "content": "GET /api/v1/users\nGET /api/v2/users"
+        },
+        {
+          "type": "text",
+          "title": "Rate Limiting",
+          "content": "Rate limiting controls how many requests a client can make within a defined interval. It protects services from excessive traffic, abuse and resource exhaustion."
+        },
+        {
+          "type": "code",
+          "title": "Example Rate Limit Policy",
+          "content": "Limit: 100 requests per minute per user\n\nWhen exceeded:\n429 Too Many Requests\nRetry-After: 60"
+        },
+ 
+        {
+          "type": "list",
+          "title": "API Design Checklist",
+          "items": [
+            "Identify core functional requirements",
+            "Identify resources and resource relationships",
+            "Define endpoints and HTTP methods",
+            "Define path and query parameters",
+            "Define request and response schemas",
+            "Define authentication requirements",
+            "Define resource-level authorization",
+            "Implement input validation",
+            "Define pagination, filtering and sorting",
+            "Define status codes and error formats",
+            "Apply rate limiting",
+            "Define idempotency behavior",
+            "Consider timeouts and retry policies",
+            "Plan API versioning and compatibility",
+            "Document APIs using OpenAPI",
+            "Implement automated API and contract tests",
+            "Monitor latency, traffic and error rates"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Final Design Outcome",
+          "content": "A well-designed API should be consistent, secure, scalable, maintainable, documented and predictable. Its contract should allow frontend and backend implementations to evolve without unnecessary coupling."
+        }
+      ]
+    }
+  ]
+}

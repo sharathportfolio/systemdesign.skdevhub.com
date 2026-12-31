@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-9",
+  "title": "API · Online status",
+  "group": "API Design",
+  "subtitle": "WhatsApp System Design · API Design",
+  "scenes": [
+    {
+      "step": "Heartbeat",
+      "phase": "API Design",
+      "title": "Heartbeat",
+      "explanation": "Renew a bounded session lease; avoid persistent writes for every heartbeat.",
+      "keyIdea": "Presence is best-effort and can lag on mobile disconnects.",
+      "takeaways": [
+        "Renew a bounded session lease; avoid persistent writes for every heartbeat.",
+        "Presence is best-effort and can lag on mobile disconnects."
+      ],
+      "flow": "Client > presence.heartbeat > Presence store",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Return online state and last seen only when privacy rules allow."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 11–12."
+        }
+      ]
+    },
+    {
+      "step": "Presence query",
+      "phase": "API Design",
+      "title": "Presence query",
+      "explanation": "Return online state and last seen only when privacy rules allow.",
+      "keyIdea": "Presence is best-effort and can lag on mobile disconnects.",
+      "takeaways": [
+        "Return online state and last seen only when privacy rules allow.",
+        "Presence is best-effort and can lag on mobile disconnects."
+      ],
+      "flow": "Friend > presence.subscribe > Permission check > Presence service",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Renew a bounded session lease; avoid persistent writes for every heartbeat."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 11–12."
+        }
+      ]
+    }
+  ]
+}

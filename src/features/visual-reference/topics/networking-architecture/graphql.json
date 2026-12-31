@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "GraphQL",
+  "subtitle": "Typed query language that allows clients to select response fields.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why GraphQL matters",
+      "Clients fetch too much data or make many separate API requests.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Typed query language that allows clients to select response fields.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Multiple endpoints"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How GraphQL works",
+      "A typed schema lets clients request selected fields.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > GraphQL resolver > User data + Order data"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of GraphQL",
+      "The client requests selected fields from a typed schema; resolvers may access multiple data sources.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The client requests selected fields from a typed schema; resolvers may access multiple data sources.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Typed query > GraphQL resolver > User + Order fields"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Batch related lookups, constrain query depth and complexity, and authorize fields or objects.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Batch related lookups, constrain query depth and complexity, and authorize fields or objects.",
+        "Measure the effect with a representative workload."
+      ],
+      "Nested query > Batch loader > Bounded DB calls"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Bound depth and complexity; batch resolver reads to prevent N+1 queries.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Bound depth and complexity; batch resolver reads to prevent N+1 queries.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Query > Cost limit > Resolver"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "GraphQL — technical summary",
+      "A typed schema lets clients request selected fields. Batch related lookups, constrain query depth and complexity, and authorize fields or objects.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Clients fetch too much data or make many separate API requests.",
+        "A typed schema lets clients request selected fields.",
+        "Bound depth and complexity; batch resolver reads to prevent N+1 queries."
+      ],
+      "Client > GraphQL resolver > User data + Order data"
+    ]
+  ],
+  "routeId": "concept-19"
+}

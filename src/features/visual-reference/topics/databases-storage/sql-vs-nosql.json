@@ -1,0 +1,1259 @@
+
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "SQL vs NoSQL",
+  "subtitle": "Understand relational and non-relational databases, data models, query patterns, transactions, consistency, scaling strategies and database selection.",
+  "routeId": "concept-27",
+  "scenes": [
+    {
+      "step": "Problem",
+      "phase": "Problem",
+      "title": "Why Database Selection Matters",
+      "explanation": "Different applications have different data structures, access patterns, transaction requirements and scaling needs. Selecting a database without understanding these requirements can introduce performance problems, data inconsistency and unnecessary architectural complexity.",
+      "keyIdea": "Choose a database based on the problem, data model, access patterns and required guarantees rather than popularity.",
+      "takeaways": [
+        "Understand the purpose of a database",
+        "Understand structured and semi-structured data",
+        "Identify application access patterns",
+        "Identify transactional requirements",
+        "Understand data relationships",
+        "Estimate read and write workloads",
+        "Identify consistency and durability requirements",
+        "Consider infrastructure and operational costs"
+      ],
+      "flows": [
+        {
+          "title": "Database Selection Problem",
+          "flow": "Application > Unmodeled data > Poor database selection"
+        },
+        {
+          "title": "Read Workload",
+          "flow": "Clients > Application > Database reads"
+        },
+        {
+          "title": "Write Workload",
+          "flow": "Clients > Application > Database writes"
+        },
+        {
+          "title": "Correct Selection Process",
+          "flow": "Requirements > Access patterns > Data model > Database selection"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is a Database?",
+          "content": "A database is an organized collection of data that can be stored, retrieved, updated and managed. A Database Management System provides mechanisms for accessing data, enforcing applicable rules, managing concurrency and protecting persistent information."
+        },
+        {
+          "type": "text",
+          "title": "Why Do We Need Different Types of Databases?",
+          "content": "Applications differ in how they organize and access information. A banking application may require atomic financial transactions, while a cache may primarily require fast key-based lookups. A social network may need relationship traversal, while a product catalog may benefit from flexible document structures."
+        },
+        {
+          "type": "table",
+          "title": "Types of Application Data",
+          "headers": ["Data Type", "Description", "Example"],
+          "rows": [
+            ["Structured data", "Data organized according to a defined structure", "Users, orders and payments"],
+            ["Semi-structured data", "Data with identifiable fields but potentially varying structures", "JSON product documents"],
+            ["Unstructured data", "Data without a conventional record structure", "Images, videos and audio files"],
+            ["Relationship data", "Data representing connections between entities", "Social network relationships"],
+            ["Time-series data", "Timestamped observations", "CPU metrics and sensor readings"],
+            ["Key-value data", "Values retrieved using unique keys", "Sessions and cached responses"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Different Systems Have Different Database Requirements",
+          "headers": ["System", "Primary Requirement"],
+          "rows": [
+            ["Banking", "Atomic transactions and financial correctness"],
+            ["Ticket booking", "Prevent duplicate seat reservations"],
+            ["E-commerce", "Orders, inventory and flexible product information"],
+            ["Instagram", "User relationships, posts, feed access and media metadata"],
+            ["Messaging", "Message storage, retrieval and conversation ordering"],
+            ["URL shortener", "Fast lookup using a unique short identifier"],
+            ["Analytics", "Efficient aggregation across large datasets"],
+            ["Caching", "Low-latency key-based access"],
+            ["Video platform", "Persistent metadata and scalable media storage"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Problems Caused by Incorrect Database Selection",
+          "items": [
+            "Slow queries",
+            "Unnecessary data duplication",
+            "Complex application-level joins",
+            "Incorrect concurrent updates",
+            "Unnecessary distributed coordination",
+            "Difficulty enforcing business rules",
+            "Poor partition-key distribution",
+            "Expensive infrastructure usage",
+            "Difficult schema evolution",
+            "Complicated backup and recovery",
+            "Unnecessary migration and redesign"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Questions Before Choosing a Database",
+          "headers": ["Question", "Why It Matters"],
+          "rows": [
+            ["How is data structured?", "Choose an appropriate data model"],
+            ["How will data be queried?", "Design storage and indexes around access patterns"],
+            ["Are relationships important?", "Evaluate joins, references or graph traversal"],
+            ["Are multiple records updated atomically?", "Identify transaction requirements"],
+            ["Can users observe stale data?", "Choose consistency guarantees"],
+            ["How much data will be stored?", "Estimate storage and retention"],
+            ["What is the peak workload?", "Estimate throughput and processing capacity"],
+            ["What happens during failures?", "Define durability and recovery requirements"],
+            ["How will data grow?", "Evaluate scaling and partitioning strategies"],
+            ["What is the operational budget?", "Evaluate infrastructure and maintenance costs"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Database Workload Types",
+          "headers": ["Workload", "Description", "Example"],
+          "rows": [
+            ["Read-heavy", "Most operations retrieve data", "Product browsing"],
+            ["Write-heavy", "Most operations insert or modify data", "Event ingestion"],
+            ["Balanced", "Significant reads and writes", "Messaging application"],
+            ["Transactional", "Small operations requiring defined correctness guarantees", "Order processing"],
+            ["Analytical", "Large scans and aggregations", "Business reporting"],
+            ["Mixed", "Multiple workload characteristics", "E-commerce platform"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Important Database Selection Principle",
+          "content": "SQL databases are not exclusively read-heavy databases, and NoSQL databases are not exclusively write-heavy databases. Both can support different workloads. Actual performance depends on the database engine, schema, indexes, query patterns, hardware and consistency requirements."
+        }
+      ]
+    },
+    {
+      "step": "Core idea",
+      "phase": "Concept",
+      "title": "Relational and Non-Relational Database Models",
+      "explanation": "Relational databases organize information using tables and relationships. NoSQL refers to several non-relational database models, including document, key-value, wide-column and graph databases. Each model provides different ways to represent and access information.",
+      "keyIdea": "SQL is a query language commonly associated with relational databases. NoSQL is an umbrella term for several alternative database models, not a single storage technology.",
+      "takeaways": [
+        "Understand relational databases",
+        "Understand SQL tables and relationships",
+        "Understand primary and foreign keys",
+        "Understand document databases",
+        "Understand key-value databases",
+        "Understand wide-column databases",
+        "Understand graph databases",
+        "Understand schema and data modeling differences"
+      ],
+      "flows": [
+        {
+          "title": "SQL Database",
+          "flow": "Application > SQL query > Relational database > Users table + Orders table"
+        },
+        {
+          "title": "Document Database",
+          "flow": "Application > Document query > Collection > Document A + Document B"
+        },
+        {
+          "title": "Key-Value Database",
+          "flow": "Application > Key lookup > Key-value store"
+        },
+        {
+          "title": "Wide-Column Database",
+          "flow": "Application > Partition key > Partition A + Partition B + Partition C"
+        },
+        {
+          "title": "Graph Database",
+          "flow": "Application > Graph query > Nodes + Relationships"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "1. Relational Database (SQL)",
+          "content": "A relational database organizes data into tables containing rows and columns. Relationships between entities are commonly represented using keys. Relational databases typically support SQL queries, joins, constraints, indexes and transactions."
+        },
+        {
+          "type": "table",
+          "title": "Relational Database Terminology",
+          "headers": ["Term", "Meaning"],
+          "rows": [
+            ["Table", "Collection of related rows"],
+            ["Row", "Individual record"],
+            ["Column", "Attribute of a record"],
+            ["Schema", "Defined structure, types and constraints"],
+            ["Primary key", "Unique identifier for a row"],
+            ["Foreign key", "Reference to a valid key in another or the same table"],
+            ["Unique constraint", "Prevents prohibited duplicate values"],
+            ["Index", "Data structure supporting selected access patterns"],
+            ["Join", "Combines information from related relations"],
+            ["Transaction", "A logical unit of database work"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Relational Data Model Example",
+          "content": "USERS\n+----+--------+-------------------+\n| id | name   | email             |\n+----+--------+-------------------+\n| 1  | John   | john@example.com  |\n| 2  | Alex   | alex@example.com  |\n+----+--------+-------------------+\n\nORDERS\n+-----+---------+--------+\n| id  | user_id | total  |\n+-----+---------+--------+\n| 101 | 1       | 2500   |\n| 102 | 1       | 1500   |\n| 103 | 2       | 3000   |\n+-----+---------+--------+\n\nusers.id = Primary Key\norders.id = Primary Key\norders.user_id = Foreign Key\n\nOne user can have multiple orders."
+        },
+        {
+          "type": "code",
+          "title": "Create Relational Tables",
+          "content": "CREATE TABLE users (\n  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name VARCHAR(100) NOT NULL,\n  email VARCHAR(255) UNIQUE NOT NULL\n);\n\nCREATE TABLE orders (\n  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  user_id BIGINT NOT NULL REFERENCES users(id),\n  total NUMERIC(12, 2) NOT NULL CHECK (total >= 0),\n  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE INDEX idx_orders_user\nON orders(user_id);"
+        },
+        {
+          "type": "code",
+          "title": "SQL Join Example",
+          "content": "SELECT\n  users.name,\n  orders.id AS order_id,\n  orders.total\nFROM users\nJOIN orders\n  ON users.id = orders.user_id\nWHERE users.id = 1;\n\nResult:\nJohn | 101 | 2500\nJohn | 102 | 1500"
+        },
+        {
+          "type": "table",
+          "title": "Popular Relational Databases",
+          "headers": ["Database", "Common Use"],
+          "rows": [
+            ["PostgreSQL", "Transactional applications and complex queries"],
+            ["MySQL", "Web applications and relational workloads"],
+            ["MariaDB", "Relational application storage"],
+            ["SQLite", "Embedded and local applications"],
+            ["Microsoft SQL Server", "Enterprise relational workloads"],
+            ["Oracle Database", "Enterprise database workloads"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "2. NoSQL Databases",
+          "content": "NoSQL databases use data models that differ from the traditional relational table model. Depending on the database, information may be represented as documents, key-value items, partitioned wide-column records or graphs."
+        },
+        {
+          "type": "table",
+          "title": "Main NoSQL Database Types",
+          "headers": ["Database Type", "Data Model", "Example Use"],
+          "rows": [
+            ["Document database", "JSON-like documents", "Product catalogs and content"],
+            ["Key-value database", "Unique key mapped to a value", "Sessions and cached objects"],
+            ["Wide-column database", "Partitioned rows and columns", "Large distributed event datasets"],
+            ["Graph database", "Nodes and relationships", "Relationship traversal and recommendations"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Document Database",
+          "content": "Document databases store data as documents containing fields, nested objects and arrays. Related information that is frequently retrieved together can be embedded into a single document."
+        },
+        {
+          "type": "code",
+          "title": "Document Database Example",
+          "content": "{\n  \"_id\": \"user_1\",\n  \"name\": \"John\",\n  \"email\": \"john@example.com\",\n  \"address\": {\n    \"city\": \"Chennai\",\n    \"country\": \"India\"\n  },\n  \"preferences\": {\n    \"language\": \"English\",\n    \"notifications\": true\n  }\n}\n\nRelated profile information is stored together in one document."
+        },
+        {
+          "type": "code",
+          "title": "MongoDB Query Example",
+          "content": "db.users.findOne({\n  _id: 'user_1'\n});\n\ndb.users.updateOne(\n  { _id: 'user_1' },\n  {\n    $set: {\n      'address.city': 'Bangalore'\n    }\n  }\n);"
+        },
+        {
+          "type": "text",
+          "title": "Key-Value Database",
+          "content": "A key-value database stores values under unique keys. It is suitable when the application primarily retrieves information using known identifiers rather than arbitrary relationships or complex queries."
+        },
+        {
+          "type": "code",
+          "title": "Redis Key-Value Example",
+          "content": "SET session:user_1 \"active\" EX 3600\nGET session:user_1\n\nSET post:100:views 0\nINCR post:100:views\nGET post:100:views\n\nDEL session:user_1"
+        },
+        {
+          "type": "text",
+          "title": "Wide-Column Database",
+          "content": "Wide-column databases organize distributed records around partition keys and column-oriented structures within their data model. Schema and partition design are often driven by predictable query patterns. Wide-column databases should not be confused with analytical columnar databases that optimize column-wise scans."
+        },
+        {
+          "type": "code",
+          "title": "Illustrative Wide-Column Data Model",
+          "content": "Partition key: user_123\n\nClustering records:\n2026-01-01T10:00:00 -> Login event\n2026-01-01T10:05:00 -> Search event\n2026-01-01T10:10:00 -> Purchase event\n\nAccess pattern:\nRetrieve events for a known user within a time range.\n\nChoose partition keys and time buckets to avoid unbounded or excessively hot partitions."
+        },
+        {
+          "type": "text",
+          "title": "Graph Database",
+          "content": "A graph database models entities as nodes and connections as relationships. This is useful when relationship traversal is a central application access pattern."
+        },
+        {
+          "type": "code",
+          "title": "Graph Database Example",
+          "content": "John --FOLLOWS--> Alex\nAlex --FOLLOWS--> Sarah\nSarah --LIKES--> Post_101\n\nPossible queries:\n- Find John's followed accounts\n- Find friends of friends\n- Find mutual connections\n- Find related recommendations"
+        },
+        {
+          "type": "table",
+          "title": "Database Model Selection",
+          "headers": ["Model", "Primary Strength", "Example"],
+          "rows": [
+            ["Relational", "Constraints, joins and transactions", "PostgreSQL"],
+            ["Document", "Nested records and document-oriented queries", "MongoDB"],
+            ["Key-value", "Predictable key-based access", "Redis"],
+            ["Wide-column", "Partition-oriented distributed access", "Distributed wide-column engines"],
+            ["Graph", "Relationship-oriented queries", "Graph database engines"]
+          ]
+        },
+        {
+          "type": "related-concepts",
+          "title": "Explore Database Models",
+          "items": [
+            {
+              "routeId": "concept-35",
+              "description": "Understand graph database nodes, relationships and traversal."
+            },
+            {
+              "routeId": "concept-36",
+              "description": "Understand key-value storage and lookup patterns."
+            },
+            {
+              "routeId": "concept-37",
+              "description": "Understand data modeling and access-pattern-driven design."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Schema Flexibility Consideration",
+          "content": "NoSQL does not mean schema-free. Applications still depend on expected field names, data types, validation rules and access patterns. Many document databases also support explicit schema validation. Relational databases can support flexible data using JSON columns."
+        }
+      ]
+    },
+    {
+      "step": "In action",
+      "phase": "Example",
+      "title": "SQL and NoSQL Data Modeling, Queries and Transactions",
+      "explanation": "The same application requirement can be implemented using different database models. Relational models commonly normalize related entities, while document and key-value models may organize data around application access patterns.",
+      "keyIdea": "Design data structures according to query requirements and business invariants.",
+      "takeaways": [
+        "Understand relational data modeling",
+        "Understand document embedding",
+        "Understand document references",
+        "Understand normalization and denormalization",
+        "Understand CRUD operations",
+        "Understand transactions and consistency",
+        "Understand indexing in both database models",
+        "Understand application concurrency requirements"
+      ],
+      "flows": [
+        {
+          "title": "Relational Order Query",
+          "flow": "Client > Order service > SQL join > Users table + Orders table + Order items table"
+        },
+        {
+          "title": "Document Order Query",
+          "flow": "Client > Order service > Document lookup > Order document"
+        },
+        {
+          "title": "Key-Based Lookup",
+          "flow": "Client > Application > Key-value lookup > Stored value"
+        },
+        {
+          "title": "Atomic Transaction",
+          "flow": "Begin transaction > Update records > Validate constraints > Commit or Rollback"
+        },
+        {
+          "title": "Eventually Consistent View",
+          "flow": "Authoritative database > Change event > Background worker > Derived read model"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "Example System: E-commerce Orders",
+          "content": "Consider an e-commerce system containing users, products, orders, order items and payments. The appropriate data model depends on whether the application prioritizes relational queries, atomic updates, predictable document retrieval or another requirement."
+        },
+        {
+          "type": "code",
+          "title": "SQL Data Model",
+          "content": "users\n- id (PK)\n- name\n- email\n\nproducts\n- id (PK)\n- name\n- price\n- stock\n\norders\n- id (PK)\n- user_id (FK)\n- total\n- status\n\norder_items\n- id (PK)\n- order_id (FK)\n- product_id (FK)\n- quantity\n- unit_price\n\npayments\n- id (PK)\n- order_id (FK)\n- amount\n- status\n\nHistorical order prices are stored independently from the current product price."
+        },
+        {
+          "type": "code",
+          "title": "Equivalent Document Data Model",
+          "content": "{\n  \"_id\": \"order_101\",\n  \"userId\": \"user_1\",\n  \"customer\": {\n    \"name\": \"John\"\n  },\n  \"items\": [\n    {\n      \"productId\": \"product_1\",\n      \"name\": \"Laptop\",\n      \"quantity\": 1,\n      \"unitPriceInMinorUnits\": 5000000\n    },\n    {\n      \"productId\": \"product_2\",\n      \"name\": \"Mouse\",\n      \"quantity\": 2,\n      \"unitPriceInMinorUnits\": 100000\n    }\n  ],\n  \"currency\": \"INR\",\n  \"totalInMinorUnits\": 5200000,\n  \"status\": \"CONFIRMED\"\n}\n\nOrder information frequently retrieved together is embedded inside one document.\n\nHistorical product names and prices are intentionally preserved as order snapshots."
+        },
+        {
+          "type": "table",
+          "title": "SQL vs Document Modeling",
+          "headers": ["Feature", "Relational Model", "Document Model"],
+          "rows": [
+            ["Data organization", "Related tables", "Collections of documents"],
+            ["Relationships", "Keys and joins", "Embedded documents or references"],
+            ["Repeated data", "Often reduced through normalization", "May be duplicated intentionally"],
+            ["Query design", "Support a broad range of relational queries", "Often designed around document access patterns"],
+            ["Constraints", "Database-enforced relational constraints", "Database validation and application rules depending on engine"],
+            ["Updates", "Update relevant rows", "Update relevant documents or embedded fields"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Normalization",
+          "content": "Normalization organizes relational data to reduce unnecessary duplication and avoid update anomalies. Related entities are separated into suitable relations and connected using keys."
+        },
+        {
+          "type": "text",
+          "title": "Denormalization",
+          "content": "Denormalization intentionally duplicates or precomputes data to optimize selected access patterns. It can reduce joins and repeated computation but introduces additional storage and synchronization requirements. Both relational and NoSQL systems can use denormalization."
+        },
+        {
+          "type": "table",
+          "title": "Embedding vs Referencing in Document Databases",
+          "headers": ["Scenario", "Possible Approach"],
+          "rows": [
+            ["Small related data frequently retrieved together", "Embed related fields"],
+            ["Related entity shared by many records", "Reference the entity"],
+            ["Unbounded child collection", "Store children separately"],
+            ["Independent update lifecycle", "Consider separate documents"],
+            ["Historical order snapshot", "Embed immutable historical information"],
+            ["Large frequently changing relationship", "Use references or separate relationship records"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "SQL vs MongoDB CRUD Operations",
+          "headers": ["Operation", "SQL", "MongoDB"],
+          "rows": [
+            ["Create", "INSERT INTO", "insertOne()"],
+            ["Read", "SELECT", "find() or findOne()"],
+            ["Update", "UPDATE", "updateOne() or updateMany()"],
+            ["Delete", "DELETE FROM", "deleteOne() or deleteMany()"],
+            ["Filter", "WHERE", "Query filter object"],
+            ["Sort", "ORDER BY", "sort()"],
+            ["Limit", "LIMIT", "limit()"],
+            ["Aggregation", "GROUP BY and aggregate functions", "Aggregation pipeline"],
+            ["Join-like operation", "JOIN", "$lookup"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "SQL CRUD Example",
+          "content": "-- Create\nINSERT INTO users (name, email)\nVALUES ('John', 'john@example.com');\n\n-- Read\nSELECT id, name, email\nFROM users\nWHERE email = 'john@example.com';\n\n-- Update\nUPDATE users\nSET name = 'John Smith'\nWHERE id = 1;\n\n-- Delete\nDELETE FROM users\nWHERE id = 1;\n\nDeletion may be rejected if referenced records exist and the foreign-key policy does not permit it."
+        },
+        {
+          "type": "code",
+          "title": "MongoDB CRUD Example",
+          "content": "// Create\ndb.users.insertOne({\n  _id: 'user_1',\n  name: 'John',\n  email: 'john@example.com'\n});\n\n// Read\ndb.users.findOne({ _id: 'user_1' });\n\n// Update\ndb.users.updateOne(\n  { _id: 'user_1' },\n  { $set: { name: 'John Smith' } }\n);\n\n// Delete\ndb.users.deleteOne({ _id: 'user_1' });"
+        },
+        {
+          "type": "text",
+          "title": "ACID Transaction Properties",
+          "content": "ACID describes transaction properties used to protect database operations against partial updates, invalid states, concurrency anomalies and specified failure conditions."
+        },
+        {
+          "type": "table",
+          "title": "ACID Properties",
+          "headers": ["Property", "Meaning", "Example"],
+          "rows": [
+            ["Atomicity", "All transaction operations succeed together or none take effect", "Debit and credit both complete"],
+            ["Consistency", "Preserve applicable data invariants", "Account balance satisfies defined constraints"],
+            ["Isolation", "Control interference between concurrent transactions", "Concurrent reservations do not violate seat ownership"],
+            ["Durability", "Committed changes survive specified failures", "Confirmed order survives a covered database restart"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "PostgreSQL Transaction Example",
+          "content": "BEGIN;\n\nUPDATE accounts\nSET balance = balance - 500\nWHERE id = 1\nAND balance >= 500;\n\n-- Application must verify exactly one row was updated.\n-- If not, execute ROLLBACK and stop.\n\nUPDATE accounts\nSET balance = balance + 500\nWHERE id = 2;\n\n-- Verify the destination account exists.\n-- Roll back if the update does not affect one row.\n\nCOMMIT;\n\nBoth balance changes must be committed in the same transaction.\nProduction systems also require appropriate isolation, idempotency and transaction failure handling."
+        },
+        {
+          "type": "text",
+          "title": "NoSQL Transactions",
+          "content": "NoSQL databases do not universally lack transactions. Some document and distributed databases support atomic operations and multi-record ACID transactions. Transaction scope, isolation, durability and coordination costs differ between products."
+        },
+        {
+          "type": "code",
+          "title": "MongoDB Transaction Example",
+          "content": "const session = client.startSession();\n\ntry {\n  await session.withTransaction(async () => {\n    const debit = await accounts.updateOne(\n      { _id: 'account_1', balance: { $gte: 500 } },\n      { $inc: { balance: -500 } },\n      { session }\n    );\n\n    if (debit.matchedCount !== 1) {\n      throw new Error('Insufficient balance or missing account');\n    }\n\n    const credit = await accounts.updateOne(\n      { _id: 'account_2' },\n      { $inc: { balance: 500 } },\n      { session }\n    );\n\n    if (credit.matchedCount !== 1) {\n      throw new Error('Destination account not found');\n    }\n  });\n} finally {\n  await session.endSession();\n}\n\nIllustrative example using a compatible MongoDB deployment and Node.js driver.\nUse integer minor currency units or an appropriate exact decimal representation."
+        },
+        {
+          "type": "text",
+          "title": "BASE",
+          "content": "BASE is an informal design approach associated with systems that prioritize available service and tolerate temporary inconsistency. It stands for Basically Available, Soft State and Eventual Consistency. It is not a mandatory property of every NoSQL database."
+        },
+        {
+          "type": "table",
+          "title": "ACID vs BASE",
+          "headers": ["Aspect", "ACID", "BASE"],
+          "rows": [
+            ["Focus", "Transaction guarantees", "Availability-oriented distributed behavior"],
+            ["Atomic operations", "Defined transaction scope", "Depends on implementation"],
+            ["Data visibility", "Depends on transaction isolation and consistency model", "Temporary inconsistency may be permitted"],
+            ["State changes", "Governed by transaction semantics", "May change as asynchronous updates propagate"],
+            ["Example", "Financial transfer", "Derived social media counters"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Indexing in SQL and NoSQL",
+          "content": "Indexes improve selected access patterns by reducing unnecessary data examination. SQL and many NoSQL databases support indexes, but index types and query-planning capabilities vary."
+        },
+        {
+          "type": "code",
+          "title": "SQL Compound Index Example",
+          "content": "CREATE INDEX idx_orders_user_created\nON orders(user_id, created_at DESC);\n\nSELECT id, total, created_at\nFROM orders\nWHERE user_id = 1\nORDER BY created_at DESC\nLIMIT 20;\n\nUse EXPLAIN ANALYZE to inspect the actual execution plan."
+        },
+        {
+          "type": "code",
+          "title": "MongoDB Compound Index Example",
+          "content": "db.orders.createIndex({\n  userId: 1,\n  createdAt: -1\n});\n\ndb.orders.find({ userId: 'user_1' })\n  .sort({ createdAt: -1 })\n  .limit(20);\n\nInspect query execution:\n\ndb.orders.find({ userId: 'user_1' })\n  .sort({ createdAt: -1 })\n  .limit(20)\n  .explain('executionStats');"
+        },
+        {
+          "type": "related-concepts",
+          "title": "Explore Data Modeling and Transactions",
+          "items": [
+            {
+              "routeId": "concept-28",
+              "description": "Understand ACID, BASE and transaction guarantees."
+            },
+            {
+              "routeId": "concept-29",
+              "description": "Understand database indexing and query performance."
+            },
+            {
+              "routeId": "concept-30",
+              "description": "Understand compound indexes and multi-field access patterns."
+            },
+            {
+              "routeId": "concept-34",
+              "description": "Understand normalization and denormalization in detail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Improve",
+      "phase": "Optimization",
+      "title": "Database Scaling, Performance and Polyglot Persistence",
+      "explanation": "Database performance can be improved through efficient schemas, appropriate indexes, caching, connection management, replication and partitioning. Both relational and NoSQL databases can use scaling techniques supported by their architecture.",
+      "keyIdea": "Optimize the workload and identify the actual bottleneck before introducing additional database technologies.",
+      "takeaways": [
+        "Understand vertical database scaling",
+        "Understand read replicas",
+        "Understand database sharding",
+        "Understand partition-key selection",
+        "Understand caching strategies",
+        "Understand query optimization",
+        "Understand database connection pooling",
+        "Understand polyglot persistence"
+      ],
+      "flows": [
+        {
+          "title": "Vertical Scaling",
+          "flow": "Database (4 vCPU / 16 GB RAM) > Resource upgrade > Database (16 vCPU / 64 GB RAM)"
+        },
+        {
+          "title": "Read Scaling",
+          "flow": "Application read requests > Read router > Read Replica A + Read Replica B + Read Replica C"
+        },
+        {
+          "title": "Database Replication",
+          "flow": "Primary database > Replication > Replica A + Replica B"
+        },
+        {
+          "title": "Write Scaling",
+          "flow": "Application > Shard router > Shard A + Shard B + Shard C"
+        },
+        {
+          "title": "Cache Hit",
+          "flow": "Client > Application > Redis cache > Cached response"
+        },
+        {
+          "title": "Cache Miss",
+          "flow": "Client > Application > Cache miss > Database > Cache fill"
+        },
+        {
+          "title": "Polyglot Persistence",
+          "flow": "Application > PostgreSQL orders + MongoDB documents + Redis cache + Object storage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "table",
+          "title": "Database Optimization Techniques",
+          "headers": ["Technique", "Purpose"],
+          "rows": [
+            ["Query optimization", "Reduce unnecessary database operations"],
+            ["Indexing", "Accelerate selected query patterns"],
+            ["Connection pooling", "Reuse connections and bound concurrent usage"],
+            ["Pagination", "Limit records retrieved per request"],
+            ["Batch operations", "Reduce repeated operation overhead"],
+            ["Caching", "Avoid repeated expensive reads"],
+            ["Vertical scaling", "Increase resources available to an instance"],
+            ["Read replicas", "Distribute eligible read workload"],
+            ["Partitioning", "Divide data into manageable subsets"],
+            ["Sharding", "Distribute data across database nodes"],
+            ["Archiving", "Reduce active operational data volume"],
+            ["Materialized views", "Reuse precomputed query results"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "1. Vertical Database Scaling",
+          "content": "Vertical scaling increases CPU, memory, storage capacity or storage performance on a database instance. It may improve performance when the upgraded resource is the actual bottleneck."
+        },
+        {
+          "type": "text",
+          "title": "2. Replication and Read Scaling",
+          "content": "Replication maintains additional copies of data across database nodes. In a single-primary architecture, eligible reads may be routed to replicas while writes remain directed to the primary. Asynchronous replication can introduce stale reads."
+        },
+        {
+          "type": "code",
+          "title": "Read Replica Capacity Example",
+          "content": "Read workload = 9,000 QPS\nSafe read capacity per replica = 3,500 QPS\n\nRequired read replicas = ceil(9,000 / 3,500)\n                       = 3 replicas\n\nAggregate read capacity = 3 x 3,500\n                        = 10,500 QPS\n\nPrimary database handles writes and replication work.\n\nThis assumes effective read distribution and that the reads can tolerate the selected replication behavior."
+        },
+        {
+          "type": "text",
+          "title": "3. Sharding and Partitioning",
+          "content": "Partitioning divides data into subsets. Sharding distributes those subsets across multiple database nodes. Both relational and NoSQL systems can use these techniques when supported by their architecture."
+        },
+        {
+          "type": "code",
+          "title": "Hash-Based Sharding Example",
+          "content": "Shard count = 3\n\nIllustrative partitioning rule:\nshardIndex = hash(userId) % 3\n\nUser A --> Shard 0\nUser B --> Shard 1\nUser C --> Shard 2\n\nEach shard stores a subset of the records.\n\nSimple modulo partitioning may move many keys when shard count changes. Production systems often use managed partition maps, virtual partitions or other rebalancing strategies."
+        },
+        {
+          "type": "table",
+          "title": "Replication vs Partitioning vs Sharding",
+          "headers": ["Technique", "Data Distribution", "Purpose"],
+          "rows": [
+            ["Replication", "Additional copies of the same data", "Resilience and eligible read scaling"],
+            ["Partitioning", "Divide data into subsets", "Manage and access subsets efficiently"],
+            ["Sharding", "Distribute data subsets across nodes", "Increase aggregate storage and processing capacity"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Partition-Key Strategies",
+          "headers": ["Strategy", "Example", "Limitation"],
+          "rows": [
+            ["Hash partitioning", "Hash of user ID", "Range queries may touch many partitions"],
+            ["Range partitioning", "Date or numeric ranges", "Recent ranges may become hot"],
+            ["Directory-based partitioning", "Lookup mapping for user or tenant", "Requires mapping infrastructure"],
+            ["Geographic partitioning", "Region or country", "Uneven traffic and cross-region queries"],
+            ["Composite partitioning", "Tenant and time bucket", "More complex routing and query design"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "4. Hot Partitions",
+          "content": "A hot partition receives disproportionately high traffic or stores significantly more active data than other partitions. Even when total database capacity is sufficient, one overloaded partition can become the system bottleneck."
+        },
+        {
+          "type": "code",
+          "title": "Hot Partition Example",
+          "content": "Total write workload = 10,000 writes/sec\n\nShard A = 8,000 writes/sec\nShard B = 1,000 writes/sec\nShard C = 1,000 writes/sec\n\nEach shard supports 4,000 writes/sec.\n\nAggregate capacity = 12,000 writes/sec\n\nHowever, Shard A is overloaded.\n\nImprove partition-key distribution, split eligible workloads or redesign the hot-key access pattern."
+        },
+        {
+          "type": "text",
+          "title": "5. Connection Pooling",
+          "content": "Connection pools reuse existing database connections and limit connection creation. Applications must coordinate pool sizes across all instances to avoid exhausting database connection capacity."
+        },
+        {
+          "type": "code",
+          "title": "PostgreSQL Connection Pool Example",
+          "content": "import pg from 'pg';\n\nconst { Pool } = pg;\n\nconst pool = new Pool({\n  connectionString: process.env.DATABASE_URL,\n  max: 10,\n  idleTimeoutMillis: 30000,\n  connectionTimeoutMillis: 2000\n});\n\nconst result = await pool.query(\n  'SELECT id, name FROM users WHERE id = $1',\n  [userId]\n);\n\n// Reuse one application-managed pool per process.\n// Choose pool limits based on actual database capacity."
+        },
+        {
+          "type": "code",
+          "title": "Database Connection Budget",
+          "content": "Maximum database connections = 300\nReserved connections = 60\nApplication instances = 20\n\nAvailable application connections = 300 - 60\n                                  = 240\n\nMaximum average pool allocation:\nfloor(240 / 20) = 12 connections per instance\n\nA pool limit of 10 provides additional connection headroom.\n\nConnection count alone does not determine sustainable database throughput."
+        },
+        {
+          "type": "text",
+          "title": "6. Database Caching",
+          "content": "Caching can reduce repetitive database reads by storing frequently accessed data in a faster lookup layer. Cache freshness, invalidation, memory capacity and failure behavior must be designed explicitly."
+        },
+        {
+          "type": "code",
+          "title": "Cache Hit Ratio Example",
+          "content": "Application read workload = 50,000 RPS\nCache hit ratio = 90%\n\nCache hits = 50,000 x 0.90\n           = 45,000 RPS\n\nCache misses = 50,000 x 0.10\n             = 5,000 RPS\n\nAssuming one database read per cache miss:\nDatabase read workload = 5,000 QPS\n\nDatabase writes and other operations must be estimated separately."
+        },
+        {
+          "type": "text",
+          "title": "7. Polyglot Persistence",
+          "content": "Polyglot persistence means using multiple storage technologies in one system because different workloads benefit from different data models or guarantees. Introduce additional databases only when their benefits justify integration and operational complexity."
+        },
+        {
+          "type": "table",
+          "title": "Example E-commerce Storage Architecture",
+          "headers": ["Workload", "Possible Storage", "Reason"],
+          "rows": [
+            ["Users and authentication records", "PostgreSQL", "Structured records and constraints"],
+            ["Orders and payments", "PostgreSQL", "Transactional correctness"],
+            ["Product catalog", "PostgreSQL JSONB or MongoDB", "Flexible product attributes"],
+            ["Shopping cart", "Relational or key-value database", "Depends on access and durability needs"],
+            ["Sessions and cache", "Redis", "Key-based access and expiration"],
+            ["Product images", "Object storage", "Scalable binary object storage"],
+            ["Search index", "Search-oriented storage engine", "Full-text search"],
+            ["Analytics", "Analytical data store", "Efficient aggregation"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Reliable Cross-Database Synchronization",
+          "content": "Order service\n     |\n     v\nPostgreSQL transaction\n     |\n     +--> Save order\n     +--> Save outbox event\n     |\n     v\nCommit both changes atomically\n     |\n     v\nOutbox publisher\n     |\n     v\nMessage broker\n     |\n     +--> Update search index\n     +--> Update analytics store\n     +--> Invalidate eligible cache entries\n\nConsumers must handle duplicate delivery and temporary inconsistencies."
+        },
+        {
+          "type": "related-concepts",
+          "title": "Explore Database Performance and Scaling",
+          "items": [
+            {
+              "routeId": "concept-31",
+              "description": "Understand database replication and replica behavior."
+            },
+            {
+              "routeId": "concept-32",
+              "description": "Understand sharding and partitioning strategies."
+            },
+            {
+              "routeId": "concept-33",
+              "description": "Understand consistent hashing and distributed key placement."
+            },
+            {
+              "routeId": "concept-40",
+              "description": "Understand hot partitions and uneven workload distribution."
+            },
+            {
+              "routeId": "concept-2",
+              "description": "Understand overall scalability and capacity estimation."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Database Scaling Consideration",
+          "content": "Relational databases can scale horizontally, and NoSQL databases can scale vertically. Neither model guarantees automatic scalability. Actual scaling capabilities depend on database implementation, partitioning strategy, query patterns and consistency requirements."
+        }
+      ]
+    },
+    {
+      "step": "Trade-offs",
+      "phase": "Limitations",
+      "title": "SQL vs NoSQL Advantages, Disadvantages and Trade-offs",
+      "explanation": "Relational and non-relational databases provide different strengths and limitations. Choosing the appropriate database requires evaluating transaction guarantees, consistency, access patterns, scaling complexity, reliability and operational cost.",
+      "keyIdea": "There is no universally best database. Select the simplest database architecture that satisfies the required guarantees and measured workload.",
+      "takeaways": [
+        "Understand SQL advantages and limitations",
+        "Understand NoSQL advantages and limitations",
+        "Understand consistency trade-offs",
+        "Understand distributed transaction costs",
+        "Understand schema evolution",
+        "Understand data duplication",
+        "Understand operational complexity",
+        "Avoid common database selection misconceptions"
+      ],
+      "flows": [
+        {
+          "title": "Relational Query",
+          "flow": "Application > SQL query > Index or Join > Result"
+        },
+        {
+          "title": "Document Query",
+          "flow": "Application > Document filter > Document index > Result"
+        },
+        {
+          "title": "Denormalized Data Update",
+          "flow": "Authoritative update > Change event > Derived Copy A + Derived Copy B"
+        },
+        {
+          "title": "Replica Lag",
+          "flow": "Write request > Primary database > Replica update delayed"
+        },
+        {
+          "title": "Network Partition",
+          "flow": "Client requests > Partitioned cluster > Preserve consistency or Preserve availability"
+        }
+      ],
+      "sections": [
+        {
+          "type": "list",
+          "title": "SQL Database Advantages",
+          "items": [
+            "Well-defined relational data model",
+            "Support for primary and foreign keys",
+            "Database-enforced constraints",
+            "Powerful relational query capabilities",
+            "Flexible joins and aggregations",
+            "Mature transaction mechanisms",
+            "Support for complex reporting queries",
+            "Established backup and recovery practices",
+            "Reduced unnecessary duplication through normalization",
+            "Broad tooling and developer ecosystem"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "SQL Database Limitations",
+          "items": [
+            "Schema changes require appropriate migration planning",
+            "Complex joins may become expensive at large scale",
+            "Shared database locks may limit throughput",
+            "Distributed joins and transactions may introduce coordination costs",
+            "Application-driven sharding can increase complexity",
+            "Poor indexing can cause expensive scans",
+            "Highly variable record structures may require flexible columns or alternative modeling"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "NoSQL Database Advantages",
+          "items": [
+            "Several specialized data models",
+            "Flexible document structures where supported",
+            "Efficient access for suitable key-based workloads",
+            "Access-pattern-driven data modeling",
+            "Distributed partitioning in suitable database engines",
+            "Reduced need for joins when related data is embedded",
+            "Support for large distributed workloads in appropriate implementations"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "NoSQL Database Limitations",
+          "items": [
+            "Query capabilities vary significantly between database types",
+            "Cross-record relationships may require additional modeling",
+            "Denormalization can introduce duplicated data",
+            "Data synchronization may become more complex",
+            "Partition-key mistakes can create hot partitions",
+            "Transaction guarantees differ across products",
+            "Flexible schemas still require validation and migration strategies",
+            "Distributed operations can introduce coordination costs"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Detailed SQL vs NoSQL Comparison",
+          "headers": ["Feature", "Relational SQL", "NoSQL"],
+          "rows": [
+            ["Data model", "Tables and relations", "Document, key-value, graph or wide-column"],
+            ["Schema", "Typically explicitly defined", "Model-dependent; often flexible for documents"],
+            ["Relationships", "Foreign keys and relational joins", "Embedding, references or native relationships"],
+            ["Transactions", "Commonly supports multi-row ACID transactions", "Support and scope depend on database"],
+            ["Consistency", "Depends on isolation, replication and read settings", "Depends on database and configuration"],
+            ["Query flexibility", "Broad relational query capabilities", "Depends on data model and indexes"],
+            ["Data duplication", "Often reduced by normalization", "May use intentional denormalization"],
+            ["Indexing", "Supports multiple index types", "Index support varies"],
+            ["Vertical scaling", "Supported", "Supported where applicable"],
+            ["Horizontal scaling", "Replicas, partitioning, sharding and distributed SQL", "Often supported by distributed NoSQL engines"],
+            ["Schema evolution", "Migrations and compatibility planning", "Document or item versioning and validation"],
+            ["Availability", "Depends on deployment architecture", "Depends on deployment architecture"],
+            ["Performance", "Depends on workload and configuration", "Depends on workload and configuration"],
+            ["Operational complexity", "Depends on topology and workload", "Depends on topology and workload"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "CAP Theorem",
+          "content": "CAP describes a distributed system limitation: during a network partition, a system cannot guarantee both linearizable consistency and availability for every request to non-failing nodes. This trade-off is not determined solely by whether the database is SQL or NoSQL."
+        },
+        {
+          "type": "table",
+          "title": "CAP Properties",
+          "headers": ["Property", "Meaning"],
+          "rows": [
+            ["Consistency", "Linearizable visibility and ordering of operations"],
+            ["Availability", "Every request to a non-failing node eventually receives a successful response"],
+            ["Partition tolerance", "Defined behavior despite communication failures between nodes"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "CAP Behavior During a Partition",
+          "headers": ["Approach", "Behavior", "Trade-off"],
+          "rows": [
+            ["Consistency-oriented", "Reject or delay selected operations when safe coordination is unavailable", "Reduced availability for those operations"],
+            ["Availability-oriented", "Continue eligible operations without complete coordination", "May permit stale or conflicting data"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "PACELC",
+          "content": "PACELC extends the discussion beyond network partitions. If a partition occurs, the system faces availability-versus-consistency choices. Else, during normal operation, some distributed designs face latency-versus-consistency trade-offs."
+        },
+        {
+          "type": "table",
+          "title": "Common Database Consistency Models",
+          "headers": ["Model", "Guarantee", "Possible Use"],
+          "rows": [
+            ["Linearizability", "Operations respect real-time ordering", "Critical authoritative resource state"],
+            ["Read-your-writes", "A session observes its own completed updates", "Profile updates"],
+            ["Causal consistency", "Causally related updates are observed in order", "Collaborative and social workflows"],
+            ["Eventual consistency", "Replicas converge when updates stop and communication recovers", "Derived counters and indexes"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Replication Lag Example",
+          "content": "10:00:00 - User updates profile name\n10:00:01 - Primary commits name = Alex\n10:00:02 - Replica still returns name = John\n10:00:03 - Replica applies update\n\nDuring replication lag, an eligible replica read may return the previous value.\n\nBoth SQL and NoSQL systems can exhibit this behavior when using asynchronous replication."
+        },
+        {
+          "type": "text",
+          "title": "Transaction Isolation",
+          "content": "Transaction isolation controls how concurrent database transactions interact. Isolation levels can permit different concurrency anomalies. The exact guarantees and implementation depend on the database engine."
+        },
+        {
+          "type": "table",
+          "title": "Transaction Isolation Levels",
+          "headers": ["Level", "General Purpose"],
+          "rows": [
+            ["Read uncommitted", "Permits the weakest standard isolation guarantees"],
+            ["Read committed", "Prevents reading uncommitted changes"],
+            ["Repeatable read", "Prevents non-repeatable reads under the standard guarantee"],
+            ["Serializable", "Provides behavior equivalent to an appropriate serial execution"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Schema Evolution",
+          "content": "Relational schemas can evolve through versioned migrations. Document databases can introduce optional fields or multiple document versions. Both approaches require backward compatibility, validation, data transformation and safe rollout planning."
+        },
+        {
+          "type": "code",
+          "title": "Relational Schema Evolution Example",
+          "content": "ALTER TABLE users\nADD COLUMN phone_number VARCHAR(30);\n\nDeployment strategy:\n1. Add the optional field.\n2. Deploy code that supports the field.\n3. Backfill existing records where necessary.\n4. Validate data.\n5. Add stricter constraints only when compatible.\n\nMigration locking and runtime behavior depend on the database."
+        },
+        {
+          "type": "code",
+          "title": "Document Schema Evolution Example",
+          "content": "Existing document:\n{\n  \"name\": \"John\",\n  \"email\": \"john@example.com\"\n}\n\nNew document:\n{\n  \"schemaVersion\": 2,\n  \"name\": \"John\",\n  \"email\": \"john@example.com\",\n  \"phoneNumber\": null\n}\n\nApplication code must handle documents written using older schema versions."
+        },
+        {
+          "type": "table",
+          "title": "Common Database Misconceptions",
+          "headers": ["Misconception", "Reality"],
+          "rows": [
+            ["SQL cannot scale horizontally", "Relational systems can use replication, sharding and distributed SQL"],
+            ["NoSQL is always faster", "Performance depends on the workload and implementation"],
+            ["NoSQL cannot support ACID", "Some NoSQL databases support ACID transactions"],
+            ["SQL always provides strong consistency", "Visibility depends on transaction and replication behavior"],
+            ["NoSQL means eventual consistency", "Some NoSQL systems support strong consistency"],
+            ["NoSQL has no schema", "Applications still require compatible data structures"],
+            ["SQL cannot store JSON", "Many relational databases support JSON data"],
+            ["SQL is always read-heavy", "Relational databases also support write-intensive workloads"],
+            ["NoSQL is always write-heavy", "Many NoSQL workloads primarily perform reads"],
+            ["NoSQL is always cheaper", "Cost depends on capacity, operation pricing and complexity"],
+            ["Replication increases write capacity", "Replication often introduces additional write work"],
+            ["More shards always increase performance", "Hot partitions and coordination can limit throughput"]
+          ]
+        },
+        {
+          "type": "related-concepts",
+          "title": "Understand Database Guarantees",
+          "items": [
+            {
+              "routeId": "concept-7",
+              "description": "Understand CAP theorem and network partition trade-offs."
+            },
+            {
+              "routeId": "concept-8",
+              "description": "Understand distributed consistency models and read visibility."
+            },
+            {
+              "routeId": "concept-28",
+              "description": "Understand ACID and BASE guarantees in detail."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Correctness Before Performance",
+          "content": "Do not sacrifice required transactional correctness merely to obtain lower latency or higher throughput. Identify business invariants first, then select an architecture that preserves them while meeting performance requirements."
+        }
+      ]
+    },
+    {
+      "step": "Summary",
+      "phase": "Reference",
+      "title": "SQL vs NoSQL — Complete Database Selection Reference",
+      "explanation": "Database selection requires understanding data structures, access patterns, business invariants, transaction guarantees, consistency requirements, expected workload, scaling strategy and operational constraints.",
+      "keyIdea": "Choose storage technology according to the data and workload rather than forcing every application requirement into a particular database model.",
+      "takeaways": [
+        "Identify required data relationships",
+        "Identify important access patterns",
+        "Define transaction and consistency requirements",
+        "Estimate read and write throughput",
+        "Estimate storage and retention requirements",
+        "Choose a suitable database model",
+        "Validate database performance",
+        "Consider operational complexity and cost",
+        "Plan database recovery and growth"
+      ],
+      "flows": [
+        {
+          "title": "Database Selection",
+          "flow": "Business requirements > Access patterns > Required guarantees > Database model"
+        },
+        {
+          "title": "Transactional System",
+          "flow": "Client > API service > PostgreSQL > Durable transaction result"
+        },
+        {
+          "title": "Document-Oriented System",
+          "flow": "Client > API service > MongoDB > Product documents"
+        },
+        {
+          "title": "Key-Value System",
+          "flow": "Client > API service > Key lookup store"
+        },
+        {
+          "title": "Hybrid Storage Architecture",
+          "flow": "Clients > Application services > Relational database + Document database + Redis + Object storage"
+        },
+        {
+          "title": "Database Validation",
+          "flow": "Data model > Representative workload > Benchmark > Validate guarantees"
+        }
+      ],
+      "sections": [
+        {
+          "type": "table",
+          "title": "When to Use a Relational Database",
+          "headers": ["Requirement", "Reason"],
+          "rows": [
+            ["Complex data relationships", "Supports relational queries and joins"],
+            ["Financial transactions", "Supports appropriate transaction guarantees"],
+            ["Inventory management", "Supports constraints and atomic updates"],
+            ["Ticket reservations", "Supports concurrency control and unique ownership constraints"],
+            ["Order management", "Supports related records and transactional workflows"],
+            ["Complex business reporting", "Supports flexible relational queries"],
+            ["Structured business information", "Supports explicit schema and validation"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "When to Use a NoSQL Database",
+          "headers": ["Requirement", "Possible Database Model"],
+          "rows": [
+            ["Variable product attributes", "Document database"],
+            ["Frequently retrieved nested objects", "Document database"],
+            ["Session and cache lookup", "Key-value database"],
+            ["Predictable identifier-based access", "Key-value database"],
+            ["Large partition-oriented event workload", "Wide-column database"],
+            ["Relationship traversal", "Graph database"],
+            ["Distributed workload with known partition keys", "Suitable distributed NoSQL database"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Database Selection by Application",
+          "headers": ["Application", "Possible Technology", "Reason"],
+          "rows": [
+            ["Banking", "PostgreSQL or another transactional database", "Preserve financial invariants"],
+            ["Ticket booking", "PostgreSQL", "Seat ownership and transactional correctness"],
+            ["E-commerce orders", "PostgreSQL or MySQL", "Relationships and transactions"],
+            ["Product catalog", "MongoDB or PostgreSQL JSONB", "Flexible product attributes"],
+            ["URL shortener", "PostgreSQL or key-value database", "Unique identifier lookup"],
+            ["Authentication", "Relational or suitable document database", "Identity records and uniqueness constraints"],
+            ["Session storage", "Redis or another suitable session store", "Key-based access and expiration"],
+            ["Instagram newsfeed", "Combination based on feed access patterns", "Authoritative data and derived feed access"],
+            ["Messaging", "Relational or distributed partitioned database", "Conversation-oriented storage"],
+            ["Social relationships", "Relational or graph database", "Relationship access patterns"],
+            ["Large media files", "Object storage", "Efficient persistent binary object storage"],
+            ["Analytics", "Analytical database", "Large scans and aggregations"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "PostgreSQL vs MongoDB vs Redis",
+          "headers": ["Feature", "PostgreSQL", "MongoDB", "Redis"],
+          "rows": [
+            ["Primary model", "Relational", "Document", "Key-based data structures"],
+            ["Typical data representation", "Tables and JSONB", "BSON documents", "Strings, hashes, lists, sets and other structures"],
+            ["Query approach", "SQL", "Document queries and aggregation", "Key-based commands"],
+            ["Relationships", "Joins and foreign keys", "Embedding, references and aggregation joins", "Application-defined relationships"],
+            ["Transactions", "Multi-record transactions", "Multi-document transactions on supported deployments", "Atomic commands and transaction mechanisms with different semantics"],
+            ["Persistence", "Designed as persistent relational storage", "Designed as persistent document storage", "Memory-oriented with configurable persistence"],
+            ["Typical use", "Users, orders and payments", "Documents and flexible catalogs", "Caching, counters and sessions"],
+            ["Scaling", "Vertical, replication and supported partitioning or distributed strategies", "Vertical, replica sets and sharding", "Vertical, replication and clustering"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "PostgreSQL JSONB as a Hybrid Modeling Approach",
+          "content": "PostgreSQL can store flexible JSON documents inside relational tables. This allows applications to combine structured relational records, database constraints and flexible attributes without automatically introducing a separate document database."
+        },
+        {
+          "type": "code",
+          "title": "PostgreSQL JSONB Example",
+          "content": "CREATE TABLE products (\n  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name VARCHAR(255) NOT NULL,\n  price NUMERIC(12, 2) NOT NULL,\n  attributes JSONB NOT NULL DEFAULT '{}'::jsonb\n);\n\nINSERT INTO products (name, price, attributes)\nVALUES (\n  'Laptop',\n  50000,\n  '{\"ram\": \"16GB\", \"storage\": \"512GB\", \"brand\": \"Example\"}'\n);\n\nSELECT id, name, price\nFROM products\nWHERE attributes @> '{\"ram\": \"16GB\"}'::jsonb;\n\nCREATE INDEX idx_products_attributes\nON products USING GIN (attributes);"
+        },
+        {
+          "type": "text",
+          "title": "OLTP vs OLAP",
+          "content": "Database selection also depends on whether the system primarily performs online transactional processing or online analytical processing. These workload categories are independent of the SQL versus NoSQL distinction."
+        },
+        {
+          "type": "table",
+          "title": "OLTP vs OLAP Comparison",
+          "headers": ["Feature", "OLTP", "OLAP"],
+          "rows": [
+            ["Purpose", "Operational transactions", "Analytical queries"],
+            ["Operations", "Frequent small reads and writes", "Large scans and aggregations"],
+            ["Data", "Current operational state", "Historical and aggregated data"],
+            ["Latency requirement", "Often low per transaction", "Depends on analytical workload"],
+            ["Typical access", "Retrieve or update selected records", "Analyze many records"],
+            ["Example", "Book a ticket", "Analyze monthly ticket revenue"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Database Workload Estimation Example",
+          "content": "Daily application requests = 100 million\nRead ratio = 80%\nWrite ratio = 20%\n\nDaily reads = 80 million\nDaily writes = 20 million\n\nAverage read RPS = 80,000,000 / 86,400\n                 = 925.93\n\nAverage write RPS = 20,000,000 / 86,400\n                  = 231.48\n\nAssumed peak multiplier = 5\n\nPeak read RPS = 4,629.63\nPeak write RPS = 1,157.41\n\nIf one read request generates three database queries:\nPeak read QPS = 4,629.63 x 3\n              = approximately 13,889\n\nDatabase workload depends on query amplification, caching, retries and background operations."
+        },
+        {
+          "type": "code",
+          "title": "Database Storage Estimation Example",
+          "content": "New records per day = 1,000,000\nAverage record size = 2 KB\nRetention = 365 days\n\nDaily logical storage = 1,000,000 x 2 KB\n                      = 2 GB\n\nAnnual logical storage = 2 x 365\n                       = 730 GB\n\nAssumed index and metadata overhead = 30%\n\nStorage per complete copy = 730 x 1.30\n                          = 949 GB\n\nTotal copies = 3\n\nPhysical storage estimate = 949 x 3\n                          = 2,847 GB\n                          = 2.847 TB\n\nDecimal units assumed.\nActual storage depends on compression, engine overhead, transaction logs and backup retention."
+        },
+        {
+          "type": "table",
+          "title": "Database Performance Metrics",
+          "headers": ["Metric", "Purpose"],
+          "rows": [
+            ["QPS", "Queries processed per second"],
+            ["TPS", "Transactions processed per second"],
+            ["p50 latency", "Typical operation duration"],
+            ["p95 and p99 latency", "Slower operation behavior"],
+            ["CPU utilization", "Compute resource saturation"],
+            ["Memory utilization", "Memory and cache pressure"],
+            ["Disk IOPS", "Storage operation capacity"],
+            ["Disk latency", "Storage operation duration"],
+            ["Connection count", "Connection resource usage"],
+            ["Lock waiting time", "Transaction contention"],
+            ["Replication lag", "Replica freshness"],
+            ["Index usage", "Query access efficiency"],
+            ["Cache hit ratio", "Effectiveness of caching"],
+            ["Partition utilization", "Workload distribution"],
+            ["Transaction abort rate", "Concurrency and transaction failures"],
+            ["Storage growth", "Future capacity requirements"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Database Selection Decision Matrix",
+          "headers": ["Requirement", "Possible First Choice"],
+          "rows": [
+            ["Multiple related entities and complex business rules", "Relational database"],
+            ["Frequently changing nested document attributes", "Document database or relational JSON support"],
+            ["Simple key lookup with expiration", "Key-value database"],
+            ["Deep relationship traversal", "Graph database"],
+            ["Large predictable partition-oriented workload", "Suitable distributed partitioned database"],
+            ["Large analytical aggregations", "Analytical database"],
+            ["Large binary objects", "Object storage"],
+            ["Unclear future access patterns and moderate workload", "General-purpose relational database may be a useful starting point"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Database Selection Workflow",
+          "content": "Understand business requirements\n            |\n            v\nIdentify entities and relationships\n            |\n            v\nDocument read and write access patterns\n            |\n            v\nDefine constraints and transactional guarantees\n            |\n            v\nDefine consistency and durability requirements\n            |\n            v\nEstimate throughput and storage\n            |\n            v\nChoose suitable database candidates\n            |\n            v\nDesign schema, indexes and partition keys\n            |\n            v\nBenchmark representative workloads\n            |\n            v\nValidate failures, recovery and correctness\n            |\n            v\nCompare operational complexity and cost\n            |\n            v\nSelect database architecture"
+        },
+        {
+          "type": "table",
+          "title": "Database Selection Trade-off Checklist",
+          "headers": ["Area", "What to Evaluate"],
+          "rows": [
+            ["Data model", "Relationships, document boundaries and access patterns"],
+            ["Correctness", "Constraints, atomic operations and isolation"],
+            ["Consistency", "Read visibility and replication behavior"],
+            ["Durability", "Acknowledged write persistence"],
+            ["Performance", "Latency, throughput and query execution"],
+            ["Scalability", "Vertical and horizontal capacity limits"],
+            ["Availability", "Replication, redundancy and failover"],
+            ["Recovery", "Backups, restoration, RPO and RTO"],
+            ["Security", "Authentication, permissions and encryption"],
+            ["Schema evolution", "Compatibility and migration complexity"],
+            ["Operations", "Monitoring, maintenance and team expertise"],
+            ["Cost", "Compute, storage, requests, network and maintenance"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Production Database Checklist",
+          "items": [
+            "Document all important access patterns",
+            "Identify authoritative data ownership",
+            "Define schema and validation rules",
+            "Define primary keys and unique constraints",
+            "Define appropriate transaction boundaries",
+            "Choose suitable indexes",
+            "Estimate read and write throughput",
+            "Estimate storage and retention",
+            "Evaluate connection limits",
+            "Evaluate partition-key distribution",
+            "Define consistency requirements",
+            "Define replication and failover behavior",
+            "Configure appropriate access permissions",
+            "Protect sensitive data",
+            "Establish backup and recovery procedures",
+            "Test restoration",
+            "Benchmark representative workloads",
+            "Validate behavior during failures",
+            "Monitor database resource utilization",
+            "Review infrastructure and operational costs"
+          ]
+        },
+        {
+          "type": "related-concepts",
+          "title": "Continue with Detailed Database References",
+          "items": [
+            {
+              "routeId": "concept-28",
+              "description": "ACID, BASE and transactional guarantees."
+            },
+            {
+              "routeId": "concept-29",
+              "description": "Database indexing and query optimization."
+            },
+            {
+              "routeId": "concept-30",
+              "description": "Compound indexes and index field ordering."
+            },
+            {
+              "routeId": "concept-31",
+              "description": "Replication, redundancy and replica lag."
+            },
+            {
+              "routeId": "concept-32",
+              "description": "Sharding, partitioning and distributed data placement."
+            },
+            {
+              "routeId": "concept-34",
+              "description": "Normalization and denormalization."
+            },
+            {
+              "routeId": "concept-35",
+              "description": "Graph database models and relationship traversal."
+            },
+            {
+              "routeId": "concept-36",
+              "description": "Key-value databases and predictable lookup patterns."
+            },
+            {
+              "routeId": "concept-37",
+              "description": "Database data modeling."
+            },
+            {
+              "routeId": "concept-38",
+              "description": "Object storage for large binary resources."
+            },
+            {
+              "routeId": "concept-40",
+              "description": "Hot partitions and workload distribution problems."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Final Database Selection Principle",
+          "content": "Start with a database that satisfies the application's correctness and access requirements with manageable operational complexity. Introduce specialized data stores, replication, sharding or additional infrastructure when workload measurements and business requirements justify them."
+        }
+      ]
+    }
+  ]
+}

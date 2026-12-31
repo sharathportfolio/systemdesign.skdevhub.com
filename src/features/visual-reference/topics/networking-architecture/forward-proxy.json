@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "Forward proxy",
+  "subtitle": "Acts on behalf of clients when reaching upstream destinations.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Forward proxy matters",
+      "An organization needs a policy boundary for outgoing client traffic.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Acts on behalf of clients when reaching upstream destinations.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Public origin"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Forward proxy works",
+      "A forward proxy represents clients when accessing external destinations.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Forward proxy > Origin"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Forward proxy",
+      "The proxy makes outbound requests on behalf of clients and may enforce destination rules.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The proxy makes outbound requests on behalf of clients and may enforce destination rules.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Employee client > Forward proxy > External site"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Centralize egress policy and logging while protecting sensitive traffic and credentials.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Centralize egress policy and logging while protecting sensitive traffic and credentials.",
+        "Measure the effect with a representative workload."
+      ],
+      "Clients > Authenticated proxy > Allowed destinations"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Apply access policy and distinguish client privacy from destination authentication.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Apply access policy and distinguish client privacy from destination authentication.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Client > Proxy policy > Allowed origin"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Forward proxy — technical summary",
+      "A forward proxy represents clients when accessing external destinations. Centralize egress policy and logging while protecting sensitive traffic and credentials.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "An organization needs a policy boundary for outgoing client traffic.",
+        "A forward proxy represents clients when accessing external destinations.",
+        "Apply access policy and distinguish client privacy from destination authentication."
+      ],
+      "Client > Forward proxy > Origin"
+    ]
+  ],
+  "routeId": "concept-15"
+}

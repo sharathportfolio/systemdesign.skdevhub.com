@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "DNS",
+  "subtitle": "Resolves domain names to records that help clients locate services.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why DNS matters",
+      "Clients need an IP address before contacting a named service.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Resolves domain names to records that help clients locate services.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Unknown hostname"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How DNS works",
+      "Resolvers obtain records from cache or authoritative DNS via delegation.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Recursive resolver > Authoritative DNS"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of DNS",
+      "A recursive resolver follows delegation on cache misses and returns the authoritative record to the client.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A recursive resolver follows delegation on cache misses and returns the authoritative record to the client.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Resolver > Root / TLD > Authoritative DNS"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Choose TTLs to balance lookup volume and record-change convergence. Use health-aware routing separately.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Choose TTLs to balance lookup volume and record-change convergence. Use health-aware routing separately.",
+        "Measure the effect with a representative workload."
+      ],
+      "Repeated lookup > Resolver cache > Cached record"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "TTL affects cache freshness and failover convergence; DNS is not a health guarantee.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "TTL affects cache freshness and failover convergence; DNS is not a health guarantee.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Client > Cached DNS record > Service"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "DNS — technical summary",
+      "Resolvers obtain records from cache or authoritative DNS via delegation. Choose TTLs to balance lookup volume and record-change convergence. Use health-aware routing separately.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Clients need an IP address before contacting a named service.",
+        "Resolvers obtain records from cache or authoritative DNS via delegation.",
+        "TTL affects cache freshness and failover convergence; DNS is not a health guarantee."
+      ],
+      "Client > Recursive resolver > Authoritative DNS"
+    ]
+  ],
+  "routeId": "concept-11"
+}

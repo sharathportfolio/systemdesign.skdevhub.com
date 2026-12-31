@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-13",
+  "title": "HLD fan-out on write",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "HLD fan-out on write",
+      "explanation": "Precompute feed references for ordinary accounts; batch fan-out and deduplicate.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Precompute feed references for ordinary accounts; batch fan-out and deduplicate.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Post writer > Outbox > Feed workers > Follower inboxes"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate HLD fan-out on write",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Post writer > Outbox > Feed workers > Follower inboxes"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-20",
+  "title": "Data modeling",
+  "group": "Deep Dive",
+  "subtitle": "WhatsApp System Design · Deep Dive",
+  "scenes": [
+    {
+      "step": "Messages and receipts",
+      "phase": "Deep Dive",
+      "title": "Messages and receipts",
+      "explanation": "Partition by conversation or inbox according to query needs; index message ID and sequence.",
+      "keyIdea": "Avoid one unbounded group-membership value; handle large hot partitions.",
+      "takeaways": [
+        "Partition by conversation or inbox according to query needs; index message ID and sequence.",
+        "Avoid one unbounded group-membership value; handle large hot partitions."
+      ],
+      "flow": "Conversation > Messages > Recipient receipts",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Support membership versioning, device IDs, expiring connection leases and pending delivery cursor."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 36–37."
+        }
+      ]
+    },
+    {
+      "step": "Membership and presence",
+      "phase": "Deep Dive",
+      "title": "Membership and presence",
+      "explanation": "Support membership versioning, device IDs, expiring connection leases and pending delivery cursor.",
+      "keyIdea": "Avoid one unbounded group-membership value; handle large hot partitions.",
+      "takeaways": [
+        "Support membership versioning, device IDs, expiring connection leases and pending delivery cursor.",
+        "Avoid one unbounded group-membership value; handle large hot partitions."
+      ],
+      "flow": "Group > Membership records; User > Device sessions + Last seen",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Partition by conversation or inbox according to query needs; index message ID and sequence."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 36–37."
+        }
+      ]
+    }
+  ]
+}

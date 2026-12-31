@@ -1,0 +1,48 @@
+Compute
+- ECS
+- EC2
+- EKS
+- Fargate
+- Lambda
+
+Database
+- RDS
+- Aurora
+- DynamoDB
+- ElastiCache
+
+Storage
+- S3
+- EBS
+- EFS
+
+Networking
+- VPC
+- Route 53
+- CloudFront
+- ELB
+- API Gateway
+
+Messaging
+- SQS
+- SNS
+- EventBridge
+- MSK
+
+Security
+- IAM
+- ACM
+- WAF
+- KMS
+- Secrets Manager
+
+Operations
+- CloudWatch
+- X-Ray
+- CloudTrail
+
+Deployment
+- Amplify
+- CodeBuild
+- CodePipeline
+- CloudFormation

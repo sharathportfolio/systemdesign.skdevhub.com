@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-15",
+  "title": "Query correction service",
+  "group": "Deep Dive",
+  "subtitle": "Search Systems Design · Deep Dive",
+  "scenes": [
+    {
+      "step": "Edit distance",
+      "phase": "Deep Dive",
+      "title": "Edit distance",
+      "explanation": "Levenshtein distance counts insertions, deletions and substitutions. Fery→Ferry is one edit.",
+      "keyIdea": "Suggest instead of replacing when confidence is low.",
+      "takeaways": [
+        "Levenshtein distance counts insertions, deletions and substitutions. Fery→Ferry is one edit.",
+        "Suggest instead of replacing when confidence is low."
+      ],
+      "flow": "Fery > Ferry + Fare + Fair",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use bounded candidates rather than calculating against the entire dictionary."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 22–25."
+        }
+      ]
+    },
+    {
+      "step": "Choose suggestion",
+      "phase": "Deep Dive",
+      "title": "Choose suggestion",
+      "explanation": "Use bounded candidates rather than calculating against the entire dictionary.",
+      "keyIdea": "Suggest instead of replacing when confidence is low.",
+      "takeaways": [
+        "Use bounded candidates rather than calculating against the entire dictionary.",
+        "Suggest instead of replacing when confidence is low."
+      ],
+      "flow": "Candidate generation > Edit distance > Frequency + Context > Suggestion",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Levenshtein distance counts insertions, deletions and substitutions. Fery→Ferry is one edit."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 22–25."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-10",
+  "title": "API · Group messaging",
+  "group": "API Design",
+  "subtitle": "WhatsApp System Design · API Design",
+  "scenes": [
+    {
+      "step": "Send group event",
+      "phase": "API Design",
+      "title": "Send group event",
+      "explanation": "Authorize group membership and persist ciphertext with a stable message ID.",
+      "keyIdea": "Use per-recipient delivery receipts and bound group fan-out.",
+      "takeaways": [
+        "Authorize group membership and persist ciphertext with a stable message ID.",
+        "Use per-recipient delivery receipts and bound group fan-out."
+      ],
+      "flow": "Sender > group.message.send > Membership check > Message service",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Deliver only to eligible members and their active devices."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 12–15."
+        }
+      ]
+    },
+    {
+      "step": "Distribution",
+      "phase": "API Design",
+      "title": "Distribution",
+      "explanation": "Deliver only to eligible members and their active devices.",
+      "keyIdea": "Use per-recipient delivery receipts and bound group fan-out.",
+      "takeaways": [
+        "Deliver only to eligible members and their active devices.",
+        "Use per-recipient delivery receipts and bound group fan-out."
+      ],
+      "flow": "Group event > Fanout worker > Member A + Member B",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Authorize group membership and persist ciphertext with a stable message ID."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 12–15."
+        }
+      ]
+    }
+  ]
+}

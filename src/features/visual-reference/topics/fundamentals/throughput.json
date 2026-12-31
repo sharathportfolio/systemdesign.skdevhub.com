@@ -1,0 +1,1251 @@
+
+{
+  "id": "generic",
+  "group": "Fundamentals",
+  "title": "Throughput",
+  "subtitle": "Understand processing rates, RPS, QPS, TPS, peak traffic, concurrency, queue capacity, performance bottlenecks and throughput optimization.",
+  "routeId": "concept-1",
+  "scenes": [
+    {
+      "step": "Problem",
+      "phase": "Problem",
+      "title": "What is Throughput and Why Does It Matter?",
+      "explanation": "Throughput measures the amount of work successfully completed by a system within a specified time interval. When incoming workload exceeds sustainable processing capacity, requests may accumulate, experience delays or fail.",
+      "keyIdea": "A system must have sufficient sustainable processing capacity to handle its expected workload.",
+      "takeaways": [
+        "Understand what throughput means",
+        "Distinguish incoming requests from completed requests",
+        "Understand processing capacity",
+        "Identify resource saturation",
+        "Understand why request backlogs grow",
+        "Measure throughput alongside latency and error rate"
+      ],
+      "flows": [
+        {
+          "title": "Insufficient Capacity",
+          "flow": "Requests > Saturated worker"
+        },
+        {
+          "title": "Healthy System",
+          "flow": "Incoming requests > Available workers > Completed requests"
+        },
+        {
+          "title": "Overloaded System",
+          "flow": "Growing traffic > Request queue > Saturated workers > Slow responses"
+        },
+        {
+          "title": "Traffic Spike",
+          "flow": "Sudden traffic spike > Fixed capacity > Queued requests + Rejected requests"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "What is Throughput?",
+          "content": "Throughput is the amount of completed work per unit of time. Depending on the system, work may represent HTTP requests, database queries, transactions, messages, background jobs or transferred data."
+        },
+        {
+          "type": "list",
+          "title": "Why Throughput Matters",
+          "items": [
+            "Determine how much workload a system can process",
+            "Estimate infrastructure capacity",
+            "Support increasing users and traffic",
+            "Identify processing bottlenecks",
+            "Prevent uncontrolled queue growth",
+            "Determine application server requirements",
+            "Estimate database and message broker capacity",
+            "Evaluate system scalability",
+            "Compare performance improvements",
+            "Control infrastructure costs"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Common Throughput Measurement Units",
+          "headers": ["Unit", "Meaning", "Example"],
+          "rows": [
+            ["RPS", "Requests per second", "5,000 HTTP requests/sec"],
+            ["QPS", "Queries per second", "10,000 database queries/sec"],
+            ["TPS", "Transactions per second", "1,000 committed transactions/sec"],
+            ["Messages/sec", "Messages processed per second", "20,000 Kafka messages/sec"],
+            ["Events/sec", "Events processed per second", "50,000 application events/sec"],
+            ["Jobs/sec", "Background jobs completed per second", "500 image processing jobs/sec"],
+            ["MB/s", "Megabytes transferred per second", "500 MB/s storage throughput"],
+            ["Mbps", "Megabits transferred per second", "1,000 Mbps network throughput"],
+            ["IOPS", "Input/output operations per second", "10,000 storage operations/sec"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Throughput Across Different Systems",
+          "headers": ["System", "Throughput Measurement"],
+          "rows": [
+            ["REST API", "Completed HTTP requests per second"],
+            ["PostgreSQL", "Queries or committed transactions per second"],
+            ["Redis", "Completed commands per second"],
+            ["Kafka", "Produced or consumed messages per second"],
+            ["URL shortener", "Completed redirects per second"],
+            ["Instagram", "Feed retrievals and post operations per second"],
+            ["Ticket booking", "Completed reservations or booking operations per second"],
+            ["Payment system", "Successfully processed transactions per second"],
+            ["Video streaming", "Data delivered per second"],
+            ["Background worker", "Successfully completed jobs per second"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Simple Throughput Example",
+          "content": "Completed requests = 10,000\nMeasurement duration = 20 seconds\n\nThroughput = Completed requests / Duration\n           = 10,000 / 20\n           = 500 RPS\n\nThe system completed an average of 500 requests every second during the measurement interval."
+        },
+        {
+          "type": "table",
+          "title": "Arrival Rate vs Completion Rate",
+          "headers": ["Metric", "Meaning", "Example"],
+          "rows": [
+            ["Arrival rate", "Incoming work per unit time", "500 requests/sec"],
+            ["Admission rate", "Work accepted for processing", "450 requests/sec"],
+            ["Completion rate", "Work that finishes processing", "300 requests/sec"],
+            ["Successful throughput", "Work completed successfully", "290 requests/sec"],
+            ["Rejection rate", "Work rejected before processing", "50 requests/sec"],
+            ["Failure rate", "Accepted operations that finish unsuccessfully", "10 requests/sec"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Overloaded Worker Example",
+          "content": "Incoming workload = 500 requests/sec\nWorker processing capacity = 300 requests/sec\n\nAssume all requests are accepted and no requests are dropped.\n\nQueue growth = Arrival rate - Completion rate\n             = 500 - 300\n             = 200 requests/sec\n\nAfter 10 seconds:\nBacklog = 200 x 10\n        = 2,000 requests\n\nAfter 60 seconds:\nBacklog = 200 x 60\n        = 12,000 requests\n\nThe queue continues growing while arrivals exceed completions."
+        },
+        {
+          "type": "table",
+          "title": "Latency vs Throughput",
+          "headers": ["Feature", "Latency", "Throughput"],
+          "rows": [
+            ["Meaning", "Time required for an operation", "Completed operations per unit time"],
+            ["Unit", "Milliseconds or seconds", "Operations per second"],
+            ["Focus", "Individual operation performance", "Aggregate processing capacity"],
+            ["Example", "200 ms per request", "5,000 RPS"],
+            ["Desired result", "Meet response-time targets", "Meet processing-rate targets"],
+            ["Overload behavior", "May increase", "May plateau or decrease"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "High Throughput Does Not Mean Low Latency",
+          "content": "System A:\nThroughput = 1,000 RPS\nAverage latency = 100 ms\n\nSystem B:\nThroughput = 5,000 RPS\nAverage latency = 500 ms\n\nSystem B processes more requests per second.\nSystem A responds faster to individual requests.\n\nBoth throughput and latency must satisfy the application's requirements."
+        },
+        {
+          "type": "callout",
+          "title": "Important Throughput Principle",
+          "content": "Receiving 10,000 requests per second does not mean the system successfully processes 10,000 requests per second. Measure incoming traffic, completed operations, successful completions, errors and rejected requests separately."
+        },
+        {
+          "type": "related-concepts",
+          "title": "Explore Related Concepts",
+          "items": [
+            {
+              "routeId": "concept-0",
+              "description": "Understand latency, response duration, percentiles and performance measurements."
+            },
+            {
+              "routeId": "concept-2",
+              "description": "Understand scalability and increasing sustainable processing capacity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "Core idea",
+      "phase": "Concept",
+      "title": "How Throughput Works",
+      "explanation": "Throughput depends on available processing resources, operation cost, concurrency, workload distribution and dependency capacity. The sustainable completion rate of the constrained component limits the effective throughput of the system.",
+      "keyIdea": "Effective throughput is constrained by the capacity of the complete processing path.",
+      "takeaways": [
+        "Understand RPS, QPS and TPS",
+        "Understand processing capacity",
+        "Understand average and peak throughput",
+        "Understand request amplification",
+        "Understand read-heavy and write-heavy workloads",
+        "Understand concurrency and utilization",
+        "Understand system bottlenecks",
+        "Understand throughput and bandwidth"
+      ],
+      "flows": [
+        {
+          "title": "Request Processing",
+          "flow": "Requests > Worker pool > Completed ops"
+        },
+        {
+          "title": "HTTP Request Rate",
+          "flow": "Clients > API gateway > Application servers > Completed responses"
+        },
+        {
+          "title": "Database Query Rate",
+          "flow": "Application request > Database Query 1 + Database Query 2 + Database Query 3"
+        },
+        {
+          "title": "Transaction Processing",
+          "flow": "Business operation > Database transaction > Commit or rollback"
+        },
+        {
+          "title": "Message Processing",
+          "flow": "Producer > Message queue > Consumer pool > Completed jobs"
+        },
+        {
+          "title": "System Bottleneck",
+          "flow": "Gateway (10000 RPS) > App (5000 RPS) > Database (2000 RPS equivalent)"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "1. Requests Per Second (RPS)",
+          "content": "RPS measures the number of requests received, accepted or completed per second, depending on the measurement definition. In capacity planning, incoming RPS represents workload, while completed RPS represents processing throughput."
+        },
+        {
+          "type": "code",
+          "title": "RPS Example",
+          "content": "Completed API requests = 60,000\nDuration = 60 seconds\n\nCompleted RPS = 60,000 / 60\n              = 1,000 RPS"
+        },
+        {
+          "type": "text",
+          "title": "2. Queries Per Second (QPS)",
+          "content": "QPS measures the number of queries performed per second. It is commonly used for databases, search engines and other query-processing systems."
+        },
+        {
+          "type": "code",
+          "title": "QPS Example",
+          "content": "Application throughput = 5,000 RPS\nAverage database queries per request = 3\n\nDatabase workload = 5,000 x 3\n                  = 15,000 QPS\n\nAssumes every request generates exactly three database queries and no additional database workload exists."
+        },
+        {
+          "type": "text",
+          "title": "3. Transactions Per Second (TPS)",
+          "content": "TPS measures completed transactions per second. A transaction may contain multiple queries or updates that must satisfy defined correctness guarantees. The transaction boundary must be specified before comparing TPS measurements."
+        },
+        {
+          "type": "code",
+          "title": "TPS Example",
+          "content": "Successful order transactions = 120,000\nDuration = 60 seconds\n\nTPS = 120,000 / 60\n    = 2,000 TPS\n\nIf each transaction executes five database statements:\nStatement workload = 2,000 x 5\n                   = 10,000 statements/sec"
+        },
+        {
+          "type": "table",
+          "title": "RPS vs QPS vs TPS",
+          "headers": ["Feature", "RPS", "QPS", "TPS"],
+          "rows": [
+            ["Measures", "Requests", "Queries", "Transactions"],
+            ["Common layer", "API and application", "Database and search", "Database and business operations"],
+            ["Example", "GET /posts", "SELECT posts", "Create order transaction"],
+            ["Relationship", "One request may execute many queries", "Queries may belong to transactions", "One transaction may contain many queries"],
+            ["Typical unit", "Requests/sec", "Queries/sec", "Transactions/sec"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "4. Average Throughput",
+          "content": "Average throughput is calculated over a selected time interval. It is useful for estimating typical workload and total processing volume, but it can hide short periods of heavy traffic."
+        },
+        {
+          "type": "text",
+          "title": "5. Peak Throughput",
+          "content": "Peak throughput describes the highest observed or estimated processing rate over a defined time window. Peak traffic describes the highest incoming workload. These values may differ when the system is overloaded."
+        },
+        {
+          "type": "table",
+          "title": "Average vs Peak Workload",
+          "headers": ["Feature", "Average Workload", "Peak Workload"],
+          "rows": [
+            ["Purpose", "Estimate typical demand", "Estimate capacity for busy periods"],
+            ["Calculation", "Total requests divided by duration", "Observed peak or modeled traffic distribution"],
+            ["Example", "1,000 RPS", "5,000 RPS"],
+            ["Use", "Cost and volume estimation", "Server and failure-capacity estimation"],
+            ["Limitation", "Hides traffic spikes", "Depends on measurement interval and assumptions"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "6. Read-Heavy and Write-Heavy Workloads",
+          "content": "Read-heavy systems primarily retrieve existing data, while write-heavy systems primarily insert, modify or delete data. Read and write operations can have different processing costs, so capacity should be estimated separately where appropriate."
+        },
+        {
+          "type": "table",
+          "title": "Examples of Read and Write Workloads",
+          "headers": ["Application", "Read Operations", "Write Operations"],
+          "rows": [
+            ["Instagram", "Read feed and profiles", "Create posts and comments"],
+            ["URL shortener", "Resolve short URLs", "Create short URLs"],
+            ["E-commerce", "Browse products", "Create orders and update inventory"],
+            ["Messaging", "Retrieve conversation history", "Send messages"],
+            ["Analytics", "Read reports", "Ingest events"],
+            ["Ticket booking", "Check seat availability", "Reserve and confirm seats"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "7. Request Amplification",
+          "content": "Request amplification occurs when a single incoming request causes multiple internal operations. Service calls, database queries, cache lookups, retries and asynchronous events may create substantially more internal workload than the external request rate."
+        },
+        {
+          "type": "code",
+          "title": "Request Amplification Example",
+          "content": "External API traffic = 2,000 RPS\n\nEach API request generates:\n- 2 database queries\n- 3 cache lookups\n- 2 internal service calls\n\nDatabase workload = 2,000 x 2 = 4,000 QPS\nCache workload = 2,000 x 3 = 6,000 operations/sec\nInternal service traffic = 2,000 x 2 = 4,000 RPS\n\nEstimate each dependency independently."
+        },
+        {
+          "type": "text",
+          "title": "8. Throughput and Concurrency",
+          "content": "Concurrency measures how many operations are in progress simultaneously. Throughput measures how many operations complete per unit of time. Increasing concurrency may improve throughput until CPU, memory, connections or other resources become constrained."
+        },
+        {
+          "type": "text",
+          "title": "9. Throughput and Bandwidth",
+          "content": "Bandwidth commonly represents the maximum data transfer capacity of a communication link. Network throughput represents the actual transfer rate achieved. Application goodput measures useful application data delivered, excluding relevant protocol overhead and retransmissions."
+        },
+        {
+          "type": "code",
+          "title": "Network Throughput Example",
+          "content": "Network link capacity = 1,000 Mbps\nMeasured network throughput = 800 Mbps\nUseful application data rate = 700 Mbps\n\nLink utilization = 800 / 1,000 x 100\n                 = 80%\n\nApplication goodput = 700 Mbps\n\nDifference can result from protocol overhead, retransmissions and other non-payload traffic."
+        },
+        {
+          "type": "text",
+          "title": "10. Sustainable vs Maximum Throughput",
+          "content": "Maximum throughput is the highest observed completion rate under selected conditions. Sustainable throughput is the rate that can be maintained while satisfying latency, error-rate, resource and reliability requirements."
+        },
+        {
+          "type": "table",
+          "title": "Illustrative Throughput Under Increasing Load",
+          "headers": ["Incoming RPS", "Completed RPS", "p95 Latency", "Behavior"],
+          "rows": [
+            ["100", "100", "30 ms", "Healthy"],
+            ["500", "500", "60 ms", "Healthy"],
+            ["800", "800", "120 ms", "Increasing utilization"],
+            ["1,000", "950", "400 ms", "Near saturation"],
+            ["1,500", "1,000", "2 seconds", "Overloaded"],
+            ["2,000", "900", "5 seconds", "Performance degradation"]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Sustainable Capacity",
+          "content": "If the system must maintain p95 latency below 200 ms, the highest measured completion rate is not necessarily its usable capacity. Capacity must be evaluated against the defined service-level objectives."
+        }
+      ]
+    },
+    {
+      "step": "In action",
+      "phase": "Example",
+      "title": "Throughput Calculations and Capacity Estimation",
+      "explanation": "Throughput calculations convert user activity, request volume, operation size and processing duration into measurable workload requirements. These estimates guide server, database, cache, network and worker capacity decisions.",
+      "keyIdea": "Estimate average and peak workloads separately, then validate the assumptions using representative benchmarks.",
+      "takeaways": [
+        "Calculate requests per second",
+        "Calculate daily and monthly workload",
+        "Estimate peak traffic",
+        "Calculate read and write throughput",
+        "Estimate database query amplification",
+        "Calculate average concurrency",
+        "Calculate network throughput",
+        "Calculate queue growth and drain time",
+        "Estimate sustainable server capacity"
+      ],
+      "flows": [
+        {
+          "title": "Throughput Calculation",
+          "flow": "500 req/s > Request queue > Worker (300 req/s) > Completed requests (300 req/s)"
+        },
+        {
+          "title": "Daily Request Estimation",
+          "flow": "Daily active users > Requests per user > Daily requests > Average RPS"
+        },
+        {
+          "title": "Peak Workload",
+          "flow": "Average RPS > Peak traffic multiplier > Estimated peak RPS"
+        },
+        {
+          "title": "Read and Write Throughput",
+          "flow": "Total workload > Read requests + Write requests"
+        },
+        {
+          "title": "Database Workload",
+          "flow": "API traffic > Queries per request > Database QPS"
+        },
+        {
+          "title": "Cache Effect",
+          "flow": "Read requests > Cache lookup > Cache hits + Database reads on miss"
+        },
+        {
+          "title": "Network Throughput",
+          "flow": "Requests per second > Average payload size > Data transfer rate"
+        },
+        {
+          "title": "Server Estimation",
+          "flow": "Peak workload > Safe server capacity > Required instance count"
+        }
+      ],
+      "sections": [
+        {
+          "type": "code",
+          "title": "Basic Throughput Formula",
+          "content": "Throughput = Completed operations / Measurement duration\n\nCompleted operations = 100,000\nDuration = 50 seconds\n\nThroughput = 100,000 / 50\n           = 2,000 operations/sec"
+        },
+        {
+          "type": "table",
+          "title": "Time Conversion Reference",
+          "headers": ["Duration", "Seconds"],
+          "rows": [
+            ["1 minute", "60"],
+            ["1 hour", "3,600"],
+            ["1 day", "86,400"],
+            ["7 days", "604,800"],
+            ["30-day month", "2,592,000"],
+            ["365-day year", "31,536,000"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Daily Active Users and Request Estimation",
+          "content": "Daily Active Users (DAU) = 1,000,000\nAverage requests per user per day = 100\n\nDaily requests = DAU x Requests per user\n               = 1,000,000 x 100\n               = 100,000,000 requests/day\n\nMonthly requests (30 days):\n100,000,000 x 30 = 3 billion requests\n\nYearly requests (365 days):\n100,000,000 x 365 = 36.5 billion requests\n\nAssumes constant daily activity."
+        },
+        {
+          "type": "code",
+          "title": "Average RPS Calculation",
+          "content": "Daily requests = 100 million\nSeconds per day = 86,400\n\nAverage RPS = 100,000,000 / 86,400\n            = 1,157.4074\n            = approximately 1,157.41 RPS"
+        },
+        {
+          "type": "code",
+          "title": "Peak RPS Using a Traffic Multiplier",
+          "content": "Average RPS = 1,157.4074\nAssumed peak multiplier = 5\n\nPeak RPS = 1,157.4074 x 5\n         = 5,787.037\n         = approximately 5,787 RPS\n\nPlanning target = 6,000 RPS\n\nThe peak multiplier is a workload assumption, not a universal constant."
+        },
+        {
+          "type": "table",
+          "title": "Average and Peak Traffic Comparison",
+          "headers": ["Daily Requests", "Average RPS", "Estimated Peak RPS (5x)"],
+          "rows": [
+            ["1 million", "11.57", "57.87"],
+            ["10 million", "115.74", "578.70"],
+            ["100 million", "1,157.41", "5,787.04"],
+            ["1 billion", "11,574.07", "57,870.37"],
+            ["10 billion", "115,740.74", "578,703.70"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Peak Hour Traffic Calculation",
+          "content": "Daily requests = 100 million\nRequests during busiest hour = 20% of daily traffic\n\nPeak-hour requests = 100,000,000 x 0.20\n                   = 20,000,000\n\nAverage RPS during peak hour:\n20,000,000 / 3,600 = 5,555.56 RPS\n\nShorter bursts within that hour may exceed this average."
+        },
+        {
+          "type": "code",
+          "title": "Read and Write Throughput",
+          "content": "Total daily requests = 100 million\nRead percentage = 80%\nWrite percentage = 20%\n\nDaily reads = 100,000,000 x 0.80\n            = 80 million\n\nDaily writes = 100,000,000 x 0.20\n             = 20 million\n\nAverage read RPS = 80,000,000 / 86,400\n                 = 925.93\n\nAverage write RPS = 20,000,000 / 86,400\n                  = 231.48\n\nAssumed peak multiplier = 5\n\nPeak read RPS = approximately 4,629.63\nPeak write RPS = approximately 1,157.41\n\nRead/write ratio = 80 / 20 = 4:1\n\nAssumes both workloads use the same peak multiplier."
+        },
+        {
+          "type": "table",
+          "title": "Read/Write Ratio Examples",
+          "headers": ["Read Percentage", "Write Percentage", "Read/Write Ratio"],
+          "rows": [
+            ["50%", "50%", "1:1"],
+            ["60%", "40%", "1.5:1"],
+            ["75%", "25%", "3:1"],
+            ["80%", "20%", "4:1"],
+            ["90%", "10%", "9:1"],
+            ["95%", "5%", "19:1"],
+            ["99%", "1%", "99:1"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Database Query Amplification Calculation",
+          "content": "API workload = 10,000 RPS\nRead traffic = 80% = 8,000 read RPS\nWrite traffic = 20% = 2,000 write RPS\n\nDatabase queries per read request = 3\nDatabase statements per write request = 2\n\nRead-related database QPS = 8,000 x 3\n                          = 24,000 QPS\n\nWrite-related statement rate = 2,000 x 2\n                             = 4,000 statements/sec\n\nTotal estimated database operation rate = 28,000/sec\n\nExcludes cache hits, retries, replication and background work."
+        },
+        {
+          "type": "code",
+          "title": "Cache Hit Ratio and Database Throughput",
+          "content": "Incoming read requests = 50,000 RPS\nCache hit ratio = 90%\n\nCache hits = 50,000 x 0.90\n           = 45,000 requests/sec\n\nCache misses = 50,000 x 0.10\n             = 5,000 requests/sec\n\nAssume one database query per cache miss.\n\nDatabase read workload = 5,000 QPS\n\nIf writes generate another 2,000 database operations/sec:\nTotal estimated database workload = 7,000 operations/sec\n\nCache lookups and cache-fill operations must be estimated separately."
+        },
+        {
+          "type": "text",
+          "title": "Little's Law",
+          "content": "Little's Law relates average in-flight work, average throughput and average time spent within a stable system. It is useful for estimating concurrency and resource requirements when measurements use the same system boundary."
+        },
+        {
+          "type": "code",
+          "title": "Concurrency Calculation Using Little's Law",
+          "content": "L = Lambda x W\n\nL = Average in-flight requests\nLambda = Average throughput per second\nW = Average time in the system in seconds\n\nThroughput = 5,000 RPS\nAverage latency = 200 ms = 0.2 seconds\n\nAverage concurrency = 5,000 x 0.2\n                    = 1,000 in-flight requests\n\nIf average latency increases to 500 ms:\nAverage concurrency = 5,000 x 0.5\n                    = 2,500 requests\n\nUse average duration, not p95 latency, in this calculation."
+        },
+        {
+          "type": "code",
+          "title": "Estimate Throughput from Concurrency",
+          "content": "Average in-flight requests = 200\nAverage request duration = 100 ms = 0.1 seconds\n\nThroughput = Concurrency / Average duration\n           = 200 / 0.1\n           = 2,000 RPS\n\nAssumes stable measured operation.\nThis relationship does not guarantee that increasing concurrency will increase throughput."
+        },
+        {
+          "type": "code",
+          "title": "Network Throughput Calculation",
+          "content": "Completed responses = 5,000 responses/sec\nAverage response size = 100 KB\n\nData throughput = 5,000 x 100 KB\n                = 500,000 KB/sec\n                = 500 MB/sec\n\nConvert bytes to bits:\n500 MB/sec x 8 = 4,000 Mbps\n               = 4 Gbps\n\nDecimal units assumed.\nExcludes protocol overhead and other network traffic."
+        },
+        {
+          "type": "code",
+          "title": "Daily Data Transfer Estimation",
+          "content": "Daily responses = 100 million\nAverage response size = 100 KB\n\nDaily data transfer = 100,000,000 x 100 KB\n                    = 10 TB/day\n\nMonthly data transfer (30 days):\n10 x 30 = 300 TB/month\n\nThis represents application payload volume using decimal units.\nActual billed transfer may differ according to infrastructure and traffic behavior."
+        },
+        {
+          "type": "code",
+          "title": "Storage Throughput and IOPS",
+          "content": "Storage workload = 10,000 IOPS\nAverage operation size = 4 KiB\n\nStorage data rate = 10,000 x 4 KiB\n                  = 40,000 KiB/sec\n                  = 39.0625 MiB/sec\n\nIncreasing operation size can increase data throughput without increasing IOPS, provided storage bandwidth remains available."
+        },
+        {
+          "type": "code",
+          "title": "Queue Growth Calculation",
+          "content": "Arrival rate = 500 requests/sec\nProcessing rate = 300 requests/sec\nDuration = 60 seconds\n\nQueue growth rate = 500 - 300\n                  = 200 requests/sec\n\nAdditional backlog = 200 x 60\n                   = 12,000 requests\n\nAssumes all arrivals are accepted and there are no drops or expirations."
+        },
+        {
+          "type": "code",
+          "title": "Queue Drain Time Calculation",
+          "content": "Existing backlog = 12,000 requests\nNew processing capacity = 600 requests/sec\nContinuing arrival rate = 500 requests/sec\n\nSpare capacity = 600 - 500\n               = 100 requests/sec\n\nEstimated backlog drain time = 12,000 / 100\n                             = 120 seconds\n                             = 2 minutes\n\nA backlog cannot drain at a constant rate unless processing capacity exceeds continuing arrivals."
+        },
+        {
+          "type": "code",
+          "title": "Application Server Estimation",
+          "content": "Peak traffic = 6,000 RPS\nTested capacity per server = 500 RPS\nPlanning utilization factor = 70%\n\nSafe capacity per server = 500 x 0.70\n                         = 350 RPS\n\nRequired healthy servers = ceil(6,000 / 350)\n                         = 18 servers\n\nFor one additional server failure:\nProvisioned instances = 18 + 1\n                      = 19 servers\n\nAssumes effective load distribution and sufficient dependency capacity."
+        },
+        {
+          "type": "code",
+          "title": "Worker Throughput Estimation",
+          "content": "Average processing time per job = 50 ms\nOne worker processes one job at a time.\n\nIdeal processing rate per worker = 1 / 0.05\n                                 = 20 jobs/sec\n\nWorker count = 10\n\nIdeal aggregate capacity = 10 x 20\n                         = 200 jobs/sec\n\nActual throughput may be lower due to scheduling, broker communication, resource contention and dependency delays."
+        },
+        {
+          "type": "callout",
+          "title": "Capacity Calculation Consideration",
+          "content": "All calculations are based on explicit assumptions. Actual throughput must be validated with representative payloads, read/write distributions, cache behavior, concurrency levels, infrastructure configurations and service-level targets."
+        }
+      ]
+    },
+    {
+      "step": "Improve",
+      "phase": "Optimization",
+      "title": "How to Increase System Throughput",
+      "explanation": "Throughput can be improved by increasing sustainable processing capacity, reducing the amount of work required per operation, improving concurrency, distributing workload and protecting constrained dependencies.",
+      "keyIdea": "Optimize the measured bottleneck instead of increasing infrastructure capacity blindly.",
+      "takeaways": [
+        "Improve application processing efficiency",
+        "Use vertical and horizontal scaling",
+        "Optimize database queries",
+        "Reduce database workload using caching",
+        "Use connection pooling",
+        "Batch suitable operations",
+        "Use bounded parallel processing",
+        "Scale background workers",
+        "Distribute data using partitioning",
+        "Measure actual throughput improvements"
+      ],
+      "flows": [
+        {
+          "title": "Increase Worker Capacity",
+          "flow": "500 req/s > Worker A (300/s) + Worker B (300/s) > Capacity (600/s)"
+        },
+        {
+          "title": "Vertical Scaling",
+          "flow": "Server (2 vCPU) > Resource upgrade > Server (8 vCPU)"
+        },
+        {
+          "title": "Horizontal Scaling",
+          "flow": "Clients > Load balancer > Server A + Server B + Server C"
+        },
+        {
+          "title": "Database Indexing",
+          "flow": "Application > Indexed query > Reduced database work"
+        },
+        {
+          "title": "Cache Optimization",
+          "flow": "Read workload > Redis cache > Cache hits + Database reads on miss"
+        },
+        {
+          "title": "Parallel Processing",
+          "flow": "Incoming jobs > Worker A + Worker B + Worker C > Completed jobs"
+        },
+        {
+          "title": "Batch Processing",
+          "flow": "Individual records > Batch builder > Bulk database operation"
+        },
+        {
+          "title": "Database Read Scaling",
+          "flow": "Read requests > Read router > Replica A + Replica B + Replica C"
+        },
+        {
+          "title": "Database Sharding",
+          "flow": "Application > Partition router > Shard A + Shard B + Shard C"
+        },
+        {
+          "title": "Asynchronous Processing",
+          "flow": "Client request > Durable job submission > Acknowledgment + Background workers"
+        },
+        {
+          "title": "CDN Optimization",
+          "flow": "Global clients > CDN edges > Origin on cache miss"
+        },
+        {
+          "title": "Connection Pooling",
+          "flow": "Application requests > Bounded connection pool > Database"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "1. Vertical Scaling",
+          "content": "Vertical scaling increases the resources available to an existing logical instance. Additional CPU, memory, storage performance or network capacity can improve throughput when that resource is the actual processing constraint."
+        },
+        {
+          "type": "text",
+          "title": "2. Horizontal Scaling",
+          "content": "Horizontal scaling distributes workload across multiple instances. It can increase aggregate processing capacity when tasks can be distributed efficiently and shared dependencies have sufficient capacity."
+        },
+        {
+          "type": "code",
+          "title": "Horizontal Throughput Improvement",
+          "content": "One server safe capacity = 1,000 RPS\nNumber of servers = 5\n\nIdeal aggregate capacity = 5 x 1,000\n                         = 5,000 RPS\n\nMeasured aggregate throughput = 4,000 RPS\n\nScaling efficiency = 4,000 / 5,000 x 100\n                   = 80%\n\nActual capacity is lower than the ideal due to shared resources, coordination or routing overhead."
+        },
+        {
+          "type": "text",
+          "title": "3. Database Indexing",
+          "content": "Suitable indexes reduce unnecessary data examination for selected query patterns. This can reduce database processing time and allow more queries to complete within the same interval."
+        },
+        {
+          "type": "code",
+          "title": "PostgreSQL Index Optimization",
+          "content": "EXPLAIN ANALYZE\nSELECT id, content, created_at\nFROM posts\nWHERE user_id = 123\nORDER BY created_at DESC\nLIMIT 20;\n\nCREATE INDEX idx_posts_user_created\nON posts(user_id, created_at DESC);\n\nRepeat the same query and compare execution plans.\n\nMeasure query duration, CPU consumption and sustainable QPS before and after indexing."
+        },
+        {
+          "type": "text",
+          "title": "4. Caching",
+          "content": "Caching reduces repeated database queries or expensive calculations by reusing eligible results. This can increase application throughput when database access or computation is the limiting resource."
+        },
+        {
+          "type": "code",
+          "title": "Throughput Improvement Using Caching",
+          "content": "Database read capacity = 5,000 QPS\nWithout caching:\nOne application read generates one database query.\nDatabase-limited read throughput = 5,000 RPS\n\nWith caching:\nCache hit ratio = 90%\nCache miss ratio = 10%\n\nDatabase-limited application read throughput:\n5,000 / 0.10 = 50,000 RPS\n\nThis is a theoretical database-side bound.\nActual throughput also depends on cache, application, network and write capacity."
+        },
+        {
+          "type": "text",
+          "title": "5. Connection Pooling",
+          "content": "Connection pooling reuses established database or network connections. It avoids repeated connection setup and provides a mechanism for bounding concurrent resource usage."
+        },
+        {
+          "type": "code",
+          "title": "Node.js PostgreSQL Connection Pool",
+          "content": "import pg from 'pg';\n\nconst { Pool } = pg;\n\nconst pool = new Pool({\n  connectionString: process.env.DATABASE_URL,\n  max: 10,\n  idleTimeoutMillis: 30000,\n  connectionTimeoutMillis: 2000\n});\n\nasync function getUser(userId) {\n  const result = await pool.query(\n    'SELECT id, name FROM users WHERE id = $1',\n    [userId]\n  );\n\n  return result.rows[0];\n}\n\nReuse the pool across requests.\nChoose pool limits according to total database connection capacity."
+        },
+        {
+          "type": "text",
+          "title": "6. Batch Processing",
+          "content": "Batch processing combines multiple records or operations into one processing unit. It can reduce repeated network calls, transaction overhead and per-operation setup costs."
+        },
+        {
+          "type": "code",
+          "title": "Individual Writes vs Batch Writes",
+          "content": "Records to insert = 1,000\n\nIndividual operations:\n1,000 database insert calls\n\nBatch size = 100 records\n\nBatch operations = ceil(1,000 / 100)\n                 = 10 database insert calls\n\nDatabase round trips decrease from 1,000 to 10.\n\nActual throughput improvement depends on transaction cost, record size, indexing and storage capacity."
+        },
+        {
+          "type": "code",
+          "title": "SQL Bulk Insert Example",
+          "content": "INSERT INTO events (user_id, event_type)\nVALUES\n  (1, 'LOGIN'),\n  (2, 'VIEW_POST'),\n  (3, 'LOGOUT');\n\nA single statement inserts multiple records.\nUse parameterized statements or a supported bulk loading mechanism for dynamic data."
+        },
+        {
+          "type": "text",
+          "title": "7. Parallel Processing",
+          "content": "Independent operations can execute concurrently across workers or processing resources. This can increase throughput when additional parallel work does not overwhelm shared dependencies."
+        },
+        {
+          "type": "code",
+          "title": "Bounded Concurrency in JavaScript",
+          "content": "async function processWithConcurrency(items, limit, task) {\n  if (!Number.isInteger(limit) || limit < 1) {\n    throw new Error('Invalid concurrency limit');\n  }\n\n  let nextIndex = 0;\n  const results = new Array(items.length);\n\n  async function worker() {\n    while (nextIndex < items.length) {\n      const index = nextIndex++;\n      results[index] = await task(items[index]);\n    }\n  }\n\n  const workers = Array.from(\n    { length: Math.min(limit, items.length) },\n    () => worker()\n  );\n\n  await Promise.all(workers);\n  return results;\n}\n\nconst results = await processWithConcurrency(\n  records,\n  10,\n  processRecord\n);\n\nAt most 10 tasks are active at a time.\nA production implementation should define error handling, cancellation and retry behavior."
+        },
+        {
+          "type": "text",
+          "title": "8. Asynchronous Processing",
+          "content": "Move suitable long-running operations to background workers. This can improve the synchronous API's ability to accept new requests while background processing scales independently. Accepted-job throughput and completed-job throughput must be measured separately."
+        },
+        {
+          "type": "code",
+          "title": "Asynchronous Processing Example",
+          "content": "Image upload workflow:\n\n1. Store image in object storage.\n2. Persist a processing job reliably.\n3. Return acknowledgment to the client.\n4. Process image using background workers.\n5. Store the processed result.\n\nAPI acceptance rate = 1,000 uploads/sec\nWorker completion rate = 800 images/sec\n\nBacklog growth = 1,000 - 800\n               = 200 jobs/sec\n\nFaster API acceptance does not mean the complete workload is processed faster."
+        },
+        {
+          "type": "text",
+          "title": "9. Database Replication and Sharding",
+          "content": "Read replicas can distribute eligible database reads. Sharding can distribute different data partitions and associated operations across nodes. Both techniques require suitable routing, consistency guarantees and capacity planning."
+        },
+        {
+          "type": "text",
+          "title": "10. CDN and Network Optimization",
+          "content": "A CDN can serve eligible cached content without repeatedly contacting the origin. Compression, smaller payloads, connection reuse and efficient protocols can reduce network and processing work."
+        },
+        {
+          "type": "table",
+          "title": "Throughput Optimization Techniques",
+          "headers": ["Technique", "Primary Benefit"],
+          "rows": [
+            ["Vertical scaling", "Increase resources per instance"],
+            ["Horizontal scaling", "Increase aggregate processing capacity"],
+            ["Database indexing", "Reduce selected query costs"],
+            ["Caching", "Avoid repeated backend operations"],
+            ["Batch processing", "Reduce per-operation overhead"],
+            ["Connection pooling", "Reuse and bound connections"],
+            ["Parallel processing", "Distribute independent work"],
+            ["Asynchronous processing", "Separate synchronous and background workloads"],
+            ["Read replicas", "Distribute eligible read queries"],
+            ["Sharding", "Distribute data and processing workload"],
+            ["CDN", "Reduce origin workload"],
+            ["Compression", "Reduce network transfer volume"],
+            ["Pagination", "Reduce records processed per request"],
+            ["Algorithm optimization", "Reduce computational work"],
+            ["Backpressure", "Protect processing capacity from uncontrolled demand"],
+            ["Autoscaling", "Adjust provisioned resources according to demand"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Illustrative Before and After Optimization",
+          "headers": ["Metric", "Before", "After"],
+          "rows": [
+            ["Offered workload", "5,000 RPS", "5,000 RPS"],
+            ["Successful throughput", "2,000 RPS", "4,995 RPS"],
+            ["p95 latency", "800 ms", "180 ms"],
+            ["Database read QPS", "10,000", "2,000"],
+            ["Cache hit ratio", "0%", "90%"],
+            ["Error rate", "60%", "0.1%"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Calculate Throughput Improvement",
+          "content": "Old successful throughput = 2,000 RPS\nNew successful throughput = 4,995 RPS\n\nThroughput multiplier = 4,995 / 2,000\n                      = 2.4975x\n\nThroughput improvement:\n(4,995 - 2,000) / 2,000 x 100\n= 149.75%\n\nCompare equivalent workload and measurement conditions."
+        },
+        {
+          "type": "related-concepts",
+          "title": "Explore Scaling Techniques",
+          "items": [
+            {
+              "routeId": "concept-2",
+              "description": "Understand scalability, capacity estimation and scaling efficiency."
+            },
+            {
+              "routeId": "concept-3",
+              "description": "Understand vertical scaling and individual server resource upgrades."
+            },
+            {
+              "routeId": "concept-4",
+              "description": "Understand horizontal scaling, workload distribution and autoscaling."
+            },
+            {
+              "routeId": "concept-27",
+              "description": "Understand database selection, query patterns and database scaling strategies."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Optimization Consideration",
+          "content": "Higher throughput is useful only when the system continues to satisfy latency, correctness, durability and reliability requirements. Increasing completed work at the expense of unacceptable failures or data loss is not a successful optimization."
+        }
+      ]
+    },
+    {
+      "step": "Trade-offs",
+      "phase": "Limitations",
+      "title": "Throughput Bottlenecks, Saturation and Trade-offs",
+      "explanation": "Throughput is limited by available resources, shared dependencies, coordination costs and workload distribution. Excessive concurrency, uncontrolled queues, retries and poorly designed scaling policies can reduce effective processing capacity.",
+      "keyIdea": "Protect constrained resources and measure successful completions rather than assuming that more incoming traffic produces higher throughput.",
+      "takeaways": [
+        "Understand system bottlenecks",
+        "Understand resource utilization",
+        "Understand queue saturation",
+        "Understand backpressure",
+        "Understand rate limiting",
+        "Understand retry amplification",
+        "Understand batching trade-offs",
+        "Understand throughput degradation",
+        "Understand sustainable processing limits"
+      ],
+      "flows": [
+        {
+          "title": "Queue Saturation",
+          "flow": "Peak traffic > Queue > Bounded worker pool"
+        },
+        {
+          "title": "Shared Database Bottleneck",
+          "flow": "Clients > App A + App B + App C > Saturated database"
+        },
+        {
+          "title": "Excessive Concurrency",
+          "flow": "Concurrent requests > Resource contention > Reduced throughput"
+        },
+        {
+          "title": "Rate Limiting",
+          "flow": "Incoming requests > Rate limiter > Accepted requests + Rejected requests"
+        },
+        {
+          "title": "Backpressure",
+          "flow": "Worker saturation > Backpressure signal > Producer reduces workload"
+        },
+        {
+          "title": "Retry Storm",
+          "flow": "Failed requests > Uncontrolled retries > Increased dependency load > More failures"
+        },
+        {
+          "title": "Hot Partition",
+          "flow": "Uneven traffic > Shard router > Saturated shard + Underutilized shard"
+        },
+        {
+          "title": "Load Shedding",
+          "flow": "Excess traffic > Admission control > Critical work + Rejected excess work"
+        }
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "title": "1. System Throughput Bottleneck",
+          "content": "A bottleneck is a component that limits the effective processing capacity of the complete system. When every request requires operations from several components, the lowest effective capacity can limit overall throughput."
+        },
+        {
+          "type": "code",
+          "title": "Complete System Bottleneck Example",
+          "content": "API gateway capacity = 20,000 RPS\nApplication capacity = 10,000 RPS\nDatabase capacity = 6,000 QPS\n\nEach request requires three database queries.\n\nEffective database-supported capacity:\n6,000 / 3 = 2,000 RPS\n\nSimplified system capacity:\nmin(20,000, 10,000, 2,000)\n= 2,000 RPS\n\nAdding application servers alone does not improve this database-limited workload."
+        },
+        {
+          "type": "table",
+          "title": "Common Throughput Bottlenecks",
+          "headers": ["Bottleneck", "Symptoms", "Possible Optimization"],
+          "rows": [
+            ["CPU saturation", "High CPU usage and processing delays", "Optimize algorithms or increase compute capacity"],
+            ["Memory pressure", "Garbage collection and allocation failures", "Right-size memory and reduce allocations"],
+            ["Database saturation", "Slow queries and connection waiting", "Indexing, caching or database scaling"],
+            ["Storage IOPS", "High disk waiting time", "Improve storage performance"],
+            ["Network bandwidth", "Transfer slowdown and packet loss", "Reduce payloads or increase bandwidth"],
+            ["Shared locks", "Operations wait for serialized access", "Reduce contention or partition workload"],
+            ["Connection pools", "Requests wait for available connections", "Tune pools and reduce dependency workload"],
+            ["Message broker", "Growing producer or consumer backlog", "Scale broker and consumers appropriately"],
+            ["Hot partitions", "Uneven resource utilization", "Improve partition-key distribution"],
+            ["External API", "Quota exhaustion and timeouts", "Rate limiting, caching and quota management"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "2. Resource Utilization",
+          "content": "Resource utilization measures the fraction of available capacity currently used. As sustained demand approaches processing capacity, queueing delay may increase significantly. A target utilization should be selected using measured workload behavior."
+        },
+        {
+          "type": "code",
+          "title": "Simplified Utilization Calculation",
+          "content": "Processing capacity = 1,000 operations/sec\nCurrent workload = 700 operations/sec\n\nOffered load relative to capacity:\n700 / 1,000 x 100 = 70%\n\nRemaining theoretical capacity = 300 operations/sec\n\nThis is a simplified workload-capacity ratio, not necessarily measured CPU or memory utilization."
+        },
+        {
+          "type": "text",
+          "title": "3. Queueing Theory and Saturation",
+          "content": "When demand approaches sustainable service capacity, operations may spend increasing time waiting. Queueing models can help explain this behavior, although real production systems usually have more complex arrival patterns and service-time distributions."
+        },
+        {
+          "type": "code",
+          "title": "Simplified M/M/1 Queue Example",
+          "content": "Assume one server, Poisson arrivals, exponential service times and a stable queue.\n\nService rate = 100 requests/sec\n\nMean response time = 1 / (Service rate - Arrival rate)\n\nAt 50 arrivals/sec:\nW = 1 / (100 - 50) = 20 ms\n\nAt 90 arrivals/sec:\nW = 1 / (100 - 90) = 100 ms\n\nAt 99 arrivals/sec:\nW = 1 / (100 - 99) = 1 second\n\nAt arrival rate >= service rate, this idealized queue has no finite steady-state mean response time."
+        },
+        {
+          "type": "table",
+          "title": "Utilization and Queueing Example",
+          "headers": ["Utilization", "Mean Response Time in M/M/1 Example"],
+          "rows": [
+            ["10%", "11.11 ms"],
+            ["50%", "20 ms"],
+            ["70%", "33.33 ms"],
+            ["80%", "50 ms"],
+            ["90%", "100 ms"],
+            ["95%", "200 ms"],
+            ["99%", "1,000 ms"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "4. Backpressure",
+          "content": "Backpressure controls upstream production or request admission when downstream components cannot process additional work fast enough. It helps prevent uncontrolled queues and resource exhaustion."
+        },
+        {
+          "type": "text",
+          "title": "5. Rate Limiting",
+          "content": "Rate limiting restricts how much traffic a client, tenant or application can submit during a selected interval. It protects shared resources and can improve fairness, but it does not directly increase processing capacity."
+        },
+        {
+          "type": "code",
+          "title": "Rate Limiting Example",
+          "content": "Incoming traffic = 5,000 RPS\nSafe admission limit = 3,000 RPS\n\nAccepted traffic = 3,000 RPS\nExcess traffic = 2,000 RPS\n\nDepending on policy, excess requests may receive HTTP 429, be delayed or be rejected through another defined mechanism.\n\nAccepted requests must still satisfy completion and latency requirements."
+        },
+        {
+          "type": "text",
+          "title": "6. Load Shedding",
+          "content": "Load shedding intentionally rejects or removes selected work during overload to protect critical system functionality. The policy should preserve important operations and communicate failures clearly."
+        },
+        {
+          "type": "table",
+          "title": "Backpressure vs Rate Limiting vs Load Shedding",
+          "headers": ["Mechanism", "Purpose", "Example"],
+          "rows": [
+            ["Backpressure", "Reduce upstream workload based on downstream capacity", "Pause a producer when the consumer buffer is full"],
+            ["Rate limiting", "Enforce an allowed request rate", "Limit each client to 100 requests/sec"],
+            ["Load shedding", "Reject selected work during overload", "Reject optional operations while preserving critical processing"],
+            ["Bounded queue", "Limit waiting work", "Reject new jobs when the queue reaches its maximum size"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "7. Retry Amplification",
+          "content": "Retries create additional work. During dependency failures, uncontrolled retries can consume remaining processing capacity and make the original problem worse."
+        },
+        {
+          "type": "code",
+          "title": "Retry Amplification Calculation",
+          "content": "Original traffic = 1,000 requests/sec\nRequests requiring one retry = 20%\n\nAdditional retries = 1,000 x 0.20\n                   = 200 requests/sec\n\nTotal attempt rate = 1,000 + 200\n                   = 1,200 attempts/sec\n\nAttempt amplification = 1.2x\n\nMultiple retry layers can amplify traffic further.\nUse bounded retries, exponential backoff, jitter and overall deadlines."
+        },
+        {
+          "type": "text",
+          "title": "8. Batching Trade-offs",
+          "content": "Larger batches can improve throughput by reducing repeated setup costs. However, waiting for a batch to fill can increase individual operation latency, memory usage and recovery complexity."
+        },
+        {
+          "type": "table",
+          "title": "Throughput Optimization Trade-offs",
+          "headers": ["Technique", "Benefit", "Trade-off"],
+          "rows": [
+            ["Batching", "Higher processing efficiency", "Additional waiting time"],
+            ["Parallel processing", "More concurrent work", "Resource contention"],
+            ["Caching", "Reduced backend workload", "Stale data and memory cost"],
+            ["Indexing", "Faster selected reads", "Write amplification and storage"],
+            ["Replication", "More eligible read capacity", "Replication overhead and lag"],
+            ["Sharding", "Higher aggregate capacity", "Routing and coordination complexity"],
+            ["Asynchronous processing", "Faster synchronous acceptance", "Delayed background completion"],
+            ["Compression", "Reduced network transfer", "CPU overhead"],
+            ["Connection pooling", "Connection reuse", "Waiting when the pool is exhausted"],
+            ["Autoscaling", "Adjust capacity to demand", "Startup delay and scaling instability"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "9. Throughput Collapse",
+          "content": "Throughput collapse occurs when additional offered workload causes the system to complete fewer useful operations. Excessive context switching, memory pressure, lock contention, timeouts and retries may consume resources without producing useful results."
+        },
+        {
+          "type": "table",
+          "title": "Illustrative Throughput Collapse",
+          "headers": ["Offered Workload", "Successful Throughput"],
+          "rows": [
+            ["1,000 RPS", "1,000 RPS"],
+            ["2,000 RPS", "2,000 RPS"],
+            ["4,000 RPS", "3,900 RPS"],
+            ["6,000 RPS", "4,000 RPS"],
+            ["8,000 RPS", "3,500 RPS"],
+            ["10,000 RPS", "2,000 RPS"]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Common Throughput Mistakes",
+          "items": [
+            "Treating incoming RPS as successful throughput",
+            "Using average traffic for peak capacity planning",
+            "Ignoring failed and rejected requests",
+            "Ignoring database query amplification",
+            "Assuming throughput increases linearly with instance count",
+            "Increasing concurrency without measuring resource saturation",
+            "Using unbounded queues",
+            "Ignoring background job completion rates",
+            "Retrying without appropriate limits",
+            "Ignoring hot partitions",
+            "Comparing benchmarks with different request sizes",
+            "Ignoring latency percentiles",
+            "Ignoring correctness and durability requirements",
+            "Scaling application servers while shared dependencies remain saturated"
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Overload Protection Principle",
+          "content": "A production system should handle excess demand predictably. Bounded queues, admission control, suitable rate limits and graceful degradation help preserve useful throughput instead of allowing uncontrolled overload to affect the entire system."
+        }
+      ]
+    },
+    {
+      "step": "Summary",
+      "phase": "Reference",
+      "title": "Throughput — Complete Technical Reference",
+      "explanation": "Throughput measures completed work per unit of time. Effective throughput engineering combines workload estimation, capacity measurement, bottleneck analysis, resource optimization, load testing and overload protection.",
+      "keyIdea": "Measure workload, identify sustainable capacity, optimize bottlenecks and validate successful throughput.",
+      "takeaways": [
+        "Measure incoming and completed work separately",
+        "Estimate average and peak request rates",
+        "Calculate read and write workloads",
+        "Account for internal request amplification",
+        "Calculate concurrency and queue capacity",
+        "Identify the limiting component",
+        "Measure sustainable throughput",
+        "Validate performance using representative workloads",
+        "Balance throughput with latency and reliability"
+      ],
+      "flows": [
+        {
+          "title": "Throughput Reference",
+          "flow": "Requests > Worker pool > Completed ops"
+        },
+        {
+          "title": "Capacity Planning",
+          "flow": "User workload > Peak RPS > Dependency workload > Infrastructure capacity"
+        },
+        {
+          "title": "Optimization Workflow",
+          "flow": "Measure baseline > Identify bottleneck > Optimize resource > Retest"
+        },
+        {
+          "title": "Load Testing",
+          "flow": "Load generator > Application > Successful throughput + Latency + Errors"
+        },
+        {
+          "title": "Production Monitoring",
+          "flow": "Application metrics > Monitoring > Capacity analysis > Scaling decision"
+        },
+        {
+          "title": "Overload Protection",
+          "flow": "Incoming workload > Admission control > Bounded queue > Worker pool"
+        }
+      ],
+      "sections": [
+        {
+          "type": "table",
+          "title": "Throughput Quick Technical Reference",
+          "headers": ["Concept", "Meaning"],
+          "rows": [
+            ["Throughput", "Completed work per unit time"],
+            ["Successful throughput", "Successfully completed work per unit time"],
+            ["Arrival rate", "Incoming work per unit time"],
+            ["Completion rate", "Operations finishing per unit time"],
+            ["RPS", "Requests per second"],
+            ["QPS", "Queries per second"],
+            ["TPS", "Transactions per second"],
+            ["IOPS", "Storage input/output operations per second"],
+            ["Average throughput", "Completion rate across a selected interval"],
+            ["Peak throughput", "Highest completion rate over a defined interval"],
+            ["Sustainable throughput", "Processing rate maintained within requirements"],
+            ["Concurrency", "Number of operations in progress"],
+            ["Bandwidth", "Available data transfer capacity"],
+            ["Goodput", "Useful application data successfully transferred per unit time"],
+            ["Bottleneck", "Component limiting effective system capacity"],
+            ["Backpressure", "Reduce upstream work when downstream capacity is constrained"],
+            ["Rate limiting", "Restrict permitted workload"],
+            ["Load shedding", "Reject selected work to protect system functionality"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Important Throughput Formulas",
+          "headers": ["Metric", "Formula"],
+          "rows": [
+            ["Throughput", "Completed operations / Duration in seconds"],
+            ["Daily requests", "DAU x Requests per user per day"],
+            ["Average RPS", "Daily requests / 86,400"],
+            ["Peak RPS estimate", "Average RPS x Peak multiplier"],
+            ["Peak-hour RPS", "Requests during peak hour / 3,600"],
+            ["Daily requests from constant RPS", "RPS x 86,400"],
+            ["Monthly requests from constant RPS", "RPS x 86,400 x Days"],
+            ["Read RPS", "Total RPS x Read fraction"],
+            ["Write RPS", "Total RPS x Write fraction"],
+            ["Read/write ratio", "Read count / Write count"],
+            ["Database QPS estimate", "Request rate x Average queries per request"],
+            ["Cache hit rate", "Cache lookups/sec x Hit ratio"],
+            ["Cache miss rate", "Cache lookups/sec x (1 - Hit ratio)"],
+            ["Average concurrency", "Throughput x Average time in seconds"],
+            ["Throughput from concurrency", "Average concurrency / Average time in seconds"],
+            ["Payload throughput", "Operations/sec x Average payload size"],
+            ["Bits per second", "Bytes per second x 8"],
+            ["Storage data rate", "IOPS x Average operation size"],
+            ["Safe instance capacity", "Tested capacity x Planning utilization factor"],
+            ["Required instances", "ceil(Peak workload / Safe instance capacity)"],
+            ["Aggregate worker capacity", "Worker count x Safe capacity per worker"],
+            ["Queue growth rate", "Accepted arrival rate - Departure rate"],
+            ["Backlog growth", "Net queue growth rate x Duration"],
+            ["Queue drain time", "Backlog / (Processing rate - Arrival rate), when positive"],
+            ["Scaling efficiency", "Actual speedup / Resource-count multiplier x 100"],
+            ["Throughput improvement", "(New throughput - Old throughput) / Old throughput x 100"],
+            ["Success rate", "Successful operations / Measured operations x 100"],
+            ["Cost per million requests", "Total cost / Successful request count x 1,000,000"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Throughput Monitoring Metrics",
+          "headers": ["Metric", "Purpose"],
+          "rows": [
+            ["Incoming RPS", "Measure offered workload"],
+            ["Accepted RPS", "Measure admitted workload"],
+            ["Successful RPS", "Measure useful completed work"],
+            ["Error rate", "Identify unsuccessful processing"],
+            ["Rejection rate", "Identify admission-control behavior"],
+            ["p50 latency", "Measure typical operation duration"],
+            ["p95 and p99 latency", "Identify slower requests"],
+            ["Concurrent requests", "Measure in-flight workload"],
+            ["CPU utilization", "Identify compute saturation"],
+            ["Memory utilization", "Identify memory pressure"],
+            ["Database QPS and TPS", "Measure database workload"],
+            ["Database connection usage", "Identify connection limitations"],
+            ["Storage IOPS", "Measure storage operation rate"],
+            ["Network throughput", "Measure data transfer rates"],
+            ["Cache hit ratio", "Measure repeated-work reduction"],
+            ["Queue depth", "Measure waiting work"],
+            ["Oldest message age", "Identify delayed processing"],
+            ["Consumer lag", "Measure unprocessed event backlog"],
+            ["Retry rate", "Identify repeated work"],
+            ["Cost per request", "Evaluate infrastructure efficiency"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Performance Testing",
+          "content": "Performance testing evaluates how a system behaves under different workload conditions. A useful test records offered workload, successful throughput, latency, errors, resource utilization and dependency performance together."
+        },
+        {
+          "type": "table",
+          "title": "Types of Performance Tests",
+          "headers": ["Test", "Purpose"],
+          "rows": [
+            ["Baseline test", "Measure initial performance"],
+            ["Load test", "Validate expected normal and peak workload"],
+            ["Stress test", "Identify capacity and failure behavior beyond expected load"],
+            ["Spike test", "Evaluate sudden changes in demand"],
+            ["Soak test", "Evaluate sustained workload and long-running resource issues"],
+            ["Scalability test", "Measure capacity improvement as resources increase"],
+            ["Failure test", "Validate throughput during component failures"],
+            ["Recovery test", "Measure how the system returns to normal operation"]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Open vs Closed Load Testing Models",
+          "headers": ["Feature", "Open Workload Model", "Closed Workload Model"],
+          "rows": [
+            ["Traffic generation", "Arrivals scheduled independently of completions", "Users wait before beginning subsequent operations"],
+            ["Example", "500 incoming requests/sec", "100 concurrent virtual users"],
+            ["When useful", "Model external traffic arrival rates", "Model interactive user sessions"],
+            ["Overload behavior", "Offered traffic can remain high", "Generated request rate may fall as latency increases"],
+            ["Measurement concern", "Load generator must sustain scheduled arrivals", "May hide overload when slower responses reduce generated traffic"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "k6 Throughput Load Test",
+          "content": "import http from 'k6/http';\nimport { check } from 'k6';\n\nexport const options = {\n  scenarios: {\n    api_traffic: {\n      executor: 'constant-arrival-rate',\n      rate: 500,\n      timeUnit: '1s',\n      duration: '1m',\n      preAllocatedVUs: 100,\n      maxVUs: 500\n    }\n  },\n  thresholds: {\n    http_req_duration: ['p(95)<200'],\n    http_req_failed: ['rate<0.01'],\n    checks: ['rate>0.99'],\n    dropped_iterations: ['count==0']\n  }\n};\n\nexport default function () {\n  const response = http.get(\n    'http://localhost:3000/api/v1/posts'\n  );\n\n  check(response, {\n    'status is 200': (res) => res.status === 200\n  });\n}\n\n// Run against an application you control.\n// k6 run throughput.js\n\n// The test schedules 500 iterations/sec.\n// Each iteration performs one HTTP request.\n// Verify achieved throughput and dropped iterations."
+        },
+        {
+          "type": "table",
+          "title": "Illustrative Load Test Results",
+          "headers": ["Offered RPS", "Successful RPS", "p95 Latency", "Error Rate"],
+          "rows": [
+            ["500", "500", "45 ms", "0%"],
+            ["1,000", "1,000", "80 ms", "0%"],
+            ["2,000", "1,998", "150 ms", "0.1%"],
+            ["3,000", "2,850", "400 ms", "5%"],
+            ["4,000", "3,000", "1,200 ms", "25%"]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Interpret Load Test Results",
+          "content": "If the performance target is p95 below 200 ms and errors below 1%, the illustrative 2,000 RPS workload satisfies both conditions. The 3,000 and 4,000 RPS workloads exceed the acceptable limits even though they produce higher successful throughput."
+        },
+        {
+          "type": "code",
+          "title": "Throughput Cost Efficiency Example",
+          "content": "Monthly infrastructure cost = INR 40,000\nSuccessful monthly requests = 100 million\n\nCost per million requests:\n40,000 / 100,000,000 x 1,000,000\n= INR 400 per million requests\n\nAfter optimization:\nMonthly infrastructure cost = INR 30,000\nSuccessful monthly requests = 100 million\n\nNew cost per million requests = INR 300\n\nCost reduction = (400 - 300) / 400 x 100\n               = 25%\n\nThese are hypothetical infrastructure costs."
+        },
+        {
+          "type": "code",
+          "title": "Complete Throughput Requirement Example",
+          "content": "System: Instagram-like Newsfeed\nOperation: GET /api/v1/feed\n\nWorkload:\n- Daily active users: 1 million\n- Average requests per user/day: 100\n- Daily requests: 100 million\n- Estimated average traffic: 1,157.41 RPS\n- Peak planning traffic: 6,000 RPS\n\nPerformance targets:\n- Sustain 6,000 incoming RPS\n- Successful request rate above 99.9%\n- p95 latency below 2 seconds\n- p99 latency below 3 seconds\n\nValidation:\n- Representative feed payloads\n- Representative cache hit ratio\n- Database and dependency workload\n- Sustained peak-load testing\n- Instance failure testing\n- Controlled overload behavior"
+        },
+        {
+          "type": "table",
+          "title": "Throughput Engineering Across Architecture Layers",
+          "headers": ["Layer", "What to Estimate"],
+          "rows": [
+            ["API gateway", "Incoming RPS and admission limits"],
+            ["Load balancer", "Connection and request-handling capacity"],
+            ["Application server", "Safe RPS per instance"],
+            ["Database", "Query and transaction rates"],
+            ["Cache", "Lookup and update operations per second"],
+            ["Message broker", "Message ingestion and delivery rates"],
+            ["Background workers", "Completed jobs per second"],
+            ["Object storage", "Request rates and data transfer volume"],
+            ["CDN", "Delivery throughput and origin miss workload"],
+            ["Network", "Ingress and egress data rates"],
+            ["External services", "Request quotas and sustainable operation rates"]
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Throughput Optimization Workflow",
+          "content": "Define workload and measurement boundaries\n                |\n                v\nEstimate average and peak traffic\n                |\n                v\nMeasure successful throughput and latency\n                |\n                v\nInspect resource utilization and queues\n                |\n                v\nIdentify the limiting component\n                |\n                v\nOptimize or scale the constrained resource\n                |\n                v\nRepeat representative load tests\n                |\n                v\nValidate failure and overload behavior\n                |\n                v\nCompare throughput, latency, errors and cost"
+        },
+        {
+          "type": "list",
+          "title": "Production Throughput Checklist",
+          "items": [
+            "Define the operation being measured",
+            "Define the measurement interval",
+            "Estimate current and future workload",
+            "Estimate average and peak traffic separately",
+            "Calculate read and write operation rates",
+            "Account for internal service calls",
+            "Account for database query amplification",
+            "Account for cache hits and misses",
+            "Account for retries and background operations",
+            "Estimate network and storage throughput",
+            "Calculate sustainable server capacity",
+            "Calculate required instance count",
+            "Provide appropriate failure headroom",
+            "Measure successful completions",
+            "Monitor latency percentiles",
+            "Monitor error and rejection rates",
+            "Monitor queue depth and message age",
+            "Identify resource saturation",
+            "Configure suitable rate limits and backpressure",
+            "Validate representative peak workload",
+            "Evaluate infrastructure costs",
+            "Verify data correctness and durability"
+          ]
+        },
+        {
+          "type": "related-concepts",
+          "title": "Continue with Related Technical References",
+          "items": [
+            {
+              "routeId": "concept-0",
+              "description": "Latency, response times, percentile measurements and optimization."
+            },
+            {
+              "routeId": "concept-2",
+              "description": "Scalability, capacity estimation and architectural bottlenecks."
+            },
+            {
+              "routeId": "concept-3",
+              "description": "Vertical scaling, CPU, memory and hardware capacity."
+            },
+            {
+              "routeId": "concept-4",
+              "description": "Horizontal scaling, autoscaling and distributed processing."
+            },
+            {
+              "routeId": "concept-27",
+              "description": "SQL and NoSQL database workload selection and optimization."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Final Summary",
+          "content": "Throughput determines how much useful work a system completes within a given time interval. A well-designed system maintains sufficient sustainable throughput while meeting latency, correctness, availability, durability and cost requirements. Always measure actual successful operations and optimize the real bottleneck."
+        }
+      ]
+    }
+  ]
+}

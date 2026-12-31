@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-7",
+  "title": "API · Add property",
+  "group": "API Design",
+  "subtitle": "Airbnb System Design · API Design",
+  "scenes": [
+    {
+      "step": "Create listing",
+      "phase": "API Design",
+      "title": "Create listing",
+      "explanation": "Accept validated location, description, price, available dates, amenities and uploaded image references.",
+      "keyIdea": "Use authenticated owner identity rather than trusting owner_id from the body.",
+      "takeaways": [
+        "Accept validated location, description, price, available dates, amenities and uploaded image references.",
+        "Use authenticated owner identity rather than trusting owner_id from the body."
+      ],
+      "flow": "Owner > POST /v1/properties > Property service > DB",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Issue short-lived authorized upload URLs; persist object IDs after validating completed uploads."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 9–10."
+        }
+      ]
+    },
+    {
+      "step": "Upload assets",
+      "phase": "API Design",
+      "title": "Upload assets",
+      "explanation": "Issue short-lived authorized upload URLs; persist object IDs after validating completed uploads.",
+      "keyIdea": "Use authenticated owner identity rather than trusting owner_id from the body.",
+      "takeaways": [
+        "Issue short-lived authorized upload URLs; persist object IDs after validating completed uploads.",
+        "Use authenticated owner identity rather than trusting owner_id from the body."
+      ],
+      "flow": "Owner > Upload URL > Object storage",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Accept validated location, description, price, available dates, amenities and uploaded image references."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 9–10."
+        }
+      ]
+    }
+  ]
+}

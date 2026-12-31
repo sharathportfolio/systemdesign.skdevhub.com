@@ -1,0 +1,8 @@
+[
+  "Today’s load may not fit tomorrow",
+  "Apply compound annual growth to the daily request baseline.",
+  "Use the peak multiplier to translate projected demand into future peak RPS.",
+  "Growth is a scenario, not a forecast; revisit assumptions with observed demand.",
+  "Current traffic|Annual growth|Future traffic",
+  "Projected daily requests"
+]

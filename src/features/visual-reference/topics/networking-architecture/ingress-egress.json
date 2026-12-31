@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "Ingress & egress",
+  "subtitle": "Data entering and leaving a system; estimate them separately.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Ingress & egress matters",
+      "Traffic estimates often ignore one transfer direction or mix bits and bytes.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Data entering and leaving a system; estimate them separately.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Application"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Ingress & egress works",
+      "Ingress and egress volumes depend on payload size and operation rate.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Upload > Service > Download"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Ingress & egress",
+      "At 1000 responses/s of 10 decimal KB each, payload egress is 10 MB/s or 80 Mb/s before protocol overhead.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "At 1000 responses/s of 10 decimal KB each, payload egress is 10 MB/s or 80 Mb/s before protocol overhead.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "1000 req/s > 10 KB response > 10 MB/s egress"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Model ingress and egress independently and account for overhead, region transfer and cache hits.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Model ingress and egress independently and account for overhead, region transfer and cache hits.",
+        "Measure the effect with a representative workload."
+      ],
+      "Service > Compress response > Reduced egress"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Estimate directions independently; costs and limits vary by provider and route.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Estimate directions independently; costs and limits vary by provider and route.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Service > Network link > External region"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Ingress & egress — technical summary",
+      "Ingress and egress volumes depend on payload size and operation rate. Model ingress and egress independently and account for overhead, region transfer and cache hits.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Traffic estimates often ignore one transfer direction or mix bits and bytes.",
+        "Ingress and egress volumes depend on payload size and operation rate.",
+        "Estimate directions independently; costs and limits vary by provider and route."
+      ],
+      "Upload > Service > Download"
+    ]
+  ],
+  "routeId": "concept-26"
+}

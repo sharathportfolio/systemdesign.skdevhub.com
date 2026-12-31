@@ -1,0 +1,3 @@
+import { field, num, short, bytes, dur, rows, adv, type CalculatorDefinition } from '../shared/formula-utils.ts';
+const definition: CalculatorDefinition = adv('Replication overhead', 'Calculate storage copies and overhead.', [field('gb', 'Logical data GB', 1000), field('copies', 'Total copies', 3, 1, undefined, true), field('over', 'Overhead %', 20)], v => [['Provisioned storage', bytes(v.gb * 1e9 * v.copies * (1 + v.over / 100))], ['Extra above logical', bytes(v.gb * 1e9 * (v.copies * (1 + v.over / 100) - 1))]], 'Provisioned = logical × copies × (1 + overhead/100)', 'Includes only specified overhead; backups may be separate.');
+export default definition;

@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "LRU & LFU",
+  "subtitle": "Evict less recently or less frequently used entries respectively.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why LRU & LFU matters",
+      "A cache with limited space needs to decide which entries to remove.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Evict less recently or less frequently used entries respectively.",
+        "Compare the starting state with the next scene."
+      ],
+      "Cache full > New entry"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How LRU & LFU works",
+      "LRU uses recency; LFU uses frequency to choose eviction candidates.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "LRU > Least recent entry"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of LRU & LFU",
+      "LRU favors recent use; LFU favors frequent use, with implementation-specific approximations.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "LRU favors recent use; LFU favors frequent use, with implementation-specific approximations.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Full cache > LRU candidate + LFU candidate"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Evaluate both policies with representative access patterns; frequency may need aging when popularity changes.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Evaluate both policies with representative access patterns; frequency may need aging when popularity changes.",
+        "Measure the effect with a representative workload."
+      ],
+      "Access trace > Compare policies > Better hit ratio"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Actual implementations may approximate these policies; workload locality determines usefulness.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Actual implementations may approximate these policies; workload locality determines usefulness.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "LFU > Least frequent entry"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "LRU & LFU — technical summary",
+      "LRU uses recency; LFU uses frequency to choose eviction candidates. Evaluate both policies with representative access patterns; frequency may need aging when popularity changes.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A cache with limited space needs to decide which entries to remove.",
+        "LRU uses recency; LFU uses frequency to choose eviction candidates.",
+        "Actual implementations may approximate these policies; workload locality determines usefulness."
+      ],
+      "LRU > Least recent entry"
+    ]
+  ],
+  "routeId": "concept-48"
+}

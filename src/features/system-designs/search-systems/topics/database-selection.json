@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-13",
+  "title": "Database selection",
+  "group": "Deep Dive",
+  "subtitle": "Search Systems Design · Deep Dive",
+  "scenes": [
+    {
+      "step": "Source documents",
+      "phase": "Deep Dive",
+      "title": "Source documents",
+      "explanation": "ID lookups can suit a partitioned document/key-value store.",
+      "keyIdea": "Choose by access patterns, durability, cost and measured performance.",
+      "takeaways": [
+        "ID lookups can suit a partitioned document/key-value store.",
+        "Choose by access patterns, durability, cost and measured performance."
+      ],
+      "flow": "Post ID > Document store",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "An inverted index is more appropriate for ranked text search than a raw key-value data model alone."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 20–21."
+        }
+      ]
+    },
+    {
+      "step": "Search index",
+      "phase": "Deep Dive",
+      "title": "Search index",
+      "explanation": "An inverted index is more appropriate for ranked text search than a raw key-value data model alone.",
+      "keyIdea": "Choose by access patterns, durability, cost and measured performance.",
+      "takeaways": [
+        "An inverted index is more appropriate for ranked text search than a raw key-value data model alone.",
+        "Choose by access patterns, durability, cost and measured performance."
+      ],
+      "flow": "Search terms > Search engine > Matching IDs",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "ID lookups can suit a partitioned document/key-value store."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 20–21."
+        }
+      ]
+    }
+  ]
+}

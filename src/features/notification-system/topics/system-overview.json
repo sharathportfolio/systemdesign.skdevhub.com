@@ -1,0 +1,49 @@
+{
+  "id": "generic",
+  "routeId": "ntf-0",
+  "group": "Introduction",
+  "title": "01. System overview",
+  "subtitle": "Deliver timely notifications from multiple client applications.",
+  "scenes": [
+    {
+      "step": "Overview",
+      "phase": "Concept",
+      "title": "Overview",
+      "explanation": "Separate the systems that produce events from the people who receive notifications.",
+      "keyIdea": "Deliver timely notifications from multiple client applications.",
+      "takeaways": [
+        "Client: a service requesting a notification. User: the recipient.",
+        "SMS, email and app push notifications.",
+        "Accept, validate, prioritize, filter and deliver notification requests."
+      ],
+      "flow": "Client apps > Notification system > SMS + Email + iOS push + Android push",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 2–4"
+        }
+      ]
+    },
+    {
+      "step": "Delivery",
+      "phase": "Concept",
+      "title": "Delivery",
+      "explanation": "Use channel-specific delivery mechanisms.",
+      "keyIdea": "Deliver timely notifications from multiple client applications.",
+      "takeaways": [
+        "Client: a service requesting a notification. User: the recipient.",
+        "SMS, email and app push notifications.",
+        "Accept, validate, prioritize, filter and deliver notification requests."
+      ],
+      "flow": "Application event > Notification handler > Delivery provider > Recipient",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 2–4"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-4",
+  "title": "Storage",
+  "group": "Capacity Estimation",
+  "subtitle": "Airbnb System Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Property payload",
+      "phase": "Capacity Estimation",
+      "title": "Property payload",
+      "explanation": "500 KB per listing (450 KB images, 50 KB other data). Counting every create/update as new full data gives ~14.29 GB/day.",
+      "keyIdea": "Updates may overwrite existing objects; count retention/versioning and replicas explicitly.",
+      "takeaways": [
+        "500 KB per listing (450 KB images, 50 KB other data). Counting every create/update as new full data gives ~14.29 GB/day.",
+        "Updates may overwrite existing objects; count retention/versioning and replicas explicitly."
+      ],
+      "flow": "Listing > Metadata DB + Object storage",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "1 KB per booking gives ~326.67 MB/day; total ~14.61 GB/day under full-copy assumptions."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 5–6."
+        }
+      ]
+    },
+    {
+      "step": "Booking payload",
+      "phase": "Capacity Estimation",
+      "title": "Booking payload",
+      "explanation": "1 KB per booking gives ~326.67 MB/day; total ~14.61 GB/day under full-copy assumptions.",
+      "keyIdea": "Updates may overwrite existing objects; count retention/versioning and replicas explicitly.",
+      "takeaways": [
+        "1 KB per booking gives ~326.67 MB/day; total ~14.61 GB/day under full-copy assumptions.",
+        "Updates may overwrite existing objects; count retention/versioning and replicas explicitly."
+      ],
+      "flow": "New bookings > Booking DB > Retention",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "500 KB per listing (450 KB images, 50 KB other data). Counting every create/update as new full data gives ~14.29 GB/day."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 5–6."
+        }
+      ]
+    }
+  ]
+}

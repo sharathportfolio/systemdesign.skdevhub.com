@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-distributed-logging-9",
+  "title": "Final architecture",
+  "group": "Distributed Logging System",
+  "subtitle": "Collect, process, search and retain logs across services.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Final architecture",
+      "explanation": "Separate collection, processing, storage and query. Enforce tenant access, retention and sensitive-data redaction.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Separate collection, processing, storage and query. Enforce tenant access, retention and sensitive-data redaction.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Service > Agent > Kafka > Flink > Search index > Dashboard; Flink > Metrics store > Alert evaluator"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Final architecture",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Service > Agent > Kafka > Flink > Search index > Dashboard; Flink > Metrics store > Alert evaluator"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "generic",
+  "routeId": "ntf-15",
+  "group": "High-Level Design",
+  "title": "16. Channel-specific delivery",
+  "subtitle": "Separate channel adapters and provider dependencies.",
+  "scenes": [
+    {
+      "step": "iOS push",
+      "phase": "Concept",
+      "title": "iOS push",
+      "explanation": "Use platform-specific sender.",
+      "keyIdea": "Separate channel adapters and provider dependencies.",
+      "takeaways": [
+        "Protocols, payload formats, capacity and errors differ by channel.",
+        "Independent concurrency limits, retry rules, credential storage and provider receipts."
+      ],
+      "flow": "Channel router > iOS sender > APNs > iOS device",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 24–28"
+        }
+      ]
+    },
+    {
+      "step": "Android push",
+      "phase": "Concept",
+      "title": "Android push",
+      "explanation": "Use Android delivery adapter.",
+      "keyIdea": "Separate channel adapters and provider dependencies.",
+      "takeaways": [
+        "Protocols, payload formats, capacity and errors differ by channel.",
+        "Independent concurrency limits, retry rules, credential storage and provider receipts."
+      ],
+      "flow": "Channel router > Android sender > FCM > Android device",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 24–28"
+        }
+      ]
+    },
+    {
+      "step": "SMS",
+      "phase": "Concept",
+      "title": "SMS",
+      "explanation": "Use a dedicated SMS sender.",
+      "keyIdea": "Separate channel adapters and provider dependencies.",
+      "takeaways": [
+        "Protocols, payload formats, capacity and errors differ by channel.",
+        "Independent concurrency limits, retry rules, credential storage and provider receipts."
+      ],
+      "flow": "Channel router > SMS sender > Twilio > Mobile phone",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 24–28"
+        }
+      ]
+    },
+    {
+      "step": "Email",
+      "phase": "Concept",
+      "title": "Email",
+      "explanation": "Use a dedicated email adapter.",
+      "keyIdea": "Separate channel adapters and provider dependencies.",
+      "takeaways": [
+        "Protocols, payload formats, capacity and errors differ by channel.",
+        "Independent concurrency limits, retry rules, credential storage and provider receipts."
+      ],
+      "flow": "Channel router > Email sender > Email provider > Inbox",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 24–28"
+        }
+      ]
+    }
+  ]
+}

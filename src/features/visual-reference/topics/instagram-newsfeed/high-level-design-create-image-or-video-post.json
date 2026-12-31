@@ -1,0 +1,74 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "16. High-Level Design — Create Image or Video Post",
+  "subtitle": "Instagram Newsfeed · Chapter 16 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Avoid proxying large uploads",
+      "Sending image and video bytes through application servers consumes bandwidth and resources.",
+      "Use a separate direct-upload path.",
+      [
+        "Use a separate direct-upload path."
+      ],
+      "Client > Application server > Object storage",
+      null,
+      null
+    ],
+    [
+      "Sign",
+      "Concept",
+      "Request a temporary upload URL",
+      "Client requests an upload URL via API Gateway; Pre-Signed URL Service generates temporary authorized permission.",
+      "Permission is limited to the authorized storage operation and object.",
+      [
+        "Permission is limited to the authorized storage operation and object."
+      ],
+      "Client > API gateway > URL service > Signed URL",
+      null,
+      null
+    ],
+    [
+      "Upload",
+      "Example",
+      "Upload directly to storage",
+      "Client uploads the file to Object Storage using the signed URL and receives an object reference.",
+      "The application does not proxy the full media file.",
+      [
+        "The application does not proxy the full media file."
+      ],
+      "Client > Signed upload > Object storage",
+      null,
+      null
+    ],
+    [
+      "Post",
+      "Example",
+      "Save metadata and publish an event",
+      "Client calls the post API with the media reference; Post Writer saves metadata and publishes a post-created event.",
+      "The reference must identify an uploaded object the caller is allowed to use.",
+      [
+        "The reference must identify an uploaded object the caller is allowed to use."
+      ],
+      "Client > Post writer > Posts DB > Message queue",
+      null,
+      null
+    ],
+    [
+      "Feed",
+      "Reference",
+      "Distribute the media post",
+      "Newsfeed Generator consumes the event and prepares followers' feed entries. Media is delivered separately.",
+      "Upload, post metadata and distribution are distinct paths.",
+      [
+        "Upload, post metadata and distribution are distinct paths."
+      ],
+      "Message queue > Feed generator > Feeds DB > Feed cache",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-15"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-17",
+  "title": "HLD · Online status",
+  "group": "High-Level Design",
+  "subtitle": "WhatsApp System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Presence updates",
+      "phase": "High-Level Design",
+      "title": "Presence updates",
+      "explanation": "Use expiry to detect missing heartbeats; record last activity deliberately.",
+      "keyIdea": "Presence is approximate, not a strict current truth.",
+      "takeaways": [
+        "Use expiry to detect missing heartbeats; record last activity deliberately.",
+        "Presence is approximate, not a strict current truth."
+      ],
+      "flow": "Client > Heartbeats > Lease cache > Online",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Publish only authorized presence updates to subscribed users."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 31–33."
+        }
+      ]
+    },
+    {
+      "step": "Read status",
+      "phase": "High-Level Design",
+      "title": "Read status",
+      "explanation": "Publish only authorized presence updates to subscribed users.",
+      "keyIdea": "Presence is approximate, not a strict current truth.",
+      "takeaways": [
+        "Publish only authorized presence updates to subscribed users.",
+        "Presence is approximate, not a strict current truth."
+      ],
+      "flow": "Observer > Presence service > Privacy check > Online or last seen",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use expiry to detect missing heartbeats; record last activity deliberately."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 31–33."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-20",
+  "title": "Final architecture & trade-offs",
+  "group": "Trade-offs & Validation",
+  "subtitle": "Airbnb System Design · Trade-offs & Validation",
+  "scenes": [
+    {
+      "step": "Complete topology",
+      "phase": "Trade-offs & Validation",
+      "title": "Complete topology",
+      "explanation": "Separate authoritative inventory from search, listings, payment and delivery.",
+      "keyIdea": "Validate overlapping dates, concurrency, recovery and cost before calling the design production-ready.",
+      "takeaways": [
+        "Separate authoritative inventory from search, listings, payment and delivery.",
+        "Validate overlapping dates, concurrency, recovery and cost before calling the design production-ready."
+      ],
+      "flow": "Owner > Gateway > Property service > Property DB > Outbox > Search index; Guest > Gateway > Search service > Search index; Gateway > Booking service > Inventory DB; Booking service > Payment provider; Owner > Object storage > CDN",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Handle duplicate webhooks, expired holds, index delay and failed notifications."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Engineering extension: design validation and trade-offs."
+        }
+      ]
+    },
+    {
+      "step": "Failure recovery",
+      "phase": "Trade-offs & Validation",
+      "title": "Failure recovery",
+      "explanation": "Handle duplicate webhooks, expired holds, index delay and failed notifications.",
+      "keyIdea": "Validate overlapping dates, concurrency, recovery and cost before calling the design production-ready.",
+      "takeaways": [
+        "Handle duplicate webhooks, expired holds, index delay and failed notifications.",
+        "Validate overlapping dates, concurrency, recovery and cost before calling the design production-ready."
+      ],
+      "flow": "Payment callback > Booking service > Inventory transaction > Outbox > Search index + Notification service",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Separate authoritative inventory from search, listings, payment and delivery."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Engineering extension: design validation and trade-offs."
+        }
+      ]
+    }
+  ]
+}

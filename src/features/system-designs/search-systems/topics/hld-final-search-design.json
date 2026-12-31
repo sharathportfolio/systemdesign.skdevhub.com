@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-12",
+  "title": "HLD · Final search design",
+  "group": "High-Level Design",
+  "subtitle": "Search Systems Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Query path",
+      "phase": "High-Level Design",
+      "title": "Query path",
+      "explanation": "Normalize, correct if needed, query shards and merge ranked results. Hydrate authorized documents.",
+      "keyIdea": "Monitor p95/p99, cache hit rate, indexing lag and failed shard queries.",
+      "takeaways": [
+        "Normalize, correct if needed, query shards and merge ranked results. Hydrate authorized documents.",
+        "Monitor p95/p99, cache hit rate, indexing lag and failed shard queries."
+      ],
+      "flow": "User > Gateway > Search service > Query cache > Index shards > Result merge > User; Search service > Query correction",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use asynchronous indexing with retries, versions and tombstones for deletions."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 18–19."
+        }
+      ]
+    },
+    {
+      "step": "Write path",
+      "phase": "High-Level Design",
+      "title": "Write path",
+      "explanation": "Use asynchronous indexing with retries, versions and tombstones for deletions.",
+      "keyIdea": "Monitor p95/p99, cache hit rate, indexing lag and failed shard queries.",
+      "takeaways": [
+        "Use asynchronous indexing with retries, versions and tombstones for deletions.",
+        "Monitor p95/p99, cache hit rate, indexing lag and failed shard queries."
+      ],
+      "flow": "Post service > Document DB > Outbox > Index workers > Search index",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Normalize, correct if needed, query shards and merge ranked results. Hydrate authorized documents."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 18–19."
+        }
+      ]
+    }
+  ]
+}

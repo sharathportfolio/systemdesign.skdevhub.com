@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-11",
+  "title": "HLD · WebSocket connection",
+  "group": "High-Level Design",
+  "subtitle": "WhatsApp System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Handshake",
+      "phase": "High-Level Design",
+      "title": "Handshake",
+      "explanation": "HTTP/1.1 upgrade establishes persistent full-duplex transport after authentication.",
+      "keyIdea": "Shard mappings and fence stale sessions on reconnect.",
+      "takeaways": [
+        "HTTP/1.1 upgrade establishes persistent full-duplex transport after authentication.",
+        "Shard mappings and fence stale sessions on reconnect."
+      ],
+      "flow": "Client > Gateway > WebSocket handler > HTTP 101",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Map device to current handler using expiring connection registrations."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 15–20."
+        }
+      ]
+    },
+    {
+      "step": "Connection mapping",
+      "phase": "High-Level Design",
+      "title": "Connection mapping",
+      "explanation": "Map device to current handler using expiring connection registrations.",
+      "keyIdea": "Shard mappings and fence stale sessions on reconnect.",
+      "takeaways": [
+        "Map device to current handler using expiring connection registrations.",
+        "Shard mappings and fence stale sessions on reconnect."
+      ],
+      "flow": "Handler > Connection manager > Lease cache",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "HTTP/1.1 upgrade establishes persistent full-duplex transport after authentication."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 15–20."
+        }
+      ]
+    }
+  ]
+}

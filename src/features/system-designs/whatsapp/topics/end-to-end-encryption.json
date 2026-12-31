@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-21",
+  "title": "End-to-end encryption",
+  "group": "Deep Dive",
+  "subtitle": "WhatsApp System Design · Deep Dive",
+  "scenes": [
+    {
+      "step": "Encrypt locally",
+      "phase": "Deep Dive",
+      "title": "Encrypt locally",
+      "explanation": "Servers should only receive encrypted content; endpoints handle keys.",
+      "keyIdea": "Illustrative flow only; metadata and endpoint compromise remain risks. Do not implement custom cryptography.",
+      "takeaways": [
+        "Servers should only receive encrypted content; endpoints handle keys.",
+        "Illustrative flow only; metadata and endpoint compromise remain risks. Do not implement custom cryptography."
+      ],
+      "flow": "Plaintext > Sender encryption > Ciphertext > Backend",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use a vetted end-to-end protocol supporting authenticated key exchange, forward secrecy and device membership."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 38–40."
+        }
+      ]
+    },
+    {
+      "step": "Decrypt locally",
+      "phase": "Deep Dive",
+      "title": "Decrypt locally",
+      "explanation": "Use a vetted end-to-end protocol supporting authenticated key exchange, forward secrecy and device membership.",
+      "keyIdea": "Illustrative flow only; metadata and endpoint compromise remain risks. Do not implement custom cryptography.",
+      "takeaways": [
+        "Use a vetted end-to-end protocol supporting authenticated key exchange, forward secrecy and device membership.",
+        "Illustrative flow only; metadata and endpoint compromise remain risks. Do not implement custom cryptography."
+      ],
+      "flow": "Backend > Recipient ciphertext > Recipient decryption > Plaintext",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Servers should only receive encrypted content; endpoints handle keys."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 38–40."
+        }
+      ]
+    }
+  ]
+}

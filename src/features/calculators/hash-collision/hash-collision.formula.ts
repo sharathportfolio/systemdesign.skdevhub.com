@@ -1,0 +1,3 @@
+import { field, num, short, bytes, dur, rows, adv, type CalculatorDefinition } from '../shared/formula-utils.ts';
+const definition: CalculatorDefinition = adv('Hash collision probability', 'Approximate random short-code collision risk.', [field('alpha', 'Alphabet size', 62, 2, 128, true), field('len', 'Code length', 7, 1, 30, true), field('n', 'Generated codes', 1000000, 0)], v => { let space = v.alpha ** v.len, p = -Math.expm1(-v.n * (v.n - 1) / (2 * space)); return [['Namespace', short(space)], ['Approximate collision probability', num(100 * Math.max(0, p)) + '%']]; }, 'Birthday approximation: 1 − exp(−n(n−1)/(2N))', 'Uniform independent random IDs; approximation is most useful when n is small relative to namespace.');
+export default definition;

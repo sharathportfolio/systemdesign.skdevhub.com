@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "8. Step 4 — High-Level Design",
+  "subtitle": "Instagram Newsfeed · Chapter 8 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Entry",
+      "Concept",
+      "Route traffic to the right service",
+      "API Gateway routes incoming requests and Load Balancer distributes traffic across application instances.",
+      "Feature-specific services own distinct responsibilities.",
+      [
+        "Feature-specific services own distinct responsibilities."
+      ],
+      "Client > API gateway > Load balancer > Service pool",
+      null,
+      null
+    ],
+    [
+      "Write path",
+      "Concept",
+      "Persist data and generate feeds asynchronously",
+      "Post Writer stores metadata, publishes to the queue, and Newsfeed Generator builds feed entries using follower relationships.",
+      "Feed Cache serves prepared entries.",
+      [
+        "Feed Cache serves prepared entries."
+      ],
+      "Post writer > Posts DB > Message queue > Feed generator > Feeds DB",
+      null,
+      null
+    ],
+    [
+      "Read path",
+      "Optimization",
+      "Serve prepared feed and media separately",
+      "Newsfeed Reader uses Feed Cache and Feeds DB for metadata. CDN delivers images and videos from object storage.",
+      "The metadata and media paths have different capacity needs.",
+      [
+        "The metadata and media paths have different capacity needs."
+      ],
+      "Client > Feed reader + CDN > Feed cache + Object storage",
+      null,
+      null
+    ],
+    [
+      "Engagement",
+      "Reference",
+      "Follow, likes, comments and notifications",
+      "Follow Service manages relationships. Like and comment services persist activity and emit notification events.",
+      "Notification Service consumes events; the source separates responsibilities.",
+      [
+        "Notification Service consumes events; the source separates responsibilities."
+      ],
+      "Client > Follow + Like / comment > Relationship DB + Event queue",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-7"
+}

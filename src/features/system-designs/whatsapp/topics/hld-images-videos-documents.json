@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-15",
+  "title": "HLD · Images, videos & documents",
+  "group": "High-Level Design",
+  "subtitle": "WhatsApp System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Upload media",
+      "phase": "High-Level Design",
+      "title": "Upload media",
+      "explanation": "Encrypt attachment on device and upload ciphertext using a scoped URL.",
+      "keyIdea": "Apply expiry, size limits and retention; server must not assume plaintext access.",
+      "takeaways": [
+        "Encrypt attachment on device and upload ciphertext using a scoped URL.",
+        "Apply expiry, size limits and retention; server must not assume plaintext access."
+      ],
+      "flow": "Sender > Media service > Upload URL; Sender > Object storage",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Send encrypted media reference and keys through the secure conversation protocol."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 26–28."
+        }
+      ]
+    },
+    {
+      "step": "Deliver reference",
+      "phase": "High-Level Design",
+      "title": "Deliver reference",
+      "explanation": "Send encrypted media reference and keys through the secure conversation protocol.",
+      "keyIdea": "Apply expiry, size limits and retention; server must not assume plaintext access.",
+      "takeaways": [
+        "Send encrypted media reference and keys through the secure conversation protocol.",
+        "Apply expiry, size limits and retention; server must not assume plaintext access."
+      ],
+      "flow": "Sender > Message service > Message DB; Recipient > Authorized download > Object storage",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Encrypt attachment on device and upload ciphertext using a scoped URL."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 26–28."
+        }
+      ]
+    }
+  ]
+}

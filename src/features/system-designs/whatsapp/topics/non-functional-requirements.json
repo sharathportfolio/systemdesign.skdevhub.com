@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-1",
+  "title": "Non-functional requirements",
+  "group": "Requirement Gathering",
+  "subtitle": "WhatsApp System Design · Requirement Gathering",
+  "scenes": [
+    {
+      "step": "Reliable delivery",
+      "phase": "Requirement Gathering",
+      "title": "Reliable delivery",
+      "explanation": "Persist accepted messages and recover after disconnect; use a clearly defined delivery guarantee.",
+      "keyIdea": "Use per-conversation ordering, deduplication and explicit retention; encryption is a separate property.",
+      "takeaways": [
+        "Persist accepted messages and recover after disconnect; use a clearly defined delivery guarantee.",
+        "Use per-conversation ordering, deduplication and explicit retention; encryption is a separate property."
+      ],
+      "flow": "Sender > Durable message store > Recipient",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "The PDF proposes 99.99999% uptime; treat as aspirational, define SLO by operation."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 3."
+        }
+      ]
+    },
+    {
+      "step": "Low latency",
+      "phase": "Requirement Gathering",
+      "title": "Low latency",
+      "explanation": "The PDF proposes 99.99999% uptime; treat as aspirational, define SLO by operation.",
+      "keyIdea": "Use per-conversation ordering, deduplication and explicit retention; encryption is a separate property.",
+      "takeaways": [
+        "The PDF proposes 99.99999% uptime; treat as aspirational, define SLO by operation.",
+        "Use per-conversation ordering, deduplication and explicit retention; encryption is a separate property."
+      ],
+      "flow": "User > Realtime gateway > Message service",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Persist accepted messages and recover after disconnect; use a clearly defined delivery guarantee."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 3."
+        }
+      ]
+    }
+  ]
+}

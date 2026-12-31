@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-4",
+  "title": "DAU and MAU",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "DAU and MAU",
+      "explanation": "Source assumes 50M daily and 400M monthly active users.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Source assumes 50M daily and 400M monthly active users.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "400M MAU > 50M DAU; Client apps > Notification requests"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate DAU and MAU",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "400M MAU > 50M DAU; Client apps > Notification requests"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  "One instance has finite throughput",
+  "Apply target utilization to tested instance capacity, then divide peak RPS by safe capacity.",
+  "Round up the instance count and add spares for maintenance and failure recovery.",
+  "Load-test the full request path and evaluate failure-domain capacity separately.",
+  "Incoming traffic|Load balancer|Instance pool",
+  "Instances required"
+]

@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Multi-zone deployment",
+  "subtitle": "Distribute capacity across separate failure domains.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Multi-zone deployment matters",
+      "A single availability zone is a shared failure domain.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Distribute capacity across separate failure domains.",
+        "Compare the starting state with the next scene."
+      ],
+      "Clients > Single zone"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Multi-zone deployment works",
+      "Multiple zones reduce dependence on one failure domain.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Router > Zone A + Zone B + Zone C"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Multi-zone deployment",
+      "Distribute application instances across zones and replicate required state using suitable consistency policies.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Distribute application instances across zones and replicate required state using suitable consistency policies.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Clients > Load balancer > Zone A + Zone B"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Provision spare capacity for zone loss and avoid dependencies tied to one zone.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Provision spare capacity for zone loss and avoid dependencies tied to one zone.",
+        "Measure the effect with a representative workload."
+      ],
+      "Zone A outage > Zone B pool > Degraded capacity"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Reserve capacity for zone loss and avoid shared single points of failure.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Reserve capacity for zone loss and avoid shared single points of failure.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Zone outage > Remaining zones"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Multi-zone deployment — technical summary",
+      "Multiple zones reduce dependence on one failure domain. Provision spare capacity for zone loss and avoid dependencies tied to one zone.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A single availability zone is a shared failure domain.",
+        "Multiple zones reduce dependence on one failure domain.",
+        "Reserve capacity for zone loss and avoid shared single points of failure."
+      ],
+      "Router > Zone A + Zone B + Zone C"
+    ]
+  ],
+  "routeId": "concept-77"
+}

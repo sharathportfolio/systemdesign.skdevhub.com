@@ -1,0 +1,7 @@
+import {createServer} from 'node:http';
+import {createReadStream,statSync,existsSync} from 'node:fs';
+import path from 'node:path';
+const root=path.resolve('out'),port=Number(process.env.PORT||process.argv[2]||3000);
+if(!existsSync(root))throw Error('Run npm run build before npm start.');
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/manifest+json','.wasm':'application/wasm'};
+createServer((req,res)=>{try{const url=new URL(req.url,'http://localhost');const rel=decodeURIComponent(url.pathname).replace(/^\/+/,''),base=path.resolve(root,rel);if(base!==root&&!base.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}let file=base;if(existsSync(file)&&statSync(file).isDirectory())file=path.join(file,'index.html');if(!existsSync(file)||!statSync(file).isFile()){res.writeHead(404,{'Content-Type':'text/html'});res.end('Not found');return;}res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':file.endsWith('sw.js')?'no-cache':'public, max-age=0','X-Content-Type-Options':'nosniff'});createReadStream(file).pipe(res);}catch{res.writeHead(400);res.end('Invalid request');}}).listen(port,'0.0.0.0',()=>console.log('SystemCraft: http://localhost:'+port));

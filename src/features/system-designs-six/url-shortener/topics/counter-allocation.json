@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-url-shortener-13",
+  "title": "Counter allocation",
+  "group": "URL Shortener System Design",
+  "subtitle": "Create compact links and resolve them with low latency.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Counter allocation",
+      "explanation": "Lease non-overlapping ranges to workers. Coordinate allocation durably and never reuse ranges after uncertain failure.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Lease non-overlapping ranges to workers. Coordinate allocation durably and never reuse ranges after uncertain failure.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Allocator > ID range A + ID range B > Base62 encoder > Mapping store"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Counter allocation",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Allocator > ID range A + ID range B > Base62 encoder > Mapping store"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "HTTP & HTTPS",
+  "subtitle": "Web request and response semantics; HTTPS encrypts transport with TLS.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why HTTP & HTTPS matters",
+      "Plain HTTP exposes traffic to network observers and modification.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Web request and response semantics; HTTPS encrypts transport with TLS.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Plain HTTP server"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How HTTP & HTTPS works",
+      "HTTP defines request/response semantics; HTTPS protects transport with TLS.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > TLS connection > HTTPS server"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of HTTP & HTTPS",
+      "The client validates the certificate and establishes TLS keys before exchanging protected HTTP data.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The client validates the certificate and establishes TLS keys before exchanging protected HTTP data.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > TLS handshake > Encrypted HTTP > Server"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use trusted certificates, secure TLS settings and encryption to internal services when required.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use trusted certificates, secure TLS settings and encryption to internal services when required.",
+        "Measure the effect with a representative workload."
+      ],
+      "Client > HTTPS endpoint > Encrypted backend"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Validate certificates and use appropriate TLS configuration; encryption does not replace authorization.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Validate certificates and use appropriate TLS configuration; encryption does not replace authorization.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Client > Certificate validation > Server"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "HTTP & HTTPS — technical summary",
+      "HTTP defines request/response semantics; HTTPS protects transport with TLS. Use trusted certificates, secure TLS settings and encryption to internal services when required.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Plain HTTP exposes traffic to network observers and modification.",
+        "HTTP defines request/response semantics; HTTPS protects transport with TLS.",
+        "Validate certificates and use appropriate TLS configuration; encryption does not replace authorization."
+      ],
+      "Client > TLS connection > HTTPS server"
+    ]
+  ],
+  "routeId": "concept-12"
+}

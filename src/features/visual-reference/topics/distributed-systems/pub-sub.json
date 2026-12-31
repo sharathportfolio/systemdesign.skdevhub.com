@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Pub/sub",
+  "subtitle": "Publish events to independent subscribers without direct coupling.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Pub/sub matters",
+      "A single producer must notify multiple independent consumers.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Publish events to independent subscribers without direct coupling.",
+        "Compare the starting state with the next scene."
+      ],
+      "Publisher > Direct subscribers"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Pub/sub works",
+      "Publish-subscribe distributes events to independently interested subscribers.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Publisher > Topic > Subscriber A + Subscriber B"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Pub/sub",
+      "Publish-subscribe delivers events to interested subscribers according to the broker's subscription semantics.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Publish-subscribe delivers events to interested subscribers according to the broker's subscription semantics.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Publisher > Topic > Subscriber A + Subscriber B"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use filtering and durable subscriptions where appropriate; handle duplicates and lag independently.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use filtering and durable subscriptions where appropriate; handle duplicates and lag independently.",
+        "Measure the effect with a representative workload."
+      ],
+      "Topic > Filtered subscriptions > Targeted consumers"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Delivery, replay and ordering depend on the broker and subscription model.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Delivery, replay and ordering depend on the broker and subscription model.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Subscriber failure > Retry or retention"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Pub/sub — technical summary",
+      "Publish-subscribe distributes events to independently interested subscribers. Use filtering and durable subscriptions where appropriate; handle duplicates and lag independently.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A single producer must notify multiple independent consumers.",
+        "Publish-subscribe distributes events to independently interested subscribers.",
+        "Delivery, replay and ordering depend on the broker and subscription model."
+      ],
+      "Publisher > Topic > Subscriber A + Subscriber B"
+    ]
+  ],
+  "routeId": "concept-57"
+}

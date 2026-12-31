@@ -1,0 +1,8 @@
+[
+  "Random identifiers can collide",
+  "Estimate namespace size and use the birthday approximation.",
+  "Compare collision risk as generated code count grows.",
+  "Use uniqueness checks or deterministic allocation where collision handling matters.",
+  "Generated codes|Namespace|Collision check",
+  "Collision probability vs generated codes"
+]

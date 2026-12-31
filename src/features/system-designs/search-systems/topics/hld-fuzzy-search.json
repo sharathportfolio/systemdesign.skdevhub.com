@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-10",
+  "title": "HLD · Fuzzy search",
+  "group": "High-Level Design",
+  "subtitle": "Search Systems Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Detect typo",
+      "phase": "High-Level Design",
+      "title": "Detect typo",
+      "explanation": "If a token has no or weak matches, generate plausible alternatives.",
+      "keyIdea": "Preserve precise IDs and hashtags; avoid correcting every rare term.",
+      "takeaways": [
+        "If a token has no or weak matches, generate plausible alternatives.",
+        "Preserve precise IDs and hashtags; avoid correcting every rare term."
+      ],
+      "flow": "quantom computing > Tokenizer > Query correction",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Edit distance can propose quantum; use corpus frequency and context to rank alternatives."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 13–15."
+        }
+      ]
+    },
+    {
+      "step": "Candidate search",
+      "phase": "High-Level Design",
+      "title": "Candidate search",
+      "explanation": "Edit distance can propose quantum; use corpus frequency and context to rank alternatives.",
+      "keyIdea": "Preserve precise IDs and hashtags; avoid correcting every rare term.",
+      "takeaways": [
+        "Edit distance can propose quantum; use corpus frequency and context to rank alternatives.",
+        "Preserve precise IDs and hashtags; avoid correcting every rare term."
+      ],
+      "flow": "quantum computing > Inverted index > Candidate posts",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "If a token has no or weak matches, generate plausible alternatives."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 13–15."
+        }
+      ]
+    }
+  ]
+}

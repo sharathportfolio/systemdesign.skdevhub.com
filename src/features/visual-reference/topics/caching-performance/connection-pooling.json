@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "Connection pooling",
+  "subtitle": "Reuse connections to avoid setup overhead and bound resource consumption.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Connection pooling matters",
+      "Opening a database connection per request wastes setup work and exhausts connection limits.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Reuse connections to avoid setup overhead and bound resource consumption.",
+        "Compare the starting state with the next scene."
+      ],
+      "Request > New connection > DB"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Connection pooling works",
+      "Pooling reuses connections and limits concurrent database sessions.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Requests > Connection pool > DB"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Connection pooling",
+      "A pool reuses connections and bounds simultaneous database sessions.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A pool reuses connections and bounds simultaneous database sessions.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Request > Connection pool > Existing DB connection"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Size the pool against database capacity and measured query duration; too many connections can worsen contention.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Size the pool against database capacity and measured query duration; too many connections can worsen contention.",
+        "Measure the effect with a representative workload."
+      ],
+      "Burst traffic > Bounded wait queue > Pool timeout"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Size pools across all app instances and set acquisition deadlines.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Size pools across all app instances and set acquisition deadlines.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Pool full > Bounded wait"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Connection pooling — technical summary",
+      "Pooling reuses connections and limits concurrent database sessions. Size the pool against database capacity and measured query duration; too many connections can worsen contention.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Opening a database connection per request wastes setup work and exhausts connection limits.",
+        "Pooling reuses connections and limits concurrent database sessions.",
+        "Size pools across all app instances and set acquisition deadlines."
+      ],
+      "Requests > Connection pool > DB"
+    ]
+  ],
+  "routeId": "concept-53"
+}

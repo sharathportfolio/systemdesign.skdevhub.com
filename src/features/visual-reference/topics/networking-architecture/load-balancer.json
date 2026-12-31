@@ -1,0 +1,132 @@
+{
+  "id": "lb",
+  "group": "Networking & Architecture",
+  "num": "01",
+  "title": "Load balancer",
+  "subtitle": "From one overloaded server to a resilient pool.",
+  "scenes": [
+    [
+      "Scenario",
+      "Problem",
+      "One server, too much traffic",
+      "A single application server can become a bottleneck. If the arrival rate exceeds its sustainable processing rate, requests accumulate or are rejected.",
+      "Adding capacity and avoiding a single point of failure are different goals. A load balancer helps with both when enough healthy capacity exists.",
+      [
+        "One address points to one server.",
+        "Traffic above capacity cannot be served sustainably."
+      ],
+      "single"
+    ],
+    [
+      "The idea",
+      "Concept",
+      "One address, many servers",
+      "A load balancer receives requests at a stable endpoint and forwards them to eligible backend servers. Responses return to clients.",
+      "A stateless application makes it easier to spread independent requests across servers.",
+      [
+        "Distribute traffic across a pool.",
+        "Keep application state outside individual instances where appropriate."
+      ],
+      "pool"
+    ],
+    [
+      "L4 vs L7",
+      "Comparison",
+      "Route connections or HTTP requests",
+      "Layer 4 balances transport connections using network and transport information. Layer 7 can inspect HTTP-level information such as host names and paths.",
+      "L7 routing supports application-aware policies; L4 is useful when HTTP inspection is unnecessary.",
+      [
+        "L4: TCP/UDP connections.",
+        "L7: HTTP routing, headers and paths."
+      ],
+      "layers"
+    ],
+    [
+      "In action",
+      "Implementation",
+      "An upstream pool in NGINX",
+      "Configure an upstream server pool, then proxy incoming requests to the pool. By default NGINX uses round robin for an ordinary unweighted upstream.",
+      "Capacity must be tested under the real request mix. Three servers do not automatically make every workload three times faster.",
+      [
+        "Add servers to the upstream pool.",
+        "Keep timeouts and connection limits explicit."
+      ],
+      "pool",
+      "upstream app {\n  server 10.0.1.11:8080;\n  server 10.0.1.12:8080;\n  server 10.0.1.13:8080;\n}\nserver {\n  location / { proxy_pass http://app; }\n}"
+    ],
+    [
+      "Algorithms",
+      "Concept",
+      "Choose the next backend",
+      "Round robin rotates among servers. Weighted round robin gives larger servers more traffic. Least connections considers current active connections.",
+      "Choose a policy based on request duration, backend capacity and state requirements.",
+      [
+        "Round robin: similar servers.",
+        "Weighted: unequal capacity.",
+        "Least connections: varying connection lifetimes."
+      ],
+      "weighted"
+    ],
+    [
+      "Health checks",
+      "Failure",
+      "Skip unhealthy instances",
+      "Health checks identify failed backends. Once a failed server is removed from the eligible pool, traffic goes to remaining healthy instances.",
+      "Health checks take time to detect failure. Remaining servers must have enough capacity to absorb the redirected traffic.",
+      [
+        "Probe readiness and health.",
+        "Set sensible thresholds to avoid flapping."
+      ],
+      "failure"
+    ],
+    [
+      "Drain & TLS",
+      "Operations",
+      "Remove servers gracefully",
+      "Connection draining stops sending new traffic to an instance while allowing existing requests to finish within a timeout. TLS may terminate at the load balancer, with encryption to backends when required.",
+      "Draining avoids needless interruptions during rolling deployments.",
+      [
+        "Stop new requests before shutdown.",
+        "Manage certificates and backend encryption."
+      ],
+      "drain"
+    ],
+    [
+      "Capacity",
+      "Trade-off",
+      "Headroom matters",
+      "An active pool needs spare processing capacity. If one server fails, the remaining pool should handle the expected load or shed excess requests deliberately.",
+      "Use the interactive controls below to test demand against the remaining capacity.",
+      [
+        "Check normal and degraded capacity.",
+        "Never infer latency directly from RPS alone."
+      ],
+      "failure"
+    ],
+    [
+      "Redundancy",
+      "Architecture",
+      "Avoid a single balancing endpoint",
+      "A redundant or managed load-balancing layer avoids making one proxy the entire system’s single point of failure. DNS or a managed service can expose a stable endpoint.",
+      "Redundancy requires independent failure domains and a tested failover mechanism.",
+      [
+        "Distribute across failure domains.",
+        "Test failover and client retry behavior."
+      ],
+      "redundant"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "A scalable entry point",
+      "A load balancer distributes incoming traffic, checks backend health and supports independent scaling. Its effectiveness depends on sufficient capacity and resilient design.",
+      "Load balancing is a routing mechanism, not a replacement for capacity planning or application reliability.",
+      [
+        "Choose L4 or L7 appropriately.",
+        "Measure performance and test degraded operation."
+      ],
+      "pool"
+    ]
+  ],
+  "routeId": "concept-14"
+}

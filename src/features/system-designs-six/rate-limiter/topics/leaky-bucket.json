@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-rate-limiter-12",
+  "title": "Leaky bucket",
+  "group": "Rate Limiter System Design",
+  "subtitle": "Protect shared services with bounded request rates.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Leaky bucket",
+      "explanation": "A queue drained at a steady rate smooths bursts. Define overflow and maximum waiting time.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "A queue drained at a steady rate smooths bursts. Define overflow and maximum waiting time.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Incoming requests > Bounded queue > Constant drain > Service"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Leaky bucket",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Incoming requests > Bounded queue > Constant drain > Service"
+    }
+  ]
+}

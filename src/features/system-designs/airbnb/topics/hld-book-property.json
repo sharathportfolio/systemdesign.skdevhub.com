@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-16",
+  "title": "HLD · Book property",
+  "group": "High-Level Design",
+  "subtitle": "Airbnb System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Reserve and pay",
+      "phase": "High-Level Design",
+      "title": "Reserve and pay",
+      "explanation": "Create an atomic hold, process payment separately and complete only when verified.",
+      "keyIdea": "Never hold a database lock across a remote payment call; handle expiry and refund compensation.",
+      "takeaways": [
+        "Create an atomic hold, process payment separately and complete only when verified.",
+        "Never hold a database lock across a remote payment call; handle expiry and refund compensation."
+      ],
+      "flow": "Guest > Booking service > Inventory DB; Guest > Payment provider > Booking service",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Update the search index and notify both parties after durable confirmation."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 26–29."
+        }
+      ]
+    },
+    {
+      "step": "Propagate confirmation",
+      "phase": "High-Level Design",
+      "title": "Propagate confirmation",
+      "explanation": "Update the search index and notify both parties after durable confirmation.",
+      "keyIdea": "Never hold a database lock across a remote payment call; handle expiry and refund compensation.",
+      "takeaways": [
+        "Update the search index and notify both parties after durable confirmation.",
+        "Never hold a database lock across a remote payment call; handle expiry and refund compensation."
+      ],
+      "flow": "Booking DB > Outbox > Event broker > Search ingestion + Notification service",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Create an atomic hold, process payment separately and complete only when verified."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 26–29."
+        }
+      ]
+    }
+  ]
+}

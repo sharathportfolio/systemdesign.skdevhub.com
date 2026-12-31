@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-url-shortener-0",
+  "title": "What is a URL shortener",
+  "group": "URL Shortener System Design",
+  "subtitle": "Create compact links and resolve them with low latency.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "What is a URL shortener",
+      "explanation": "A short code maps to a destination URL stored by the service.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "A short code maps to a destination URL stored by the service.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Long URL > Short link > Redirect"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate What is a URL shortener",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Long URL > Short link > Redirect"
+    }
+  ]
+}

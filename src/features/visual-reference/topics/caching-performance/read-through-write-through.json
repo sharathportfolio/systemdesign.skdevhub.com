@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "Read-through & write-through",
+  "subtitle": "Cache abstraction loads data on reads or synchronously coordinates writes with backing storage.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Read-through & write-through matters",
+      "Manual population and write synchronization can become inconsistent across clients.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Cache abstraction loads data on reads or synchronously coordinates writes with backing storage.",
+        "Compare the starting state with the next scene."
+      ],
+      "App > Database"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Read-through & write-through works",
+      "Read-through loads on misses through the cache abstraction; write-through synchronously coordinates writes.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Read > Cache layer > Backing store"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Read-through & write-through",
+      "The cache abstraction loads missing data; write-through writes to the backing store as part of the write path.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The cache abstraction loads missing data; write-through writes to the backing store as part of the write path.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Application > Read-through cache > Data source"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Define acknowledgement and error behavior carefully; caching does not guarantee atomic dual writes.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Define acknowledgement and error behavior carefully; caching does not guarantee atomic dual writes.",
+        "Measure the effect with a representative workload."
+      ],
+      "Application write > Write-through layer > Store and cache"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Define failure behavior and consistency; implementation details vary.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Define failure behavior and consistency; implementation details vary.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Write > Cache layer > Backing store"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Read-through & write-through — technical summary",
+      "Read-through loads on misses through the cache abstraction; write-through synchronously coordinates writes. Define acknowledgement and error behavior carefully; caching does not guarantee atomic dual writes.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Manual population and write synchronization can become inconsistent across clients.",
+        "Read-through loads on misses through the cache abstraction; write-through synchronously coordinates writes.",
+        "Define failure behavior and consistency; implementation details vary."
+      ],
+      "Read > Cache layer > Backing store"
+    ]
+  ],
+  "routeId": "concept-44"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-3",
+  "title": "Throughput",
+  "group": "Capacity Estimation",
+  "subtitle": "Airbnb System Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Writes",
+      "phase": "Capacity Estimation",
+      "title": "Writes",
+      "explanation": "200K owners / 7 = 28,571 changes/day; 9.8M guests / 30 = 326,667 booking requests/day.",
+      "keyIdea": "Use peak factor, cache hit rate and read/write amplification to size backend resources.",
+      "takeaways": [
+        "200K owners / 7 = 28,571 changes/day; 9.8M guests / 30 = 326,667 booking requests/day.",
+        "Use peak factor, cache hit rate and read/write amplification to size backend resources."
+      ],
+      "flow": "Owners > Listing writes; Guests > Booking writes",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Source read assumptions: 2.94M searches and 5.88M property views/day. Estimate booking history separately."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 4–5, 8."
+        }
+      ]
+    },
+    {
+      "step": "Reads",
+      "phase": "Capacity Estimation",
+      "title": "Reads",
+      "explanation": "Source read assumptions: 2.94M searches and 5.88M property views/day. Estimate booking history separately.",
+      "keyIdea": "Use peak factor, cache hit rate and read/write amplification to size backend resources.",
+      "takeaways": [
+        "Source read assumptions: 2.94M searches and 5.88M property views/day. Estimate booking history separately.",
+        "Use peak factor, cache hit rate and read/write amplification to size backend resources."
+      ],
+      "flow": "Guests > Search + Property details",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "200K owners / 7 = 28,571 changes/day; 9.8M guests / 30 = 326,667 booking requests/day."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 4–5, 8."
+        }
+      ]
+    }
+  ]
+}

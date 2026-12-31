@@ -1,0 +1,8 @@
+[
+  "Downtime consumes an error budget",
+  "Subtract the availability target from 100% and multiply by the time window.",
+  "Compare the annual budget with planned and unexpected outage durations.",
+  "Use the appropriate SLO window and remember that request-based availability is a different measure.",
+  "Availability target|Time window|Downtime budget",
+  "Allowed downtime"
+]

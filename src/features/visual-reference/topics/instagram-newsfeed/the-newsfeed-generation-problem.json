@@ -1,0 +1,48 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "11. The Newsfeed Generation Problem",
+  "subtitle": "Instagram Newsfeed · Chapter 11 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Generate a feed on every read",
+      "For each feed request, find followed accounts, fetch recent posts, merge and sort them by timestamp.",
+      "Work repeats for every feed request.",
+      [
+        "Work repeats for every feed request."
+      ],
+      "Client > Feed reader > Follow DB > Posts DB > Sort posts",
+      null,
+      null
+    ],
+    [
+      "Cost",
+      "Example",
+      "Repeated database queries and sorting",
+      "At large scale each request can query two databases and merge results. The same work repeats when users refresh the feed.",
+      "This is read-time computation, not precomputed feed storage.",
+      [
+        "This is read-time computation, not precomputed feed storage."
+      ],
+      "Repeated reads > Follow DB + Posts DB > Merge and sort",
+      null,
+      null
+    ],
+    [
+      "Improvement",
+      "Optimization",
+      "Precompute feed entries",
+      "Move distribution work to the post-creation path in the background so a follower can read prepared entries.",
+      "This exchanges read-time work for background writes and storage.",
+      [
+        "This exchanges read-time work for background writes and storage."
+      ],
+      "New post > Async generator > Feeds DB > Fast feed read",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-10"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "9. High-Level Design — Follow User",
+  "subtitle": "Instagram Newsfeed · Chapter 9 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Request",
+      "Example",
+      "User clicks Follow",
+      "The client sends POST /v1/follow through API Gateway and Load Balancer to Follow Service.",
+      "Validate the request and acting user.",
+      [
+        "Validate the request and acting user."
+      ],
+      "Client > API gateway > Load balancer > Follow service",
+      null,
+      null
+    ],
+    [
+      "Persist",
+      "Concept",
+      "Store directed follow relationships",
+      "Follow Service writes to Follow DB. User A follows User B and User C follows User B; graph edges represent those directed relationships.",
+      "A graph database is the source choice, not a mandatory technology.",
+      [
+        "A graph database is the source choice, not a mandatory technology."
+      ],
+      "User A + User C > User B",
+      null,
+      null
+    ],
+    [
+      "Confirm",
+      "Reference",
+      "Return confirmation",
+      "Once the relationship is stored, the client receives confirmation. The relationship is later used to determine followers and followed accounts.",
+      "Follower queries should support efficient lookup and pagination at scale.",
+      [
+        "Follower queries should support efficient lookup and pagination at scale."
+      ],
+      "Follow DB > Follow service > Client",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-8"
+}

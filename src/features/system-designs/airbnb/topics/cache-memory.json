@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-5",
+  "title": "Cache memory",
+  "group": "Capacity Estimation",
+  "subtitle": "Airbnb System Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Cache reads",
+      "phase": "Capacity Estimation",
+      "title": "Cache reads",
+      "explanation": "The PDF estimates 5% of daily payload as ~0.73 GB; this is a heuristic, not a capacity guarantee.",
+      "keyIdea": "Cache must not authorize final reservation availability.",
+      "takeaways": [
+        "The PDF estimates 5% of daily payload as ~0.73 GB; this is a heuristic, not a capacity guarantee.",
+        "Cache must not authorize final reservation availability."
+      ],
+      "flow": "Guest > Property cache > Listing DB",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Estimate distinct hot metadata objects, payload size, memory overhead and TTL. Images are better served from object storage/CDN."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 6–7."
+        }
+      ]
+    },
+    {
+      "step": "Working set",
+      "phase": "Capacity Estimation",
+      "title": "Working set",
+      "explanation": "Estimate distinct hot metadata objects, payload size, memory overhead and TTL. Images are better served from object storage/CDN.",
+      "keyIdea": "Cache must not authorize final reservation availability.",
+      "takeaways": [
+        "Estimate distinct hot metadata objects, payload size, memory overhead and TTL. Images are better served from object storage/CDN.",
+        "Cache must not authorize final reservation availability."
+      ],
+      "flow": "Hot listings > Object count > Cache memory",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "The PDF estimates 5% of daily payload as ~0.73 GB; this is a heuristic, not a capacity guarantee."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 6–7."
+        }
+      ]
+    }
+  ]
+}

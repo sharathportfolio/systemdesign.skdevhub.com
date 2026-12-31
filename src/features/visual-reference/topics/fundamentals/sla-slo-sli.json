@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Fundamentals",
+  "title": "SLA, SLO & SLI",
+  "subtitle": "An SLI measures service behavior, an SLO sets a target, and an SLA defines contractual commitments.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why SLA, SLO & SLI matters",
+      "A service has no measurable reliability target.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "An SLI measures service behavior, an SLO sets a target, and an SLA defines contractual commitments.",
+        "Compare the starting state with the next scene."
+      ],
+      "Requests > Success counter"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How SLA, SLO & SLI works",
+      "A measured indicator is compared with a target; an SLA adds contractual consequences.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Success counter > SLI > SLO target"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of SLA, SLO & SLI",
+      "For a 99.9% request-success SLO, 100 bad eligible calls out of 100000 exhaust the allowed error budget.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "For a 99.9% request-success SLO, 100 bad eligible calls out of 100000 exhaust the allowed error budget.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "100000 calls > 99900 good calls > SLI 99.9%"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use error-budget consumption to guide reliability work; SLA remedies are separate contractual terms.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use error-budget consumption to guide reliability work; SLA remedies are separate contractual terms.",
+        "Measure the effect with a representative workload."
+      ],
+      "SLI trend > Error budget > Release decision"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Define eligible events, time window and exclusions before calculating error budgets.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Define eligible events, time window and exclusions before calculating error budgets.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "SLO breach > SLA terms"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "SLA, SLO & SLI — technical summary",
+      "A measured indicator is compared with a target; an SLA adds contractual consequences. Use error-budget consumption to guide reliability work; SLA remedies are separate contractual terms.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A service has no measurable reliability target.",
+        "A measured indicator is compared with a target; an SLA adds contractual consequences.",
+        "Define eligible events, time window and exclusions before calculating error budgets."
+      ],
+      "Success counter > SLI > SLO target"
+    ]
+  ],
+  "routeId": "concept-9"
+}

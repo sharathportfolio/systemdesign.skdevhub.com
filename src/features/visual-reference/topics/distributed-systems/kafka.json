@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Kafka",
+  "subtitle": "Partitioned durable event stream with ordering within partitions.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Kafka matters",
+      "Multiple services need durable event streams with independent consumption.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Partitioned durable event stream with ordering within partitions.",
+        "Compare the starting state with the next scene."
+      ],
+      "Publisher > Direct consumer"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Kafka works",
+      "Kafka retains records in partitions; ordering is within each partition.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Producer > Partition A + Partition B"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Kafka",
+      "Kafka stores ordered records within partitions; group members divide partition ownership.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Kafka stores ordered records within partitions; group members divide partition ownership.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Producer > Kafka topic partitions > Consumer group"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Choose keys for required ordering and balanced load; commit offsets according to processing semantics.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Choose keys for required ordering and balanced load; commit offsets according to processing semantics.",
+        "Measure the effect with a representative workload."
+      ],
+      "More partitions > Parallel consumers > Higher throughput"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Choose partition keys, retention, replication and consumer offset handling.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Choose partition keys, retention, replication and consumer offset handling.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Consumer group > Partition offsets"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Kafka — technical summary",
+      "Kafka retains records in partitions; ordering is within each partition. Choose keys for required ordering and balanced load; commit offsets according to processing semantics.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Multiple services need durable event streams with independent consumption.",
+        "Kafka retains records in partitions; ordering is within each partition.",
+        "Choose partition keys, retention, replication and consumer offset handling."
+      ],
+      "Producer > Partition A + Partition B"
+    ]
+  ],
+  "routeId": "concept-56"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-12",
+  "title": "HLD · Add property",
+  "group": "High-Level Design",
+  "subtitle": "Airbnb System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Upload",
+      "phase": "High-Level Design",
+      "title": "Upload",
+      "explanation": "Upload media directly to object storage using a scoped URL; verify object metadata before publication.",
+      "keyIdea": "Do not store large binary images in the listing database.",
+      "takeaways": [
+        "Upload media directly to object storage using a scoped URL; verify object metadata before publication.",
+        "Do not store large binary images in the listing database."
+      ],
+      "flow": "Owner > Property service > Upload URL; Owner > Object storage > CDN",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Write listing and publication event atomically; consumers prepare search documents."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 18–21."
+        }
+      ]
+    },
+    {
+      "step": "Publish",
+      "phase": "High-Level Design",
+      "title": "Publish",
+      "explanation": "Write listing and publication event atomically; consumers prepare search documents.",
+      "keyIdea": "Do not store large binary images in the listing database.",
+      "takeaways": [
+        "Write listing and publication event atomically; consumers prepare search documents.",
+        "Do not store large binary images in the listing database."
+      ],
+      "flow": "Owner > Gateway > Property service > Property DB > Outbox",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Upload media directly to object storage using a scoped URL; verify object metadata before publication."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 18–21."
+        }
+      ]
+    }
+  ]
+}

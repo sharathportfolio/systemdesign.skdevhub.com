@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-7",
+  "title": "API · One-to-one messaging",
+  "group": "API Design",
+  "subtitle": "WhatsApp System Design · API Design",
+  "scenes": [
+    {
+      "step": "Connection handshake",
+      "phase": "API Design",
+      "title": "Connection handshake",
+      "explanation": "Authenticate a secure WebSocket connection; multiplex events with typed messages.",
+      "keyIdea": "Retry with the same idempotency key; a connected socket is not delivery proof.",
+      "takeaways": [
+        "Authenticate a secure WebSocket connection; multiplex events with typed messages.",
+        "Retry with the same idempotency key; a connected socket is not delivery proof."
+      ],
+      "flow": "Client > HTTPS upgrade > WebSocket gateway",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Include conversation ID, client message ID and ciphertext. Acknowledge only durable acceptance."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 7–10."
+        }
+      ]
+    },
+    {
+      "step": "Send event",
+      "phase": "API Design",
+      "title": "Send event",
+      "explanation": "Include conversation ID, client message ID and ciphertext. Acknowledge only durable acceptance.",
+      "keyIdea": "Retry with the same idempotency key; a connected socket is not delivery proof.",
+      "takeaways": [
+        "Include conversation ID, client message ID and ciphertext. Acknowledge only durable acceptance.",
+        "Retry with the same idempotency key; a connected socket is not delivery proof."
+      ],
+      "flow": "Sender > message.send > Durable acceptance > message.ack",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Authenticate a secure WebSocket connection; multiplex events with typed messages."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 7–10."
+        }
+      ]
+    }
+  ]
+}

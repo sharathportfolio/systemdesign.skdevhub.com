@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "group": "Instagram Newsfeed",
+  "title": "22. Pre-Signed URLs",
+  "subtitle": "Instagram Newsfeed · Chapter 22 of 26 · Source-based design",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Large files should not burden the backend",
+      "Proxying every upload through application servers increases load. Pre-signed URLs grant temporary permission for a specific storage operation.",
+      "The backend still authorizes the operation.",
+      [
+        "The backend still authorizes the operation."
+      ],
+      "Client > Backend > Object storage",
+      null,
+      null
+    ],
+    [
+      "Sign",
+      "Concept",
+      "Issue a scoped temporary credential",
+      "Client asks the backend for an upload URL. Backend generates a signed URL for a specific object and operation.",
+      "Treat the URL as a temporary bearer credential.",
+      [
+        "Treat the URL as a temporary bearer credential."
+      ],
+      "Client > Backend > Signed URL > Client upload",
+      null,
+      null
+    ],
+    [
+      "Direct",
+      "Example",
+      "Upload straight to S3",
+      "Client uses the signed URL to upload directly to Amazon S3. The application server does not forward the full media payload.",
+      "The credential expires after its configured period.",
+      [
+        "The credential expires after its configured period."
+      ],
+      "Client > Signed PUT > Amazon S3",
+      null,
+      null
+    ],
+    [
+      "Security",
+      "Limitations",
+      "Constrain and verify uploads",
+      "Use short expiry, file-type and size validation, authenticated requests, object verification and private storage where appropriate.",
+      "A signed URL is not a substitute for application authorization or validation.",
+      [
+        "A signed URL is not a substitute for application authorization or validation."
+      ],
+      "Authorized request > Scoped URL > Verify object",
+      null,
+      null
+    ]
+  ],
+  "routeId": "ig-21"
+}

@@ -1,0 +1,8 @@
+[
+  "Demand is not capacity",
+  "Convert logical operations into API requests, then divide by the seconds in a day.",
+  "Use the peak multiplier and batching to size the request path; distinguish logical operations from API traffic.",
+  "Choose capacity using peak API RPS; separately model database I/O and internal events.",
+  "Clients|API requests|Service pool",
+  "Read / write API RPS"
+]

@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "Redis Cluster",
+  "subtitle": "Distributes keys across slots and supports cluster-aware routing and failover.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Redis Cluster matters",
+      "One Redis node limits memory and throughput for a growing keyspace.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Distributes keys across slots and supports cluster-aware routing and failover.",
+        "Compare the starting state with the next scene."
+      ],
+      "Clients > Single Redis"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Redis Cluster works",
+      "Redis Cluster divides keys among hash slots and redirects clients as needed.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Cluster client > Slot A + Slot B + Slot C"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Redis Cluster",
+      "Redis Cluster maps keys to hash slots and directs requests to the owning node.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Redis Cluster maps keys to hash slots and directs requests to the owning node.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Key hash > Slot router > Redis A + Redis B"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Plan slot rebalancing, replica failover and multi-key operations; hash tags affect key placement.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Plan slot rebalancing, replica failover and multi-key operations; hash tags affect key placement.",
+        "Measure the effect with a representative workload."
+      ],
+      "Slot migration > New shard > Balanced slot ownership"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Cross-slot operations are restricted; replication and failover have limits.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Cross-slot operations are restricted; replication and failover have limits.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Failed primary > Replica promotion"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Redis Cluster — technical summary",
+      "Redis Cluster divides keys among hash slots and redirects clients as needed. Plan slot rebalancing, replica failover and multi-key operations; hash tags affect key placement.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "One Redis node limits memory and throughput for a growing keyspace.",
+        "Redis Cluster divides keys among hash slots and redirects clients as needed.",
+        "Cross-slot operations are restricted; replication and failover have limits."
+      ],
+      "Cluster client > Slot A + Slot B + Slot C"
+    ]
+  ],
+  "routeId": "concept-50"
+}

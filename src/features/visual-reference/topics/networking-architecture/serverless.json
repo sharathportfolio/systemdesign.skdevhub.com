@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Networking & Architecture",
+  "title": "Serverless",
+  "subtitle": "Managed compute and services; consider cold starts, quotas and billing.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Serverless matters",
+      "Always-on compute may be inefficient for irregular demand.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Managed compute and services; consider cold starts, quotas and billing.",
+        "Compare the starting state with the next scene."
+      ],
+      "Requests > Always-on server"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Serverless works",
+      "Managed functions execute on demand in response to triggers.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Trigger > Managed function > Managed storage"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Serverless",
+      "A managed function processes the event without managing the underlying instance fleet.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A managed function processes the event without managing the underlying instance fleet.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Upload event > Function > Object metadata"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Buffer bursts and configure retries, idempotency and concurrency limits; model cost under real usage.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Buffer bursts and configure retries, idempotency and concurrency limits; model cost under real usage.",
+        "Measure the effect with a representative workload."
+      ],
+      "Event burst > Queue > Bounded concurrency"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Account for cold starts, quotas, execution limits and usage charges.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Account for cold starts, quotas, execution limits and usage charges.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Burst > Concurrency quota > Function"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Serverless — technical summary",
+      "Managed functions execute on demand in response to triggers. Buffer bursts and configure retries, idempotency and concurrency limits; model cost under real usage.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Always-on compute may be inefficient for irregular demand.",
+        "Managed functions execute on demand in response to triggers.",
+        "Account for cold starts, quotas, execution limits and usage charges."
+      ],
+      "Trigger > Managed function > Managed storage"
+    ]
+  ],
+  "routeId": "concept-25"
+}

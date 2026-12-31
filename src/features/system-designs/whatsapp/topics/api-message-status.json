@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-8",
+  "title": "API · Message status",
+  "group": "API Design",
+  "subtitle": "WhatsApp System Design · API Design",
+  "scenes": [
+    {
+      "step": "Delivered event",
+      "phase": "API Design",
+      "title": "Delivered event",
+      "explanation": "Delivered means a recipient device acknowledged; sent means durable acceptance.",
+      "keyIdea": "Deduplicate receipts; separate status per recipient/device where required.",
+      "takeaways": [
+        "Delivered means a recipient device acknowledged; sent means durable acceptance.",
+        "Deduplicate receipts; separate status per recipient/device where required."
+      ],
+      "flow": "Recipient > message.delivered > Status service > Sender",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Read is a separate state, subject to privacy settings; apply monotonically."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 10–11."
+        }
+      ]
+    },
+    {
+      "step": "Read event",
+      "phase": "API Design",
+      "title": "Read event",
+      "explanation": "Read is a separate state, subject to privacy settings; apply monotonically.",
+      "keyIdea": "Deduplicate receipts; separate status per recipient/device where required.",
+      "takeaways": [
+        "Read is a separate state, subject to privacy settings; apply monotonically.",
+        "Deduplicate receipts; separate status per recipient/device where required."
+      ],
+      "flow": "Recipient > message.read > Receipt store > Sender",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Delivered means a recipient device acknowledged; sent means durable acceptance."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 10–11."
+        }
+      ]
+    }
+  ]
+}

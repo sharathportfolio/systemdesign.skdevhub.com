@@ -1,0 +1,8 @@
+[
+  "Sizing decisions are connected",
+  "Convert daily requests into peak RPS and divide by safe per-server capacity.",
+  "Combine required servers with annual logical storage and compute-only cost.",
+  "Use the unified planner for more detailed scenarios and explicit resource prices.",
+  "Daily demand|Capacity model|Provisioning",
+  "Required compute instances"
+]

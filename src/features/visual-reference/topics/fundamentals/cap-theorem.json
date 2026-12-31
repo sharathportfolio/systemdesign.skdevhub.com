@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Fundamentals",
+  "title": "CAP theorem",
+  "subtitle": "During a network partition, a distributed system cannot guarantee both linearizable consistency and availability for all operations.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why CAP theorem matters",
+      "A network partition prevents replicas from coordinating.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "During a network partition, a distributed system cannot guarantee both linearizable consistency and availability for all operations.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Replica A + Replica B"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How CAP theorem works",
+      "During a partition, linearizable consistency and availability for every request cannot both be guaranteed.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Replica A > Network partition > Replica B"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of CAP theorem",
+      "If replica B cannot confirm the latest committed value, a linearizable read may have to wait or fail.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "If replica B cannot confirm the latest committed value, a linearizable read may have to wait or fail.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Write A > Partition > Replica B"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Choose per operation: reject or wait when strong guarantees are required, or accept operations with a defined reconciliation policy. During partitions, do not promise both linearizable consistency and availability for every request.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Choose per operation: reject or wait when strong guarantees are required, or accept operations with a defined reconciliation policy. During partitions, do not promise both linearizable consistency and availability for every request.",
+        "Measure the effect with a representative workload."
+      ],
+      "Partition > Preserve consistency + Remain available"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Choices depend on operation and consistency requirements; CAP does not describe all normal-operation trade-offs.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Choices depend on operation and consistency requirements; CAP does not describe all normal-operation trade-offs.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Partition > Reject some writes + Accept divergent writes"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "CAP theorem — technical summary",
+      "During a partition, linearizable consistency and availability for every request cannot both be guaranteed. Choose per operation: reject or wait when strong guarantees are required, or accept operations with a defined reconciliation policy. During partitions, do not promise both linearizable consistency and availability for every request.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A network partition prevents replicas from coordinating.",
+        "During a partition, linearizable consistency and availability for every request cannot both be guaranteed.",
+        "Choices depend on operation and consistency requirements; CAP does not describe all normal-operation trade-offs."
+      ],
+      "Replica A > Network partition > Replica B"
+    ]
+  ],
+  "routeId": "concept-7"
+}

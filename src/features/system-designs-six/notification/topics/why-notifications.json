@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-1",
+  "title": "Why notifications",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Why notifications",
+      "explanation": "Send relevant updates while respecting consent and frequency.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Send relevant updates while respecting consent and frequency.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Order event + Security event > Notification service > Recipient"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Why notifications",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Order event + Security event > Notification service > Recipient"
+    }
+  ]
+}

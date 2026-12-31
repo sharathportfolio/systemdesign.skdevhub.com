@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-rate-limiter-3",
+  "title": "Non-functional requirements",
+  "group": "Rate Limiter System Design",
+  "subtitle": "Protect shared services with bounded request rates.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Non-functional requirements",
+      "explanation": "Keep decision latency low and define failure behavior, consistency and availability.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Keep decision latency low and define failure behavior, consistency and availability.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Gateway > Local policy + Shared state > API"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Non-functional requirements",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Gateway > Local policy + Shared state > API"
+    }
+  ]
+}

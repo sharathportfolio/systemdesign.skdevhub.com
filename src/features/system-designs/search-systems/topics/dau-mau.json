@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-search-2",
+  "title": "DAU & MAU",
+  "group": "Capacity Estimation",
+  "subtitle": "Search Systems Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Audience",
+      "phase": "Capacity Estimation",
+      "title": "Audience",
+      "explanation": "The PDF assumes 100M daily and 400M monthly active users.",
+      "keyIdea": "Track active queries separately from posting activity.",
+      "takeaways": [
+        "The PDF assumes 100M daily and 400M monthly active users.",
+        "Track active queries separately from posting activity."
+      ],
+      "flow": "400M MAU > 100M DAU > Daily searches",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Five searches per day per active user yields 500M daily queries."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 5–6."
+        }
+      ]
+    },
+    {
+      "step": "Convert activity",
+      "phase": "Capacity Estimation",
+      "title": "Convert activity",
+      "explanation": "Five searches per day per active user yields 500M daily queries.",
+      "keyIdea": "Track active queries separately from posting activity.",
+      "takeaways": [
+        "Five searches per day per active user yields 500M daily queries.",
+        "Track active queries separately from posting activity."
+      ],
+      "flow": "DAU > Searches per user > Daily query load",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "The PDF assumes 100M daily and 400M monthly active users."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: Search Systems Design PDF, pp. 5–6."
+        }
+      ]
+    }
+  ]
+}

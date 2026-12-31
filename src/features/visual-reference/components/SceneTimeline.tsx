@@ -1,0 +1,2 @@
+import type {Scene} from '../visual-reference.types';
+export default function SceneTimeline({scenes,index,go}:{scenes:Scene[];index:number;go:(i:number)=>void}){return <div className="vr-timeline" aria-label="Scene navigation">{scenes.map((s,i)=><button key={i} className={i===index?'current':i<index?'done':''} aria-current={i===index?'step':undefined} onClick={()=>go(i)}><i>{i+1}</i>{s[0]}</button>)}</div>}

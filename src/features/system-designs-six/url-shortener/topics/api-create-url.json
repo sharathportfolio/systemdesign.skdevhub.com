@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-url-shortener-7",
+  "title": "API create URL",
+  "group": "URL Shortener System Design",
+  "subtitle": "Create compact links and resolve them with low latency.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "API create URL",
+      "explanation": "Validate the destination and return a generated short code. Support idempotency if needed.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Validate the destination and return a generated short code. Support idempotency if needed.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Client > POST /v1/urls > Create service > Mapping store"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate API create URL",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Client > POST /v1/urls > Create service > Mapping store"
+    }
+  ]
+}

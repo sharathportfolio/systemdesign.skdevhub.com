@@ -1,0 +1,104 @@
+{
+  "id": "generic",
+  "routeId": "ntf-10",
+  "group": "High-Level Design",
+  "title": "11. Basic notification flow",
+  "subtitle": "Start with the simplest delivery architecture.",
+  "scenes": [
+    {
+      "step": "Basic",
+      "phase": "Concept",
+      "title": "Basic",
+      "explanation": "A single system handles all delivery channels.",
+      "keyIdea": "Start with the simplest delivery architecture.",
+      "takeaways": [
+        "Common validation and request recording, followed by specialized delivery.",
+        "APNs, FCM, Twilio and Mailchimp appear in the source. Provider acceptance is not proof of user receipt."
+      ],
+      "flow": "Client apps > Notification system > SMS + Email + iOS push + Android push",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 12–16"
+        }
+      ]
+    },
+    {
+      "step": "iOS",
+      "phase": "Concept",
+      "title": "iOS",
+      "explanation": "Delegate platform delivery.",
+      "keyIdea": "Start with the simplest delivery architecture.",
+      "takeaways": [
+        "Common validation and request recording, followed by specialized delivery.",
+        "APNs, FCM, Twilio and Mailchimp appear in the source. Provider acceptance is not proof of user receipt."
+      ],
+      "flow": "Client > Notification handler > APNs > iOS device",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 12–16"
+        }
+      ]
+    },
+    {
+      "step": "Android",
+      "phase": "Concept",
+      "title": "Android",
+      "explanation": "Use the platform-specific provider.",
+      "keyIdea": "Start with the simplest delivery architecture.",
+      "takeaways": [
+        "Common validation and request recording, followed by specialized delivery.",
+        "APNs, FCM, Twilio and Mailchimp appear in the source. Provider acceptance is not proof of user receipt."
+      ],
+      "flow": "Client > Notification handler > FCM > Android device",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 12–16"
+        }
+      ]
+    },
+    {
+      "step": "SMS",
+      "phase": "Concept",
+      "title": "SMS",
+      "explanation": "Use telecom provider integration.",
+      "keyIdea": "Start with the simplest delivery architecture.",
+      "takeaways": [
+        "Common validation and request recording, followed by specialized delivery.",
+        "APNs, FCM, Twilio and Mailchimp appear in the source. Provider acceptance is not proof of user receipt."
+      ],
+      "flow": "Client > Notification handler > Twilio > Phone",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 12–16"
+        }
+      ]
+    },
+    {
+      "step": "Email",
+      "phase": "Concept",
+      "title": "Email",
+      "explanation": "The source uses Mailchimp as an example.",
+      "keyIdea": "Start with the simplest delivery architecture.",
+      "takeaways": [
+        "Common validation and request recording, followed by specialized delivery.",
+        "APNs, FCM, Twilio and Mailchimp appear in the source. Provider acceptance is not proof of user receipt."
+      ],
+      "flow": "Client > Notification handler > Email provider > Inbox",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 12–16"
+        }
+      ]
+    }
+  ]
+}

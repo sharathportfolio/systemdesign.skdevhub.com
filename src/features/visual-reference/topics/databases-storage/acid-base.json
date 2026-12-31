@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "ACID & BASE",
+  "subtitle": "ACID describes transaction properties; BASE is a broad eventual-consistency-oriented design philosophy.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why ACID & BASE matters",
+      "A partially completed transfer can leave money or inventory inconsistent.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "ACID describes transaction properties; BASE is a broad eventual-consistency-oriented design philosophy.",
+        "Compare the starting state with the next scene."
+      ],
+      "Debit > Interrupted transfer"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How ACID & BASE works",
+      "ACID transactions enforce atomicity, consistency, isolation and durability; BASE emphasizes eventual convergence.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Transaction > Debit + Credit"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of ACID & BASE",
+      "An atomic local transaction commits both changes or neither; isolation depends on its configured level.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "An atomic local transaction commits both changes or neither; isolation depends on its configured level.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Begin > Debit + Credit > Commit"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use transactions for local invariants and explicit consistency policies across asynchronous boundaries.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use transactions for local invariants and explicit consistency policies across asynchronous boundaries.",
+        "Measure the effect with a representative workload."
+      ],
+      "Committed record > Async replication > Converged replica"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "ACID and eventual consistency can coexist at different boundaries in one system.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "ACID and eventual consistency can coexist at different boundaries in one system.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Replica A > Async update > Replica B"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "ACID & BASE — technical summary",
+      "ACID transactions enforce atomicity, consistency, isolation and durability; BASE emphasizes eventual convergence. Use transactions for local invariants and explicit consistency policies across asynchronous boundaries.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "A partially completed transfer can leave money or inventory inconsistent.",
+        "ACID transactions enforce atomicity, consistency, isolation and durability; BASE emphasizes eventual convergence.",
+        "ACID and eventual consistency can coexist at different boundaries in one system."
+      ],
+      "Transaction > Debit + Credit"
+    ]
+  ],
+  "routeId": "concept-28"
+}

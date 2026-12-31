@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "Cache invalidation",
+  "subtitle": "Remove or update stale entries following source changes.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Cache invalidation matters",
+      "Updating a database can leave old cached values visible.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Remove or update stale entries following source changes.",
+        "Compare the starting state with the next scene."
+      ],
+      "Write > Database"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Cache invalidation works",
+      "Invalidate or update dependent entries when source values change.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Write > Database > Invalidate cache"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Cache invalidation",
+      "Invalidate affected keys after committing a change; a concurrent read may still repopulate old data.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Invalidate affected keys after committing a change; a concurrent read may still repopulate old data.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "DB update > Invalidate key > Next read miss"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use version checks or appropriate coordination for stronger freshness; TTL limits stale duration only under assumptions.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use version checks or appropriate coordination for stronger freshness; TTL limits stale duration only under assumptions.",
+        "Measure the effect with a representative workload."
+      ],
+      "Versioned value > Conditional cache update > Fresh value"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Races and failed invalidations require versioning, TTL or another consistency strategy.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Races and failed invalidations require versioning, TTL or another consistency strategy.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Concurrent read > Stale refill"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Cache invalidation — technical summary",
+      "Invalidate or update dependent entries when source values change. Use version checks or appropriate coordination for stronger freshness; TTL limits stale duration only under assumptions.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Updating a database can leave old cached values visible.",
+        "Invalidate or update dependent entries when source values change.",
+        "Races and failed invalidations require versioning, TTL or another consistency strategy."
+      ],
+      "Write > Database > Invalidate cache"
+    ]
+  ],
+  "routeId": "concept-46"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Distributed locks",
+  "subtitle": "Coordinate access to shared resources; lease expiry and fencing matter.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Distributed locks matters",
+      "Two workers may both believe they own a shared resource.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Coordinate access to shared resources; lease expiry and fencing matter.",
+        "Compare the starting state with the next scene."
+      ],
+      "Worker A + Worker B > Shared resource"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Distributed locks works",
+      "A distributed lock coordinates ownership across nodes.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Workers > Lease service > Resource"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Distributed locks",
+      "A lease grants bounded ownership, but pauses or clock problems can let a stale owner resume later.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "A lease grants bounded ownership, but pauses or clock problems can let a stale owner resume later.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Worker A + Worker B > Lease service > Resource"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Require the resource to reject old fencing tokens or use another atomic correctness mechanism.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Require the resource to reject old fencing tokens or use another atomic correctness mechanism.",
+        "Measure the effect with a representative workload."
+      ],
+      "Stale worker > Fencing token check > Rejected stale write"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use fencing tokens or equivalent protection against stale lock holders.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use fencing tokens or equivalent protection against stale lock holders.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Expired lease > Fencing check > Resource"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Distributed locks — technical summary",
+      "A distributed lock coordinates ownership across nodes. Require the resource to reject old fencing tokens or use another atomic correctness mechanism.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Two workers may both believe they own a shared resource.",
+        "A distributed lock coordinates ownership across nodes.",
+        "Use fencing tokens or equivalent protection against stale lock holders."
+      ],
+      "Workers > Lease service > Resource"
+    ]
+  ],
+  "routeId": "concept-67"
+}

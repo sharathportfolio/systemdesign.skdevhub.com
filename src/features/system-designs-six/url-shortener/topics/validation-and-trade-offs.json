@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-url-shortener-19",
+  "title": "Validation and trade-offs",
+  "group": "URL Shortener System Design",
+  "subtitle": "Create compact links and resolve them with low latency.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Validation and trade-offs",
+      "explanation": "Test hot links, collision retries, malicious destinations and cache failure. Avoid leaking private link data.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Test hot links, collision retries, malicious destinations and cache failure. Avoid leaking private link data.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Load test > Redirect cache > Metrics; Abuse checks > Destination policy"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Validation and trade-offs",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Load test > Redirect cache > Metrics; Abuse checks > Destination policy"
+    }
+  ]
+}

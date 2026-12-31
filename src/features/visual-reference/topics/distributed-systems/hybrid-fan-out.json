@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Hybrid fan-out",
+  "subtitle": "Push ordinary-account posts and pull high-follower posts at read time.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Hybrid fan-out matters",
+      "One delivery strategy does not suit both ordinary and extremely popular sources.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Push ordinary-account posts and pull high-follower posts at read time.",
+        "Compare the starting state with the next scene."
+      ],
+      "All writes > Large fan-out"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Hybrid fan-out works",
+      "Hybrid fan-out pushes ordinary items and pulls high-fan-out sources on reads.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Ordinary source > Push projection"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Hybrid fan-out",
+      "Push ordinary updates to projections while high-fan-out sources keep a shared stream.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Push ordinary updates to projections while high-fan-out sources keep a shared stream.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Ordinary source > Push projection"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Choose thresholds from measured audience size and activity; deduplicate merged results.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Choose thresholds from measured audience size and activity; deduplicate merged results.",
+        "Measure the effect with a representative workload."
+      ],
+      "Reader > Merge > Projection + Popular source stream"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Select thresholds using workload, freshness and read amplification.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Select thresholds using workload, freshness and read amplification.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Reader > Merge > Projection + Popular source"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Hybrid fan-out — technical summary",
+      "Hybrid fan-out pushes ordinary items and pulls high-fan-out sources on reads. Choose thresholds from measured audience size and activity; deduplicate merged results.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "One delivery strategy does not suit both ordinary and extremely popular sources.",
+        "Hybrid fan-out pushes ordinary items and pulls high-fan-out sources on reads.",
+        "Select thresholds using workload, freshness and read amplification."
+      ],
+      "Ordinary source > Push projection"
+    ]
+  ],
+  "routeId": "concept-63"
+}

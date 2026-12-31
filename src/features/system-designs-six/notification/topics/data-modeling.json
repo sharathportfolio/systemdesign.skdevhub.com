@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-19",
+  "title": "Data modeling",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Data modeling",
+      "explanation": "Index by client idempotency key and notification ID. Protect destination data.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Index by client idempotency key and notification ID. Protect destination data.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "User > Preferences; Notification > Delivery attempts + Outbox"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Data modeling",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "User > Preferences; Notification > Delivery attempts + Outbox"
+    }
+  ]
+}

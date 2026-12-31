@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-19",
+  "title": "Concurrent booking updates",
+  "group": "Deep Dive",
+  "subtitle": "Airbnb System Design · Deep Dive",
+  "scenes": [
+    {
+      "step": "Race condition",
+      "phase": "Deep Dive",
+      "title": "Race condition",
+      "explanation": "Read-then-write without an atomic constraint can allow both users to reserve the same dates.",
+      "keyIdea": "Optimistic locking is not just a second read; the commit must atomically enforce the invariant.",
+      "takeaways": [
+        "Read-then-write without an atomic constraint can allow both users to reserve the same dates.",
+        "Optimistic locking is not just a second read; the commit must atomically enforce the invariant."
+      ],
+      "flow": "Guest A + Guest B > Availability check > Conflicting writes",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Use row-level locks or conditional version updates with a non-overlap invariant. A failed contender receives 409."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 33–36."
+        }
+      ]
+    },
+    {
+      "step": "Atomic winner",
+      "phase": "Deep Dive",
+      "title": "Atomic winner",
+      "explanation": "Use row-level locks or conditional version updates with a non-overlap invariant. A failed contender receives 409.",
+      "keyIdea": "Optimistic locking is not just a second read; the commit must atomically enforce the invariant.",
+      "takeaways": [
+        "Use row-level locks or conditional version updates with a non-overlap invariant. A failed contender receives 409.",
+        "Optimistic locking is not just a second read; the commit must atomically enforce the invariant."
+      ],
+      "flow": "Guest A + Guest B > Inventory transaction > Confirmed + Conflict",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Read-then-write without an atomic constraint can allow both users to reserve the same dates."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 33–36."
+        }
+      ]
+    }
+  ]
+}

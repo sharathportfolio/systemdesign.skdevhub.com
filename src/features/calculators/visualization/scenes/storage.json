@@ -1,0 +1,8 @@
+[
+  "Data accumulates over time",
+  "Convert the record size into bytes and multiply by the ingestion rate.",
+  "Apply retention, replication and additional overhead to estimate provisioned storage.",
+  "Use retained provisioned bytes for capacity, not a lifetime sum when deletion is enforced.",
+  "New records|Retained data|Provisioned storage",
+  "Storage footprint"
+]

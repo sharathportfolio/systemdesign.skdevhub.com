@@ -1,0 +1,47 @@
+{
+  "id": "generic",
+  "routeId": "ntf-9",
+  "group": "API Design",
+  "title": "10. Send Notification API",
+  "subtitle": "Specify a versioned REST contract.",
+  "scenes": [
+    {
+      "step": "Request",
+      "phase": "Example",
+      "title": "Request",
+      "explanation": "Submit a notification for asynchronous processing.",
+      "keyIdea": "Specify a versioned REST contract.",
+      "takeaways": [
+        "POST /v1/notifications with userId, from, message, type, priority and timestamp.",
+        "202 Accepted with notificationId and status. Authenticate client, authorize sender and use an idempotency key. Optional status endpoint."
+      ],
+      "flow": "Client > POST /v1/notifications > Notification API",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 10–11"
+        }
+      ]
+    },
+    {
+      "step": "Accepted",
+      "phase": "Example",
+      "title": "Accepted",
+      "explanation": "Return acceptance only after durable recording (extension).",
+      "keyIdea": "Specify a versioned REST contract.",
+      "takeaways": [
+        "POST /v1/notifications with userId, from, message, type, priority and timestamp.",
+        "202 Accepted with notificationId and status. Authenticate client, authorize sender and use an idempotency key. Optional status endpoint."
+      ],
+      "flow": "Client > API > Durable request record > 202 Accepted",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 10–11"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "Cache hit & miss",
+  "subtitle": "A hit serves cached data; a miss requires fetching or computing the data.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Cache hit & miss matters",
+      "The database receives more reads than it can sustainably serve.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "A hit serves cached data; a miss requires fetching or computing the data.",
+        "Compare the starting state with the next scene."
+      ],
+      "Read > Cache miss > Database"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Cache hit & miss works",
+      "Cache hits avoid origin access; misses require the source or computation.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Read > Cache hit > Response"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Cache hit & miss",
+      "At an 80% hit ratio and one DB read per miss, database demand is 200 reads/s.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "At an 80% hit ratio and one DB read per miss, database demand is 200 reads/s.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "1000 reads/s > Cache lookup > 800 hits + 200 misses"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Increase useful hit rate through key selection, sizing and expiry; monitor latency and cache errors as well.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Increase useful hit rate through key selection, sizing and expiry; monitor latency and cache errors as well.",
+        "Measure the effect with a representative workload."
+      ],
+      "Workload > Tune cache policy > Measure hit rate"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Measure hit ratio and miss cost; a high hit ratio does not guarantee low tail latency.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Measure hit ratio and miss cost; a high hit ratio does not guarantee low tail latency.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Miss burst > Origin capacity"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Cache hit & miss — technical summary",
+      "Cache hits avoid origin access; misses require the source or computation. Increase useful hit rate through key selection, sizing and expiry; monitor latency and cache errors as well.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "The database receives more reads than it can sustainably serve.",
+        "Cache hits avoid origin access; misses require the source or computation.",
+        "Measure hit ratio and miss cost; a high hit ratio does not guarantee low tail latency."
+      ],
+      "Read > Cache hit > Response"
+    ]
+  ],
+  "routeId": "concept-42"
+}

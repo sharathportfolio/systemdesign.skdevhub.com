@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Databases & Storage",
+  "title": "Object storage",
+  "subtitle": "Stores large objects by key, separately from application metadata.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Object storage matters",
+      "Large uploads to local application disks are hard to scale and replicate.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Stores large objects by key, separately from application metadata.",
+        "Compare the starting state with the next scene."
+      ],
+      "Upload > App disk"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Object storage works",
+      "Object storage holds objects by key, with metadata often managed separately.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Object store"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Object storage",
+      "Store binary content under a key and keep searchable business metadata separately if needed.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Store binary content under a key and keep searchable business metadata separately if needed.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Object storage > Object key"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use object lifecycle policies, checksums and restricted access; clean up abandoned uploads.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use object lifecycle policies, checksums and restricted access; clean up abandoned uploads.",
+        "Measure the effect with a representative workload."
+      ],
+      "Client > Direct object upload > Metadata service"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Plan access policies, object lifecycle and upload failure cleanup.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Plan access policies, object lifecycle and upload failure cleanup.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "App metadata > Object key > Stored object"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Object storage — technical summary",
+      "Object storage holds objects by key, with metadata often managed separately. Use object lifecycle policies, checksums and restricted access; clean up abandoned uploads.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Large uploads to local application disks are hard to scale and replicate.",
+        "Object storage holds objects by key, with metadata often managed separately.",
+        "Plan access policies, object lifecycle and upload failure cleanup."
+      ],
+      "Client > Object store"
+    ]
+  ],
+  "routeId": "concept-38"
+}

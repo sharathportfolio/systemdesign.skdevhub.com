@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-notification-6",
+  "title": "Storage",
+  "group": "Notification System",
+  "subtitle": "Deliver transactional and promotional notifications across channels.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Storage",
+      "explanation": "At 30% SMS 500 B, 40% email 5 KB and 30% push 1 KB, 50M/day produces 122.5 GB/day before overhead.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "At 30% SMS 500 B, 40% email 5 KB and 30% push 1 KB, 50M/day produces 122.5 GB/day before overhead.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Notifications > SMS + Email + Push > Payload store"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Storage",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Notifications > SMS + Email + Push > Payload store"
+    }
+  ]
+}

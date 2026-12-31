@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Chronological ordering",
+  "subtitle": "Sort by timestamp plus a stable tie-breaker for predictable pagination.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Chronological ordering matters",
+      "Equal timestamps or late arrivals make chronological order ambiguous.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Sort by timestamp plus a stable tie-breaker for predictable pagination.",
+        "Compare the starting state with the next scene."
+      ],
+      "Items > Ambiguous timestamps"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Chronological ordering works",
+      "Timestamp plus a unique tie-breaker makes ordering deterministic.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Items > Sort by time and ID > Ordered results"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Chronological ordering",
+      "Combine a timestamp with a stable unique tie-breaker; define whether order uses event time or ingestion time.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Combine a timestamp with a stable unique tie-breaker; define whether order uses event time or ingestion time.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Items t1,t2 > Sort time and ID > Deterministic sequence"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use the same ordering rule across queries and handle late events explicitly.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use the same ordering rule across queries and handle late events explicitly.",
+        "Measure the effect with a representative workload."
+      ],
+      "Page cursor > Time and ID > Stable next page"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Clock skew and late events still need explicit semantics.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Clock skew and late events still need explicit semantics.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Cursor > Stable ordering > Next page"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Chronological ordering — technical summary",
+      "Timestamp plus a unique tie-breaker makes ordering deterministic. Use the same ordering rule across queries and handle late events explicitly.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Equal timestamps or late arrivals make chronological order ambiguous.",
+        "Timestamp plus a unique tie-breaker makes ordering deterministic.",
+        "Clock skew and late events still need explicit semantics."
+      ],
+      "Items > Sort by time and ID > Ordered results"
+    ]
+  ],
+  "routeId": "concept-65"
+}

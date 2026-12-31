@@ -1,0 +1,2 @@
+export function download(name: string, data: string | Blob, type = 'text/plain') { const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type })); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
+export const csv = (rows: (string | number)[][]) => rows.map(r => r.map(x => '"' + String(x).replaceAll('"', '""') + '"').join(',')).join('\n');

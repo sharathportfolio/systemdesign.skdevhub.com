@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-15",
+  "title": "HLD · View property",
+  "group": "High-Level Design",
+  "subtitle": "Airbnb System Design · High-Level Design",
+  "scenes": [
+    {
+      "step": "Details",
+      "phase": "High-Level Design",
+      "title": "Details",
+      "explanation": "Fetch the selected listing from cache or the authoritative DB on miss.",
+      "keyIdea": "Invalidate cache after listing updates; reprice on booking.",
+      "takeaways": [
+        "Fetch the selected listing from cache or the authoritative DB on miss.",
+        "Invalidate cache after listing updates; reprice on booking."
+      ],
+      "flow": "Guest > Gateway > Property service > Metadata cache > Property DB",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Deliver large media independently from metadata requests."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 25–26."
+        }
+      ]
+    },
+    {
+      "step": "Images",
+      "phase": "High-Level Design",
+      "title": "Images",
+      "explanation": "Deliver large media independently from metadata requests.",
+      "keyIdea": "Invalidate cache after listing updates; reprice on booking.",
+      "takeaways": [
+        "Deliver large media independently from metadata requests.",
+        "Invalidate cache after listing updates; reprice on booking."
+      ],
+      "flow": "Guest > CDN > Object storage",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Fetch the selected listing from cache or the authoritative DB on miss."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 25–26."
+        }
+      ]
+    }
+  ]
+}

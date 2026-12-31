@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-instagram-18",
+  "title": "Database selection",
+  "group": "Instagram Newsfeed",
+  "subtitle": "Publish posts and assemble personalized feeds at scale.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Database selection",
+      "explanation": "Select stores by access patterns and guarantees. SQL and NoSQL can both serve high traffic when modeled appropriately.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Select stores by access patterns and guarantees. SQL and NoSQL can both serve high traffic when modeled appropriately.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Post service > Post DB; Feed service > Feed store; Follow service > Relationship DB"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Database selection",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Post service > Post DB; Feed service > Feed store; Follow service > Relationship DB"
+    }
+  ]
+}

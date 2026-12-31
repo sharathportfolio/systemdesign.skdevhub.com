@@ -1,0 +1,29 @@
+{
+  "id": "generic",
+  "routeId": "ntf-6",
+  "group": "Capacity Estimation",
+  "title": "07. Storage",
+  "subtitle": "Estimate channel payload storage and retention.",
+  "scenes": [
+    {
+      "step": "Channel split",
+      "phase": "Example",
+      "title": "Channel split",
+      "explanation": "Channel payloads have different sizes.",
+      "keyIdea": "Estimate channel payload storage and retention.",
+      "takeaways": [
+        "SMS 500 B; email 5 KB; push 1 KB. 50M/day gives 7.5 + 100 + 15 = 122.5 GB/day.",
+        "10 years = 447.125 TB notification data (365 days/year). User data 80 GB; preferences 200 GB. Exact total 447.405 TB before overhead; source uses rounded 447.28 TB.",
+        "Set retention per data class. Account for indexes, attempts, replication, backups and deletion."
+      ],
+      "flow": "Notifications > SMS (30%) + Email (40%) + Push (30%) > Storage",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 7–8"
+        }
+      ]
+    }
+  ]
+}

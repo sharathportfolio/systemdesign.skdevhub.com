@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "TTL & eviction",
+  "subtitle": "TTL controls expiry; eviction removes entries under memory pressure.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why TTL & eviction matters",
+      "Cached entries can become stale or consume all available memory.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "TTL controls expiry; eviction removes entries under memory pressure.",
+        "Compare the starting state with the next scene."
+      ],
+      "Cache > Growing memory"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How TTL & eviction works",
+      "TTL expires entries by age; eviction frees memory under pressure.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Cache entry > TTL expiry"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of TTL & eviction",
+      "TTL sets a time-based expiration; eviction may remove entries earlier under memory pressure.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "TTL sets a time-based expiration; eviction may remove entries earlier under memory pressure.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Cache entry > TTL expires > Miss"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Choose TTLs from freshness needs and configure memory limits and eviction behavior separately.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Choose TTLs from freshness needs and configure memory limits and eviction behavior separately.",
+        "Measure the effect with a representative workload."
+      ],
+      "Memory budget > Eviction policy > Useful working set"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Eviction may occur before TTL; configure memory and observe churn.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Eviction may occur before TTL; configure memory and observe churn.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Memory pressure > Eviction policy"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "TTL & eviction — technical summary",
+      "TTL expires entries by age; eviction frees memory under pressure. Choose TTLs from freshness needs and configure memory limits and eviction behavior separately.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Cached entries can become stale or consume all available memory.",
+        "TTL expires entries by age; eviction frees memory under pressure.",
+        "Eviction may occur before TTL; configure memory and observe churn."
+      ],
+      "Cache entry > TTL expiry"
+    ]
+  ],
+  "routeId": "concept-47"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-airbnb-0",
+  "title": "Functional requirements",
+  "group": "Requirement Gathering",
+  "subtitle": "Airbnb System Design · Requirement Gathering",
+  "scenes": [
+    {
+      "step": "Owner operations",
+      "phase": "Requirement Gathering",
+      "title": "Owner operations",
+      "explanation": "Owners publish and update listings, images, nightly prices and availability, then view reservations.",
+      "keyIdea": "Out of scope for this design: reviews, recommendations and payout settlement.",
+      "takeaways": [
+        "Owners publish and update listings, images, nightly prices and availability, then view reservations.",
+        "Out of scope for this design: reviews, recommendations and payout settlement."
+      ],
+      "flow": "Owner > Property service > Listing + Availability + Booking history",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Guests filter properties, inspect listings, reserve dates and view their own bookings."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 2–3."
+        }
+      ]
+    },
+    {
+      "step": "Guest operations",
+      "phase": "Requirement Gathering",
+      "title": "Guest operations",
+      "explanation": "Guests filter properties, inspect listings, reserve dates and view their own bookings.",
+      "keyIdea": "Out of scope for this design: reviews, recommendations and payout settlement.",
+      "takeaways": [
+        "Guests filter properties, inspect listings, reserve dates and view their own bookings.",
+        "Out of scope for this design: reviews, recommendations and payout settlement."
+      ],
+      "flow": "Guest > Search > Property details > Booking > History",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Owners publish and update listings, images, nightly prices and availability, then view reservations."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: AirBnB System Design PDF, pp. 2–3."
+        }
+      ]
+    }
+  ]
+}

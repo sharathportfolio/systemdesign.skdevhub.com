@@ -1,0 +1,8 @@
+[
+  "A cache needs a working-set estimate",
+  "Multiply cached entries by their byte size to find the raw memory demand.",
+  "Add memory overhead and total copies. Compare the rough percentage estimate to the working set.",
+  "Measure hot keys, eviction behavior and allocator overhead before selecting memory.",
+  "Active keys|Raw working set|Cache copies",
+  "Memory sizing"
+]

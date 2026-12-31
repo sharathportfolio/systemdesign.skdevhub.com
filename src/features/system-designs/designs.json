@@ -1,0 +1,914 @@
+[
+  {
+    "key": "airbnb",
+    "prefix": "sd-airbnb",
+    "rootId": "sd-airbnb",
+    "title": "Airbnb System Design",
+    "description": "Property discovery, listing management and concurrency-safe booking.",
+    "summary": "High-throughput search separated from authoritative inventory and payment confirmation.",
+    "tags": [
+      "Bookings",
+      "Search indexing",
+      "Concurrency",
+      "Object storage"
+    ],
+    "pdf": "AirBnB System Design PDF",
+    "pages": 36,
+    "groups": [
+      {
+        "id": "sd-airbnb-group-0",
+        "title": "Requirement Gathering",
+        "chapters": [
+          {
+            "id": "sd-airbnb-0",
+            "title": "Functional requirements",
+            "lab": "",
+            "source": "2–3"
+          },
+          {
+            "id": "sd-airbnb-1",
+            "title": "Non-functional requirements",
+            "lab": "",
+            "source": "3"
+          }
+        ]
+      },
+      {
+        "id": "sd-airbnb-group-1",
+        "title": "Capacity Estimation",
+        "chapters": [
+          {
+            "id": "sd-airbnb-2",
+            "title": "DAU & MAU",
+            "lab": "capacity",
+            "source": "4"
+          },
+          {
+            "id": "sd-airbnb-3",
+            "title": "Throughput",
+            "lab": "capacity",
+            "source": "4–5, 8"
+          },
+          {
+            "id": "sd-airbnb-4",
+            "title": "Storage",
+            "lab": "capacity",
+            "source": "5–6"
+          },
+          {
+            "id": "sd-airbnb-5",
+            "title": "Cache memory",
+            "lab": "capacity",
+            "source": "6–7"
+          },
+          {
+            "id": "sd-airbnb-6",
+            "title": "Network & bandwidth",
+            "lab": "capacity",
+            "source": "7–8"
+          }
+        ]
+      },
+      {
+        "id": "sd-airbnb-group-2",
+        "title": "API Design",
+        "chapters": [
+          {
+            "id": "sd-airbnb-7",
+            "title": "API · Add property",
+            "lab": "api",
+            "source": "9–10"
+          },
+          {
+            "id": "sd-airbnb-8",
+            "title": "API · View bookings",
+            "lab": "api",
+            "source": "10–11"
+          },
+          {
+            "id": "sd-airbnb-9",
+            "title": "API · Search properties",
+            "lab": "api",
+            "source": "12–13"
+          },
+          {
+            "id": "sd-airbnb-10",
+            "title": "API · View property",
+            "lab": "api",
+            "source": "13–14"
+          },
+          {
+            "id": "sd-airbnb-11",
+            "title": "API · Book property",
+            "lab": "booking",
+            "source": "14–18"
+          }
+        ]
+      },
+      {
+        "id": "sd-airbnb-group-3",
+        "title": "High-Level Design",
+        "chapters": [
+          {
+            "id": "sd-airbnb-12",
+            "title": "HLD · Add property",
+            "lab": "",
+            "source": "18–21"
+          },
+          {
+            "id": "sd-airbnb-13",
+            "title": "HLD · View bookings",
+            "lab": "",
+            "source": "21–22, 29"
+          },
+          {
+            "id": "sd-airbnb-14",
+            "title": "HLD · Search properties",
+            "lab": "search",
+            "source": "22–25"
+          },
+          {
+            "id": "sd-airbnb-15",
+            "title": "HLD · View property",
+            "lab": "",
+            "source": "25–26"
+          },
+          {
+            "id": "sd-airbnb-16",
+            "title": "HLD · Book property",
+            "lab": "booking",
+            "source": "26–29"
+          }
+        ]
+      },
+      {
+        "id": "sd-airbnb-group-4",
+        "title": "Deep Dive",
+        "chapters": [
+          {
+            "id": "sd-airbnb-17",
+            "title": "Database selection",
+            "lab": "",
+            "source": "30–31"
+          },
+          {
+            "id": "sd-airbnb-18",
+            "title": "Data modeling",
+            "lab": "schema",
+            "source": "31–32"
+          },
+          {
+            "id": "sd-airbnb-19",
+            "title": "Concurrent booking updates",
+            "lab": "booking",
+            "source": "33–36"
+          }
+        ]
+      },
+      {
+        "id": "sd-airbnb-group-5",
+        "title": "Trade-offs & Validation",
+        "chapters": [
+          {
+            "id": "sd-airbnb-20",
+            "title": "Final architecture & trade-offs",
+            "lab": "booking",
+            "source": "Extension"
+          }
+        ]
+      }
+    ],
+    "chapters": [
+      {
+        "id": "sd-airbnb-0",
+        "title": "Functional requirements",
+        "lab": "",
+        "source": "2–3"
+      },
+      {
+        "id": "sd-airbnb-1",
+        "title": "Non-functional requirements",
+        "lab": "",
+        "source": "3"
+      },
+      {
+        "id": "sd-airbnb-2",
+        "title": "DAU & MAU",
+        "lab": "capacity",
+        "source": "4"
+      },
+      {
+        "id": "sd-airbnb-3",
+        "title": "Throughput",
+        "lab": "capacity",
+        "source": "4–5, 8"
+      },
+      {
+        "id": "sd-airbnb-4",
+        "title": "Storage",
+        "lab": "capacity",
+        "source": "5–6"
+      },
+      {
+        "id": "sd-airbnb-5",
+        "title": "Cache memory",
+        "lab": "capacity",
+        "source": "6–7"
+      },
+      {
+        "id": "sd-airbnb-6",
+        "title": "Network & bandwidth",
+        "lab": "capacity",
+        "source": "7–8"
+      },
+      {
+        "id": "sd-airbnb-7",
+        "title": "API · Add property",
+        "lab": "api",
+        "source": "9–10"
+      },
+      {
+        "id": "sd-airbnb-8",
+        "title": "API · View bookings",
+        "lab": "api",
+        "source": "10–11"
+      },
+      {
+        "id": "sd-airbnb-9",
+        "title": "API · Search properties",
+        "lab": "api",
+        "source": "12–13"
+      },
+      {
+        "id": "sd-airbnb-10",
+        "title": "API · View property",
+        "lab": "api",
+        "source": "13–14"
+      },
+      {
+        "id": "sd-airbnb-11",
+        "title": "API · Book property",
+        "lab": "booking",
+        "source": "14–18"
+      },
+      {
+        "id": "sd-airbnb-12",
+        "title": "HLD · Add property",
+        "lab": "",
+        "source": "18–21"
+      },
+      {
+        "id": "sd-airbnb-13",
+        "title": "HLD · View bookings",
+        "lab": "",
+        "source": "21–22, 29"
+      },
+      {
+        "id": "sd-airbnb-14",
+        "title": "HLD · Search properties",
+        "lab": "search",
+        "source": "22–25"
+      },
+      {
+        "id": "sd-airbnb-15",
+        "title": "HLD · View property",
+        "lab": "",
+        "source": "25–26"
+      },
+      {
+        "id": "sd-airbnb-16",
+        "title": "HLD · Book property",
+        "lab": "booking",
+        "source": "26–29"
+      },
+      {
+        "id": "sd-airbnb-17",
+        "title": "Database selection",
+        "lab": "",
+        "source": "30–31"
+      },
+      {
+        "id": "sd-airbnb-18",
+        "title": "Data modeling",
+        "lab": "schema",
+        "source": "31–32"
+      },
+      {
+        "id": "sd-airbnb-19",
+        "title": "Concurrent booking updates",
+        "lab": "booking",
+        "source": "33–36"
+      },
+      {
+        "id": "sd-airbnb-20",
+        "title": "Final architecture & trade-offs",
+        "lab": "booking",
+        "source": "Extension"
+      }
+    ]
+  },
+  {
+    "key": "search-systems",
+    "prefix": "sd-search",
+    "rootId": "sd-search",
+    "title": "Search Systems Design",
+    "description": "Text search, inverted indexing, typo tolerance and ranked results.",
+    "summary": "Index and query paths scale separately, with explicit freshness and ranking trade-offs.",
+    "tags": [
+      "Inverted index",
+      "Fuzzy search",
+      "Ranking",
+      "Elasticsearch"
+    ],
+    "pdf": "Search Systems Design PDF",
+    "pages": 26,
+    "groups": [
+      {
+        "id": "sd-search-group-0",
+        "title": "Requirement Gathering",
+        "chapters": [
+          {
+            "id": "sd-search-0",
+            "title": "Functional requirements",
+            "lab": "",
+            "source": "2–4"
+          },
+          {
+            "id": "sd-search-1",
+            "title": "Non-functional requirements",
+            "lab": "",
+            "source": "5"
+          }
+        ]
+      },
+      {
+        "id": "sd-search-group-1",
+        "title": "Capacity Estimation",
+        "chapters": [
+          {
+            "id": "sd-search-2",
+            "title": "DAU & MAU",
+            "lab": "capacity",
+            "source": "5–6"
+          },
+          {
+            "id": "sd-search-3",
+            "title": "Throughput",
+            "lab": "capacity",
+            "source": "6"
+          },
+          {
+            "id": "sd-search-4",
+            "title": "Storage",
+            "lab": "capacity",
+            "source": "6–7"
+          },
+          {
+            "id": "sd-search-5",
+            "title": "Cache memory",
+            "lab": "capacity",
+            "source": "7"
+          },
+          {
+            "id": "sd-search-6",
+            "title": "Network & bandwidth",
+            "lab": "capacity",
+            "source": "7–8"
+          }
+        ]
+      },
+      {
+        "id": "sd-search-group-2",
+        "title": "API Design",
+        "chapters": [
+          {
+            "id": "sd-search-7",
+            "title": "API · Search",
+            "lab": "api",
+            "source": "8–10"
+          }
+        ]
+      },
+      {
+        "id": "sd-search-group-3",
+        "title": "High-Level Design",
+        "chapters": [
+          {
+            "id": "sd-search-8",
+            "title": "HLD · Suboptimal search",
+            "lab": "",
+            "source": "10–11"
+          },
+          {
+            "id": "sd-search-9",
+            "title": "HLD · Search indexing",
+            "lab": "search",
+            "source": "11–13"
+          },
+          {
+            "id": "sd-search-10",
+            "title": "HLD · Fuzzy search",
+            "lab": "search",
+            "source": "13–15"
+          },
+          {
+            "id": "sd-search-11",
+            "title": "HLD · Ranking",
+            "lab": "search",
+            "source": "15–17"
+          },
+          {
+            "id": "sd-search-12",
+            "title": "HLD · Final search design",
+            "lab": "search",
+            "source": "18–19"
+          }
+        ]
+      },
+      {
+        "id": "sd-search-group-4",
+        "title": "Deep Dive",
+        "chapters": [
+          {
+            "id": "sd-search-13",
+            "title": "Database selection",
+            "lab": "",
+            "source": "20–21"
+          },
+          {
+            "id": "sd-search-14",
+            "title": "Data modeling",
+            "lab": "schema",
+            "source": "21–22"
+          },
+          {
+            "id": "sd-search-15",
+            "title": "Query correction service",
+            "lab": "search",
+            "source": "22–25"
+          },
+          {
+            "id": "sd-search-16",
+            "title": "Elasticsearch",
+            "lab": "",
+            "source": "25–26"
+          }
+        ]
+      },
+      {
+        "id": "sd-search-group-5",
+        "title": "Trade-offs & Validation",
+        "chapters": [
+          {
+            "id": "sd-search-17",
+            "title": "Final architecture & trade-offs",
+            "lab": "search",
+            "source": "Extension"
+          }
+        ]
+      }
+    ],
+    "chapters": [
+      {
+        "id": "sd-search-0",
+        "title": "Functional requirements",
+        "lab": "",
+        "source": "2–4"
+      },
+      {
+        "id": "sd-search-1",
+        "title": "Non-functional requirements",
+        "lab": "",
+        "source": "5"
+      },
+      {
+        "id": "sd-search-2",
+        "title": "DAU & MAU",
+        "lab": "capacity",
+        "source": "5–6"
+      },
+      {
+        "id": "sd-search-3",
+        "title": "Throughput",
+        "lab": "capacity",
+        "source": "6"
+      },
+      {
+        "id": "sd-search-4",
+        "title": "Storage",
+        "lab": "capacity",
+        "source": "6–7"
+      },
+      {
+        "id": "sd-search-5",
+        "title": "Cache memory",
+        "lab": "capacity",
+        "source": "7"
+      },
+      {
+        "id": "sd-search-6",
+        "title": "Network & bandwidth",
+        "lab": "capacity",
+        "source": "7–8"
+      },
+      {
+        "id": "sd-search-7",
+        "title": "API · Search",
+        "lab": "api",
+        "source": "8–10"
+      },
+      {
+        "id": "sd-search-8",
+        "title": "HLD · Suboptimal search",
+        "lab": "",
+        "source": "10–11"
+      },
+      {
+        "id": "sd-search-9",
+        "title": "HLD · Search indexing",
+        "lab": "search",
+        "source": "11–13"
+      },
+      {
+        "id": "sd-search-10",
+        "title": "HLD · Fuzzy search",
+        "lab": "search",
+        "source": "13–15"
+      },
+      {
+        "id": "sd-search-11",
+        "title": "HLD · Ranking",
+        "lab": "search",
+        "source": "15–17"
+      },
+      {
+        "id": "sd-search-12",
+        "title": "HLD · Final search design",
+        "lab": "search",
+        "source": "18–19"
+      },
+      {
+        "id": "sd-search-13",
+        "title": "Database selection",
+        "lab": "",
+        "source": "20–21"
+      },
+      {
+        "id": "sd-search-14",
+        "title": "Data modeling",
+        "lab": "schema",
+        "source": "21–22"
+      },
+      {
+        "id": "sd-search-15",
+        "title": "Query correction service",
+        "lab": "search",
+        "source": "22–25"
+      },
+      {
+        "id": "sd-search-16",
+        "title": "Elasticsearch",
+        "lab": "",
+        "source": "25–26"
+      },
+      {
+        "id": "sd-search-17",
+        "title": "Final architecture & trade-offs",
+        "lab": "search",
+        "source": "Extension"
+      }
+    ]
+  },
+  {
+    "key": "whatsapp",
+    "prefix": "sd-whatsapp",
+    "rootId": "case-4",
+    "title": "WhatsApp System Design",
+    "description": "Real-time messaging, offline delivery, groups and receipts.",
+    "summary": "Durable messages, persistent connections, device-aware routing, group fan-out and encrypted media.",
+    "tags": [
+      "WebSocket",
+      "Message queues",
+      "Offline sync",
+      "E2EE"
+    ],
+    "pdf": "WhatsApp System Design PDF",
+    "pages": 40,
+    "groups": [
+      {
+        "id": "sd-whatsapp-group-0",
+        "title": "Requirement Gathering",
+        "chapters": [
+          {
+            "id": "sd-whatsapp-0",
+            "title": "Functional requirements",
+            "lab": "",
+            "source": "2"
+          },
+          {
+            "id": "sd-whatsapp-1",
+            "title": "Non-functional requirements",
+            "lab": "",
+            "source": "3"
+          }
+        ]
+      },
+      {
+        "id": "sd-whatsapp-group-1",
+        "title": "Capacity Estimation",
+        "chapters": [
+          {
+            "id": "sd-whatsapp-2",
+            "title": "DAU & MAU",
+            "lab": "capacity",
+            "source": "3–4"
+          },
+          {
+            "id": "sd-whatsapp-3",
+            "title": "Throughput",
+            "lab": "capacity",
+            "source": "4–5"
+          },
+          {
+            "id": "sd-whatsapp-4",
+            "title": "Storage",
+            "lab": "capacity",
+            "source": "5–6"
+          },
+          {
+            "id": "sd-whatsapp-5",
+            "title": "Cache memory",
+            "lab": "capacity",
+            "source": "6"
+          },
+          {
+            "id": "sd-whatsapp-6",
+            "title": "Network & bandwidth",
+            "lab": "capacity",
+            "source": "6–7"
+          }
+        ]
+      },
+      {
+        "id": "sd-whatsapp-group-2",
+        "title": "API Design",
+        "chapters": [
+          {
+            "id": "sd-whatsapp-7",
+            "title": "API · One-to-one messaging",
+            "lab": "api",
+            "source": "7–10"
+          },
+          {
+            "id": "sd-whatsapp-8",
+            "title": "API · Message status",
+            "lab": "api",
+            "source": "10–11"
+          },
+          {
+            "id": "sd-whatsapp-9",
+            "title": "API · Online status",
+            "lab": "api",
+            "source": "11–12"
+          },
+          {
+            "id": "sd-whatsapp-10",
+            "title": "API · Group messaging",
+            "lab": "api",
+            "source": "12–15"
+          }
+        ]
+      },
+      {
+        "id": "sd-whatsapp-group-3",
+        "title": "High-Level Design",
+        "chapters": [
+          {
+            "id": "sd-whatsapp-11",
+            "title": "HLD · WebSocket connection",
+            "lab": "",
+            "source": "15–20"
+          },
+          {
+            "id": "sd-whatsapp-12",
+            "title": "HLD · One-to-one messaging",
+            "lab": "chat",
+            "source": "20–22"
+          },
+          {
+            "id": "sd-whatsapp-13",
+            "title": "HLD · Offline client",
+            "lab": "chat",
+            "source": "22–24"
+          },
+          {
+            "id": "sd-whatsapp-14",
+            "title": "HLD · Final one-to-one design",
+            "lab": "chat",
+            "source": "24–26"
+          },
+          {
+            "id": "sd-whatsapp-15",
+            "title": "HLD · Images, videos & documents",
+            "lab": "chat",
+            "source": "26–28"
+          },
+          {
+            "id": "sd-whatsapp-16",
+            "title": "HLD · Message status",
+            "lab": "chat",
+            "source": "28–30"
+          },
+          {
+            "id": "sd-whatsapp-17",
+            "title": "HLD · Online status",
+            "lab": "",
+            "source": "31–33"
+          },
+          {
+            "id": "sd-whatsapp-18",
+            "title": "HLD · Group messages",
+            "lab": "chat",
+            "source": "33–34"
+          }
+        ]
+      },
+      {
+        "id": "sd-whatsapp-group-4",
+        "title": "Deep Dive",
+        "chapters": [
+          {
+            "id": "sd-whatsapp-19",
+            "title": "Database selection",
+            "lab": "",
+            "source": "35–36"
+          },
+          {
+            "id": "sd-whatsapp-20",
+            "title": "Data modeling",
+            "lab": "schema",
+            "source": "36–37"
+          },
+          {
+            "id": "sd-whatsapp-21",
+            "title": "End-to-end encryption",
+            "lab": "",
+            "source": "38–40"
+          }
+        ]
+      },
+      {
+        "id": "sd-whatsapp-group-5",
+        "title": "Trade-offs & Validation",
+        "chapters": [
+          {
+            "id": "sd-whatsapp-22",
+            "title": "Final architecture & trade-offs",
+            "lab": "chat",
+            "source": "Extension"
+          }
+        ]
+      }
+    ],
+    "chapters": [
+      {
+        "id": "sd-whatsapp-0",
+        "title": "Functional requirements",
+        "lab": "",
+        "source": "2"
+      },
+      {
+        "id": "sd-whatsapp-1",
+        "title": "Non-functional requirements",
+        "lab": "",
+        "source": "3"
+      },
+      {
+        "id": "sd-whatsapp-2",
+        "title": "DAU & MAU",
+        "lab": "capacity",
+        "source": "3–4"
+      },
+      {
+        "id": "sd-whatsapp-3",
+        "title": "Throughput",
+        "lab": "capacity",
+        "source": "4–5"
+      },
+      {
+        "id": "sd-whatsapp-4",
+        "title": "Storage",
+        "lab": "capacity",
+        "source": "5–6"
+      },
+      {
+        "id": "sd-whatsapp-5",
+        "title": "Cache memory",
+        "lab": "capacity",
+        "source": "6"
+      },
+      {
+        "id": "sd-whatsapp-6",
+        "title": "Network & bandwidth",
+        "lab": "capacity",
+        "source": "6–7"
+      },
+      {
+        "id": "sd-whatsapp-7",
+        "title": "API · One-to-one messaging",
+        "lab": "api",
+        "source": "7–10"
+      },
+      {
+        "id": "sd-whatsapp-8",
+        "title": "API · Message status",
+        "lab": "api",
+        "source": "10–11"
+      },
+      {
+        "id": "sd-whatsapp-9",
+        "title": "API · Online status",
+        "lab": "api",
+        "source": "11–12"
+      },
+      {
+        "id": "sd-whatsapp-10",
+        "title": "API · Group messaging",
+        "lab": "api",
+        "source": "12–15"
+      },
+      {
+        "id": "sd-whatsapp-11",
+        "title": "HLD · WebSocket connection",
+        "lab": "",
+        "source": "15–20"
+      },
+      {
+        "id": "sd-whatsapp-12",
+        "title": "HLD · One-to-one messaging",
+        "lab": "chat",
+        "source": "20–22"
+      },
+      {
+        "id": "sd-whatsapp-13",
+        "title": "HLD · Offline client",
+        "lab": "chat",
+        "source": "22–24"
+      },
+      {
+        "id": "sd-whatsapp-14",
+        "title": "HLD · Final one-to-one design",
+        "lab": "chat",
+        "source": "24–26"
+      },
+      {
+        "id": "sd-whatsapp-15",
+        "title": "HLD · Images, videos & documents",
+        "lab": "chat",
+        "source": "26–28"
+      },
+      {
+        "id": "sd-whatsapp-16",
+        "title": "HLD · Message status",
+        "lab": "chat",
+        "source": "28–30"
+      },
+      {
+        "id": "sd-whatsapp-17",
+        "title": "HLD · Online status",
+        "lab": "",
+        "source": "31–33"
+      },
+      {
+        "id": "sd-whatsapp-18",
+        "title": "HLD · Group messages",
+        "lab": "chat",
+        "source": "33–34"
+      },
+      {
+        "id": "sd-whatsapp-19",
+        "title": "Database selection",
+        "lab": "",
+        "source": "35–36"
+      },
+      {
+        "id": "sd-whatsapp-20",
+        "title": "Data modeling",
+        "lab": "schema",
+        "source": "36–37"
+      },
+      {
+        "id": "sd-whatsapp-21",
+        "title": "End-to-end encryption",
+        "lab": "",
+        "source": "38–40"
+      },
+      {
+        "id": "sd-whatsapp-22",
+        "title": "Final architecture & trade-offs",
+        "lab": "chat",
+        "source": "Extension"
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+[
+  "Bursts can exceed a service’s limit",
+  "A full token bucket permits an initial burst and refills over time.",
+  "Calculate the sustained rate and window upper bound given tokens per request.",
+  "The upper bound is not a guarantee: actual admission depends on arrival timing.",
+  "Incoming requests|Token bucket|Admitted requests",
+  "Token budget over window"
+]

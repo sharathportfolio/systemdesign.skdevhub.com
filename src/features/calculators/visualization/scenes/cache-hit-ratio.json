@@ -1,0 +1,8 @@
+[
+  "Repeated reads stress the origin",
+  "Split read RPS into cache hits and misses using the hit ratio.",
+  "Increasing hit ratio reduces origin requests under a one-read-per-miss model.",
+  "Measure actual hit ratio, miss costs and stampedes; caching does not guarantee consistency.",
+  "Read traffic|Cache|Database",
+  "Read traffic split"
+]

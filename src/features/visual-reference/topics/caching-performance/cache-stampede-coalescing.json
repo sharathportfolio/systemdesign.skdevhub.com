@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Caching & Performance",
+  "title": "Cache stampede & coalescing",
+  "subtitle": "Concurrent misses can overload a database; coalesce requests and stagger expiry.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Cache stampede & coalescing matters",
+      "Many requests miss the same expired key and overwhelm the database.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Concurrent misses can overload a database; coalesce requests and stagger expiry.",
+        "Compare the starting state with the next scene."
+      ],
+      "Many misses > Database"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Cache stampede & coalescing works",
+      "Request coalescing combines concurrent fetches for the same key.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Many misses > Coalescer > One origin fetch"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Cache stampede & coalescing",
+      "If all callers reload independently, a single expired key can trigger many redundant reads.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "If all callers reload independently, a single expired key can trigger many redundant reads.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Concurrent misses > Shared key > DB request burst"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use bounded request coalescing, jittered TTLs or safe stale serving; handle lock-owner failure.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use bounded request coalescing, jittered TTLs or safe stale serving; handle lock-owner failure.",
+        "Measure the effect with a representative workload."
+      ],
+      "Concurrent misses > Coalescing lock > One DB read"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Use timeouts and bounded coordination; jitter helps avoid simultaneous expiration.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Use timeouts and bounded coordination; jitter helps avoid simultaneous expiration.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "TTL expiry > Jitter > Staggered refresh"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Cache stampede & coalescing — technical summary",
+      "Request coalescing combines concurrent fetches for the same key. Use bounded request coalescing, jittered TTLs or safe stale serving; handle lock-owner failure.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Many requests miss the same expired key and overwhelm the database.",
+        "Request coalescing combines concurrent fetches for the same key.",
+        "Use timeouts and bounded coordination; jitter helps avoid simultaneous expiration."
+      ],
+      "Many misses > Coalescer > One origin fetch"
+    ]
+  ],
+  "routeId": "concept-49"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Base62 & hashing",
+  "subtitle": "Base62 encodes an integer using 62 symbols; hashing maps inputs into a finite space and can collide.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Base62 & hashing matters",
+      "Long numeric IDs and finite short-code spaces require different handling.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Base62 encodes an integer using 62 symbols; hashing maps inputs into a finite space and can collide.",
+        "Compare the starting state with the next scene."
+      ],
+      "Integer > Decimal string"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Base62 & hashing works",
+      "Base62 encodes values; a hash maps arbitrary inputs into finite outputs.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Integer > Base62 encoding > Short string"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Base62 & hashing",
+      "Base62 represents an integer using a 62-character alphabet; fixed length L gives 62^L possible strings.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Base62 represents an integer using a 62-character alphabet; fixed length L gives 62^L possible strings.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Integer > Base62 encoder > Short string"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use a unique constraint or a non-repeating allocation method; hashing alone cannot guarantee uniqueness.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use a unique constraint or a non-repeating allocation method; hashing alone cannot guarantee uniqueness.",
+        "Measure the effect with a representative workload."
+      ],
+      "Random ID > Uniqueness check > Retry on collision"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Encoding is reversible for known alphabet; hash collisions require handling.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Encoding is reversible for known alphabet; hash collisions require handling.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Input > Hash > Finite key space"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Base62 & hashing — technical summary",
+      "Base62 encodes values; a hash maps arbitrary inputs into finite outputs. Use a unique constraint or a non-repeating allocation method; hashing alone cannot guarantee uniqueness.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Long numeric IDs and finite short-code spaces require different handling.",
+        "Base62 encodes values; a hash maps arbitrary inputs into finite outputs.",
+        "Encoding is reversible for known alphabet; hash collisions require handling."
+      ],
+      "Integer > Base62 encoding > Short string"
+    ]
+  ],
+  "routeId": "concept-69"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Producers, consumers & workers",
+  "subtitle": "Producers publish work; consumers read it; workers execute tasks.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Producers, consumers & workers matters",
+      "Producers and consumers may run at different speeds.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Producers publish work; consumers read it; workers execute tasks.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Inline work"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Producers, consumers & workers works",
+      "Producers publish work, consumers receive it, and workers execute it.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Producer > Queue > Consumer"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Producers, consumers & workers",
+      "The producer submits work and a worker claims it, performs the task and acknowledges according to the broker contract.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The producer submits work and a worker claims it, performs the task and acknowledges according to the broker contract.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Producer > Broker queue > Worker"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Scale workers to sustainable demand; keep retries bounded and make effects idempotent.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Scale workers to sustainable demand; keep retries bounded and make effects idempotent.",
+        "Measure the effect with a representative workload."
+      ],
+      "Queue depth > More consumers > Higher processing capacity"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Acknowledge after successful effects and handle duplicate delivery.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Acknowledge after successful effects and handle duplicate delivery.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Consumer > Worker > Acknowledgement"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Producers, consumers & workers — technical summary",
+      "Producers publish work, consumers receive it, and workers execute it. Scale workers to sustainable demand; keep retries bounded and make effects idempotent.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Producers and consumers may run at different speeds.",
+        "Producers publish work, consumers receive it, and workers execute it.",
+        "Acknowledge after successful effects and handle duplicate delivery."
+      ],
+      "Producer > Queue > Consumer"
+    ]
+  ],
+  "routeId": "concept-55"
+}

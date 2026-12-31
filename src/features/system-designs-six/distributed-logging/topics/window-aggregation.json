@@ -1,0 +1,33 @@
+{
+  "id": "generic",
+  "routeId": "sd6-distributed-logging-6",
+  "title": "Window aggregation",
+  "group": "Distributed Logging System",
+  "subtitle": "Collect, process, search and retain logs across services.",
+  "scenes": [
+    {
+      "step": "Architecture",
+      "phase": "Concept",
+      "title": "Window aggregation",
+      "explanation": "Tumbling windows do not overlap; hopping windows overlap on a schedule; sliding windows depend on the engine semantics. Account for late events.",
+      "keyIdea": "Follow the request or event path and identify the authoritative state.",
+      "takeaways": [
+        "Tumbling windows do not overlap; hopping windows overlap on a schedule; sliding windows depend on the engine semantics. Account for late events.",
+        "Identify component responsibilities and failure boundaries."
+      ],
+      "flow": "Log events > Event-time windows > Aggregates > Metrics store"
+    },
+    {
+      "step": "Validation",
+      "phase": "Limitations",
+      "title": "Validate Window aggregation",
+      "explanation": "Test the illustrated path under peak load, partial failure and repeated requests. Verify the required correctness and latency targets.",
+      "keyIdea": "Measure behavior against the stated requirements.",
+      "takeaways": [
+        "Check failure recovery and duplicate handling.",
+        "Measure latency, throughput and resource use."
+      ],
+      "flow": "Log events > Event-time windows > Aggregates > Metrics store"
+    }
+  ]
+}

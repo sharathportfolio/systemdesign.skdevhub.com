@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "JWT & OAuth 2.0",
+  "subtitle": "JWT is a token format; OAuth 2.0 is an authorization framework.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why JWT & OAuth 2.0 matters",
+      "Sharing passwords with every service or treating any token as trusted creates risk.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "JWT is a token format; OAuth 2.0 is an authorization framework.",
+        "Compare the starting state with the next scene."
+      ],
+      "Client > Direct resource"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How JWT & OAuth 2.0 works",
+      "OAuth defines delegated authorization; JWT is a token representation, not a protocol.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Client > Authorization server > Access token"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of JWT & OAuth 2.0",
+      "OAuth enables delegated access; OpenID Connect adds identity semantics. JWT is one possible token format.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "OAuth enables delegated access; OpenID Connect adds identity semantics. JWT is one possible token format.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Client > Authorization server > Access token"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Validate signature, issuer, audience and expiry where applicable; enforce authorization independently.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Validate signature, issuer, audience and expiry where applicable; enforce authorization independently.",
+        "Measure the effect with a representative workload."
+      ],
+      "Resource request > Verify token claims > Scope check"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Validate issuer, audience, expiry and signature when JWT is used; tokens can also be opaque.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Validate issuer, audience, expiry and signature when JWT is used; tokens can also be opaque.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Client > Resource server > Token validation"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "JWT & OAuth 2.0 — technical summary",
+      "OAuth defines delegated authorization; JWT is a token representation, not a protocol. Validate signature, issuer, audience and expiry where applicable; enforce authorization independently.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Sharing passwords with every service or treating any token as trusted creates risk.",
+        "OAuth defines delegated authorization; JWT is a token representation, not a protocol.",
+        "Validate issuer, audience, expiry and signature when JWT is used; tokens can also be opaque."
+      ],
+      "Client > Authorization server > Access token"
+    ]
+  ],
+  "routeId": "concept-79"
+}

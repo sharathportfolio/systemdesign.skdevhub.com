@@ -1,0 +1,61 @@
+{
+  "id": "generic",
+  "routeId": "sd-whatsapp-2",
+  "title": "DAU & MAU",
+  "group": "Capacity Estimation",
+  "subtitle": "WhatsApp System Design · Capacity Estimation",
+  "scenes": [
+    {
+      "step": "Audience",
+      "phase": "Capacity Estimation",
+      "title": "Audience",
+      "explanation": "The source assumes 1 billion daily and 2 billion monthly active users.",
+      "keyIdea": "Measure session duration and regional distribution.",
+      "takeaways": [
+        "The source assumes 1 billion daily and 2 billion monthly active users.",
+        "Measure session duration and regional distribution."
+      ],
+      "flow": "2B MAU > 1B DAU",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "Concurrent connections are not DAU; estimate devices, peak connected fraction and handler capacity."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 3–4."
+        }
+      ]
+    },
+    {
+      "step": "Connections",
+      "phase": "Capacity Estimation",
+      "title": "Connections",
+      "explanation": "Concurrent connections are not DAU; estimate devices, peak connected fraction and handler capacity.",
+      "keyIdea": "Measure session duration and regional distribution.",
+      "takeaways": [
+        "Concurrent connections are not DAU; estimate devices, peak connected fraction and handler capacity.",
+        "Measure session duration and regional distribution."
+      ],
+      "flow": "Active devices > Concurrent connections > WebSocket fleet",
+      "code": null,
+      "simulation": null,
+      "sections": [
+        {
+          "type": "text",
+          "title": "Related scene",
+          "content": "The source assumes 1 billion daily and 2 billion monthly active users."
+        },
+        {
+          "type": "text",
+          "title": "Source reference",
+          "content": "Reference: WhatsApp System Design PDF, pp. 3–4."
+        }
+      ]
+    }
+  ]
+}

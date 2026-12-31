@@ -1,0 +1,66 @@
+{
+  "id": "generic",
+  "routeId": "ntf-16",
+  "group": "High-Level Design",
+  "title": "17. Reorganizing services",
+  "subtitle": "Filter unnecessary work before prioritization.",
+  "scenes": [
+    {
+      "step": "Original order",
+      "phase": "Optimization",
+      "title": "Original order",
+      "explanation": "Sorting rejected work wastes resources.",
+      "keyIdea": "Filter unnecessary work before prioritization.",
+      "takeaways": [
+        "Move rate limiting early and prioritization after filtering.",
+        "A cheap authenticated ingress limiter can precede expensive checks; final user quotas should not be consumed by invalid or opted-out notifications unless policy explicitly counts attempts."
+      ],
+      "flow": "Gateway > Validation > Prioritization > Rate limiter > Preferences",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 28–30"
+        }
+      ]
+    },
+    {
+      "step": "Source improved order",
+      "phase": "Optimization",
+      "title": "Source improved order",
+      "explanation": "Perform early screening before scheduling.",
+      "keyIdea": "Filter unnecessary work before prioritization.",
+      "takeaways": [
+        "Move rate limiting early and prioritization after filtering.",
+        "A cheap authenticated ingress limiter can precede expensive checks; final user quotas should not be consumed by invalid or opted-out notifications unless policy explicitly counts attempts."
+      ],
+      "flow": "Gateway > Rate limiter > Validation > Preferences > Prioritization",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 28–30"
+        }
+      ]
+    },
+    {
+      "step": "Safer production order",
+      "phase": "Optimization",
+      "title": "Safer production order",
+      "explanation": "Extension: distinguish trusted ingress checks from user quotas.",
+      "keyIdea": "Filter unnecessary work before prioritization.",
+      "takeaways": [
+        "Move rate limiting early and prioritization after filtering.",
+        "A cheap authenticated ingress limiter can precede expensive checks; final user quotas should not be consumed by invalid or opted-out notifications unless policy explicitly counts attempts."
+      ],
+      "flow": "Auth and schema > Ingress limiter > Validation > Preferences > User quota > Priority",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 28–30"
+        }
+      ]
+    }
+  ]
+}

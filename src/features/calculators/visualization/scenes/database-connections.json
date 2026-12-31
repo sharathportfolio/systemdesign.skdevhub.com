@@ -1,0 +1,8 @@
+[
+  "Queries occupy connections",
+  "Apply Little’s Law to query rate and mean connection hold time.",
+  "Divide by target utilization and distribute the pool across application instances.",
+  "Check database connection limits and the impact of uneven traffic.",
+  "Application pool|Busy connections|Database",
+  "Connection demand"
+]

@@ -1,0 +1,47 @@
+{
+  "id": "generic",
+  "routeId": "ntf-2",
+  "group": "Requirement Gathering",
+  "title": "03. Functional requirements",
+  "subtitle": "Define the supported operations before choosing components.",
+  "scenes": [
+    {
+      "step": "Core features",
+      "phase": "Concept",
+      "title": "Core features",
+      "explanation": "Accept and process client requests.",
+      "keyIdea": "Define the supported operations before choosing components.",
+      "takeaways": [
+        "Send SMS, email and app notifications; validate users and content; prioritize important messages; enforce frequency limits; respect preferences.",
+        "Status tracking and provider callbacks are proposed additions. In-app history and campaign management can remain out of scope."
+      ],
+      "flow": "Client > Notification API > Validation + Priority + Rate limit + Preferences",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 4–5"
+        }
+      ]
+    },
+    {
+      "step": "Channels",
+      "phase": "Concept",
+      "title": "Channels",
+      "explanation": "Deliver through the requested eligible channel.",
+      "keyIdea": "Define the supported operations before choosing components.",
+      "takeaways": [
+        "Send SMS, email and app notifications; validate users and content; prioritize important messages; enforce frequency limits; respect preferences.",
+        "Status tracking and provider callbacks are proposed additions. In-app history and campaign management can remain out of scope."
+      ],
+      "flow": "Eligible notification > Channel routing > SMS + Email + Push",
+      "sections": [
+        {
+          "type": "text",
+          "title": "Reference",
+          "content": "Source PDF pp. 4–5"
+        }
+      ]
+    }
+  ]
+}

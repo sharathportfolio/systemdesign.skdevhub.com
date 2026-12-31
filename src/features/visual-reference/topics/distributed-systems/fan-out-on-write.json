@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Distributed Systems",
+  "title": "Fan-out on write",
+  "subtitle": "Precompute feed entries on post creation; fast reads trade off against write amplification.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Fan-out on write matters",
+      "Building every recipient's view on demand can be expensive for read-heavy traffic.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Precompute feed entries on post creation; fast reads trade off against write amplification.",
+        "Compare the starting state with the next scene."
+      ],
+      "New item > No projection"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Fan-out on write works",
+      "Fan-out on write precomputes recipient views when items arrive.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Writer > Fan-out worker > Recipient A + Recipient B"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Fan-out on write",
+      "Precompute recipient-specific projections asynchronously after the source write.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "Precompute recipient-specific projections asynchronously after the source write.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "New event > Fan-out worker > Recipient A + Recipient B"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Batch and rate-limit fan-out; monitor propagation delay and write amplification.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Batch and rate-limit fan-out; monitor propagation delay and write amplification.",
+        "Measure the effect with a representative workload."
+      ],
+      "Large audience > Batched delivery > Bounded queue"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Fast reads trade off against write amplification and consistency lag.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Fast reads trade off against write amplification and consistency lag.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Large audience > Write backlog"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Fan-out on write — technical summary",
+      "Fan-out on write precomputes recipient views when items arrive. Batch and rate-limit fan-out; monitor propagation delay and write amplification.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Building every recipient's view on demand can be expensive for read-heavy traffic.",
+        "Fan-out on write precomputes recipient views when items arrive.",
+        "Fast reads trade off against write amplification and consistency lag."
+      ],
+      "Writer > Fan-out worker > Recipient A + Recipient B"
+    ]
+  ],
+  "routeId": "concept-61"
+}

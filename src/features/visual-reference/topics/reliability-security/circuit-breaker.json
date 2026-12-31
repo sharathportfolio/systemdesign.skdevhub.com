@@ -1,0 +1,82 @@
+{
+  "id": "generic",
+  "group": "Reliability & Security",
+  "title": "Circuit breaker",
+  "subtitle": "Stop calls temporarily to an unhealthy dependency to prevent cascading failures.",
+  "scenes": [
+    [
+      "Problem",
+      "Problem",
+      "Why Circuit breaker matters",
+      "Repeated calls to a failing dependency waste resources and increase cascading failures.",
+      "First identify the constraint or correctness requirement before choosing a solution.",
+      [
+        "Stop calls temporarily to an unhealthy dependency to prevent cascading failures.",
+        "Compare the starting state with the next scene."
+      ],
+      "Service > Failing dependency"
+    ],
+    [
+      "Core idea",
+      "Concept",
+      "How Circuit breaker works",
+      "Circuit breakers temporarily stop calls to failing dependencies.",
+      "Focus on the relationship between the components in this scene.",
+      [
+        "Follow the arrows from left to right.",
+        "Select a component to inspect its position in the flow."
+      ],
+      "Service > Open breaker > Fallback"
+    ],
+    [
+      "In action",
+      "Example",
+      "A practical example of Circuit breaker",
+      "The circuit opens when the configured policy detects repeated failures and temporarily stops calls.",
+      "Connect the mechanism to a concrete workload or request path.",
+      [
+        "The circuit opens when the configured policy detects repeated failures and temporarily stops calls.",
+        "The diagram illustrates the example rather than measured performance."
+      ],
+      "Closed breaker > Failure threshold > Open breaker"
+    ],
+    [
+      "Improve",
+      "Optimization",
+      "Improve the design",
+      "Use bounded recovery probes, meaningful fallback behavior and monitor state transitions.",
+      "The revised flow shows a targeted design improvement; compare it with the earlier example.",
+      [
+        "Use bounded recovery probes, meaningful fallback behavior and monitor state transitions.",
+        "Measure the effect with a representative workload."
+      ],
+      "Half-open breaker > Probe > Closed or open"
+    ],
+    [
+      "Trade-offs",
+      "Limitations",
+      "What can go wrong?",
+      "Tune thresholds and recovery probes; a fallback must be safe and bounded.",
+      "Check the assumptions, failure behavior and operating cost before adopting the approach.",
+      [
+        "Tune thresholds and recovery probes; a fallback must be safe and bounded.",
+        "Validate behavior under normal and degraded conditions."
+      ],
+      "Half-open breaker > Probe > Dependency"
+    ],
+    [
+      "Summary",
+      "Reference",
+      "Circuit breaker — technical summary",
+      "Circuit breakers temporarily stop calls to failing dependencies. Use bounded recovery probes, meaningful fallback behavior and monitor state transitions.",
+      "Use the mechanism only when it addresses the actual problem and its trade-offs are acceptable.",
+      [
+        "Repeated calls to a failing dependency waste resources and increase cascading failures.",
+        "Circuit breakers temporarily stop calls to failing dependencies.",
+        "Tune thresholds and recovery probes; a fallback must be safe and bounded."
+      ],
+      "Service > Open breaker > Fallback"
+    ]
+  ],
+  "routeId": "concept-75"
+}
